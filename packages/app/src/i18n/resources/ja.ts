@@ -2,22 +2,77 @@ import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
 export const ja: TranslationResources = {
+  settingsSync: {
+    title: "設定の同期",
+    hint: "選択したホストでアプリ設定とサイドバー項目の表示を同期します。ホスト・プロジェクトの絞り込み、ワークスペースの順序、折りたたみは端末に保存します。切り替え後は設定を読み込んでから編集できます。",
+    host: "設定ホスト",
+    deviceOnly: "この端末のみ",
+    unavailableHost: "選択したホストを利用できません",
+    status: "状態",
+    publish: "この端末の設定を使用",
+    publishHint:
+      "このホストには保存済みの設定がありません。公開すると現在の設定がホストにコピーされます。",
+    useHost: "ホストの設定を使用",
+    keepDevice: "自分の変更を公開",
+    keepDeviceHint:
+      "{{host}} で競合する設定を保留中の変更で明示的に上書きします。その他の設定は保持されます。",
+    restore: "端末の設定を復元",
+    restoreHint: "同期を停止し、このホストを選択する前に保存した設定を復元します。",
+    conflictHint:
+      "これらの設定は別のクライアントで変更されました。{{host}} の設定を使用すると、このホストの保留中の変更だけを破棄します。",
+    retryHint: "再接続して設定を読み直してください。保留中の変更は元のホストに保持されます。",
+    states: {
+      loading: "同期設定を読み込み中",
+      local: "設定はこの端末に保存されます",
+      reading: "選択したホストの読み込みを待機中",
+      ready: "接続済み。保留中の変更: {{count}}",
+      offline: "オフライン。保留中の変更: {{count}}",
+      empty: "このホストに公開済みの設定はありません",
+      unsupported: "設定を同期するにはこのホストを更新してください",
+      error: "設定を同期できませんでした。保留中の変更は保持されています。",
+      conflict: "競合する変更の扱いを選択してください",
+      readonly: "この接続では設定を読み込めますが変更できません",
+    },
+  },
   paseoPlusPlus: {
+    examples: {
+      annotated: "矢印は対象の機能を示しています。",
+      before: "状態変更前",
+      after: "状態変更後",
+      imageLabel: "{{title}} の例",
+      positions:
+        "状態変更前後の確定した位置です。静止画像ではアニメーションの時間は示していません。",
+      explorer: "変更一覧と作業コピーの差分の例です。",
+      workspaceLimit:
+        "各グループの初期表示数を選ぶか、すべて表示します。展開済みのグループは展開されたままです。",
+    },
+    workspaceLimit: {
+      save: "保存",
+      title: "ワークスペース一覧",
+      label: "グループごとの初期表示",
+      limited: "件数を指定",
+      all: "すべて表示",
+      count: "ワークスペース数",
+      invalid: "正の整数を入力してください。",
+    },
     loadFailed: "保存済みの設定を読み込めません。機能を変更する前に再試行してください。",
     saving: "保存中...",
     title: "Paseo++",
     optional: "任意の機能",
     optionalHint:
-      "このアプリのインストールに適用されます。無効にしても保存データや設定は保持されます。",
-    preferences: "既存の設定",
-    preferencesHint: "これらの追加機能には既存の設定を使います",
-    configure: "設定する",
+      "同期を有効にすると、設定は選択した設定ホストに従います。機能をオフにしても保存済みのデータと設定は保持されます。",
+    preferences: "サイドバーのその他の設定",
     fixes: "修正とフォークの基本機能",
     fixesHint: "これらの改善は常に有効です",
     additions: "その他の追加機能",
     additionsHint: "これらの操作は引き続き利用できます",
     saveFailed: "保存できませんでした。もう一度お試しください。",
     features: {
+      descriptiveToolCalls: {
+        label: "わかりやすいツール操作",
+        hint: "既知の操作を説明し、正確なコマンドと出力は詳細に保持します。無効にすると従来のラベルに戻ります。",
+      },
+
       sidebarProjectSelector: {
         label: "サイドバーのプロジェクト選択",
         hint: "ワークスペース見出しから選択します。無効にするとプロジェクトフィルターのメニューに戻ります",
@@ -57,12 +112,8 @@ export const ja: TranslationResources = {
     },
     links: {
       sidebar: {
-        label: "サイドバーの表示設定",
-        hint: "ワークスペースのサイドバーの表示メニューでフィルター、グループ、並び順、プロジェクトとブランチの表示、活動と変更数を操作します",
-      },
-      updates: {
-        label: "プレビュー版の更新",
-        hint: "デスクトップと対応する Android ビルドではアプリ情報から更新を確認・インストールできます。Android では承認が必要です。",
+        label: "ワークスペースの順序と詳細",
+        hint: "プロジェクトとワークスペースを個別に名前、状態、任意の順序で並べ替えられます。最終アクティビティとコード変更の合計を同時に表示できます。プロジェクト名とブランチ名は既定で表示されます。ワークスペースのサイドバーにある表示メニューで設定してください。",
       },
     },
     fixesList: {
@@ -353,6 +404,7 @@ export const ja: TranslationResources = {
     },
   },
   stickyPrompt: {
+    goToMessage: "このメッセージへ移動",
     more: "もっと見る…",
     less: "閉じる…",
     none: "このチャットにはユーザーメッセージがありません。",
@@ -1296,6 +1348,8 @@ export const ja: TranslationResources = {
   },
   sidebar: {
     projectSelector: {
+      selectOnlyProject: "{{project}} のみ表示",
+      includeProject: "{{project}} を含める",
       workspaces: "ワークスペース",
       all: "すべて",
       allWorkspaces: "すべてのワークスペース",
@@ -2164,6 +2218,73 @@ export const ja: TranslationResources = {
     subAgentActivity: "サブエージェントアクティビティ",
     input: "入力",
     output: "出力",
+  },
+  toolActivity: {
+    files: {
+      intent: "ファイルを変更",
+      running: "ファイルを変更中",
+      completed: "ファイルを変更しました",
+    },
+    read: {
+      intent: "ファイルを読む",
+      running: "ファイルを読み取り中",
+      completed: "ファイルを読み取りました",
+    },
+    edit: {
+      intent: "ファイルを編集",
+      running: "ファイルを編集中",
+      completed: "ファイルを編集しました",
+    },
+    write: {
+      intent: "ファイルを書き込む",
+      running: "ファイルを書き込み中",
+      completed: "ファイルを書き込みました",
+    },
+    create: {
+      intent: "ファイルを作成",
+      running: "ファイルを作成中",
+      completed: "ファイルを作成しました",
+    },
+    delete: {
+      intent: "ファイルを削除",
+      running: "ファイルを削除中",
+      completed: "ファイルを削除しました",
+    },
+    search: {
+      intent: "検索",
+      running: "検索中",
+      completed: "検索しました",
+    },
+    list: {
+      intent: "ファイルを一覧表示",
+      running: "ファイルを一覧表示中",
+      completed: "ファイルを一覧表示しました",
+    },
+    command: {
+      intent: "コマンドを実行",
+      running: "コマンドを実行中",
+      completed: "コマンドを実行しました",
+    },
+    script: {
+      intent: "スクリプトを実行",
+      running: "スクリプトを実行中",
+      completed: "スクリプトを実行しました",
+    },
+    activity: {
+      intent: "操作を実行",
+      running: "操作を実行中",
+      completed: "操作を実行しました",
+    },
+    failed: "失敗: {{action}}",
+    canceled: "キャンセル: {{action}}",
+    counts: {
+      editedFiles: { one: "ファイル操作 {{count}} 件", other: "ファイル操作 {{count}} 件" },
+      commands: { one: "コマンド {{count}} 件", other: "コマンド {{count}} 件" },
+      readFiles: { one: "ファイル読み取り {{count}} 件", other: "ファイル読み取り {{count}} 件" },
+      searches: { one: "検索 {{count}} 件", other: "検索 {{count}} 件" },
+      otherTools: { one: "その他の操作 {{count}} 件", other: "その他の操作 {{count}} 件" },
+      paseoCalls: { one: "Paseo 呼び出し {{count}} 件", other: "Paseo 呼び出し {{count}} 件" },
+    },
   },
   toolCallGroup: {
     editedFiles: {

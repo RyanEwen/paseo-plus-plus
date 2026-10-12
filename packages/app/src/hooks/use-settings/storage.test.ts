@@ -1,3 +1,4 @@
+import { SYNC_APP_SETTING_KEYS } from "@getpaseo/protocol/app-settings";
 import { DEFAULT_PASEO_PLUS_PLUS_PREFERENCES } from "@/paseo-plus-plus/preferences";
 import { describe, expect, it } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
@@ -46,6 +47,34 @@ function makeDeps(
 }
 
 describe("loadAppSettingsFromStorage", () => {
+  it.each([undefined, 0, -1, 1.5, "25", Number.MAX_SAFE_INTEGER + 1])(
+    "defaults malformed sidebar initial count %s to 20",
+    async (value) => {
+      const deps = makeDeps({
+        storage: createInMemoryKeyValueStorage({
+          [APP_SETTINGS_KEY]: JSON.stringify({ sidebarInitialWorkspaceCount: value }),
+        }),
+      });
+      const settings = await loadAppSettingsFromStorage(deps);
+      expect(settings.sidebarInitialWorkspaceCount).toBe(20);
+    },
+  );
+
+  it.each([1, 37, Number.MAX_SAFE_INTEGER, null])(
+    "retains sidebar initial count %s across save and reload",
+    async (value) => {
+      const deps = makeDeps();
+      const queryClient = new QueryClient();
+      await saveAppSettings({
+        deps,
+        queryClient,
+        updates: { sidebarInitialWorkspaceCount: value },
+      });
+      const settings = await loadAppSettingsFromStorage(deps);
+      expect(settings.sidebarInitialWorkspaceCount).toBe(value);
+    },
+  );
+
   it.each(Object.keys(DEFAULT_PASEO_PLUS_PLUS_PREFERENCES))(
     "normalizes missing or malformed %s to on while retaining an explicit off",
     async (feature) => {
@@ -84,6 +113,7 @@ describe("loadAppSettingsFromStorage", () => {
   it("defaults fork opt-outs independently and retains unknown future choices", async () => {
     const defaults = await loadAppSettingsFromStorage(makeDeps());
     expect(defaults.paseoPlusPlus).toEqual({
+      descriptiveToolCalls: true,
       stickyUserPrompts: true,
       previousAgents: true,
       sidebarProjectSelector: true,
@@ -1292,4 +1322,10 @@ describe("content max width", () => {
     expect((await load(10)).contentMaxWidth).toBe(600);
     expect((await load("wide")).contentMaxWidth).toBeNull();
   });
+});
+
+it("includes every app preference in the daemon sync scope and excludes desktop settings", () => {
+  expect([...SYNC_APP_SETTING_KEYS].sort()).toEqual(Object.keys(DEFAULT_CLIENT_SETTINGS).sort());
+  expect(SYNC_APP_SETTING_KEYS).not.toContain("manageBuiltInDaemon");
+  expect(SYNC_APP_SETTING_KEYS).not.toContain("releaseChannel");
 });

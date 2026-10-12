@@ -2,22 +2,79 @@ import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
 export const es: TranslationResources = {
+  settingsSync: {
+    title: "Sincronización de ajustes",
+    hint: "Sincroniza las preferencias y la visibilidad de la barra lateral con un host elegido. Los filtros de host/proyecto, el orden de espacios y los grupos contraídos siguen siendo locales. Al cambiar se cargan los ajustes antes de editarlos.",
+    host: "Host de ajustes",
+    deviceOnly: "Solo este dispositivo",
+    unavailableHost: "Host seleccionado no disponible",
+    status: "Estado",
+    publish: "Usar los ajustes de este dispositivo",
+    publishHint:
+      "Este host no tiene ajustes guardados. Publicarlos copia tus preferencias actuales al host.",
+    useHost: "Usar los ajustes del host",
+    keepDevice: "Publicar mis cambios",
+    keepDeviceHint:
+      "Sobrescribe explícitamente las preferencias en conflicto de {{host}} con tus cambios pendientes. Las demás preferencias se conservan.",
+    restore: "Restaurar ajustes del dispositivo",
+    restoreHint:
+      "Detén la sincronización y restaura las preferencias guardadas antes de elegir este host.",
+    conflictHint:
+      "Estas preferencias cambiaron en otro cliente. Usa los ajustes de {{host}} para descartar solo sus cambios pendientes.",
+    retryHint:
+      "Vuelve a conectar y a leer los ajustes. Los cambios pendientes permanecen en su host original.",
+    states: {
+      loading: "Cargando configuración",
+      local: "Preferencias guardadas en este dispositivo",
+      reading: "Esperando los ajustes del host elegido",
+      ready: "Conectado. Cambios pendientes: {{count}}",
+      offline: "Sin conexión. Cambios pendientes: {{count}}",
+      empty: "Este host no tiene ajustes publicados",
+      unsupported: "Actualiza este host para sincronizar ajustes",
+      error: "No se pudieron sincronizar los ajustes. Tus cambios pendientes se conservan.",
+      conflict: "Los cambios en conflicto requieren tu elección",
+      readonly: "Esta conexión puede leer los ajustes, pero no cambiarlos",
+    },
+  },
   paseoPlusPlus: {
+    examples: {
+      annotated: "Las flechas señalan la función.",
+      before: "Antes del cambio de estado",
+      after: "Después del cambio de estado",
+      imageLabel: "Ejemplo de {{title}}",
+      positions:
+        "Posiciones finales antes y después de un cambio de estado. Estas imágenes no muestran la duración de la animación.",
+      explorer: "Ejemplo de la lista de cambios y las diferencias de la copia de trabajo.",
+      workspaceLimit:
+        "Elige una cantidad inicial por grupo o Mostrar todo. Los grupos que hayas expandido permanecen expandidos.",
+    },
+    workspaceLimit: {
+      save: "Guardar",
+      title: "Lista de espacios de trabajo",
+      label: "Mostrar inicialmente por grupo",
+      limited: "Limitado",
+      all: "Mostrar todo",
+      count: "Cantidad de espacios de trabajo",
+      invalid: "Introduce un número entero positivo.",
+    },
     loadFailed: "No se pudieron cargar las preferencias. Reintenta antes de cambiar funciones.",
     saving: "Guardando...",
     title: "Paseo++",
     optional: "Funciones opcionales",
     optionalHint:
-      "Estos ajustes se aplican a esta instalación. Desactivarlos conserva los datos y preferencias.",
-    preferences: "Preferencias existentes",
-    preferencesHint: "Usa los controles existentes para estas mejoras",
-    configure: "Configurar",
+      "Las opciones siguen al host de ajustes seleccionado cuando la sincronización está activada. Desactivar una función conserva sus datos y preferencias.",
+    preferences: "Más controles de la barra lateral",
     fixes: "Correcciones y elementos esenciales",
     fixesHint: "Estas mejoras siguen activas",
     additions: "Otras mejoras",
     additionsHint: "Estas funciones siguen disponibles",
     saveFailed: "No se pudo guardar. Vuelve a intentarlo.",
     features: {
+      descriptiveToolCalls: {
+        label: "Actividad de herramientas legible",
+        hint: "Describe operaciones conocidas y conserva comandos y resultados exactos en los detalles. Desactiva para restaurar las etiquetas clásicas.",
+      },
+
       sidebarProjectSelector: {
         label: "Selector de proyecto en la barra lateral",
         hint: "Elige un proyecto desde el encabezado; al desactivarlo vuelve el filtro Proyecto",
@@ -57,12 +114,8 @@ export const es: TranslationResources = {
     },
     links: {
       sidebar: {
-        label: "Opciones de la barra lateral",
-        hint: "Usa Vista en la barra lateral del espacio para filtros, grupos, orden, etiquetas de proyecto/rama, actividad y totales de cambios",
-      },
-      updates: {
-        label: "Actualizaciones preliminares",
-        hint: "Las versiones de escritorio y Android compatibles pueden comprobar e instalar actualizaciones desde Acerca de. Android requiere tu aprobación.",
+        label: "Orden y detalles de los espacios de trabajo",
+        hint: "Ordena proyectos y espacios de trabajo por separado por nombre, estado o un orden personalizado. Muestra la última actividad y los totales de cambios de código juntos; las etiquetas de proyecto y rama están activadas por defecto. Ajusta estas opciones en Mostrar, en la barra lateral de espacios de trabajo.",
       },
     },
     fixesList: {
@@ -353,6 +406,7 @@ export const es: TranslationResources = {
     },
   },
   stickyPrompt: {
+    goToMessage: "Ir a este mensaje",
     more: "más…",
     less: "menos…",
     none: "No hay mensajes del usuario en este chat.",
@@ -1319,6 +1373,8 @@ export const es: TranslationResources = {
   },
   sidebar: {
     projectSelector: {
+      selectOnlyProject: "Mostrar solo {{project}}",
+      includeProject: "Incluir {{project}}",
       workspaces: "Espacios de trabajo",
       all: "Todos",
       allWorkspaces: "Todos los espacios",
@@ -2192,6 +2248,76 @@ export const es: TranslationResources = {
     subAgentActivity: "Actividad de subagente",
     input: "Aporte",
     output: "Producción",
+  },
+  toolActivity: {
+    files: {
+      intent: "Cambiar archivos",
+      running: "Cambiando archivos",
+      completed: "Archivos cambiados",
+    },
+    read: {
+      intent: "Leer archivos",
+      running: "Leyendo archivos",
+      completed: "Archivos leídos",
+    },
+    edit: {
+      intent: "Editar archivos",
+      running: "Editando archivos",
+      completed: "Archivos editados",
+    },
+    write: {
+      intent: "Escribir archivos",
+      running: "Escribiendo archivos",
+      completed: "Archivos escritos",
+    },
+    create: {
+      intent: "Crear archivos",
+      running: "Creando archivos",
+      completed: "Archivos creados",
+    },
+    delete: {
+      intent: "Eliminar archivos",
+      running: "Eliminando archivos",
+      completed: "Archivos eliminados",
+    },
+    search: {
+      intent: "Buscar",
+      running: "Buscando",
+      completed: "Búsqueda realizada",
+    },
+    list: {
+      intent: "Listar archivos",
+      running: "Listando archivos",
+      completed: "Archivos listados",
+    },
+    command: {
+      intent: "Ejecutar comando",
+      running: "Ejecutando comando",
+      completed: "Comando ejecutado",
+    },
+    script: {
+      intent: "Ejecutar script",
+      running: "Ejecutando script",
+      completed: "Script ejecutado",
+    },
+    activity: {
+      intent: "Ejecutar operaciones",
+      running: "Ejecutando operaciones",
+      completed: "Operaciones ejecutadas",
+    },
+    failed: "Falló: {{action}}",
+    canceled: "Cancelado: {{action}}",
+    counts: {
+      editedFiles: {
+        one: "{{count}} operación de archivos",
+        other: "{{count}} operaciones de archivos",
+      },
+      commands: { one: "{{count}} comando", other: "{{count}} comandos" },
+      readFiles: { one: "{{count}} lectura de archivo", other: "{{count}} lecturas de archivos" },
+      searches: { one: "{{count}} búsqueda", other: "{{count}} búsquedas" },
+      otherTools: { one: "{{count}} otra operación", other: "{{count}} otras operaciones" },
+      paseoCalls: { one: "{{count}} llamada a Paseo", other: "{{count}} llamadas a Paseo" },
+    },
   },
   toolCallGroup: {
     editedFiles: {

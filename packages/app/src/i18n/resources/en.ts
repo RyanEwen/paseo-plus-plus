@@ -1,20 +1,75 @@
 export const en = {
+  settingsSync: {
+    title: "Settings sync",
+    hint: "Sync app preferences and sidebar item visibility through one chosen host. Host/project filters, workspace order and collapsed groups stay local. Switching loads saved settings before editing.",
+    host: "Settings host",
+    deviceOnly: "This device only",
+    unavailableHost: "Selected host unavailable",
+    status: "Status",
+    publish: "Use this device settings",
+    publishHint:
+      "This host has no saved app settings. Publishing copies your current preferences to it.",
+    useHost: "Use host settings",
+    keepDevice: "Publish my changes",
+    keepDeviceHint:
+      "Explicitly overwrite conflicting preferences on {{host}} with your pending changes. Other preferences are preserved.",
+    restore: "Restore device settings",
+    restoreHint: "Stop syncing and restore the preferences saved before adopting this host.",
+    conflictHint:
+      "These preferences changed on another client. Use {{host}} settings to discard only its pending edits.",
+    retryHint: "Reconnect and read settings again. Pending edits stay with their original host.",
+    states: {
+      loading: "Loading sync configuration",
+      local: "Preferences are saved on this device",
+      reading: "Waiting to load the selected host",
+      ready: "Connected. Pending changes: {{count}}",
+      offline: "Offline. Pending changes: {{count}}",
+      empty: "No settings published on this host",
+      unsupported: "Update this host to sync app settings",
+      error: "Settings could not be synced. Your pending edits are retained.",
+      conflict: "Conflicting changes need your choice",
+      readonly: "This connection can read settings but cannot change them",
+    },
+  },
   paseoPlusPlus: {
+    examples: {
+      annotated: "Arrows highlight the feature.",
+      before: "Before the status change",
+      after: "After the status change",
+      imageLabel: "{{title}} example",
+      positions:
+        "Settled positions before and after a status change. These still images do not show animation timing.",
+      explorer: "Example of the Changes list and working-copy diff.",
+      workspaceLimit:
+        "Choose a starting count for each group or Show all. Groups you have expanded stay expanded.",
+    },
+    workspaceLimit: {
+      save: "Save",
+      title: "Workspace list",
+      label: "Initially show per group",
+      limited: "Limited",
+      all: "Show all",
+      count: "Workspace count",
+      invalid: "Enter a positive whole number.",
+    },
     loadFailed: "Unable to load saved preferences. Retry before changing features.",
     saving: "Saving...",
     title: "Paseo++",
     optional: "Optional features",
     optionalHint:
-      "Choices apply to this app installation. Turning a feature off preserves its saved data and preferences.",
-    preferences: "Existing preferences",
-    preferencesHint: "Use the existing controls for these fork additions",
-    configure: "Configure",
+      "Choices follow your selected settings host when sync is enabled. Turning a feature off preserves its saved data and preferences.",
+    preferences: "More sidebar controls",
     fixes: "Fixes and fork essentials",
     fixesHint: "These improvements stay enabled",
     additions: "Other additions",
     additionsHint: "These workflows remain available",
     saveFailed: "Unable to save. Try again.",
     features: {
+      descriptiveToolCalls: {
+        label: "Readable tool activity",
+        hint: "Describe known operations while keeping exact commands and output in details. Turn off to restore classic labels.",
+      },
+
       sidebarProjectSelector: {
         label: "Project selector in sidebar",
         hint: "Choose a project from the workspace heading; turning this off restores the Project filter menu",
@@ -54,12 +109,8 @@ export const en = {
     },
     links: {
       sidebar: {
-        label: "Sidebar display options",
-        hint: "Use Display in the workspace sidebar for filtering, grouping, sorting, project/branch labels, activity and code-change totals",
-      },
-      updates: {
-        label: "Preview updates",
-        hint: "Desktop and supported Android builds can check and install updates from About. Android installation requires your approval.",
+        label: "Workspace order and details",
+        hint: "Sort projects and workspaces independently by name, status or custom order. Show last activity and code-change totals together; project and branch labels are on by default. Adjust these in Display in the workspace sidebar.",
       },
     },
     fixesList: {
@@ -346,6 +397,7 @@ export const en = {
     },
   },
   stickyPrompt: {
+    goToMessage: "Go to this message",
     more: "more…",
     less: "less…",
     none: "No user messages in this chat.",
@@ -1289,6 +1341,8 @@ export const en = {
   },
   sidebar: {
     projectSelector: {
+      selectOnlyProject: "Show only {{project}}",
+      includeProject: "Include {{project}}",
       workspaces: "Workspaces",
       all: "All",
       allWorkspaces: "All Workspaces",
@@ -2166,6 +2220,69 @@ export const en = {
     subAgentActivity: "Sub-agent activity",
     input: "Input",
     output: "Output",
+  },
+  toolActivity: {
+    files: { intent: "Change files", running: "Changing files", completed: "Changed files" },
+    read: {
+      intent: "Read",
+      running: "Reading",
+      completed: "Read",
+    },
+    edit: {
+      intent: "Edit",
+      running: "Editing",
+      completed: "Edited",
+    },
+    write: {
+      intent: "Write",
+      running: "Writing",
+      completed: "Wrote",
+    },
+    create: {
+      intent: "Create",
+      running: "Creating",
+      completed: "Created",
+    },
+    delete: {
+      intent: "Delete",
+      running: "Deleting",
+      completed: "Deleted",
+    },
+    search: {
+      intent: "Search",
+      running: "Searching",
+      completed: "Searched",
+    },
+    list: {
+      intent: "List files",
+      running: "Listing files",
+      completed: "Listed files",
+    },
+    command: {
+      intent: "Run command",
+      running: "Running command",
+      completed: "Ran command",
+    },
+    script: {
+      intent: "Run script",
+      running: "Running script",
+      completed: "Ran script",
+    },
+    activity: {
+      intent: "Run operations",
+      running: "Running operations",
+      completed: "Ran operations",
+    },
+    failed: "Failed: {{action}}",
+    canceled: "Canceled: {{action}}",
+    counts: {
+      editedFiles: { one: "{{count}} file operation", other: "{{count}} file operations" },
+      commands: { one: "{{count}} command", other: "{{count}} commands" },
+      readFiles: { one: "{{count}} file read", other: "{{count}} file reads" },
+      searches: { one: "{{count}} search", other: "{{count}} searches" },
+      otherTools: { one: "{{count}} other operation", other: "{{count}} other operations" },
+      paseoCalls: { one: "{{count}} Paseo call", other: "{{count}} Paseo calls" },
+    },
   },
   toolCallGroup: {
     editedFiles: {

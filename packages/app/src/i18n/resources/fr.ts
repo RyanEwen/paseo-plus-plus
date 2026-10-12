@@ -2,22 +2,79 @@ import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
 export const fr: TranslationResources = {
+  settingsSync: {
+    title: "Synchronisation des paramètres",
+    hint: "Synchronisez les préférences et la visibilité des éléments de la barre latérale avec un hôte choisi. Les filtres d’hôte/projet, l’ordre des espaces et les groupes repliés restent locaux. Changer d’hôte charge ses paramètres avant toute modification.",
+    host: "Hôte des paramètres",
+    deviceOnly: "Cet appareil uniquement",
+    unavailableHost: "Hôte sélectionné indisponible",
+    status: "État",
+    publish: "Utiliser les paramètres de cet appareil",
+    publishHint:
+      "Cet hôte n’a aucun paramètre enregistré. La publication y copie vos préférences actuelles.",
+    useHost: "Utiliser les paramètres de l’hôte",
+    keepDevice: "Publier mes modifications",
+    keepDeviceHint:
+      "Remplacez explicitement les préférences en conflit sur {{host}} par vos modifications en attente. Les autres préférences sont conservées.",
+    restore: "Restaurer les paramètres de l’appareil",
+    restoreHint:
+      "Arrêtez la synchronisation et restaurez les préférences enregistrées avant de choisir cet hôte.",
+    conflictHint:
+      "Ces préférences ont changé sur un autre client. Utilisez les paramètres de {{host}} pour abandonner uniquement ses modifications en attente.",
+    retryHint:
+      "Reconnectez-vous et relisez les paramètres. Les modifications en attente restent liées à leur hôte d’origine.",
+    states: {
+      loading: "Chargement de la configuration",
+      local: "Préférences enregistrées sur cet appareil",
+      reading: "En attente des paramètres de l’hôte sélectionné",
+      ready: "Connecté. Modifications en attente : {{count}}",
+      offline: "Hors ligne. Modifications en attente : {{count}}",
+      empty: "Aucun paramètre publié sur cet hôte",
+      unsupported: "Mettez cet hôte à jour pour synchroniser les paramètres",
+      error: "Synchronisation impossible. Vos modifications en attente sont conservées.",
+      conflict: "Les modifications en conflit nécessitent votre choix",
+      readonly: "Cette connexion peut lire les paramètres, mais pas les modifier",
+    },
+  },
   paseoPlusPlus: {
+    examples: {
+      annotated: "Les flèches indiquent la fonctionnalité.",
+      before: "Avant le changement d’état",
+      after: "Après le changement d’état",
+      imageLabel: "Exemple : {{title}}",
+      positions:
+        "Positions finales avant et après un changement d’état. Ces images ne montrent pas la durée de l’animation.",
+      explorer: "Exemple de la liste des changements et du diff de la copie de travail.",
+      workspaceLimit:
+        "Choisissez un nombre initial par groupe ou Tout afficher. Les groupes que vous avez développés restent développés.",
+    },
+    workspaceLimit: {
+      save: "Enregistrer",
+      title: "Liste des espaces de travail",
+      label: "Affichage initial par groupe",
+      limited: "Limité",
+      all: "Tout afficher",
+      count: "Nombre d’espaces de travail",
+      invalid: "Saisissez un nombre entier positif.",
+    },
     loadFailed: "Impossible de charger les préférences. Réessayez avant de modifier les fonctions.",
     saving: "Enregistrement...",
     title: "Paseo++",
     optional: "Fonctions facultatives",
     optionalHint:
-      "Ces choix concernent cette installation. La désactivation conserve les données et préférences.",
-    preferences: "Préférences existantes",
-    preferencesHint: "Utilisez les contrôles existants pour ces ajouts",
-    configure: "Configurer",
+      "Les choix suivent l’hôte de paramètres sélectionné lorsque la synchronisation est activée. La désactivation conserve les données et préférences.",
+    preferences: "Autres commandes de la barre latérale",
     fixes: "Correctifs et éléments essentiels",
     fixesHint: "Ces améliorations restent actives",
     additions: "Autres ajouts",
     additionsHint: "Ces fonctions restent disponibles",
     saveFailed: "Échec de l’enregistrement. Réessayez.",
     features: {
+      descriptiveToolCalls: {
+        label: "Activité des outils lisible",
+        hint: "Décrit les opérations connues et conserve les commandes et sorties exactes dans les détails. Désactivez pour rétablir les libellés classiques.",
+      },
+
       sidebarProjectSelector: {
         label: "Sélecteur de projet dans la barre latérale",
         hint: "Choisissez un projet dans l’en-tête des espaces; la désactivation rétablit le filtre Projet",
@@ -57,12 +114,8 @@ export const fr: TranslationResources = {
     },
     links: {
       sidebar: {
-        label: "Affichage de la barre latérale",
-        hint: "Utilisez Affichage dans la barre latérale de l’espace pour les filtres, groupes, tri, noms de projet/branche, activité et totaux des modifications",
-      },
-      updates: {
-        label: "Mises à jour de prévisualisation",
-        hint: "Les versions de bureau et Android compatibles peuvent vérifier et installer les mises à jour depuis À propos. Android demande votre autorisation.",
+        label: "Ordre et détails des espaces de travail",
+        hint: "Triez séparément les projets et les espaces de travail par nom, état ou ordre personnalisé. Affichez ensemble la dernière activité et les totaux des modifications du code ; les libellés de projet et de branche sont activés par défaut. Réglez ces options dans Affichage, dans la barre latérale des espaces de travail.",
       },
     },
     fixesList: {
@@ -354,6 +407,7 @@ export const fr: TranslationResources = {
     },
   },
   stickyPrompt: {
+    goToMessage: "Aller à ce message",
     more: "plus…",
     less: "moins…",
     none: "Aucun message utilisateur dans cette conversation.",
@@ -1310,6 +1364,8 @@ export const fr: TranslationResources = {
   },
   sidebar: {
     projectSelector: {
+      selectOnlyProject: "Afficher uniquement {{project}}",
+      includeProject: "Inclure {{project}}",
       workspaces: "Espaces de travail",
       all: "Tous",
       allWorkspaces: "Tous les espaces",
@@ -2189,6 +2245,76 @@ export const fr: TranslationResources = {
     subAgentActivity: "Activité du sous-agent",
     input: "Entrée",
     output: "Sortie",
+  },
+  toolActivity: {
+    files: {
+      intent: "Changer les fichiers",
+      running: "Changement des fichiers",
+      completed: "Fichiers changés",
+    },
+    read: {
+      intent: "Lire les fichiers",
+      running: "Lecture des fichiers",
+      completed: "Fichiers lus",
+    },
+    edit: {
+      intent: "Modifier les fichiers",
+      running: "Modification des fichiers",
+      completed: "Fichiers modifiés",
+    },
+    write: {
+      intent: "Écrire les fichiers",
+      running: "Écriture des fichiers",
+      completed: "Fichiers écrits",
+    },
+    create: {
+      intent: "Créer les fichiers",
+      running: "Création des fichiers",
+      completed: "Fichiers créés",
+    },
+    delete: {
+      intent: "Supprimer les fichiers",
+      running: "Suppression des fichiers",
+      completed: "Fichiers supprimés",
+    },
+    search: {
+      intent: "Rechercher",
+      running: "Recherche en cours",
+      completed: "Recherche effectuée",
+    },
+    list: {
+      intent: "Lister les fichiers",
+      running: "Liste des fichiers en cours",
+      completed: "Fichiers listés",
+    },
+    command: {
+      intent: "Exécuter une commande",
+      running: "Commande en cours",
+      completed: "Commande exécutée",
+    },
+    script: {
+      intent: "Exécuter un script",
+      running: "Script en cours",
+      completed: "Script exécuté",
+    },
+    activity: {
+      intent: "Exécuter des opérations",
+      running: "Opérations en cours",
+      completed: "Opérations exécutées",
+    },
+    failed: "Échec : {{action}}",
+    canceled: "Annulé : {{action}}",
+    counts: {
+      editedFiles: {
+        one: "{{count}} opération sur les fichiers",
+        other: "{{count}} opérations sur les fichiers",
+      },
+      commands: { one: "{{count}} commande", other: "{{count}} commandes" },
+      readFiles: { one: "{{count}} lecture de fichier", other: "{{count}} lectures de fichiers" },
+      searches: { one: "{{count}} recherche", other: "{{count}} recherches" },
+      otherTools: { one: "{{count}} autre opération", other: "{{count}} autres opérations" },
+      paseoCalls: { one: "{{count}} appel Paseo", other: "{{count}} appels Paseo" },
+    },
   },
   toolCallGroup: {
     editedFiles: {

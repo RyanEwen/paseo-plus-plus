@@ -2,21 +2,77 @@ import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
 export const ko: TranslationResources = {
+  settingsSync: {
+    title: "설정 동기화",
+    hint: "선택한 호스트를 통해 앱 환경설정과 사이드바 항목 표시를 동기화합니다. 호스트/프로젝트 필터, 작업공간 순서와 접힌 그룹은 로컬에 유지됩니다. 전환하면 설정을 읽은 후 편집할 수 있습니다.",
+    host: "설정 호스트",
+    deviceOnly: "이 기기만",
+    unavailableHost: "선택한 호스트를 사용할 수 없음",
+    status: "상태",
+    publish: "이 기기의 설정 사용",
+    publishHint:
+      "이 호스트에는 저장된 앱 설정이 없습니다. 게시하면 현재 환경설정을 호스트로 복사합니다.",
+    useHost: "호스트 설정 사용",
+    keepDevice: "내 변경사항 게시",
+    keepDeviceHint:
+      "{{host}}에서 충돌한 환경설정을 대기 중인 변경사항으로 명시적으로 덮어씁니다. 다른 환경설정은 유지됩니다.",
+    restore: "기기 설정 복원",
+    restoreHint: "동기화를 중지하고 이 호스트를 선택하기 전에 저장한 환경설정을 복원합니다.",
+    conflictHint:
+      "이 환경설정은 다른 클라이언트에서 변경되었습니다. {{host}}의 설정을 사용하면 이 호스트의 대기 중인 변경사항만 버립니다.",
+    retryHint: "다시 연결하여 설정을 읽으세요. 대기 중인 변경사항은 원래 호스트에 유지됩니다.",
+    states: {
+      loading: "동기화 설정 불러오는 중",
+      local: "환경설정이 이 기기에 저장됩니다",
+      reading: "선택한 호스트의 설정을 기다리는 중",
+      ready: "연결됨. 대기 중인 변경사항: {{count}}",
+      offline: "오프라인. 대기 중인 변경사항: {{count}}",
+      empty: "이 호스트에 게시된 설정이 없음",
+      unsupported: "앱 설정을 동기화하려면 이 호스트를 업데이트하세요",
+      error: "설정을 동기화할 수 없습니다. 대기 중인 변경사항은 유지됩니다.",
+      conflict: "충돌하는 변경사항 처리 방법을 선택하세요",
+      readonly: "이 연결은 설정을 읽을 수 있지만 변경할 수는 없습니다",
+    },
+  },
   paseoPlusPlus: {
+    examples: {
+      annotated: "화살표는 해당 기능을 가리킵니다.",
+      before: "상태 변경 전",
+      after: "상태 변경 후",
+      imageLabel: "{{title}} 예시",
+      positions:
+        "상태 변경 전후의 최종 위치입니다. 정지 이미지는 애니메이션 시간을 보여주지 않습니다.",
+      explorer: "변경 목록과 작업 사본 차이의 예입니다.",
+      workspaceLimit:
+        "그룹별 초기 표시 개수를 선택하거나 모두 표시하세요. 이미 펼친 그룹은 펼쳐진 상태를 유지합니다.",
+    },
+    workspaceLimit: {
+      save: "저장",
+      title: "작업 공간 목록",
+      label: "그룹별 초기 표시",
+      limited: "개수 지정",
+      all: "모두 표시",
+      count: "작업 공간 수",
+      invalid: "양의 정수를 입력하세요.",
+    },
     loadFailed: "저장된 설정을 불러오지 못했습니다. 기능 변경 전에 다시 시도하세요.",
     saving: "저장 중...",
     title: "Paseo++",
     optional: "선택 기능",
-    optionalHint: "이 앱 설치에 적용됩니다. 꺼도 저장된 데이터와 설정은 유지됩니다.",
-    preferences: "기존 설정",
-    preferencesHint: "이 추가 기능은 기존 설정에서 조정합니다",
-    configure: "설정",
+    optionalHint:
+      "동기화를 켜면 선택한 설정 호스트의 환경설정을 따릅니다. 기능을 꺼도 저장된 데이터와 설정은 유지됩니다.",
+    preferences: "사이드바의 추가 설정",
     fixes: "수정 사항과 포크 기본 기능",
     fixesHint: "이 개선 사항은 항상 활성화됩니다",
     additions: "기타 추가 기능",
     additionsHint: "이 작업은 계속 사용할 수 있습니다",
     saveFailed: "저장하지 못했습니다. 다시 시도하세요.",
     features: {
+      descriptiveToolCalls: {
+        label: "읽기 쉬운 도구 활동",
+        hint: "알려진 작업을 설명하고 정확한 명령과 출력은 세부 정보에 보존합니다. 끄면 기존 레이블로 돌아갑니다.",
+      },
+
       sidebarProjectSelector: {
         label: "사이드바 프로젝트 선택",
         hint: "워크스페이스 제목에서 프로젝트를 선택합니다. 끄면 프로젝트 필터 메뉴가 복원됩니다",
@@ -56,12 +112,8 @@ export const ko: TranslationResources = {
     },
     links: {
       sidebar: {
-        label: "사이드바 표시 옵션",
-        hint: "워크스페이스 사이드바의 표시 메뉴에서 필터, 그룹, 정렬, 프로젝트/브랜치 표시, 활동 및 변경 합계를 관리합니다",
-      },
-      updates: {
-        label: "미리보기 업데이트",
-        hint: "데스크톱과 지원되는 Android 빌드는 정보에서 업데이트를 확인하고 설치할 수 있습니다. Android 설치는 승인이 필요합니다.",
+        label: "워크스페이스 순서 및 세부 정보",
+        hint: "프로젝트와 워크스페이스를 이름, 상태 또는 사용자 지정 순서로 각각 정렬하세요. 최근 활동과 코드 변경 합계를 함께 표시할 수 있으며, 프로젝트와 브랜치 이름은 기본으로 표시됩니다. 워크스페이스 사이드바의 표시 메뉴에서 설정하세요.",
       },
     },
     fixesList: {
@@ -349,6 +401,7 @@ export const ko: TranslationResources = {
     },
   },
   stickyPrompt: {
+    goToMessage: "이 메시지로 이동",
     more: "더 보기…",
     less: "접기…",
     none: "이 채팅에는 사용자 메시지가 없습니다.",
@@ -1287,6 +1340,8 @@ export const ko: TranslationResources = {
   },
   sidebar: {
     projectSelector: {
+      selectOnlyProject: "{{project}}만 표시",
+      includeProject: "{{project}} 포함",
       workspaces: "워크스페이스",
       all: "모두",
       allWorkspaces: "모든 워크스페이스",
@@ -2150,6 +2205,69 @@ export const ko: TranslationResources = {
     subAgentActivity: "서브에이전트 활동",
     input: "입력",
     output: "출력",
+  },
+  toolActivity: {
+    files: { intent: "파일 변경", running: "파일 변경 중", completed: "파일 변경함" },
+    read: {
+      intent: "파일 읽기",
+      running: "파일 읽는 중",
+      completed: "파일 읽음",
+    },
+    edit: {
+      intent: "파일 편집",
+      running: "파일 편집 중",
+      completed: "파일 편집함",
+    },
+    write: {
+      intent: "파일 쓰기",
+      running: "파일 쓰는 중",
+      completed: "파일 씀",
+    },
+    create: {
+      intent: "파일 생성",
+      running: "파일 생성 중",
+      completed: "파일 생성함",
+    },
+    delete: {
+      intent: "파일 삭제",
+      running: "파일 삭제 중",
+      completed: "파일 삭제함",
+    },
+    search: {
+      intent: "검색",
+      running: "검색 중",
+      completed: "검색함",
+    },
+    list: {
+      intent: "파일 목록 조회",
+      running: "파일 목록 조회 중",
+      completed: "파일 목록 조회함",
+    },
+    command: {
+      intent: "명령 실행",
+      running: "명령 실행 중",
+      completed: "명령 실행함",
+    },
+    script: {
+      intent: "스크립트 실행",
+      running: "스크립트 실행 중",
+      completed: "스크립트 실행함",
+    },
+    activity: {
+      intent: "작업 실행",
+      running: "작업 실행 중",
+      completed: "작업 실행함",
+    },
+    failed: "실패: {{action}}",
+    canceled: "취소됨: {{action}}",
+    counts: {
+      editedFiles: { one: "파일 작업 {{count}}개", other: "파일 작업 {{count}}개" },
+      commands: { one: "명령 {{count}}개", other: "명령 {{count}}개" },
+      readFiles: { one: "파일 읽기 {{count}}개", other: "파일 읽기 {{count}}개" },
+      searches: { one: "검색 {{count}}개", other: "검색 {{count}}개" },
+      otherTools: { one: "기타 작업 {{count}}개", other: "기타 작업 {{count}}개" },
+      paseoCalls: { one: "Paseo 호출 {{count}}개", other: "Paseo 호출 {{count}}개" },
+    },
   },
   toolCallGroup: {
     editedFiles: {

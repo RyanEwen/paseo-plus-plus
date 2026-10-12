@@ -124,6 +124,13 @@ the global `open` value there pairs another screen's chat with the wrong workspa
 Nested workspace navigation must also clear `open` when no target is supplied,
 because React Navigation merges params on retained screens.
 
+OS notification dismissal follows the visible chat, independently of navigation or
+server attention. A retained route, unfocused pane, loading chat, hidden window,
+or compact sidebar does not acknowledge a notification. Browser cleanup covers
+only notifications created by that browser session. Windows history cleanup
+requires the executable-owned fork notification identity; legacy Debug and upstream
+histories remain separate.
+
 ## Params
 
 Required dynamic params belong to the matched route.

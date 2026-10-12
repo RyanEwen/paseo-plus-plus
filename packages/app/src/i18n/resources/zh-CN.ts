@@ -2,21 +2,71 @@ import { en, type TranslationResources } from "./en";
 import { pluginSettings } from "./plugin-settings";
 
 export const zhCN: TranslationResources = {
+  settingsSync: {
+    title: "设置同步",
+    hint: "通过所选主机同步应用偏好和侧边栏项目可见性。主机/项目筛选、工作区顺序和折叠分组保留在本地。切换后先加载设置，再允许编辑。",
+    host: "设置主机",
+    deviceOnly: "仅此设备",
+    unavailableHost: "所选主机不可用",
+    status: "状态",
+    publish: "使用此设备的设置",
+    publishHint: "此主机尚无已保存的应用设置。发布会将当前偏好复制到主机。",
+    useHost: "使用主机设置",
+    keepDevice: "发布我的更改",
+    keepDeviceHint: "将 {{host}} 上冲突的偏好明确替换为你的待处理更改。其他偏好保持不变。",
+    restore: "恢复设备设置",
+    restoreHint: "停止同步并恢复选择此主机前保存的偏好。",
+    conflictHint: "这些偏好已在另一个客户端更改。使用 {{host}} 的设置，仅放弃该主机的待处理更改。",
+    retryHint: "重新连接并读取设置。待处理更改始终属于原主机。",
+    states: {
+      loading: "正在加载同步配置",
+      local: "偏好保存在此设备",
+      reading: "等待加载所选主机",
+      ready: "已连接。待处理更改：{{count}}",
+      offline: "离线。待处理更改：{{count}}",
+      empty: "此主机尚未发布设置",
+      unsupported: "更新此主机以同步应用设置",
+      error: "无法同步设置。待处理更改已保留。",
+      conflict: "请选择如何处理冲突",
+      readonly: "此连接可读取设置，但不能修改",
+    },
+  },
   paseoPlusPlus: {
+    examples: {
+      annotated: "箭头标出对应功能。",
+      before: "状态更改前",
+      after: "状态更改后",
+      imageLabel: "{{title}} 示例",
+      positions: "状态更改前后的最终位置。这些静态图片不展示动画时长。",
+      explorer: "更改列表和工作副本差异的示例。",
+      workspaceLimit: "选择每组的初始显示数量或显示全部。已展开的组会保持展开。",
+    },
+    workspaceLimit: {
+      save: "保存",
+      title: "工作区列表",
+      label: "每组初始显示",
+      limited: "限制数量",
+      all: "显示全部",
+      count: "工作区数量",
+      invalid: "请输入正整数。",
+    },
     loadFailed: "无法加载已保存的偏好。更改功能前请重试。",
     saving: "正在保存...",
     title: "Paseo++",
     optional: "可选功能",
-    optionalHint: "选择仅用于此应用安装。关闭功能会保留已保存的数据和偏好。",
-    preferences: "现有偏好",
-    preferencesHint: "使用现有控件管理这些新增功能",
-    configure: "配置",
+    optionalHint: "启用同步后，选项跟随所选的设置主机。关闭功能会保留已保存的数据和偏好。",
+    preferences: "更多侧边栏设置",
     fixes: "修复和分支基本功能",
     fixesHint: "这些改进始终启用",
     additions: "其他新增功能",
     additionsHint: "这些工作流程仍然可用",
     saveFailed: "无法保存。请重试。",
     features: {
+      descriptiveToolCalls: {
+        label: "易读的工具活动",
+        hint: "描述已知操作，并在详情中保留准确命令和输出。关闭后恢复经典标签。",
+      },
+
       sidebarProjectSelector: {
         label: "侧边栏项目选择器",
         hint: "从工作区标题选择项目；关闭后恢复项目过滤菜单",
@@ -56,12 +106,8 @@ export const zhCN: TranslationResources = {
     },
     links: {
       sidebar: {
-        label: "侧边栏显示选项",
-        hint: "使用工作区侧边栏的显示菜单管理过滤、分组、排序、项目和分支标签、活动及代码变更统计",
-      },
-      updates: {
-        label: "预览版更新",
-        hint: "桌面版和支持的 Android 构建可从关于页面检查和安装更新。Android 安装需要您的批准。",
+        label: "工作区顺序和详情",
+        hint: "分别按名称、状态或自定义顺序排列项目和工作区。同时显示最近活动时间和代码更改总计；项目和分支名称默认显示。请在工作区侧边栏的显示菜单中调整。",
       },
     },
     fixesList: {
@@ -348,6 +394,7 @@ export const zhCN: TranslationResources = {
     },
   },
   stickyPrompt: {
+    goToMessage: "跳转到此消息",
     more: "更多…",
     less: "收起…",
     none: "此聊天中没有用户消息。",
@@ -1271,6 +1318,8 @@ export const zhCN: TranslationResources = {
   },
   sidebar: {
     projectSelector: {
+      selectOnlyProject: "仅显示 {{project}}",
+      includeProject: "包含 {{project}}",
       workspaces: "工作区",
       all: "全部",
       allWorkspaces: "所有工作区",
@@ -2117,6 +2166,69 @@ export const zhCN: TranslationResources = {
     subAgentActivity: "Sub-agent 活动",
     input: "输入",
     output: "输出",
+  },
+  toolActivity: {
+    files: { intent: "更改文件", running: "正在更改文件", completed: "已更改文件" },
+    read: {
+      intent: "读取文件",
+      running: "正在读取文件",
+      completed: "已读取文件",
+    },
+    edit: {
+      intent: "编辑文件",
+      running: "正在编辑文件",
+      completed: "已编辑文件",
+    },
+    write: {
+      intent: "写入文件",
+      running: "正在写入文件",
+      completed: "已写入文件",
+    },
+    create: {
+      intent: "创建文件",
+      running: "正在创建文件",
+      completed: "已创建文件",
+    },
+    delete: {
+      intent: "删除文件",
+      running: "正在删除文件",
+      completed: "已删除文件",
+    },
+    search: {
+      intent: "搜索",
+      running: "正在搜索",
+      completed: "已搜索",
+    },
+    list: {
+      intent: "列出文件",
+      running: "正在列出文件",
+      completed: "已列出文件",
+    },
+    command: {
+      intent: "运行命令",
+      running: "正在运行命令",
+      completed: "已运行命令",
+    },
+    script: {
+      intent: "运行脚本",
+      running: "正在运行脚本",
+      completed: "已运行脚本",
+    },
+    activity: {
+      intent: "执行操作",
+      running: "正在执行操作",
+      completed: "已执行操作",
+    },
+    failed: "失败：{{action}}",
+    canceled: "已取消：{{action}}",
+    counts: {
+      editedFiles: { one: "{{count}} 项文件操作", other: "{{count}} 项文件操作" },
+      commands: { one: "{{count}} 条命令", other: "{{count}} 条命令" },
+      readFiles: { one: "{{count}} 项文件读取", other: "{{count}} 项文件读取" },
+      searches: { one: "{{count}} 次搜索", other: "{{count}} 次搜索" },
+      otherTools: { one: "{{count}} 项其他操作", other: "{{count}} 项其他操作" },
+      paseoCalls: { one: "{{count}} 次 Paseo 调用", other: "{{count}} 次 Paseo 调用" },
+    },
   },
   toolCallGroup: {
     editedFiles: {
