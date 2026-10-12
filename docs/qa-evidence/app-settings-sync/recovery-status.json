@@ -1,0 +1,63 @@
+{
+  "finalSourceBrowser": "Final source: 1 focused case passed (57.7s; 1.4m total), actual Paseo preflight passed; private 33-key field/classification included.",
+  "previousBrowser": "Passed before retry transport extraction; five surviving screenshots match previously recorded hashes.",
+  "fixtureProcessesAfterRestart": "Final rerun owned listeners/PIDs verified stopped; serial slot released.",
+  "changes": "uncommitted",
+  "sourceSha256": {
+    "packages/app/src/hooks/use-settings/index.ts": "830d6f132790800438df405221e0187a0d7f165d5ae19c266dbeeb7b44e530bb",
+    "packages/app/src/hooks/use-settings/use-settings-save.ts": "b609386881c9d79f68c7a744bc4a8cb90a8ae29383c163d8765d77caeb2c5c83",
+    "packages/app/src/sidebar-nav/use-sidebar-nav-items.ts": "6bc7f2c9618daabbee199f9bfda27a0b60eb307d69a8328c4c8b8fcb9e368609",
+    "packages/app/e2e/browser/settings-host-selection.spec.ts": "420b1c648ad6925c82c7d9dc12cf3759e3a15d556acc5a1eee2ae62ae882d5e4",
+    "packages/app/src/settings-sync/bootstrap.tsx": "39f4a3593a83d26031d4877adb1c1b8805a60456c139f0c2ef961a01949df236",
+    "packages/app/src/settings-sync/transport.ts": "05a808ac86e73fd11c536fafc2abc0408da816eb0433708682d8899ce1b8b137",
+    "packages/server/src/server/app-settings/settings.e2e.test.ts": "69116a803101c070941a067e516ddd59d22d3af5b4ea9e2a980d45222f26da1b"
+  },
+  "screenshots": [
+    {
+      "file": "empty-host-1440.png",
+      "durablePath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/app-settings-sync/.dev/settings-sync-delivery/final-browser-captures/empty-host-1440.png",
+      "pixels": [
+        1440,
+        900
+      ],
+      "sha256": "b49127af51a4017e76e85bfe51c899eb0583fde9c632ec3de33c3b50438fd578"
+    },
+    {
+      "file": "shared-preferences-1440.png",
+      "durablePath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/app-settings-sync/.dev/settings-sync-delivery/final-browser-captures/shared-preferences-1440.png",
+      "pixels": [
+        1440,
+        900
+      ],
+      "sha256": "4d4d80a707f7c48edc909a184af29a8838d1f19e2e3a9361ec168bae3a7a87f8"
+    },
+    {
+      "file": "shared-preferences-390.png",
+      "durablePath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/app-settings-sync/.dev/settings-sync-delivery/final-browser-captures/shared-preferences-390.png",
+      "pixels": [
+        390,
+        900
+      ],
+      "sha256": "faaab5ef66f37a2dfb1a83dd7e758ba7d5d122ffe850f26b1511eec232aa9a4c"
+    },
+    {
+      "file": "usage-enabled-on-client-a.png",
+      "durablePath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/app-settings-sync/.dev/settings-sync-delivery/final-browser-captures/usage-enabled-on-client-a.png",
+      "pixels": [
+        1440,
+        900
+      ],
+      "sha256": "a2aac212f1bdc4cf33511bd46a905c87c7b7f8bce1f043a9a3918eade54ea417"
+    },
+    {
+      "file": "usage-enabled-on-client-b-after-reload.png",
+      "durablePath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/app-settings-sync/.dev/settings-sync-delivery/final-browser-captures/usage-enabled-on-client-b-after-reload.png",
+      "pixels": [
+        1440,
+        900
+      ],
+      "sha256": "e0e6ce59d4ca604b6d544e12a4cc51be41494120a5667715b588969d94da6455"
+    }
+  ],
+  "finalEvidence": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/app-settings-sync/.dev/settings-sync-delivery/manifest.json"
+}
