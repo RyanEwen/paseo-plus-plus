@@ -1177,6 +1177,17 @@ export const en = {
     },
   },
   sidebar: {
+    projectSelector: {
+      selectOnlyProject: "Show only {{project}}",
+      includeProject: "Include {{project}}",
+      workspaces: "Workspaces",
+      all: "All",
+      allWorkspaces: "All Workspaces",
+      projectWorkspaces: "{{project}} Workspaces",
+      multipleWorkspaces_one: "{{count}} Project’s Workspaces",
+      multipleWorkspaces_other: "{{count}} Projects’ Workspaces",
+      title: "Projects",
+    },
     statusGroupAccessibility: "{{label}} group",
     statusBucket: {
       workingCount: "{{count}} working",

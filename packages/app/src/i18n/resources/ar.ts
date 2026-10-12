@@ -1170,6 +1170,17 @@ export const ar: TranslationResources = {
     },
   },
   sidebar: {
+    projectSelector: {
+      selectOnlyProject: "عرض {{project}} فقط",
+      includeProject: "تضمين {{project}}",
+      workspaces: "مساحات العمل",
+      all: "الكل",
+      allWorkspaces: "كل مساحات العمل",
+      projectWorkspaces: "مساحات عمل {{project}}",
+      multipleWorkspaces_one: "مساحات عمل {{count}} مشروع",
+      multipleWorkspaces_other: "مساحات عمل {{count}} مشاريع",
+      title: "المشاريع",
+    },
     statusGroupAccessibility: "مجموعة {{label}}",
     statusBucket: {
       workingCount: "{{count}} قيد العمل",

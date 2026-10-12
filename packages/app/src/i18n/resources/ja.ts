@@ -1184,6 +1184,17 @@ export const ja: TranslationResources = {
     },
   },
   sidebar: {
+    projectSelector: {
+      selectOnlyProject: "{{project}} のみ表示",
+      includeProject: "{{project}} を含める",
+      workspaces: "ワークスペース",
+      all: "すべて",
+      allWorkspaces: "すべてのワークスペース",
+      projectWorkspaces: "{{project}} のワークスペース",
+      multipleWorkspaces_one: "{{count}} プロジェクトのワークスペース",
+      multipleWorkspaces_other: "{{count}} プロジェクトのワークスペース",
+      title: "プロジェクト",
+    },
     statusGroupAccessibility: "{{label}} グループ",
     statusBucket: {
       workingCount: "{{count}} 件作業中",

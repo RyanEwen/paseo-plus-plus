@@ -1176,6 +1176,17 @@ export const ko: TranslationResources = {
     },
   },
   sidebar: {
+    projectSelector: {
+      selectOnlyProject: "{{project}}만 표시",
+      includeProject: "{{project}} 포함",
+      workspaces: "워크스페이스",
+      all: "모두",
+      allWorkspaces: "모든 워크스페이스",
+      projectWorkspaces: "{{project}} 워크스페이스",
+      multipleWorkspaces_one: "{{count}}개 프로젝트의 워크스페이스",
+      multipleWorkspaces_other: "{{count}}개 프로젝트의 워크스페이스",
+      title: "프로젝트",
+    },
     statusGroupAccessibility: "{{label}} 그룹",
     statusBucket: {
       workingCount: "{{count}}개 작업 중",

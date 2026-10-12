@@ -15,7 +15,10 @@ for clipped text on iOS. Paseo++ includes those updates plus these additions:
 - **Reopen closed agents:** Find archived conversations and agents with closed tabs in a dialog from
   the workspace + menu. Open the same conversation, then choose Unarchive when you want to resume it.
 - **More sidebar control:** Choose filtering, grouping, and sorting independently, including
-  project names, workspace names, status, and custom ordering. Show agent activity and code-change
+  project names, workspace names, status, and custom ordering. Choose projects directly from the
+  Workspaces heading. Click a project name to show only that project, or use its checkbox to
+  include multiple projects. Project choices show live activity badges even when another project is
+  selected. Show agent activity and code-change
   totals together. Pin a workspace at the top of its project or the whole sidebar. Status sorting
   puts the newest workspaces first within each status. Scan project activity chips and expand or
   collapse all visible sidebar groups.

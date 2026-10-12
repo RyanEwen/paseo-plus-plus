@@ -1160,6 +1160,17 @@ export const zhCN: TranslationResources = {
     },
   },
   sidebar: {
+    projectSelector: {
+      selectOnlyProject: "仅显示 {{project}}",
+      includeProject: "包含 {{project}}",
+      workspaces: "工作区",
+      all: "全部",
+      allWorkspaces: "所有工作区",
+      projectWorkspaces: "{{project}} 工作区",
+      multipleWorkspaces_one: "{{count}} 个项目的工作区",
+      multipleWorkspaces_other: "{{count}} 个项目的工作区",
+      title: "项目",
+    },
     statusGroupAccessibility: "{{label}} 分组",
     statusBucket: {
       workingCount: "{{count}} 个正在工作",

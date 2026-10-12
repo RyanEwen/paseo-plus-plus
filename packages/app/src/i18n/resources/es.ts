@@ -1207,6 +1207,17 @@ export const es: TranslationResources = {
     },
   },
   sidebar: {
+    projectSelector: {
+      selectOnlyProject: "Mostrar solo {{project}}",
+      includeProject: "Incluir {{project}}",
+      workspaces: "Espacios de trabajo",
+      all: "Todos",
+      allWorkspaces: "Todos los espacios",
+      projectWorkspaces: "Espacios de {{project}}",
+      multipleWorkspaces_one: "Espacios de {{count}} proyecto",
+      multipleWorkspaces_other: "Espacios de {{count}} proyectos",
+      title: "Proyectos",
+    },
     statusGroupAccessibility: "Grupo {{label}}",
     statusBucket: {
       workingCount: "{{count}} trabajando",

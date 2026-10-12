@@ -1188,6 +1188,17 @@ export const ru: TranslationResources = {
     },
   },
   sidebar: {
+    projectSelector: {
+      selectOnlyProject: "Показать только {{project}}",
+      includeProject: "Включить {{project}}",
+      workspaces: "Рабочие области",
+      all: "Все",
+      allWorkspaces: "Все рабочие области",
+      projectWorkspaces: "Области {{project}}",
+      multipleWorkspaces_one: "Области {{count}} проекта",
+      multipleWorkspaces_other: "Области {{count}} проектов",
+      title: "Проекты",
+    },
     statusGroupAccessibility: "Группа «{{label}}»",
     statusBucket: {
       workingCount: "{{count}} в работе",
