@@ -7,10 +7,11 @@ Paseo++ is [RyanEwen/paseo](https://github.com/RyanEwen/paseo), an experimental 
 sender names on agent messages and notifications, recovery after a first prompt fails, and fixes
 for clipped text on iOS. Paseo++ includes those updates plus these additions:
 
-- **Keep user prompts in view:** A compact copy fades into place as its original bubble crosses
-  the top of the chat. Scrolling updates the prompt you are reading, and arrows move smoothly between
-  user messages. Newer messages pass over older sticky copies. Use more… inside the copy to
-  read the full message and attachments.
+- **Keep user prompts in view:** The prompt pins as its original bubble reaches the top of the
+  chat, keeping one visible copy. Scrolling updates the prompt you are reading, and arrows below
+  it move smoothly between user messages. Click the pinned message to return to it. Newer messages
+  pass over older sticky copies. Use more… when text or attachment details are hidden to read the
+  full message and attachments.
 - **Reopen closed agents:** Find archived conversations and agents with closed tabs in a dialog from
   the workspace + menu. Open the same conversation, then choose Unarchive when you want to resume it.
 - **More sidebar control:** Choose filtering, grouping, and sorting independently, including
