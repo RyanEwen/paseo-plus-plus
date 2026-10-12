@@ -79,7 +79,7 @@ export const MIN_CONTENT_MAX_WIDTH = 600;
 export const MAX_CONTENT_MAX_WIDTH = 4000;
 
 export interface AppSettings {
-  /** Optional fork features, local to this app installation. */
+  /** Optional fork feature preferences, synced when a settings host is selected. */
   paseoPlusPlus: PaseoPlusPlusPreferences;
   theme: ThemePreference;
   /** Which contributed theme `theme: "plugin"` selects. */

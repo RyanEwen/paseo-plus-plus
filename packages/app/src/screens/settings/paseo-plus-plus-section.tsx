@@ -1,3 +1,4 @@
+import { SettingsSyncSection } from "./settings-sync-section";
 import { ExplorerSection } from "@/screens/settings/paseo-plus-plus/explorer-section";
 import { useQueryClient } from "@tanstack/react-query";
 import { APP_SETTINGS_QUERY_KEY } from "@/hooks/use-settings/storage";
@@ -44,7 +45,7 @@ const FIXES = [
   "identity",
 ] as const;
 
-/** The fork inventory uses existing controls and device-local opt-outs without resetting data. */
+/** The fork inventory uses existing controls and preference opt-outs without resetting data. */
 export function PaseoPlusPlusSection() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -72,6 +73,7 @@ export function PaseoPlusPlusSection() {
 
   return (
     <View testID="paseo-plus-plus-settings">
+      <SettingsSyncSection />
       <SettingsSection title={t("paseoPlusPlus.optional")} info={t("paseoPlusPlus.optionalHint")}>
         {settingsError !== null ? (
           <Alert variant="error" description={t("paseoPlusPlus.loadFailed")}>
