@@ -3,6 +3,15 @@ import { pluginSettings } from "./plugin-settings";
 
 export const ja: TranslationResources = {
   paseoPlusPlus: {
+    workspaceLimit: {
+      save: "保存",
+      title: "ワークスペース一覧",
+      label: "グループごとの初期表示",
+      limited: "件数を指定",
+      all: "すべて表示",
+      count: "ワークスペース数",
+      invalid: "正の整数を入力してください。",
+    },
     loadFailed: "保存済みの設定を読み込めません。機能を変更する前に再試行してください。",
     saving: "保存中...",
     title: "Paseo++",

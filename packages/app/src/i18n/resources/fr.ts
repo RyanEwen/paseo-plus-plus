@@ -3,6 +3,15 @@ import { pluginSettings } from "./plugin-settings";
 
 export const fr: TranslationResources = {
   paseoPlusPlus: {
+    workspaceLimit: {
+      save: "Enregistrer",
+      title: "Liste des espaces de travail",
+      label: "Affichage initial par groupe",
+      limited: "Limité",
+      all: "Tout afficher",
+      count: "Nombre d’espaces de travail",
+      invalid: "Saisissez un nombre entier positif.",
+    },
     loadFailed: "Impossible de charger les préférences. Réessayez avant de modifier les fonctions.",
     saving: "Enregistrement...",
     title: "Paseo++",

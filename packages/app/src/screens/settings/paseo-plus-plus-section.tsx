@@ -1,3 +1,4 @@
+import { SidebarLimitSection } from "@/screens/settings/paseo-plus-plus/sidebar-limit-section";
 import { ExplorerSection } from "@/screens/settings/paseo-plus-plus/explorer-section";
 import { useQueryClient } from "@tanstack/react-query";
 import { APP_SETTINGS_QUERY_KEY } from "@/hooks/use-settings/storage";
@@ -96,6 +97,7 @@ export function PaseoPlusPlusSection() {
           ))}
         </SettingsCard>
       </SettingsSection>
+      <SidebarLimitSection />
       <ExplorerSection />
       <SettingsSection
         title={t("paseoPlusPlus.preferences")}

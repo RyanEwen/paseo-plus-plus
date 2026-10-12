@@ -1,5 +1,14 @@
 export const en = {
   paseoPlusPlus: {
+    workspaceLimit: {
+      save: "Save",
+      title: "Workspace list",
+      label: "Initially show per group",
+      limited: "Limited",
+      all: "Show all",
+      count: "Workspace count",
+      invalid: "Enter a positive whole number.",
+    },
     loadFailed: "Unable to load saved preferences. Retry before changing features.",
     saving: "Saving...",
     title: "Paseo++",

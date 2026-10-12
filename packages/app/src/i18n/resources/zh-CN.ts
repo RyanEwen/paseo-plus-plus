@@ -3,6 +3,15 @@ import { pluginSettings } from "./plugin-settings";
 
 export const zhCN: TranslationResources = {
   paseoPlusPlus: {
+    workspaceLimit: {
+      save: "保存",
+      title: "工作区列表",
+      label: "每组初始显示",
+      limited: "限制数量",
+      all: "显示全部",
+      count: "工作区数量",
+      invalid: "请输入正整数。",
+    },
     loadFailed: "无法加载已保存的偏好。更改功能前请重试。",
     saving: "正在保存...",
     title: "Paseo++",
