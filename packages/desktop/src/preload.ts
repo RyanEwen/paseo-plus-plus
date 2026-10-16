@@ -114,6 +114,33 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
       ipcRenderer.invoke("paseo:menu:set-capturing-shortcut", capturing),
   },
   browser: {
+    views: {
+      create: (input: { browserId: string; workspaceId: string; url: string }) =>
+        ipcRenderer.invoke("paseo:browser-view:create", input),
+      present: (input: {
+        browserId: string;
+        webContentsId: number;
+        visible: boolean;
+        viewportMode: "fixed" | "responsive";
+        bounds: { x: number; y: number; width: number; height: number };
+        clip?: { x: number; y: number; width: number; height: number };
+      }) => ipcRenderer.invoke("paseo:browser-view:present", input),
+      navigate: (browserId: string, webContentsId: number, url: string) =>
+        ipcRenderer.invoke("paseo:browser-view:navigate", { browserId, webContentsId, url }),
+      executeScript: (browserId: string, webContentsId: number, code: string) =>
+        ipcRenderer.invoke("paseo:browser-view:execute-script", { browserId, webContentsId, code }),
+      control: (
+        browserId: string,
+        webContentsId: number,
+        command: "back" | "forward" | "reload" | "stop",
+      ) => ipcRenderer.invoke("paseo:browser-view:control", { browserId, webContentsId, command }),
+      state: (browserId: string, webContentsId: number) =>
+        ipcRenderer.invoke("paseo:browser-view:state", { browserId, webContentsId }),
+      focus: (browserId: string, webContentsId: number) =>
+        ipcRenderer.invoke("paseo:browser-view:focus", { browserId, webContentsId }),
+      close: (browserId: string, webContentsId: number) =>
+        ipcRenderer.invoke("paseo:browser-view:close", { browserId, webContentsId }),
+    },
     extensions: {
       list: () => ipcRenderer.invoke("paseo:browser:extensions:list"),
       actions: () => ipcRenderer.invoke("paseo:browser:extensions:actions"),

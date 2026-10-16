@@ -13,6 +13,8 @@ async function assertExtensionWorkerActivity({ profile, root, outputDir }) {
   const extensions = new Map();
   const inboundTimers = new Set();
   const failures = [];
+  const serverReceiptPath = path.join(outputDir, "worker-activity-server.json");
+  let serverPort;
   sockets.on("connection", (socket) => {
     socket.once("message", (data) => {
       const { mode, invariants } = JSON.parse(data.toString());
@@ -45,6 +47,11 @@ async function assertExtensionWorkerActivity({ profile, root, outputDir }) {
 
   try {
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    serverPort = server.address().port;
+    await fs.writeFile(
+      serverReceiptPath,
+      `${JSON.stringify({ host: "127.0.0.1", port: serverPort, closed: false })}\n`,
+    );
     for (const mode of ["inbound", "outbound", "idle"]) {
       const extensionPath = path.join(outputDir, `worker-activity-${mode}`);
       await fs.mkdir(extensionPath, { recursive: true });
@@ -107,6 +114,10 @@ async function assertExtensionWorkerActivity({ profile, root, outputDir }) {
     }
     await new Promise((resolve) => sockets.close(resolve));
     await new Promise((resolve) => server.close(resolve));
+    await fs.writeFile(
+      serverReceiptPath,
+      `${JSON.stringify({ host: "127.0.0.1", port: serverPort, closed: true })}\n`,
+    );
   }
 }
 
