@@ -166,6 +166,9 @@ export const ar: TranslationResources = {
     current: "لديك أحدث إصدار معاينة منشور.",
     available: "إصدار المعاينة {{version}} متاح.",
     downloading: "جارٍ تنزيل التحديث والتحقق منه…",
+    downloadProgress: "جارٍ التنزيل {{percent}}% ({{downloaded}} / {{total}})",
+    downloadBytes: "تم تنزيل {{downloaded}}…",
+    verifying: "جارٍ التحقق من التحديث الذي تم تنزيله…",
     permission:
       "اسمح بالتحديثات من هذا التطبيق في إعدادات Android، ثم ارجع واضغط على تثبيت التحديث مرة أخرى.",
     installer:

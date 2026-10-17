@@ -165,7 +165,10 @@ export const en = {
     checking: "Checking for updates…",
     current: "You have the latest published preview.",
     available: "Preview {{version}} is available.",
-    downloading: "Downloading and verifying the update…",
+    downloading: "Preparing the update download…",
+    downloadProgress: "Downloading {{percent}}% ({{downloaded}} / {{total}})",
+    downloadBytes: "Downloading {{downloaded}}…",
+    verifying: "Verifying the downloaded update…",
     permission:
       "Allow updates from this app in Android Settings, then return and tap Install update again.",
     installer: "Finish installation in Android. If you cancelled, tap Install update to try again.",

@@ -171,6 +171,9 @@ export const es: TranslationResources = {
     current: "Tienes la última versión preliminar publicada.",
     available: "La versión preliminar {{version}} está disponible.",
     downloading: "Descargando y verificando la actualización…",
+    downloadProgress: "Descargando {{percent}}% ({{downloaded}} / {{total}})",
+    downloadBytes: "Descargando {{downloaded}}…",
+    verifying: "Verificando la actualización descargada…",
     permission:
       "Permite las actualizaciones desde esta aplicación en los ajustes de Android, vuelve y pulsa Instalar actualización de nuevo.",
     installer:

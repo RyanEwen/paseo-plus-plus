@@ -15,8 +15,10 @@ Fork preview builds use the Paseo++ app name, `sh.paseo.plusplus` package, and `
 link scheme. They install separately from upstream and former Debug previews, with fresh settings
 and connections. They check for
 published fork previews at startup, on resume, and every 30 minutes while active. Use Settings >
-About to check manually. Tap Install update to download and verify the APK, then approve Android's
-installer. If Android asks you to allow this app to install packages, enable that permission,
+About to check manually. Available updates also appear in the sidebar. Tap Install update to
+download the APK; Settings and the sidebar show downloaded bytes and a percentage when the
+download size is known, followed by verification. Approve Android's installer to finish.
+If Android asks you to allow this app to install packages, enable that permission,
 return to Paseo++, and tap Install update again. Cancelling installation leaves the update available.
 
 Updates require the same signing key and a newer preview build number. Draft releases are invisible.

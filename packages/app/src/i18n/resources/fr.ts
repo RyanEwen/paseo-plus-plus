@@ -171,6 +171,9 @@ export const fr: TranslationResources = {
     current: "Vous avez la dernière préversion publiée.",
     available: "La préversion {{version}} est disponible.",
     downloading: "Téléchargement et vérification de la mise à jour…",
+    downloadProgress: "Téléchargement à {{percent}} % ({{downloaded}} / {{total}})",
+    downloadBytes: "Téléchargement de {{downloaded}}…",
+    verifying: "Vérification de la mise à jour téléchargée…",
     permission:
       "Autorisez les mises à jour depuis cette application dans les paramètres Android, puis revenez et appuyez à nouveau sur Installer la mise à jour.",
     installer:

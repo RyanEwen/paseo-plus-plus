@@ -172,6 +172,9 @@ export const ptBR: TranslationResources = {
     current: "Você tem a prévia publicada mais recente.",
     available: "A prévia {{version}} está disponível.",
     downloading: "Baixando e verificando a atualização…",
+    downloadProgress: "Baixando {{percent}}% ({{downloaded}} / {{total}})",
+    downloadBytes: "Baixando {{downloaded}}…",
+    verifying: "Verificando a atualização baixada…",
     permission:
       "Permita atualizações deste aplicativo nas configurações do Android, volte e toque em Instalar atualização novamente.",
     installer:

@@ -62,7 +62,7 @@ Follow workspaces as status changes move them to new positions with quick transi
 
 ### Automatic Android update checks
 
-Check for published previews on startup and resume. Turning automatic checks off keeps manual checking and installation available.
+Check for published previews on startup and resume. Available updates appear in the sidebar. Follow download progress and verification in the sidebar or Settings, then approve installation in Android. Turning automatic checks off keeps manual checking and installation available.
 
 ## Display and reading preferences
 

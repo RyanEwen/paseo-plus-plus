@@ -171,6 +171,9 @@ export const ru: TranslationResources = {
     current: "У вас последняя опубликованная предварительная версия.",
     available: "Доступна предварительная версия {{version}}.",
     downloading: "Загрузка и проверка обновления…",
+    downloadProgress: "Загрузка {{percent}}% ({{downloaded}} / {{total}})",
+    downloadBytes: "Загружено {{downloaded}}…",
+    verifying: "Проверка загруженного обновления…",
     permission:
       "Разрешите обновления из этого приложения в настройках Android, вернитесь и снова нажмите «Установить обновление».",
     installer:

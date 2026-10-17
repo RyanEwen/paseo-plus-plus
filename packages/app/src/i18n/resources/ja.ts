@@ -169,6 +169,9 @@ export const ja: TranslationResources = {
     current: "最新の公開プレビューを使用しています。",
     available: "プレビュー {{version}} が利用可能です。",
     downloading: "更新をダウンロードして検証中…",
+    downloadProgress: "ダウンロード中 {{percent}}% ({{downloaded}} / {{total}})",
+    downloadBytes: "ダウンロード中 {{downloaded}}…",
+    verifying: "ダウンロードした更新を検証中…",
     permission:
       "Android の設定でこのアプリからの更新を許可し、戻って「更新をインストール」をもう一度タップしてください。",
     installer:

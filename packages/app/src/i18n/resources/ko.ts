@@ -169,6 +169,9 @@ export const ko: TranslationResources = {
     current: "최신 공개 프리뷰를 사용 중입니다.",
     available: "프리뷰 {{version}}을 사용할 수 있습니다.",
     downloading: "업데이트 다운로드 및 검증 중…",
+    downloadProgress: "다운로드 중 {{percent}}% ({{downloaded}} / {{total}})",
+    downloadBytes: "다운로드 중 {{downloaded}}…",
+    verifying: "다운로드한 업데이트 확인 중…",
     permission:
       "Android 설정에서 이 앱의 업데이트를 허용한 후 돌아와서 업데이트 설치를 다시 누르세요.",
     installer: "Android에서 설치를 완료하세요. 취소했다면 업데이트 설치를 눌러 다시 시도하세요.",
