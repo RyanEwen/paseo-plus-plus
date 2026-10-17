@@ -64,7 +64,7 @@ export const en = {
     links: {
       sidebar: {
         label: "Workspace order and details",
-        hint: "Sort projects and workspaces independently by name, status or custom order. Show last activity and code-change totals together; project and branch labels are on by default. Adjust these in Display in the workspace sidebar.",
+        hint: "Sort projects and workspaces independently by name, status or custom order. Show last activity and code-change totals together; project labels are on by default. Branch labels are optional and off by default. Adjust these in Display in the workspace sidebar.",
       },
     },
     fixesList: {

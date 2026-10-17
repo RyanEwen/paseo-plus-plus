@@ -67,7 +67,7 @@ export const es: TranslationResources = {
     links: {
       sidebar: {
         label: "Orden y detalles de los espacios de trabajo",
-        hint: "Ordena proyectos y espacios de trabajo por separado por nombre, estado o un orden personalizado. Muestra la última actividad y los totales de cambios de código juntos; las etiquetas de proyecto y rama están activadas por defecto. Ajusta estas opciones en Mostrar, en la barra lateral de espacios de trabajo.",
+        hint: "Ordena proyectos y espacios de trabajo por separado por nombre, estado o un orden personalizado. Muestra la última actividad y los totales de cambios de código juntos; las etiquetas de proyecto están activadas por defecto. Las etiquetas de rama son opcionales y están desactivadas por defecto. Ajusta estas opciones en Mostrar, en la barra lateral de espacios de trabajo.",
       },
     },
     fixesList: {

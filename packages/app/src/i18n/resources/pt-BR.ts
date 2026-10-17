@@ -68,7 +68,7 @@ export const ptBR: TranslationResources = {
     links: {
       sidebar: {
         label: "Ordem e detalhes dos espaços de trabalho",
-        hint: "Ordene projetos e espaços de trabalho separadamente por nome, status ou ordem personalizada. Mostre a última atividade e os totais de alterações de código juntos; os rótulos de projeto e branch estão ativados por padrão. Ajuste essas opções em Exibição, na barra lateral dos espaços de trabalho.",
+        hint: "Ordene projetos e espaços de trabalho separadamente por nome, status ou ordem personalizada. Mostre a última atividade e os totais de alterações de código juntos; os rótulos de projeto estão ativados por padrão. Os rótulos de branch são opcionais e estão desativados por padrão. Ajuste essas opções em Exibição, na barra lateral dos espaços de trabalho.",
       },
     },
     fixesList: {

@@ -25,7 +25,8 @@ for clipped text on iOS. Paseo++ includes those updates plus these additions:
   puts the newest workspaces first within each status. Scan project activity chips and expand or
   collapse all visible sidebar groups. Workspaces move quickly into their new positions when
   status sorting changes; turn this motion off in Paseo++ settings.
-  Project and branch labels start visible unless you chose to hide them. Workspace statuses
+  Project labels start visible; branch labels are optional and start hidden. Saved choices are
+  preserved. Workspace statuses
   slide aside for row actions, and hover details grow to fit branch and worktree names.
 - **Browser automation in the background:** Agents can continue interacting with desktop browser
   tabs while the pane is hidden, the app is unfocused, or its window is minimized.

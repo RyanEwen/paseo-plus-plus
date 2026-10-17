@@ -67,7 +67,7 @@ export const fr: TranslationResources = {
     links: {
       sidebar: {
         label: "Ordre et détails des espaces de travail",
-        hint: "Triez séparément les projets et les espaces de travail par nom, état ou ordre personnalisé. Affichez ensemble la dernière activité et les totaux des modifications du code ; les libellés de projet et de branche sont activés par défaut. Réglez ces options dans Affichage, dans la barre latérale des espaces de travail.",
+        hint: "Triez séparément les projets et les espaces de travail par nom, état ou ordre personnalisé. Affichez ensemble la dernière activité et les totaux des modifications du code ; les libellés de projet sont activés par défaut. Les libellés de branche sont facultatifs et désactivés par défaut. Réglez ces options dans Affichage, dans la barre latérale des espaces de travail.",
       },
     },
     fixesList: {
