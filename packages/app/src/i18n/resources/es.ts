@@ -771,6 +771,8 @@ export const es: TranslationResources = {
       },
     },
     browser: {
+      openInPaseo: "Abrir en el navegador de Paseo",
+      openExternally: "Abrir en un navegador externo",
       unavailable: {
         title: "El navegador es solo para escritorio",
         subtitle: "Abra este espacio de trabajo en Electron para usar el navegador integrado.",

@@ -104,6 +104,12 @@ Run a standalone Paseo++ daemon alongside upstream Paseo with separate settings,
 
 Open the fork repository and published release notes from the app. Upstream issue, sponsorship, and Discord actions are removed.
 
+### Workspace browser links
+
+On desktop, open HTTP and HTTPS links from workspace chat in a Paseo browser tab. Right-click a link to open it in your external browser. Workspace repository, pull request, check, and Markdown links also offer **Open in Paseo browser**, while their usual action stays the same.
+
+Mobile and browser clients, and links outside a workspace, continue opening links externally.
+
 ### Background browser automation
 
 Desktop agents can interact with browser tabs while the pane is hidden, the app is unfocused, or its window is minimized.

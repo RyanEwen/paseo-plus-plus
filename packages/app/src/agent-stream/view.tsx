@@ -1,3 +1,4 @@
+import { useWorkspaceBrowserOpening } from "@/workspace/browser/use-opening";
 import { shouldIndexUserPrompts } from "./chat-outline/model";
 import { useAppSettings } from "@/hooks/use-settings";
 import { ChatFind, ChatFindExpansion } from "@/agent-stream/chat-find";
@@ -412,6 +413,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
       (state) => state.sessions[resolvedServerId]?.agentTimelineHasNewer.get(agentId) === true,
     );
 
+    const openHttpUrl = useWorkspaceBrowserOpening(resolvedServerId, context.workspaceId);
     const workspaceRoot = context.cwd?.trim() || "";
     const { requestDirectoryListing } = useFileExplorerActions({
       serverId: resolvedServerId,
@@ -761,6 +763,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
             serverId={resolvedServerId}
             workspaceRoot={workspaceRoot}
             onOpenWorkspaceFile={handleInlinePathPress}
+            onOpenHttpUrl={openHttpUrl}
             toast={toast}
           >
             <ChatFindExpansion messageId={getStreamItemMessageId(item)}>
@@ -781,7 +784,7 @@ const AgentStreamViewComponent = forwardRef<AgentStreamViewHandle, AgentStreamVi
           </AssistantFileLinkResolverProvider>
         );
       },
-      [agentId, client, handleInlinePathPress, resolvedServerId, toast, workspaceRoot],
+      [agentId, client, handleInlinePathPress, openHttpUrl, resolvedServerId, toast, workspaceRoot],
     );
 
     const renderThoughtItem = useCallback(

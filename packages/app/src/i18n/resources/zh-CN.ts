@@ -754,6 +754,8 @@ export const zhCN: TranslationResources = {
       },
     },
     browser: {
+      openInPaseo: "在 Paseo 浏览器中打开",
+      openExternally: "在外部浏览器中打开",
       unavailable: {
         title: "浏览器仅桌面端可用",
         subtitle: "在 Electron 中打开此 workspace 以使用内置浏览器。",

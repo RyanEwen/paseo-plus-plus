@@ -759,6 +759,8 @@ export const ar: TranslationResources = {
       },
     },
     browser: {
+      openInPaseo: "فتح في متصفح Paseo",
+      openExternally: "فتح في متصفح خارجي",
       unavailable: {
         title: "المتصفح مخصص لسطح المكتب فقط",
         subtitle: "افتح مساحة العمل هذه في Electron لاستخدام المتصفح المدمج.",

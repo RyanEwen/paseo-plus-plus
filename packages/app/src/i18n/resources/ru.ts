@@ -770,6 +770,8 @@ export const ru: TranslationResources = {
       },
     },
     browser: {
+      openInPaseo: "Открыть в браузере Paseo",
+      openExternally: "Открыть во внешнем браузере",
       unavailable: {
         title: "Встроенный браузер доступен только в настольном приложении",
         subtitle:

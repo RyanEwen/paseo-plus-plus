@@ -770,6 +770,8 @@ export const fr: TranslationResources = {
       },
     },
     browser: {
+      openInPaseo: "Ouvrir dans le navigateur Paseo",
+      openExternally: "Ouvrir dans un navigateur externe",
       unavailable: {
         title: "Le navigateur est réservé à l’app de bureau",
         subtitle: "Ouvrez cet espace de travail dans Electron pour utiliser le navigateur intégré.",

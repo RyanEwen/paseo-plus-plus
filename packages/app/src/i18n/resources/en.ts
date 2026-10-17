@@ -758,6 +758,8 @@ export const en = {
       },
     },
     browser: {
+      openInPaseo: "Open in Paseo browser",
+      openExternally: "Open in external browser",
       unavailable: {
         title: "Browser is desktop-only",
         subtitle: "Open this workspace in Electron to use the built-in browser.",

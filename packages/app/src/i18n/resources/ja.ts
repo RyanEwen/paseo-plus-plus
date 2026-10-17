@@ -769,6 +769,8 @@ export const ja: TranslationResources = {
       },
     },
     browser: {
+      openInPaseo: "Paseo ブラウザーで開く",
+      openExternally: "外部ブラウザーで開く",
       unavailable: {
         title: "ブラウザはデスクトップ専用です",
         subtitle: "組み込みブラウザを使用するには、このワークスペースをElectronで開いてください。",

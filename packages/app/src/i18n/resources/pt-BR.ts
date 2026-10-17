@@ -771,6 +771,8 @@ export const ptBR: TranslationResources = {
       },
     },
     browser: {
+      openInPaseo: "Abrir no navegador do Paseo",
+      openExternally: "Abrir em um navegador externo",
       unavailable: {
         title: "O navegador é exclusivo do desktop",
         subtitle: "Abra este workspace no Electron para usar o navegador integrado.",

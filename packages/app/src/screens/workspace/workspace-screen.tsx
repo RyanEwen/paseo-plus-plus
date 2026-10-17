@@ -1,3 +1,5 @@
+import type { OpenWorkspaceBrowserUrl } from "@/workspace/browser/use-opening";
+import { WorkspaceBrowserScope } from "@/workspace/browser/context";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import type { JsonValue } from "@getpaseo/protocol/agent-types";
 import { getOpenAgentTabLabel } from "@getpaseo/protocol/agent-labels";
@@ -1303,13 +1305,17 @@ function WorkspaceScreenGateFrame({ children }: { children: ReactNode }) {
 function WorkspaceContentProviders({
   children,
   workspaceKey,
+  openBrowserUrl,
 }: {
   children: ReactNode;
   workspaceKey: string | null;
+  openBrowserUrl?: OpenWorkspaceBrowserUrl;
 }) {
   return (
     <WorkspaceFocusProvider workspaceKey={workspaceKey}>
-      <DiffDocumentWorkspaceCacheProvider>{children}</DiffDocumentWorkspaceCacheProvider>
+      <DiffDocumentWorkspaceCacheProvider>
+        <WorkspaceBrowserScope openUrl={openBrowserUrl}>{children}</WorkspaceBrowserScope>
+      </DiffDocumentWorkspaceCacheProvider>
     </WorkspaceFocusProvider>
   );
 }
@@ -4153,7 +4159,11 @@ function WorkspaceScreenContent({
     return gatedWorkspaceScreen;
   }
   return (
-    <WorkspaceContentProviders key={persistenceKey} workspaceKey={persistenceKey}>
+    <WorkspaceContentProviders
+      key={persistenceKey}
+      workspaceKey={persistenceKey}
+      openBrowserUrl={handleOpenUrlInBrowserTab}
+    >
       {renderedWorkspaceScreen}
     </WorkspaceContentProviders>
   );
