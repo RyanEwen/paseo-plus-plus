@@ -46,6 +46,7 @@ export const PromptUserMessage = memo(function PromptUserMessage({
       bubbleRef={geometry ? registerBubble : undefined}
       onBubbleLayout={geometry ? onBubbleLayout : undefined}
       navigationActions={actions}
+      keepActionsVisible={navigation?.actionVisibleMessageId === timelineMessageId}
     />
   );
 });

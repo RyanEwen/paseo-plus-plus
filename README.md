@@ -12,7 +12,7 @@ All optional features start enabled. The settings button opens **Paseo++** first
 
 ### Keep user prompts in view
 
-Prompts pin as their bubbles reach the top, with one visible copy. More… appears only when text or attachment details are hidden. Click a pinned message to return to it, or use the arrows to move between prompts. Newer messages pass over older pinned messages. Navigation arrows sit beside copy and rewind controls, appearing on hover on desktop and staying visible on touch screens.
+Prompts pin as their bubbles reach the top, with one visible copy in a solid bubble over a transparent surrounding container. More… appears beside the pinned preview when text or attachment details are hidden. Click a pinned message to return to it, or use the arrows to move between pinned prompts without moving the controls. Newer messages pass over older pinned messages. Navigation arrows sit beside copy and rewind controls, appearing on hover on desktop and staying visible on touch screens. After arrow navigation, the destination’s controls stay visible until you move the mouse. Jump to latest sits above the composer’s right edge.
 
 ### Readable tool activity
 
