@@ -2618,6 +2618,21 @@ export const es: TranslationResources = {
       },
     },
     appearance: {
+      accent: {
+        title: "Color de acento",
+        hint: "Se usa en los controles principales y tus mensajes",
+        updateHost: "Actualiza el host de ajustes seleccionado para cambiar el color de acento",
+        preview: "Así se verán tus mensajes",
+        options: {
+          default: "Predeterminado",
+          blue: "Azul",
+          green: "Verde",
+          purple: "Morado",
+          rose: "Rosa",
+          orange: "Naranja",
+          teal: "Verde azulado",
+        },
+      },
       theme: {
         title: "Tema",
         accessibilityLabel: "Tema:{{value}}",

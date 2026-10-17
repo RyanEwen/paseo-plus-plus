@@ -814,3 +814,57 @@ async function expectSinglePaintedPromptHandoff(page: Page, prompt: string, widt
     });
   }
 }
+
+test("keeps colored pinned disclosure readable before and during hover", async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(120_000);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      "@paseo:app-settings",
+      JSON.stringify({ theme: "dark", accentColor: "blue" }),
+    );
+  });
+  const prompt = `Review this code:\n${"const value = 42;\n".repeat(12)}https://example.test`;
+  const agent = await seedMockAgentWorkspace({
+    repoPrefix: "accent-pinned-hover",
+    title: "Accent pinned prompt",
+    initialPrompt: prompt,
+  });
+  try {
+    await agent.client.waitForFinish(agent.agentId, 15_000);
+    await agent.client.sendAgentMessage(
+      agent.agentId,
+      "emit 85 assistant messages before synthetic user message",
+    );
+    await agent.client.waitForFinish(agent.agentId, 15_000);
+    await page.setViewportSize(WIDE_VIEWPORT);
+    await openAgentRoute(page, agent);
+    await chatOutlineRail(page).getByRole("tab").first().click();
+    await expectTimelinePromptLandedBelowTop(page, prompt);
+    await scrollTimelinePastPrompt(page, prompt);
+    const sticky = page.getByTestId("sticky-user-message");
+    const bubble = sticky.getByTestId("user-message-bubble");
+    const disclosure = sticky.getByTestId("sticky-user-message-disclosure");
+    const label = disclosure.getByText("more…", { exact: true });
+    await expect(bubble).toHaveCSS("background-color", "rgb(147, 197, 253)");
+    await expect(sticky.getByTestId("user-message-text")).toHaveCSS("color", "rgb(24, 24, 27)");
+    await page.mouse.move(2, 2);
+    await expect(label).toHaveCSS("color", "rgb(24, 24, 27)");
+    await disclosure.hover();
+    await expect(label).toHaveCSS("color", "rgb(24, 24, 27)");
+    await expect(disclosure).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await page.screenshot({
+      path: testInfo.outputPath("accent-pinned-more-hover.png"),
+      fullPage: true,
+    });
+    await disclosure.click();
+    await expect(disclosure).toHaveText("less…");
+    await expect(disclosure.getByText("less…", { exact: true })).toHaveCSS(
+      "color",
+      "rgb(24, 24, 27)",
+    );
+  } finally {
+    await agent.cleanup();
+  }
+});

@@ -2517,6 +2517,21 @@ export const zhCN: TranslationResources = {
       },
     },
     appearance: {
+      accent: {
+        title: "强调色",
+        hint: "用于主要控件和你发送的消息",
+        updateHost: "请更新所选的设置主机以更改强调色",
+        preview: "你的消息将呈现此效果",
+        options: {
+          default: "默认",
+          blue: "蓝色",
+          green: "绿色",
+          purple: "紫色",
+          rose: "玫瑰色",
+          orange: "橙色",
+          teal: "青色",
+        },
+      },
       theme: {
         title: "主题",
         accessibilityLabel: "主题：{{value}}",

@@ -2616,6 +2616,22 @@ export const fr: TranslationResources = {
       },
     },
     appearance: {
+      accent: {
+        title: "Couleur d’accent",
+        hint: "Utilisée pour les commandes principales et vos messages",
+        updateHost:
+          "Mettez à jour l’hôte de paramètres sélectionné pour changer la couleur d’accent",
+        preview: "Voici l’apparence de vos messages",
+        options: {
+          default: "Par défaut",
+          blue: "Bleu",
+          green: "Vert",
+          purple: "Violet",
+          rose: "Rose",
+          orange: "Orange",
+          teal: "Sarcelle",
+        },
+      },
       theme: {
         title: "Thème",
         accessibilityLabel: "Thème : {{value}}",

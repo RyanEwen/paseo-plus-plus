@@ -2602,6 +2602,21 @@ export const ptBR: TranslationResources = {
       },
     },
     appearance: {
+      accent: {
+        title: "Cor de destaque",
+        hint: "Usada nos controles principais e nas suas mensagens",
+        updateHost: "Atualize o host de configurações selecionado para alterar a cor de destaque",
+        preview: "Suas mensagens terão esta aparência",
+        options: {
+          default: "Padrão",
+          blue: "Azul",
+          green: "Verde",
+          purple: "Roxo",
+          rose: "Rosa",
+          orange: "Laranja",
+          teal: "Verde-azulado",
+        },
+      },
       theme: {
         title: "Tema",
         accessibilityLabel: "Tema: {{value}}",

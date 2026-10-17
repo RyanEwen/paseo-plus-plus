@@ -2549,6 +2549,21 @@ export const ar: TranslationResources = {
       },
     },
     appearance: {
+      accent: {
+        title: "لون التمييز",
+        hint: "يُستخدم لعناصر التحكم الرئيسية ورسائلك",
+        updateHost: "حدّث مضيف الإعدادات المحدد لتغيير لون التمييز",
+        preview: "هكذا ستظهر رسائلك",
+        options: {
+          default: "الافتراضي",
+          blue: "أزرق",
+          green: "أخضر",
+          purple: "بنفسجي",
+          rose: "وردي",
+          orange: "برتقالي",
+          teal: "فيروزي",
+        },
+      },
       theme: {
         title: "سمة",
         accessibilityLabel: "الموضوع:{{value}}",

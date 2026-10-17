@@ -2576,6 +2576,21 @@ export const ja: TranslationResources = {
       },
     },
     appearance: {
+      accent: {
+        title: "アクセントカラー",
+        hint: "主要な操作と自分のメッセージに使用します",
+        updateHost: "アクセントカラーを変更するには、選択した設定ホストを更新してください",
+        preview: "メッセージはこのように表示されます",
+        options: {
+          default: "デフォルト",
+          blue: "ブルー",
+          green: "グリーン",
+          purple: "パープル",
+          rose: "ローズ",
+          orange: "オレンジ",
+          teal: "ティール",
+        },
+      },
       theme: {
         title: "テーマ",
         accessibilityLabel: "テーマ: {{value}}",

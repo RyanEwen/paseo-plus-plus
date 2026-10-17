@@ -2594,6 +2594,21 @@ export const ru: TranslationResources = {
       },
     },
     appearance: {
+      accent: {
+        title: "Акцентный цвет",
+        hint: "Используется для основных элементов управления и ваших сообщений",
+        updateHost: "Обновите выбранный хост настроек, чтобы изменить акцентный цвет",
+        preview: "Так будут выглядеть ваши сообщения",
+        options: {
+          default: "По умолчанию",
+          blue: "Синий",
+          green: "Зелёный",
+          purple: "Фиолетовый",
+          rose: "Розовый",
+          orange: "Оранжевый",
+          teal: "Бирюзовый",
+        },
+      },
       theme: {
         title: "Тема",
         accessibilityLabel: "Тема: {{value}}",

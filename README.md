@@ -66,6 +66,10 @@ Check for published previews on startup and resume. Turning automatic checks off
 
 ## Display and reading preferences
 
+### Accent colors
+
+Choose an accent color in Appearance for primary controls and your messages, including pinned prompts. Colors adapt to light and dark themes; Default restores your theme’s original appearance. If you sync settings, update the selected settings host to enable this preference.
+
 ### Sidebar display options
 
 Choose filtering, grouping, and sorting independently, including project, workspace, status, and custom order. Show agent activity and code-change totals together. Project and branch labels start visible unless you chose to hide them. Find these controls in the sidebar's **Display** menu.

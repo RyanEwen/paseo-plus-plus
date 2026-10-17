@@ -1792,6 +1792,7 @@ export class VoiceAssistantWebSocketServer {
       ...(this.serverCapabilities ? { capabilities: this.serverCapabilities } : {}),
       features: {
         appSettingsSync: true,
+        appSettingsAccentColor: true,
         usageSources: true,
         ownedSubscriptions: true,
         agentRequestReceipts: true,

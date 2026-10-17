@@ -97,5 +97,5 @@ function ImagePill({
 const styles = StyleSheet.create((theme) => ({
   row: { flexDirection: "row", gap: theme.spacing[2], flexWrap: "wrap" },
   spacing: { marginBottom: theme.spacing[2] },
-  summary: { color: theme.colors.foregroundMuted, fontSize: theme.fontSize.sm },
+  summary: { color: theme.colors.userMessageMutedForeground, fontSize: theme.fontSize.sm },
 }));

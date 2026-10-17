@@ -2561,6 +2561,21 @@ export const ko: TranslationResources = {
       },
     },
     appearance: {
+      accent: {
+        title: "강조 색상",
+        hint: "주요 컨트롤과 내 메시지에 사용됩니다",
+        updateHost: "강조 색상을 변경하려면 선택한 설정 호스트를 업데이트하세요",
+        preview: "메시지가 이렇게 표시됩니다",
+        options: {
+          default: "기본값",
+          blue: "파랑",
+          green: "초록",
+          purple: "보라",
+          rose: "장미색",
+          orange: "주황",
+          teal: "청록",
+        },
+      },
       theme: {
         title: "테마",
         accessibilityLabel: "테마: {{value}}",

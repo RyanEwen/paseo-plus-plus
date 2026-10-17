@@ -102,6 +102,7 @@ export function PromptMessageSurface({
           size={size}
           accessibilityLabel={expanded ? t("stickyPrompt.collapse") : t("stickyPrompt.expand")}
           accessibilityState={disclosureState}
+          textStyle={styles.disclosureText}
           onPress={toggleExpanded}
           testID="sticky-user-message-disclosure"
         >
@@ -256,6 +257,7 @@ export function PromptDiscoverySurface({
 }
 
 const styles = StyleSheet.create((theme) => ({
+  disclosureText: { color: theme.colors.userMessageForeground },
   container: {
     backgroundColor: theme.colors.surface0,
     flexShrink: 0,

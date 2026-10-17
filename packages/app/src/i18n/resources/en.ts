@@ -2672,6 +2672,21 @@ export const en = {
       },
     },
     appearance: {
+      accent: {
+        title: "Accent color",
+        hint: "Used for primary controls and your messages",
+        updateHost: "Update your selected settings host to change the accent color",
+        preview: "This is how your messages will look",
+        options: {
+          default: "Default",
+          blue: "Blue",
+          green: "Green",
+          purple: "Purple",
+          rose: "Rose",
+          orange: "Orange",
+          teal: "Teal",
+        },
+      },
       theme: {
         title: "Theme",
         accessibilityLabel: "Theme: {{value}}",
