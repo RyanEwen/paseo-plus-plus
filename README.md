@@ -66,6 +66,10 @@ Check for published previews on startup and resume. Turning automatic checks off
 
 ## Display and reading preferences
 
+### Mobile workspace tabs
+
+Switch between workspace tabs directly on your phone. Scroll the tab strip horizontally, use each tab's actions for renaming or closing, and open another tab from **+**. The selected tab stays in view.
+
 ### Sidebar display options
 
 Choose filtering, grouping, and sorting independently, including project, workspace, status, and custom order. Show agent activity and code-change totals together. Project and branch labels start visible unless you chose to hide them. Find these controls in the sidebar's **Display** menu.
