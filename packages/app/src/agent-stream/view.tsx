@@ -1770,7 +1770,8 @@ const stylesheet = StyleSheet.create((theme) => ({
     position: "absolute",
     left: 0,
     right: 0,
-    alignItems: "center",
+    alignItems: "flex-end",
+    paddingRight: theme.spacing[4],
   },
   scrollToBottomButton: {
     width: 48,

@@ -365,6 +365,7 @@ function NativeStreamViewport(props: StreamRenderInput & { strategy: StreamStrat
     historyItems.findIndex((item) => item.id === id),
   );
   const reportPromptFailure = useStableEvent(() => props.onMessageNavigationError?.());
+  const promptNodes = useRef(new Map<string, PromptBubbleNode>());
   const promptJumpController = useMemo(
     () =>
       createNativePromptJumpController({
@@ -381,6 +382,24 @@ function NativeStreamViewport(props: StreamRenderInput & { strategy: StreamStrat
             );
           },
           getLiveHeaderHeight: () => liveHeaderHeightRef.current,
+          measureTarget: (id, callback) => {
+            const prompt = promptNodes.current.get(id);
+            const viewport = flatListRef.current?.getNativeScrollRef();
+            if (!prompt || !viewport || !("measureInWindow" in viewport)) {
+              callback(null);
+              return;
+            }
+            viewport.measureInWindow((_x, viewportY) => {
+              prompt.measureInWindow((_promptX, promptY) => {
+                const metrics = streamViewportMetricsRef.current;
+                callback({
+                  top: promptY - viewportY,
+                  offset: metrics.offsetY,
+                  maxOffset: Math.max(0, metrics.contentHeight - metrics.viewportHeight),
+                });
+              });
+            });
+          },
           scrollToIndex: (index) =>
             flatListRef.current?.scrollToIndex({
               index,
@@ -399,7 +418,6 @@ function NativeStreamViewport(props: StreamRenderInput & { strategy: StreamStrat
       }),
     [findHistoryPromptIndex, reportPromptFailure, reducedMotion],
   );
-  const promptNodes = useRef(new Map<string, PromptBubbleNode>());
   const textPrefixRef = useRef(
     new Map<string, { prefixHeightOne: number; prefixHeightTwo: number }>(),
   );

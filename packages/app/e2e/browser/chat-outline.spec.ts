@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { openAgentRoute, seedMockAgentWorkspace } from "../support/helpers/mock-agent";
 import { expect, test } from "../support/fixtures";
 import { expectNearBottom } from "../support/helpers/agent-bottom-anchor";
@@ -293,6 +293,24 @@ test("indexes a new agent's prompts only once the agent exists", async ({ page }
   }
 });
 
+/** Reveal desktop actions through their existing hover owner before clicking. */
+async function clickMessageNavigation(message: Locator, testID: string) {
+  await message.getByTestId("user-message-bubble").hover();
+  await message.getByTestId(testID).click();
+}
+
+/** The disclosure reserves its own column inside the bubble, without covering text. */
+async function expectInlinePromptDisclosure(message: Locator) {
+  const text = await message.locator("[data-message-text=true]").boundingBox();
+  const disclosure = await message.getByTestId("sticky-user-message-disclosure").boundingBox();
+  expect(text).not.toBeNull();
+  expect(disclosure).not.toBeNull();
+  expect(text!.x + text!.width).toBeLessThanOrEqual(disclosure!.x);
+  const bubble = (await message.getByTestId("user-message-bubble").boundingBox())!;
+  expect(disclosure!.y).toBeGreaterThanOrEqual(bubble.y);
+  expect(disclosure!.y + disclosure!.height).toBeLessThanOrEqual(bubble.y + bubble.height);
+}
+
 for (const viewport of [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },
@@ -335,8 +353,7 @@ for (const viewport of [
         "emit 85 assistant messages before synthetic user message",
       );
       for (let index = prompts.length - 1; index >= 0; index -= 1) {
-        if (viewport.width === 1440) await initialCopy.hover();
-        await initialCopy.getByTestId("sticky-user-message-previous").click();
+        await clickMessageNavigation(initialCopy, "sticky-user-message-previous");
         await expectTimelinePromptLandedBelowTop(page, prompts[index]!);
         if (index > 0) await scrollTimelinePastPrompt(page, prompts[index]!);
       }
@@ -348,6 +365,20 @@ for (const viewport of [
       const sticky = page.getByTestId("sticky-user-message");
       const disclosure = sticky.getByTestId("sticky-user-message-disclosure");
       await expect(disclosure).toHaveCount(0);
+      await expect(sticky).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(sticky.locator("svg linearGradient")).toHaveCount(0);
+      await expect(sticky.getByTestId("user-message-bubble")).toHaveCSS(
+        "border-top-left-radius",
+        "0px",
+      );
+      const latestButton = page.getByTestId("scroll-to-bottom-button");
+      await expect(latestButton).toBeVisible();
+      const latestPlacement = await latestButton.evaluate((node) => {
+        const button = node.getBoundingClientRect();
+        const overlay = node.parentElement!.parentElement!.getBoundingClientRect();
+        return overlay.right - button.right;
+      });
+      expect(latestPlacement).toBeCloseTo(16, 0);
       expect((await sticky.getByTestId("user-message-bubble").boundingBox())!.height).toBeCloseTo(
         realHeight,
         0,
@@ -356,8 +387,7 @@ for (const viewport of [
         path: `../../docs/qa-evidence/sticky-user-message/short-preview-${viewport.width}.png`,
       });
       for (let index = 1; index < prompts.length; index += 1) {
-        if (viewport.width === 1440) await sticky.hover();
-        await sticky.getByTestId("sticky-user-message-next").click();
+        await clickMessageNavigation(sticky, "sticky-user-message-next");
         await expectTimelinePromptLandedBelowTop(page, prompts[index]!);
         await scrollTimelinePastPrompt(page, prompts[index]!);
         if (index === 1 && viewport.width === 1440) {
@@ -365,8 +395,10 @@ for (const viewport of [
           continue;
         }
         await expect(disclosure).toHaveText("more…");
+        await expectInlinePromptDisclosure(sticky);
         const collapsed = (await sticky.getByTestId("user-message-bubble").boundingBox())!.height;
-        await disclosure.click();
+        await disclosure.focus();
+        await disclosure.press("Enter");
         await expect(disclosure).toHaveText("less…");
         await expect(sticky.getByTestId("text-preview-measurement")).toHaveCount(0);
         await expect(sticky.getByTestId("user-message")).toContainText(prompts[index]!);
@@ -376,6 +408,10 @@ for (const viewport of [
           .poll(async () => (await sticky.getByTestId("user-message-bubble").boundingBox())!.height)
           .toBe(collapsed);
       }
+      // Put real conversation text behind the pinned copy for the appearance capture.
+      await timeline.hover();
+      await page.mouse.wheel(0, 100);
+      await expect(sticky).toContainText("Long preview");
       await page.screenshot({
         path: `../../docs/qa-evidence/sticky-user-message/overflow-preview-${viewport.width}.png`,
       });
@@ -425,11 +461,9 @@ for (const viewport of [
           .getByTestId("user-message")
           .filter({ hasText: agent.prompts[index + 1]! });
         if (await sticky.count()) {
-          if (viewport.width === 1440) await sticky.hover();
-          await previous.click();
+          await clickMessageNavigation(sticky, "sticky-user-message-previous");
         } else {
-          if (viewport.width === 1440) await original.hover();
-          await original.getByTestId("user-message-previous").click();
+          await clickMessageNavigation(original, "user-message-previous");
         }
         const target = page
           .getByTestId("agent-chat-scroll")
@@ -500,8 +534,7 @@ for (const viewport of [
         }
       }
       await expect(previous).toBeDisabled();
-      if (viewport.width === 1440) await sticky.hover();
-      await next.click();
+      await clickMessageNavigation(sticky, "sticky-user-message-next");
       await expectTimelinePromptLandedBelowTop(page, agent.prompts[1]!);
       await scrollTimelinePastPrompt(page, agent.prompts[1]!);
       // The bubble returns to itself; the arrows still navigate to adjacent prompts.
@@ -597,12 +630,13 @@ test("sticky user message exposes index loading and a retryable failure", async 
     await sticky.getByRole("button", { name: "Retry", exact: true }).click();
     await expect(sticky.getByRole("alert")).toHaveCount(0);
     await expect(sticky).toHaveCount(0);
-    await page
-      .getByTestId("agent-chat-scroll")
-      .getByTestId("user-message")
-      .filter({ hasText: agent.newestPrompt })
-      .getByTestId("user-message-previous")
-      .click();
+    await clickMessageNavigation(
+      page
+        .getByTestId("agent-chat-scroll")
+        .getByTestId("user-message")
+        .filter({ hasText: agent.newestPrompt }),
+      "user-message-previous",
+    );
     await expect(
       page
         .getByTestId("agent-chat-scroll")
@@ -760,6 +794,97 @@ for (const indexed of [true, false]) {
   });
 }
 
+/** Preserve glyph placement across LCD and grayscale antialiasing used by opaque
+ * and translucent browser layers. Only the one-pixel antialiased edge can differ.
+ */
+async function expectMatchingPromptInk(
+  page: Page,
+  originalScreenshot: Buffer,
+  pinnedText: Locator,
+) {
+  const pinnedScreenshot = await pinnedText.screenshot({ animations: "disabled" });
+  const textColor = await pinnedText.evaluate((node) => {
+    for (let parent: Element | null = node; parent; parent = parent.parentElement) {
+      if (getComputedStyle(parent).opacity !== "1") throw new Error("Pinned foreground is dimmed");
+    }
+    return getComputedStyle(node).color;
+  });
+  const ink = await page.evaluate(
+    async ({ source, pinned, color }) => {
+      const foreground = color.match(/\d+/g)!.slice(0, 3).map(Number);
+      async function decodeInk(base64: string) {
+        const image = new Image();
+        image.src = `data:image/png;base64,${base64}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext("2d")!;
+        context.drawImage(image, 0, 0);
+        const pixels = context.getImageData(0, 0, image.width, image.height).data;
+        const background = Array.from(pixels.slice(0, 3));
+        const foregroundBrightness = foreground.reduce((sum, channel) => sum + channel, 0) / 3;
+        const backgroundBrightness = background.reduce((sum, channel) => sum + channel, 0) / 3;
+        const threshold =
+          foregroundBrightness + (backgroundBrightness - foregroundBrightness) * 0.35;
+        const darkText = foregroundBrightness < backgroundBrightness;
+        const mask: boolean[] = [];
+        for (let index = 0; index < pixels.length; index += 4) {
+          const brightness = (pixels[index]! + pixels[index + 1]! + pixels[index + 2]!) / 3;
+          mask.push(darkText ? brightness < threshold : brightness > threshold);
+        }
+        return {
+          width: image.width,
+          height: image.height,
+          mask,
+          count: mask.filter(Boolean).length,
+        };
+      }
+      const original = await decodeInk(source);
+      const copy = await decodeInk(pinned);
+      /** LCD color fringing and grayscale smoothing can choose neighboring edge pixels. */
+      function unmatchedPixels(from: typeof original, to: typeof original) {
+        return from.mask.filter((painted, index) => {
+          if (!painted) return false;
+          const x = index % from.width;
+          const y = Math.floor(index / from.width);
+          for (let dy = -1; dy <= 1; dy += 1) {
+            for (let dx = -1; dx <= 1; dx += 1) {
+              if (
+                x + dx >= 0 &&
+                x + dx < to.width &&
+                y + dy >= 0 &&
+                y + dy < to.height &&
+                to.mask[(y + dy) * to.width + x + dx]
+              )
+                return false;
+            }
+          }
+          return true;
+        }).length;
+      }
+      return {
+        original: { width: original.width, height: original.height, count: original.count },
+        copy: { width: copy.width, height: copy.height, count: copy.count },
+        missing: unmatchedPixels(original, copy),
+        added: unmatchedPixels(copy, original),
+      };
+    },
+    {
+      source: originalScreenshot.toString("base64"),
+      pinned: pinnedScreenshot.toString("base64"),
+      color: textColor,
+    },
+  );
+  expect(ink.original.count).toBeGreaterThan(0);
+  expect(ink.copy.width).toBe(ink.original.width);
+  expect(ink.copy.height).toBe(ink.original.height);
+  expect(ink.missing).toBe(0);
+  expect(ink.added).toBe(0);
+  expect(ink.copy.count / ink.original.count).toBeGreaterThan(0.9);
+  expect(ink.copy.count / ink.original.count).toBeLessThan(1.1);
+}
+
 /** Compare painted bubble pixels at fine forward/reverse offsets around the pin threshold. */
 async function expectSinglePaintedPromptHandoff(page: Page, prompt: string, width: number) {
   const timeline = page.getByTestId("agent-chat-scroll");
@@ -804,11 +929,7 @@ async function expectSinglePaintedPromptHandoff(page: Page, prompt: string, widt
     expect(pinnedTextBox.x).toBeCloseTo(originalTextBox.x, 3);
     expect(pinnedTextBox.y - pinned.y).toBeCloseTo(originalTextBox.y - sourceBox.y, 3);
     expect(pinnedTextBox.width).toBeCloseTo(originalTextBox.width, 3);
-    // Compare actual text pixels, avoiding a one-level antialias difference on a
-    // rounded outer corner at fractional source coordinates.
-    expect((await pinnedText.screenshot({ animations: "disabled" })).equals(originalPixels)).toBe(
-      true,
-    );
+    await expectMatchingPromptInk(page, originalPixels, pinnedText);
     await page.screenshot({
       path: `../../docs/qa-evidence/sticky-user-message/single-copy-${width}-${offset}.png`,
     });

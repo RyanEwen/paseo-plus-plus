@@ -7,6 +7,7 @@ import { StyleSheet } from "react-native-unistyles";
 import { useTranslation } from "react-i18next";
 import { ChevronDown, ChevronUp } from "lucide-react-native";
 import { Button } from "@/components/ui/button";
+import { PinnedMessageActionBackdrop } from "./pinned-message-action-backdrop";
 import { UserMessage } from "@/components/message";
 import { useIsCompactFormFactor } from "@/constants/layout";
 import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
@@ -38,6 +39,7 @@ export function PromptMessageSurface({
   const { t } = useTranslation();
   const compact = useIsCompactFormFactor();
   const previewLines = compact ? 1 : 2;
+  const actionBackdrop = useMemo(() => <PinnedMessageActionBackdrop />, []);
   const revealMessage = useStableEvent((event: GestureResponderEvent) => {
     if (isWeb) {
       const selection = window.getSelection();
@@ -99,7 +101,9 @@ export function PromptMessageSurface({
       expanded || hidesContent ? (
         <Button
           variant="ghost"
-          size={size}
+          size={expanded ? size : "xs"}
+          hitSlop={expanded ? undefined : 8}
+          style={expanded ? undefined : styles.inlineDisclosure}
           accessibilityLabel={expanded ? t("stickyPrompt.collapse") : t("stickyPrompt.expand")}
           accessibilityState={disclosureState}
           onPress={toggleExpanded}
@@ -160,8 +164,10 @@ export function PromptMessageSurface({
             attachments={message.attachments}
             timestamp={message.timestamp.getTime()}
             disableOuterSpacing
+            pinned
+            actionRowBackdrop={actionBackdrop}
             navigationActions={actions}
-            contentAction={disclosure}
+            inlineContentAction={disclosure}
             previewLines={previewLines}
             onPreviewOverflowChange={reportTextOverflow}
           />
@@ -179,6 +185,8 @@ export function PromptMessageSurface({
               attachments={message.attachments}
               timestamp={message.timestamp.getTime()}
               disableOuterSpacing
+              pinned
+              actionRowBackdrop={actionBackdrop}
               navigationActions={actions}
               contentAction={disclosure}
             />
@@ -213,6 +221,7 @@ export function PromptDiscoverySurface({
   const compact = useIsCompactFormFactor();
   const size = compact ? "md" : "sm";
   const status = navigation.discoveryStatus;
+  const discoveryStyle = useMemo(() => [styles.container, styles.discoveryBackground], []);
   if (
     !navigation.busy &&
     !navigation.error &&
@@ -227,7 +236,7 @@ export function PromptDiscoverySurface({
   else if (status === "limited") label = t("stickyPrompt.moreHistory");
   else if (status === "exhausted") label = t("stickyPrompt.none");
   return (
-    <View style={styles.container} testID="sticky-user-message">
+    <View style={discoveryStyle} testID="sticky-user-message">
       <View style={styles.row}>
         <View style={styles.preview}>
           <Text
@@ -257,13 +266,15 @@ export function PromptDiscoverySurface({
 
 const styles = StyleSheet.create((theme) => ({
   container: {
-    backgroundColor: theme.colors.surface0,
     flexShrink: 0,
     paddingHorizontal: theme.spacing[2],
     paddingBottom: theme.spacing[2],
   },
+  discoveryBackground: { backgroundColor: theme.colors.surface0 },
   row: { flexDirection: "row", alignItems: "center", gap: theme.spacing[1] },
   preview: { flex: 1, minWidth: 0 },
+  // An opaque button covers only the preview suffix, not the original text layout.
+  inlineDisclosure: { backgroundColor: theme.colors.surface3 },
   controls: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end" },
   text: { color: theme.colors.foreground, fontSize: theme.fontSize.base },
 }));

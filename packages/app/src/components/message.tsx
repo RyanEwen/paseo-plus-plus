@@ -83,6 +83,7 @@ import { writeMarkdownToRichClipboard } from "@/utils/rich-clipboard";
 import { getDefaultMarkdownClipboardEnvironment } from "@/utils/rich-clipboard-default-environment";
 import { setAssistantMarkdownBlockHeight } from "@/utils/assistant-message-height-estimate";
 import { isRenderProfileEnabled } from "@/utils/render-profiler";
+import { UserMessagePreviewContent } from "./user-message-preview-content";
 import { UserMessageAttachments } from "./user-message-attachments";
 import { PlanCard } from "./plan-card";
 import { useToolCallSheet } from "./tool-call-sheet";
@@ -130,6 +131,12 @@ interface UserMessageProps {
   copyMask?: { prefixHeight: number; expanded: boolean };
   /** Optional accessible content action, rendered inside the bubble. */
   contentAction?: ReactNode;
+  /** Reserve space beside the compact preview for its disclosure. */
+  inlineContentAction?: ReactNode;
+  /** A pinned bubble meets the panel edge without a rounded top-left corner. */
+  pinned?: boolean;
+  /** Protect floating metadata and navigation without covering the surrounding conversation. */
+  actionRowBackdrop?: ReactNode;
   navigationActions?: ReactNode;
   previewLines?: number;
   onPreviewOverflowChange?: (overflowing: boolean) => void;
@@ -388,6 +395,7 @@ const userMessageStylesheet = StyleSheet.create((theme) => ({
     minWidth: 0,
     flexShrink: 1,
   },
+  pinnedBubble: { borderTopLeftRadius: 0 },
   text: {
     color: theme.colors.foreground,
     fontSize: theme.fontSize.content,
@@ -530,6 +538,9 @@ export const UserMessage = memo(function UserMessage({
   onBubbleTextLayout,
   copyMask,
   contentAction,
+  inlineContentAction,
+  pinned = false,
+  actionRowBackdrop,
   navigationActions,
   previewLines,
   onPreviewOverflowChange,
@@ -594,9 +605,10 @@ export const UserMessage = memo(function UserMessage({
   const bubbleStyle = useMemo(
     () => [
       userMessageStylesheet.bubble,
+      pinned ? userMessageStylesheet.pinnedBubble : undefined,
       bubbleWidth === undefined ? undefined : inlineUnistylesStyle({ width: bubbleWidth }),
     ],
-    [bubbleWidth],
+    [bubbleWidth, pinned],
   );
   const trailingRowStyle = useMemo(
     () => [
@@ -649,17 +661,19 @@ export const UserMessage = memo(function UserMessage({
             hasText={hasText}
             onOpen={setLightboxMetadata}
           />
-          <UserMessageText
-            message={message}
-            hasText={hasText}
-            previewLines={previewLines}
-            onPreviewOverflowChange={onPreviewOverflowChange}
-            hideTextAccessibility={hideTextAccessibility}
-            onBubbleTextLayout={onBubbleTextLayout}
-            copyMask={copyMask}
-            onContentPress={onContentPress}
-            contentAccessibilityLabel={contentAccessibilityLabel}
-          />
+          <UserMessagePreviewContent action={inlineContentAction}>
+            <UserMessageText
+              message={message}
+              hasText={hasText}
+              previewLines={previewLines}
+              onPreviewOverflowChange={onPreviewOverflowChange}
+              hideTextAccessibility={hideTextAccessibility}
+              onBubbleTextLayout={onBubbleTextLayout}
+              copyMask={copyMask}
+              onContentPress={onContentPress}
+              contentAccessibilityLabel={contentAccessibilityLabel}
+            />
+          </UserMessagePreviewContent>
           {contentAction}
         </View>
         {hasTrailingRow ? (
@@ -670,6 +684,7 @@ export const UserMessage = memo(function UserMessage({
             aria-hidden={!!copyMask}
             accessibilityElementsHidden={!!copyMask}
           >
+            {actionRowBackdrop}
             {showMessageActions ? (
               <UserMessageTextActions
                 formattedTimestamp={formattedTimestamp}
