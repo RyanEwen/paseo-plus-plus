@@ -495,6 +495,32 @@ Do not treat `build_ios: SUCCESS` or `submit_ios: SUCCESS` as a completed iOS re
 
 To confirm the submission landed, inspect the EAS workflow with `npx eas workflow:view <workflow-run-id> --json`. App Store Connect (review state for the matching version/build) and the Play Console track are the final ground truth.
 
+## Released feature workspaces
+
+For `RyanEwen/paseo`, Ryan has authorized archiving completed feature workspaces after their
+changes are published. This is a post-release coordination step, not an automatic archive hook.
+Do not archive the main coordination or integration workspace.
+
+Before archiving an owner:
+
+- The exact published release passed every applicable completion gate and contains the owner's
+  released work. Record the release, source commit, workspace ID, branch, and branch head.
+- The branch and source repository remain available for recovery. Keep the branch; archival does
+  not authorize deleting refs, making commits, or pushing changes.
+- No unfinished source changes, new user work, running validation, or active dependency references
+  need that directory. Skip the owner if its next feature iteration has already started.
+- Required handoff and release evidence is retained outside any directory that archive will remove.
+  Explicitly protected backups and unfinished review evidence must remain untouched.
+
+Archive the eligible workspace through Paseo and verify the result. Record whether its directory
+was removed; manually adopted directories may remain and need separate approved cleanup. Do not
+call a visibility change a disk-space saving.
+
+When Ryan requests more work on that feature, inspect recovery, restore or unarchive the existing
+workspace, and resume its existing agent. Qualify its dependency and runtime environment again
+before checks. Do not assume restoration runs dependency setup or recovers unsaved files; see
+[archive and recovery limits](agent-lifecycle.md#archive).
+
 ## Release completion and heartbeat
 
 A release is **in progress** after npm publication and tag push. Report it as

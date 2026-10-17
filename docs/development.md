@@ -489,6 +489,11 @@ Measured bundle size for a standard Expo web export:
 
 The desktop-managed daemon disables the bundled web UI by default (`PASEO_WEB_UI_ENABLED=false`) because the desktop app already ships the renderer as `app-dist`. Shipping the same assets again inside `@getpaseo/server` would duplicate the ~10.8 MiB install. Desktop packaging also excludes `node_modules/@getpaseo/server/dist/server/web-ui/**` from the packaged app.
 
+## Worktree qualification and integration
+
+See [worktree development and integration](worktree-development.md) for dependency qualification,
+validation handoffs, frozen preview evidence, and combining concurrent feature changes.
+
 ## Built workspace packages
 
 Package imports resolve through package exports to compiled `dist/` output, not sibling `src/` files. This is true in local dev and in published packages: the app, daemon, CLI, and SDK consumers should all exercise the same runtime paths.
