@@ -443,7 +443,7 @@ export function SidebarWorkspaceTrailingStatusActions({
 }) {
   return (
     <View style={styles.workspaceStatusActionsFrame}>
-      <View style={[styles.trailingContentRow, styles.workspaceStatusActionsContent]}>
+      <View style={styles.trailingContentRow}>
         <WorkspaceStatusIndicator
           bucket={workspace.statusBucket}
           workspaceKind={workspace.workspaceKind}
@@ -462,18 +462,12 @@ export function SidebarWorkspaceTrailingStatusActions({
 }
 
 const styles = StyleSheet.create((theme) => ({
-  // Reserve the complete revealed footprint so the 100ms internal movement never steals
-  // title width. The right anchor keeps idle status and visible actions on the same rail.
+  // Hidden actions consume no width. HoverRevealActions expands the row only while
+  // its controls are visible, keeping idle titles beside their metadata and status.
   workspaceStatusActionsFrame: {
     position: "relative",
-    width: theme.iconSize.md + theme.spacing[2] + 18,
     height: 20,
     flexShrink: 0,
-  },
-  workspaceStatusActionsContent: {
-    position: "absolute",
-    top: 0,
-    right: 0,
   },
   trailingContentRow: {
     flexDirection: "row",
