@@ -108,6 +108,10 @@ Open the fork repository and published release notes from the app. Upstream issu
 
 Desktop agents can interact with browser tabs while the pane is hidden, the app is unfocused, or its window is minimized.
 
+### Codex async questions
+
+Unanswered questions stay available when a Codex turn is stopped or interrupted. You can answer or dismiss them later, including after reopening the conversation.
+
 ### Notification targets
 
 Chat notifications open their owning workspace, including older notifications without a workspace link. Windows banners and Notification Center entries retain their chat targets across app restarts.
