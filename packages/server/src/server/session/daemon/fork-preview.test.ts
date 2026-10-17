@@ -2,7 +2,12 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { describe, expect, test } from "vitest";
-import { downloadForkPreview, selectForkPreview, verifyForkChecksum } from "./fork-preview.js";
+import {
+  downloadForkPreview,
+  resolveForkPreview,
+  selectForkPreview,
+  verifyForkChecksum,
+} from "./fork-preview.js";
 
 function release(build: number, options: { draft?: boolean; missingPackage?: boolean } = {}) {
   const tag = `v0.11.1-preview.${build}`;
@@ -90,6 +95,7 @@ describe("daemon repository rename bridge", () => {
   test("accepts canonical assets from the renamed repository", () => {
     const preview = renamedRelease();
     expect(selectForkPreview([preview])).toEqual({
+      version: "0.11.1-preview.12",
       filename: preview.assets[0].name,
       packageAsset: preview.assets[0],
       checksumAsset: preview.assets[1],
@@ -199,4 +205,27 @@ describe("daemon repository rename bridge", () => {
       }),
     ).rejects.toThrow("checksum mismatch");
   });
+});
+
+test("availability discovers the platform package and checksum asset without downloading bytes", async () => {
+  const calls: string[] = [];
+  const preview = release(12);
+  const result = await resolveForkPreview({
+    request: async (url) => {
+      calls.push(url);
+      return Response.json([preview]);
+    },
+  });
+  expect(result.version).toBe("0.11.1-preview.12");
+  expect(calls).toEqual([
+    "https://api.github.com/repos/RyanEwen/paseo/releases?per_page=100&page=1",
+  ]);
+});
+
+test("availability refuses a missing checksum asset", async () => {
+  const preview = release(12);
+  preview.assets.pop();
+  await expect(
+    resolveForkPreview({ request: async () => Response.json([preview]) }),
+  ).rejects.toThrow("Fork preview has no daemon package");
 });

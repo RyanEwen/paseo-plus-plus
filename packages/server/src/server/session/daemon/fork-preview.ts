@@ -42,7 +42,7 @@ export function selectForkPreview(value: unknown) {
     });
     if (!canonicalAssetUrl) throw new Error("Unexpected fork release asset URL");
   }
-  return { filename, packageAsset, checksumAsset };
+  return { version: release.tag_name.slice(1), filename, packageAsset, checksumAsset };
 }
 
 /** Verify downloaded bytes before npm can replace the running installation. */
@@ -68,8 +68,8 @@ interface DownloadOptions {
   request?: (url: string) => Promise<Response>;
 }
 
-/** Download only public releases; draft and incomplete releases never fall back to upstream npm. */
-export async function downloadForkPreview({ request = requestRelease }: DownloadOptions = {}) {
+/** Resolve the installable preview without downloading or changing the host installation. */
+export async function resolveForkPreview({ request = requestRelease }: DownloadOptions = {}) {
   // Pagination avoids losing the newest preview behind stable releases or other prereleases.
   const releases = [];
   for (let page = 1; ; page += 1) {
@@ -80,7 +80,12 @@ export async function downloadForkPreview({ request = requestRelease }: Download
     releases.push(...batch);
     if (batch.length < 100) break;
   }
-  const preview = selectForkPreview(releases);
+  return selectForkPreview(releases);
+}
+
+/** Download only public releases; draft and incomplete releases never fall back to upstream npm. */
+export async function downloadForkPreview({ request = requestRelease }: DownloadOptions = {}) {
+  const preview = await resolveForkPreview({ request });
   const checksums = await (await request(preview.checksumAsset.browser_download_url)).text();
   const bytes = new Uint8Array(
     await (await request(preview.packageAsset.browser_download_url)).arrayBuffer(),
