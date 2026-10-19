@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/desktop/capture-harness/main.js packages/desktop/capture-harness/native-view-fixture.js
+
+Finished in 27ms on 2 files using 2 threads.

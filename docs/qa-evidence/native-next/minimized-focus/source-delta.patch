@@ -1,0 +1,716 @@
+diff --git a/.dev/native-next/minimized-focus-baseline/packages/desktop/capture-harness/main.js b/packages/desktop/capture-harness/main.js
+index d2b2a99e3..d924da982 100644
+--- a/.dev/native-next/minimized-focus-baseline/packages/desktop/capture-harness/main.js
++++ b/packages/desktop/capture-harness/main.js
+@@ -4084,6 +4084,7 @@ async function main() {
+     } else {
+       automationResults = await require("./native-view-fixture.js").runNativeViewFixture(OUT_DIR, {
+         gate: process.env.PASEO_CAPTURE_HARNESS_NATIVE_GATE ?? "hidden",
++        restoreFocusDiagnostic: process.env.PASEO_CAPTURE_HARNESS_RESTORE_FOCUS_DIAGNOSTIC === "1",
+       });
+     }
+     await fsp.writeFile(
+diff --git a/.dev/native-next/minimized-focus-baseline/packages/desktop/capture-harness/native-view-fixture.js b/packages/desktop/capture-harness/native-view-fixture.js
+index eee37f92d..b6e638497 100644
+--- a/.dev/native-next/minimized-focus-baseline/packages/desktop/capture-harness/native-view-fixture.js
++++ b/packages/desktop/capture-harness/native-view-fixture.js
+@@ -227,12 +227,133 @@ function admitNativeFixtureDisplay(gate) {
+   }
+ }
+ 
++/** Apply one ordinary private WM transition; focus admission observes, never repairs. */
++async function prepareNativeWindowPhase({
++  phase,
++  host,
++  owner,
++  hostId,
++  browserId,
++  dimensions,
++  contents,
++  outDir,
++  record,
++  step,
++  restoreFocusDiagnostic,
++}) {
++  let restoreFocus;
++  try {
++    if (phase === "minimized") {
++      await step(
++        "wm:show-inactive",
++        () =>
++          acknowledgeNativeWindowState(
++            host,
++            () => host.showInactive(),
++            () => host.isVisible(),
++          ),
++        3000,
++      );
++      await step(
++        "wm:minimize",
++        () =>
++          acknowledgeNativeWindowState(
++            host,
++            () => host.minimize(),
++            () => host.isMinimized(),
++          ),
++        3000,
++      );
++    } else if (phase === "restored") {
++      if (restoreFocusDiagnostic) {
++        const { startNativeRestoreFocusObserver } = require("./native-focus-fixture.js");
++        restoreFocus = await startNativeRestoreFocusObserver({
++          host,
++          contents,
++          outDir,
++          record,
++          step,
++        });
++      }
++      await step(
++        "wm:restore",
++        () =>
++          acknowledgeNativeWindowState(
++            host,
++            () => {
++              restoreFocus?.mark("restore-invoked");
++              host.restore();
++            },
++            () => !host.isMinimized() && host.isVisible(),
++          ),
++        3000,
++      );
++      restoreFocus?.mark("presentation-invoked");
++      owner.present(hostId, {
++        viewportMode: "fixed",
++        browserId,
++        visible: true,
++        bounds: { x: 0, y: 0, width: dimensions[0], height: dimensions[1] },
++      });
++      if (restoreFocus) {
++        restoreFocus.mark("presentation-returned");
++        const actualView = host.contentView.children.find(
++          (child) => child.webContents === contents,
++        );
++        assert.ok(actualView, "Actual native view retained after restore");
++        assert.equal(actualView.getVisible(), true);
++        assert.deepEqual(actualView.getBounds(), {
++          x: 0,
++          y: 0,
++          width: dimensions[0],
++          height: dimensions[1],
++        });
++        record("restore-focus:presentation-ack", "observed", {
++          visible: actualView.getVisible(),
++          bounds: actualView.getBounds(),
++          nativeContentsId: contents.id,
++        });
++        await restoreFocus.admit();
++      }
++    }
++    return restoreFocus;
++  } catch (error) {
++    await restoreFocus?.stop();
++    throw error;
++  }
++}
++
++/** Save real pixels before any diagnostic focus assertion can stop the fixture. */
++async function captureNativeFixtureFrame({ index, phase, surface, outDir, step, restoreFocus }) {
++  await restoreFocus?.beforeCapture();
++  const image = await step(
++    `${index}:${phase}:capture`,
++    () => {
++      restoreFocus?.mark("capture-invoked");
++      return surface.capture(AbortSignal.timeout(10000));
++    },
++    12000,
++  );
++  restoreFocus?.mark("capture-resolved");
++  const png = image.toPNG();
++  await fs.writeFile(path.join(outDir, `native-${index}-${phase}.png`), png);
++  await restoreFocus?.afterCapture();
++  return { image, decoded: nativeImage.createFromBuffer(png) };
++}
++
+ /** Exercise production capture in the existing automation group with owned pages.
+  * The default hidden baseline is retained. Separate admitted modes observe actual
+  * private-WM minimization or a flag-based scale factor, never native Windows DPI.
+  * No OS input, real workspace, third-party extension or lifecycle claim follows.
+  */
+-async function runNativeViewFixture(outDir, { gate = "hidden" } = {}) {
++async function runNativeViewFixture(
++  outDir,
++  { gate = "hidden", restoreFocusDiagnostic = false } = {},
++) {
++  assert.ok(
++    !restoreFocusDiagnostic || gate === "minimized",
++    "Restore focus diagnostic requires minimized gate",
++  );
+   admitNativeFixtureDisplay(gate);
+   const { record, step } = createNativeFixtureDiagnostics(outDir);
+   record("fixture", "started", {
+@@ -249,6 +370,7 @@ async function runNativeViewFixture(outDir, { gate = "hidden" } = {}) {
+       <div id=top></div><input id=draft style="margin-top:60px"><div id=bottom></div>`);
+   });
+   let host;
++  let restoreFocus;
+   try {
+     await step(
+       "server-listen",
+@@ -343,45 +465,19 @@ async function runNativeViewFixture(outDir, { gate = "hidden" } = {}) {
+       const guestZoom = contents.getZoomFactor();
+       assert.equal(guestZoom, 1, "Observe the admitted guest zoom, never repair it");
+       for (const [phaseIndex, phase] of phases.entries()) {
+-        if (phase === "minimized") {
+-          await step(
+-            "wm:show-inactive",
+-            () =>
+-              acknowledgeNativeWindowState(
+-                host,
+-                () => host.showInactive(),
+-                () => host.isVisible(),
+-              ),
+-            3000,
+-          );
+-          await step(
+-            "wm:minimize",
+-            () =>
+-              acknowledgeNativeWindowState(
+-                host,
+-                () => host.minimize(),
+-                () => host.isMinimized(),
+-              ),
+-            3000,
+-          );
+-        } else if (phase === "restored") {
+-          await step(
+-            "wm:restore",
+-            () =>
+-              acknowledgeNativeWindowState(
+-                host,
+-                () => host.restore(),
+-                () => !host.isMinimized() && host.isVisible(),
+-              ),
+-            3000,
+-          );
+-          owner.present(hostId, {
+-            viewportMode: "fixed",
+-            browserId,
+-            visible: true,
+-            bounds: { x: 0, y: 0, width: dimensions[0], height: dimensions[1] },
+-          });
+-        }
++        restoreFocus = await prepareNativeWindowPhase({
++          phase,
++          host,
++          owner,
++          hostId,
++          browserId,
++          dimensions,
++          contents,
++          outDir,
++          record,
++          step,
++          restoreFocusDiagnostic,
++        });
+         const stateBefore = {
+           hostVisible: host.isVisible(),
+           hostMinimized: host.isMinimized(),
+@@ -404,16 +500,14 @@ async function runNativeViewFixture(outDir, { gate = "hidden" } = {}) {
+             `document.querySelector('#bottom').style.background='rgb(${color.join(",")})';document.querySelector('#top').style.background='rgb(${topColor.join(",")})'`,
+           ),
+         );
+-        const image = await step(
+-          `${index}:${phase}:capture`,
+-          () => surface.capture(AbortSignal.timeout(10000)),
+-          12000,
+-        );
+-        const png = image.toPNG();
+-        await fs.writeFile(path.join(outDir, `native-${index}-${phase}.png`), png);
+-        // Decode the returned PNG as physical pixels. NativeImage.getSize() may
+-        // describe a DIP representation; no resize or resampling is performed.
+-        const decoded = nativeImage.createFromBuffer(png);
++        const { image, decoded } = await captureNativeFixtureFrame({
++          index,
++          phase,
++          surface,
++          outDir,
++          step,
++          restoreFocus,
++        });
+         const metrics = await step(`${index}:${phase}:metrics`, () =>
+           contents.executeJavaScript(
+             "({width:innerWidth,height:innerHeight,scale:devicePixelRatio,draft:document.querySelector('#draft').value,cookie:document.cookie})",
+@@ -452,6 +546,7 @@ async function runNativeViewFixture(outDir, { gate = "hidden" } = {}) {
+         };
+         assert.deepEqual(pixel(Math.round(8 * metrics.scale)), topColor);
+         assert.deepEqual(pixel(size.height - Math.round(8 * metrics.scale)), color);
++        restoreFocus?.assertCaptureFocus();
+         assert.equal(host.isFocused(), stateBefore.hostFocused, "Capture never changes host focus");
+         assert.equal(
+           contents.isFocused(),
+@@ -497,12 +592,16 @@ async function runNativeViewFixture(outDir, { gate = "hidden" } = {}) {
+     };
+   } finally {
+     record("cleanup", "started");
+-    if (host && !host.isDestroyed()) host.destroy();
+-    const port = server.address()?.port;
+-    server.closeAllConnections();
+-    await step("server-close", () => new Promise((resolve) => server.close(resolve)), 2000);
+-    record("server-port", "closed", { host: "127.0.0.1", port });
+-    record("cleanup", "completed");
++    try {
++      await restoreFocus?.stop();
++    } finally {
++      if (host && !host.isDestroyed()) host.destroy();
++      const port = server.address()?.port;
++      server.closeAllConnections();
++      await step("server-close", () => new Promise((resolve) => server.close(resolve)), 2000);
++      record("server-port", "closed", { host: "127.0.0.1", port });
++      record("cleanup", "completed");
++    }
+   }
+ }
+ 
+diff --git a/.dev/native-next/minimized-focus-baseline/packages/desktop/capture-harness/private-display-pointer.py b/packages/desktop/capture-harness/private-display-pointer.py
+index 3c7f97641..357b2b6e0 100644
+--- a/.dev/native-next/minimized-focus-baseline/packages/desktop/capture-harness/private-display-pointer.py
++++ b/packages/desktop/capture-harness/private-display-pointer.py
+@@ -91,6 +91,112 @@ def read_native_focus(display):
+             "revertTo": revert.value, "pointerWindowPath": windows,
+             "pointerRootXY": [root_x.value, root_y.value], "pointerMask": mask.value}
+ 
++def focus_target(display, native_window):
++    """Read the actual focused window ancestry and EWMH active client, without input."""
++    focused, revert = c.c_ulong(), c.c_int()
++    query_started = time.monotonic_ns()
++    x.XGetInputFocus(display, c.byref(focused), c.byref(revert))
++    query_finished = time.monotonic_ns()
++    result = {"focusWindow": focused.value, "revertTo": revert.value,
++              "focusQueryStartedMonotonicNs": str(query_started),
++              "recordedMonotonicNs": str(query_finished)}
++    root = x.XDefaultRootWindow(display)
++    window = result["focusWindow"]
++    ancestry = []
++    for _ in range(32):
++        ancestry.append(window)
++        if window <= 1 or window == root:
++            break
++        tree_root, parent = c.c_ulong(), c.c_ulong()
++        children, count = c.c_void_p(), c.c_uint()
++        ok = x.XQueryTree(display, window, c.byref(tree_root), c.byref(parent),
++                          c.byref(children), c.byref(count))
++        if children.value:
++            x.XFree(children)
++        if not ok or not parent.value or parent.value in ancestry:
++            break
++        window = parent.value
++    actual, size_format = c.c_ulong(), c.c_int()
++    count, remaining, data = c.c_ulong(), c.c_ulong(), c.c_void_p()
++    atom = x.XInternAtom(display, b"_NET_ACTIVE_WINDOW", 0)
++    status = x.XGetWindowProperty(display, root, atom, 0, 1, 0, 0, c.byref(actual),
++                                  c.byref(size_format), c.byref(count), c.byref(remaining),
++                                  c.byref(data))
++    active = 0
++    try:
++        if status == 0 and data.value and size_format.value == 32 and count.value == 1:
++            active = c.cast(data, c.POINTER(c.c_ulong))[0]
++    finally:
++        if data.value:
++            x.XFree(data)
++    native_root = c.c_ulong()
++    native_x, native_y = c.c_int(), c.c_int()
++    width, height, border, depth = c.c_uint(), c.c_uint(), c.c_uint(), c.c_uint()
++    geometry_ok = x.XGetGeometry(display, native_window, c.byref(native_root),
++                                 c.byref(native_x), c.byref(native_y), c.byref(width),
++                                 c.byref(height), c.byref(border), c.byref(depth))
++    result.update({"focusWindowAncestry": ancestry, "activeWindow": active,
++                   "nativeWindow": {"window": native_window, "root": native_root.value,
++                                    "x": native_x.value, "y": native_y.value,
++                                    "width": width.value, "height": height.value,
++                                    "geometryAvailable": bool(geometry_ok)}})
++    result["metadataQueryCompletedMonotonicNs"] = str(time.monotonic_ns())
++    return result
++
++
++def observe_focus(display, native_window):
++    """Read-only finite focus sampling with labeled checkpoints, never XTest or focus repair."""
++    x.XQueryTree.argtypes = [c.c_void_p, c.c_ulong, c.POINTER(c.c_ulong),
++                             c.POINTER(c.c_ulong), c.POINTER(c.c_void_p), c.POINTER(c.c_uint)]
++    x.XInternAtom.argtypes = [c.c_void_p, c.c_char_p, c.c_int]
++    x.XInternAtom.restype = c.c_ulong
++    x.XGetWindowProperty.argtypes = [c.c_void_p, c.c_ulong, c.c_ulong, c.c_long,
++                                    c.c_long, c.c_int, c.c_ulong, c.POINTER(c.c_ulong),
++                                    c.POINTER(c.c_int), c.POINTER(c.c_ulong),
++                                    c.POINTER(c.c_ulong), c.POINTER(c.c_void_p)]
++    x.XFree.argtypes = [c.c_void_p]
++    x.XGetGeometry.argtypes = [c.c_void_p, c.c_ulong, c.POINTER(c.c_ulong),
++                              c.POINTER(c.c_int), c.POINTER(c.c_int), c.POINTER(c.c_uint),
++                              c.POINTER(c.c_uint), c.POINTER(c.c_uint), c.POINTER(c.c_uint)]
++    started = time.monotonic_ns()
++    last_sample = started
++    largest_gap, samples = 0, 0
++    previous = None
++    print(json.dumps({"state": "ready", "startedMonotonicNs": started}), flush=True)
++    deadline = started + 20_000_000_000
++    ended = "deadline"
++    while time.monotonic_ns() < deadline:
++        sample = focus_target(display, native_window)
++        now = int(sample["recordedMonotonicNs"])
++        largest_gap = max(largest_gap, now - last_sample)
++        last_sample = now
++        samples += 1
++        fingerprint = (sample["focusWindow"], sample["activeWindow"], sample["focusWindowAncestry"])
++        if fingerprint != previous:
++            print(json.dumps({"state": "change", "sample": sample}), flush=True)
++            previous = fingerprint
++        readable, _, _ = select.select([sys.stdin], [], [], 0.002)
++        if not readable:
++            continue
++        line = sys.stdin.readline()
++        if not line:
++            ended = "eof"
++            break
++        command = json.loads(line)
++        if command.get("stop"):
++            ended = "requested"
++            break
++        label = command.get("label")
++        if not isinstance(label, str) or not 1 <= len(label) <= 64:
++            raise RuntimeError("invalid focus checkpoint")
++        print(json.dumps({"state": "checkpoint", "label": label,
++                          "sample": focus_target(display, native_window)}), flush=True)
++    print(json.dumps({"state": "finished", "samples": samples,
++                      "startedMonotonicNs": started, "finishedMonotonicNs": time.monotonic_ns(),
++                      "largestSampleGapNs": largest_gap, "ended": ended,
++                      "scope": "finite read-only OS focus samples, not exhaustive X focus events"}), flush=True)
++
++
+ def observe_capture(display, options):
+     """Bound compositor sampling and one trusted input gesture to an owned capture.
+ 
+@@ -170,7 +276,9 @@ if not d:
+     raise RuntimeError("private display unavailable")
+ try:
+     operation = sys.argv[1]
+-    if operation == "observe-capture":
++    if operation == "observe-focus":
++        observe_focus(d, int(sys.argv[2]))
++    elif operation == "observe-capture":
+         observe_capture(d, json.loads(sys.argv[2]))
+     elif operation in ("click", "context-click"):
+         px, py = map(int, sys.argv[2:4])
+diff --git a/packages/desktop/capture-harness/native-focus-fixture.js b/packages/desktop/capture-harness/native-focus-fixture.js
+new file mode 100644
+index 000000000..4e09c1da7
+--- /dev/null
++++ b/packages/desktop/capture-harness/native-focus-fixture.js
+@@ -0,0 +1,308 @@
++const assert = require("node:assert/strict");
++const { spawn } = require("node:child_process");
++const { appendFileSync, readFileSync } = require("node:fs");
++const path = require("node:path");
++const { BrowserWindow } = require("electron");
++const now = () => process.hrtime.bigint().toString();
++
++/** Read a child birth token before signaling only that fixture-owned process. */
++function birth(pid) {
++  try {
++    const stat = readFileSync(`/proc/${pid}/stat`, "utf8");
++    return stat.slice(stat.lastIndexOf(")") + 2).split(" ")[19];
++  } catch {
++    return undefined;
++  }
++}
++
++/** Observe ordinary restore focus before allowing capture, without issuing any input.
++ * Linux monotonic timestamps bracket native XGetInputFocus samples and Electron
++ * focus events. The finite observer proves ordering within measured windows only.
++ */
++async function startNativeRestoreFocusObserver({ host, contents, outDir, record, step }) {
++  assert.equal(process.platform, "linux");
++  assert.equal(process.env.PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY, "1");
++  assert.equal(BrowserWindow.fromWebContents(contents), host);
++  const nativeWindowId = host.getNativeWindowHandle().readUInt32LE(0);
++  const events = [];
++  const removers = [];
++  const pending = new Map();
++  const readers = new Set();
++  let latestOS;
++  let restoreRequestedNs;
++  let beforeCaptureSnapshot;
++  let afterCaptureSnapshot;
++  let buffer = "";
++  let stopped = false;
++  let observerError;
++  let readyResolve;
++  let readyReject;
++  const ready = new Promise((resolve, reject) => {
++    readyResolve = resolve;
++    readyReject = reject;
++  });
++  const child = spawn(
++    "python3",
++    [path.join(__dirname, "private-display-pointer.py"), "observe-focus", String(nativeWindowId)],
++    {
++      stdio: ["pipe", "pipe", "pipe"],
++    },
++  );
++  const childBirth = birth(child.pid);
++  let closed = false;
++  const exited = new Promise((resolve) =>
++    child.once("close", (code) => {
++      closed = true;
++      resolve(code);
++    }),
++  );
++
++  /** Snapshot all actual logical receivers, retaining creator/native identity. */
++  function logical() {
++    return {
++      nativeWindowId,
++      hostWindowId: host.id,
++      hostContentsId: host.webContents.id,
++      guestContentsId: contents.id,
++      nativeOwnerWindowId: BrowserWindow.fromWebContents(contents)?.id,
++      hostFocused: host.isFocused(),
++      mainFocused: host.webContents.isFocused(),
++      guestFocused: contents.isFocused(),
++      visible: host.isVisible(),
++      minimized: host.isMinimized(),
++    };
++  }
++  function notify() {
++    for (const reader of readers) reader();
++  }
++  function fail(error) {
++    observerError = error;
++    readyReject(error);
++    for (const waiter of pending.values()) waiter.reject(error);
++    pending.clear();
++    notify();
++  }
++  function mark(stage) {
++    const value = { monotonicNs: now(), logical: logical() };
++    if (stage === "restore-invoked") restoreRequestedNs = value.monotonicNs;
++    record(`restore-focus:${stage}`, "observed", value);
++  }
++  for (const [name, target, names] of [
++    ["host", host, ["focus", "blur", "show", "hide", "minimize", "restore"]],
++    ["main", host.webContents, ["focus", "blur"]],
++    ["guest", contents, ["focus", "blur"]],
++  ]) {
++    for (const event of names) {
++      const listener = () => {
++        const value = { source: name, event, monotonicNs: now(), logical: logical() };
++        events.push(value);
++        record("restore-focus:electron-event", "observed", value);
++        notify();
++      };
++      target.on(event, listener);
++      removers.push(() => target.removeListener(event, listener));
++    }
++  }
++  child.stderr.on("data", (chunk) => {
++    appendFileSync(path.join(outDir, "native-focus-observer-stderr.txt"), chunk);
++  });
++  child.stdout.on("data", (chunk) => {
++    buffer += chunk.toString();
++    if (buffer.length > 65536) return fail(new Error("Native focus observer line limit exceeded"));
++    let newline;
++    while ((newline = buffer.indexOf("\n")) !== -1) {
++      const line = buffer.slice(0, newline);
++      buffer = buffer.slice(newline + 1);
++      try {
++        const value = JSON.parse(line);
++        const receivedMonotonicNs = now();
++        appendFileSync(
++          path.join(outDir, "native-focus-observer.jsonl"),
++          `${JSON.stringify({ ...value, receivedMonotonicNs })}\n`,
++        );
++        if (value.sample) latestOS = value.sample;
++        if (value.state === "ready") readyResolve();
++        if (value.state === "checkpoint") {
++          pending.get(value.label)?.resolve({ ...value, receivedMonotonicNs });
++          pending.delete(value.label);
++        }
++        notify();
++      } catch (error) {
++        fail(error);
++      }
++    }
++  });
++  child.once("error", fail);
++  child.once("exit", (code) => {
++    if (!stopped) fail(new Error(`Native focus observer exited before cleanup: ${code}`));
++  });
++
++  /** Request one read-only native checkpoint, with parent timing and widget identity. */
++  async function checkpoint(label) {
++    if (observerError) throw observerError;
++    const requestedMonotonicNs = now();
++    const response = await step(
++      `restore-focus:${label}:native-sample`,
++      () =>
++        new Promise((resolve, reject) => {
++          pending.set(label, { resolve, reject });
++          child.stdin.write(`${JSON.stringify({ label })}\n`);
++        }),
++      2500,
++    );
++    const clockAligned =
++      BigInt(response.sample.focusQueryStartedMonotonicNs) >= BigInt(requestedMonotonicNs) &&
++      BigInt(response.sample.recordedMonotonicNs) <= BigInt(response.receivedMonotonicNs);
++    const value = {
++      label,
++      requestedMonotonicNs,
++      response,
++      widget: response.sample.nativeWindow,
++      logical: logical(),
++      completedMonotonicNs: now(),
++      clockAligned,
++    };
++    record(`restore-focus:${label}`, "observed", value);
++    assert.equal(
++      clockAligned,
++      true,
++      "Linux native sample clock lies inside parent request/response bracket",
++    );
++    assert.equal(value.widget.window, nativeWindowId);
++    assert.equal(value.widget.geometryAvailable, true);
++    assert.equal(value.logical.nativeOwnerWindowId, host.id);
++    return value;
++  }
++
++  /** Admit an observed post-restore focus event matched by actual OS/WM and logical state.
++   * No quiet-period sleep, forced activation or requirement to remain unfocused.
++   * If normal private WM focus cannot be acknowledged, stop before capture.
++   */
++  async function admit() {
++    await checkpoint("presentation-ack");
++    await step(
++      "restore-focus:capture-free-admission",
++      () =>
++        new Promise((resolve, reject) => {
++          const timer = setTimeout(
++            () => finish(new Error("No matched capture-free restore focus acknowledgment")),
++            2000,
++          );
++          const finish = (error) => {
++            clearTimeout(timer);
++            readers.delete(check);
++            if (error) reject(error);
++            else resolve();
++          };
++          const check = () => {
++            if (observerError) return finish(observerError);
++            const state = logical();
++            const focused = events.some(
++              (event) =>
++                event.event === "focus" && BigInt(event.monotonicNs) >= BigInt(restoreRequestedNs),
++            );
++            if (
++              focused &&
++              latestOS?.focusWindowAncestry.includes(nativeWindowId) &&
++              latestOS.activeWindow === nativeWindowId &&
++              state.hostFocused &&
++              (state.mainFocused || state.guestFocused)
++            )
++              finish();
++          };
++          readers.add(check);
++          check();
++        }),
++      3000,
++    );
++    const value = await checkpoint("capture-free-admitted");
++    record("restore-focus:admission", "observed", {
++      restoreRequestedNs,
++      events,
++      latestOS,
++      logical: logical(),
++    });
++    return value;
++  }
++
++  /** Bound an exit observation without changing focus or leaving an unowned timer. */
++  async function waitForExit(milliseconds) {
++    if (closed) return true;
++    let timer;
++    try {
++      return await Promise.race([
++        exited.then(() => true),
++        new Promise((resolve) => {
++          timer = setTimeout(() => resolve(false), milliseconds);
++        }),
++      ]);
++    } finally {
++      clearTimeout(timer);
++    }
++  }
++
++  /** Stop only this recorded child, and detach listeners before host teardown. */
++  async function stop() {
++    if (stopped) return;
++    stopped = true;
++    for (const remove of removers) remove();
++    if (child.exitCode === null) child.stdin.end(`${JSON.stringify({ stop: true })}\n`);
++    if (!(await waitForExit(800)) && childBirth && birth(child.pid) === childBirth)
++      child.kill("SIGTERM");
++    if (!(await waitForExit(500)) && childBirth && birth(child.pid) === childBirth)
++      child.kill("SIGKILL");
++    const acknowledged = await waitForExit(500);
++    record("restore-focus:cleanup", "observed", {
++      observerPid: child.pid,
++      observerBirth: childBirth,
++      exitCode: child.exitCode,
++      acknowledged,
++    });
++    assert.equal(acknowledged, true, "Owned native focus observer exited before host cleanup");
++  }
++
++  try {
++    await step("restore-focus:observer-ready", () => ready, 2500);
++    await checkpoint("before-restore");
++  } catch (error) {
++    await stop();
++    throw error;
++  }
++  return {
++    mark,
++    admit,
++    stop,
++    async beforeCapture() {
++      beforeCaptureSnapshot = await checkpoint("before-capture");
++    },
++    async afterCapture() {
++      afterCaptureSnapshot = await checkpoint("after-capture");
++    },
++    assertCaptureFocus() {
++      assert.equal(
++        afterCaptureSnapshot.response.sample.focusWindow,
++        beforeCaptureSnapshot.response.sample.focusWindow,
++        "Actual OS focus unchanged across capture",
++      );
++      assert.equal(
++        afterCaptureSnapshot.response.sample.activeWindow,
++        beforeCaptureSnapshot.response.sample.activeWindow,
++        "Actual WM active client unchanged across capture",
++      );
++      assert.equal(
++        afterCaptureSnapshot.logical.hostFocused,
++        beforeCaptureSnapshot.logical.hostFocused,
++      );
++      assert.equal(
++        afterCaptureSnapshot.logical.mainFocused,
++        beforeCaptureSnapshot.logical.mainFocused,
++      );
++      assert.equal(
++        afterCaptureSnapshot.logical.guestFocused,
++        beforeCaptureSnapshot.logical.guestFocused,
++      );
++    },
++  };
++}
++
++module.exports = { startNativeRestoreFocusObserver };

@@ -1,0 +1,172 @@
+{
+  "electron": "44.5.1",
+  "chromium": "152.0.7977.130",
+  "scale": 1.5,
+  "rows": [
+    {
+      "state": "fresh-hidden",
+      "before": {
+        "windowVisible": false,
+        "windowMinimized": false,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 1280,
+        "height": 800,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      },
+      "after": {
+        "windowVisible": false,
+        "windowMinimized": false,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 672,
+        "height": 1497,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      },
+      "ms": 252,
+      "size": {
+        "width": 1008,
+        "height": 2246
+      },
+      "top": [20, 40, 60],
+      "bottom": [100, 120, 140],
+      "expected": {
+        "width": 1008,
+        "height": 2246
+      },
+      "correct": true
+    },
+    {
+      "state": "shown-inactive",
+      "before": {
+        "windowVisible": true,
+        "windowMinimized": false,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 1280,
+        "height": 800,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      },
+      "after": {
+        "windowVisible": true,
+        "windowMinimized": false,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 672,
+        "height": 1497,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      },
+      "ms": 90,
+      "size": {
+        "width": 1008,
+        "height": 2246
+      },
+      "top": [20, 40, 60],
+      "bottom": [100, 120, 140],
+      "expected": {
+        "width": 1008,
+        "height": 2246
+      },
+      "correct": true
+    },
+    {
+      "state": "hidden-resize",
+      "before": {
+        "windowVisible": false,
+        "windowMinimized": false,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 1280,
+        "height": 800,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      },
+      "ms": 5016,
+      "error": "Error: capture-page-timeout; outcome unknown",
+      "after": {
+        "windowVisible": false,
+        "windowMinimized": false,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 672,
+        "height": 1497,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      }
+    },
+    {
+      "state": "hidden-reload",
+      "before": {
+        "windowVisible": false,
+        "windowMinimized": false,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 1280,
+        "height": 800,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      },
+      "ms": 5010,
+      "error": "Error: capture-page-timeout; outcome unknown",
+      "after": {
+        "windowVisible": false,
+        "windowMinimized": false,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 672,
+        "height": 1497,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      }
+    },
+    {
+      "state": "minimized-reload",
+      "before": {
+        "windowVisible": false,
+        "windowMinimized": true,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 1280,
+        "height": 800,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      },
+      "after": {
+        "windowVisible": false,
+        "windowMinimized": true,
+        "windowFocused": false,
+        "throttling": true,
+        "width": 1280,
+        "height": 800,
+        "dpr": 1.5,
+        "visibility": "hidden",
+        "draft": "unsaved fixture draft"
+      },
+      "ms": 94,
+      "size": {
+        "width": 1920,
+        "height": 1200
+      },
+      "top": [20, 40, 60],
+      "bottom": [255, 255, 255],
+      "expected": {
+        "width": 1008,
+        "height": 2246
+      },
+      "correct": false
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "status": "SOURCE PREPARED, FORMAT/SYNTAX PASS; no lint/runtime granted",
+  "sourceDeltaBytes": 27725,
+  "sourceDeltaSha256": "b7f1f180ae301b893ff3af5d9764825d76ee605dd3195298d01ada09b2181ab7",
+  "files": {
+    "packages/desktop/capture-harness/main.js": {
+      "sha256": "dc29bb2ac24d39f7eccad27404802a3d2d86fbd4e32a0653002794343f0fa334",
+      "bytes": 152799
+    },
+    "packages/desktop/capture-harness/native-view-fixture.js": {
+      "sha256": "0bb1acd258c903d1786697f5f5c6efc51a47a756e14e78714a21114cb1b56a8f",
+      "bytes": 23683
+    },
+    "packages/desktop/capture-harness/private-display-pointer.py": {
+      "sha256": "90bc9e5ec65a543bfd02316c677a983c868fccfc6ca087bddf90f31d4dc30aff",
+      "bytes": 16719
+    },
+    "packages/desktop/capture-harness/native-focus-fixture.js": {
+      "sha256": "0d61506b71a9db4df25912c70d98e3fc59efae0dd82aa9406a1c2309010d2087",
+      "bytes": 10405
+    }
+  },
+  "legacyPythonOperations": "All preexisting function bodies byte-identical, new read-only observe-focus CLI operation only",
+  "productionAndBuild": "Unchanged, no product focus policy or producer rebuild",
+  "checks": {
+    "npmFormat": "PASS three changed JS modules and owning doc",
+    "JSSyntax": "PASS node --check for three changed JS modules",
+    "PythonSyntax": "PASS AST parse, no bytecode",
+    "targetedNpmLint": "PENDING separate short static admission",
+    "runtime": "UNRUN"
+  },
+  "nextCommand": "PASEO_CAPTURE_HARNESS_RESTORE_FOCUS_DIAGNOSTIC=1 taskset -c 0,1 node --import tsx docs/qa-evidence/native-next/prepared-runtime.ts minimized minimized-restore-focus",
+  "scope": "Existing automation group/minimized fixture with bounded read-only helper, no new runner/suite",
+  "runtimeRequiresSeparateGrant": true,
+  "priorFailure": "../minimized-first/runtime/qualification.json",
+  "budget": {
+    "cpus": 2,
+    "watchdogSeconds": 45,
+    "observerMaxSeconds": 20,
+    "captureFreeAdmissionSeconds": 2,
+    "hardMiB": 256,
+    "stopMiB": 220,
+    "PNGcount": 3,
+    "PNGMiB": 64,
+    "logMiB": 4
+  },
+  "admission": "admission.md",
+  "admissionSha256": "f4a6a5351e7d20511013c83dcb0d53a8d266f6c66db544d0eeea11359a44077e",
+  "independentDPRAdmission": "../dpr15-admission/admission.md",
+  "independentDPRAdmissionSha256": "71506f9fe1b38aafae480a91d6477f9b4fdc4db4123f3198a74615272a6d74b0"
+}

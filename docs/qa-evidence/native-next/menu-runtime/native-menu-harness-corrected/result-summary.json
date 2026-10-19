@@ -1,0 +1,65 @@
+{
+  "cleanupPassed": true,
+  "exactBirths": 444,
+  "members": [],
+  "ports": [
+    {
+      "name": "daemonPort",
+      "port": 36771,
+      "errno": 111,
+      "errnoName": "ECONNREFUSED",
+      "startedMonotonicNs": "33437300994031",
+      "endedMonotonicNs": "33437301213627"
+    },
+    {
+      "name": "expoPort",
+      "port": 35075,
+      "errno": 111,
+      "errnoName": "ECONNREFUSED",
+      "startedMonotonicNs": "33437301215459",
+      "endedMonotonicNs": "33437301257587"
+    },
+    {
+      "name": "cdpPort",
+      "port": 45553,
+      "errno": 111,
+      "errnoName": "ECONNREFUSED",
+      "startedMonotonicNs": "33437301258503",
+      "endedMonotonicNs": "33437301280584"
+    },
+    {
+      "name": "inspectorPort",
+      "port": 39657,
+      "errno": 111,
+      "errnoName": "ECONNREFUSED",
+      "startedMonotonicNs": "33437301281500",
+      "endedMonotonicNs": "33437301316607"
+    },
+    {
+      "name": "targetPort",
+      "port": 34839,
+      "errno": 111,
+      "errnoName": "ECONNREFUSED",
+      "startedMonotonicNs": "33437301318133",
+      "endedMonotonicNs": "33437301352324"
+    }
+  ],
+  "latestBytes": 1128337,
+  "latestBirths": 444,
+  "finalBytes": 4029073,
+  "journalBytes": 430320,
+  "samples": 294,
+  "peakBytes": 204627968,
+  "cleanupMs": 3280.551821000001,
+  "inputsBefore": {
+    "files": 14403,
+    "changed": []
+  },
+  "inputsAfter": {
+    "files": 14403,
+    "changed": []
+  },
+  "pngFiles": [
+    "menu-failure-before-cleanup.png"
+  ]
+}

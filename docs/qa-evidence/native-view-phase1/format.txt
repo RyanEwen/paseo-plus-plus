@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/desktop/src/features/browser-webviews/index.ts packages/desktop/src/features/browser-webviews/index.test.ts
+
+Finished in 48ms on 2 files using 2 threads.

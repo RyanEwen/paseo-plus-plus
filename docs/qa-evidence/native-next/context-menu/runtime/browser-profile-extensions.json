@@ -1,0 +1,33 @@
+[
+  {
+    "id": "gpkdeabffbloolfeojiejbehjpkbgnal",
+    "name": "Paseo browser profile fixture",
+    "version": "1.0.0",
+    "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/extension",
+    "source": "unpacked",
+    "enabled": true,
+    "url": "chrome-extension://gpkdeabffbloolfeojiejbehjpkbgnal/",
+    "manifest": {
+      "action": {
+        "default_popup": "popup.html"
+      },
+      "content_scripts": [
+        {
+          "js": [
+            "content.js"
+          ],
+          "matches": [
+            "http://127.0.0.1/*"
+          ],
+          "run_at": "document_end"
+        }
+      ],
+      "manifest_version": 3,
+      "name": "Paseo browser profile fixture",
+      "permissions": [
+        "storage"
+      ],
+      "version": "1.0.0"
+    }
+  }
+]

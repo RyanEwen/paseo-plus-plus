@@ -1,0 +1,74 @@
+{
+  "status": "STATIC QUALIFIED; COORDINATOR REPORTS ALL133ASSEMBLED; COMBINED ELECTRON RUNTIME/MENU PENDING",
+  "branch": "feat/bundled-chromium-browser",
+  "owningBase": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "targetHead": "d102f0b89ff876e2dcd51c8937ddde7361eb2973",
+  "rootUncommittedUi": "Exact before snapshots of current combined files; checked unchanged after preparation",
+  "approvalRelay": "fc615e23-443a-4d3a-bfad-9a33d1be666f",
+  "patch": ".dev/native-browser-d102-port/source.patch",
+  "patchSha256": "a5279983762a40d9f29d4f727cce18e6dbc32127326b6e7edc9a9e0bcf13036c",
+  "patchBytes": 683927,
+  "paths": 133,
+  "manifest": ".dev/native-browser-d102-port/source-files.json",
+  "provenance": ".dev/native-browser-d102-port/provenance.json",
+  "conflictResolutions": ".dev/native-browser-d102-port/merge-receipts.json",
+  "rootMutation": false,
+  "sourceCommit": false,
+  "dependencyInstallOrCopy": false,
+  "qualifiedCa7PacketsChanged": false,
+  "restored": [
+    "22 production extension modules and six existing test suites",
+    "Catalog/frame+worker preloads, worker activity, sender/profile/permissions/security hooks",
+    "Registry subscribe/wait and identity/selection/destruction events; prepared-guest admission",
+    "Profile-scoped extension resource frame navigation and negative tests",
+    "Main startup and native context-menu assembly",
+    "Preload/host bridge plus entry/action types",
+    "Toolbar/settings/icon, settings entry and nine locale resources",
+    "Nine locked dependency records and desktop declaration for current stable electron-chrome-web-store0.13.0, Store patch/postinstall hook",
+    "Owned profile/extension fixture manifests/HTML/scripts and E2E helper"
+  ],
+  "preserved": [
+    "Current combined UI/navigation controls/accent/settings and current main/window/update lifecycle code outside selected browser changes",
+    "Exact native creator/host/profile ownership, page zoom and clipping contract from accepted source",
+    "Persistent browser profile/catalog and disabled choices, autoUpdate:false/loadExtensions:false",
+    "Microsoft MIT packaging resource and package/transitive MIT/BSD license metadata",
+    "Historical source/prototypes and all failed/accepted evidence in owning workspace"
+  ],
+  "newRegression": {
+    "file": "packages/desktop/src/features/browser-webviews/index.test.ts",
+    "name": "native admission commits extension identity and selection events through destruction",
+    "purpose": "Actual restored registry pending identity/subscriptions connected to trusted native registration, selection and destruction; not an alternate test runner",
+    "run": true
+  },
+  "checks": {
+    "sourceImportPaths": "416 local imports resolve to staged overlay or exact current root; no assertion about exports/type/runtime APIs",
+    "conflictMarkers": "None",
+    "format": "npm own-file format PASS,117 supported staged files; lockfile is excluded by formatter and JSON-parsed instead",
+    "syntax": "29 existing JS/Python source files PASS node --check/AST only; no JS/Python execution",
+    "patchApplicability": "PASS git -C current combined root apply --check --whitespace=error; no actual apply",
+    "unrelatedLockRecords": "Semantically identical except desktop dependency and nine restored records",
+    "typecheck": "PASS desktop/app in exact staged assembly",
+    "lint": "PASS104changedexecutablefiles",
+    "unitRegression": "PASS1newcase27skipped",
+    "owningBuild": "PASS local desktop main",
+    "runtime": "UNRUN"
+  },
+  "initialSerializationFailure": "patch-first-check.json, empty absent-before placeholders corrected to proper new-file serialization, no source logic change",
+  "nextGate": "Separate menu static qualification, then separately admitted actual combined Electron runtime. No automatic root application of menu source.",
+  "menu": "Separate13path prepared source patch; see ../menu-source/admission.json. Not included in immutable133packet or qualified yet.",
+  "otherLimits": [
+    "Restore focus causation",
+    "DPR1.5/native Windows150%",
+    "Actual React nonunit zoom frame/shadow/draft",
+    "Nonunit guest zoom runtime",
+    "Windows x64/native ARM64/macOS packaging/runtime",
+    "Third-party extensions/updates and remaining workflows"
+  ],
+  "staticQualification": "static-qualified/qualification.json",
+  "assembly": {
+    "coordinatorMessageId": "bb209cb1-ed9c-44c2-8675-40d4784ab819",
+    "reportedResult": "133after hashes matched and diffcheck PASS, uncommitted on unchanged d102 branch HEAD",
+    "ownerRootMutation": false,
+    "evidenceAuthority": "Coordinator report, not an owning runtime check"
+  }
+}

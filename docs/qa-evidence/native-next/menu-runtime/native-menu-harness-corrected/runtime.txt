@@ -1,0 +1,15 @@
+Browser desktop browser E2E failed. Artifacts: /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/native-menu-harness-corrected
+Error: Native pane stage deadline: menu-fresh-real-still-and-key-routing
+    at Timeout.<anonymous> (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/native-pane.electron.mjs:26:24)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: Native pane stage deadline: menu-fresh-real-still-and-key-routing
+    at Timeout.<anonymous> (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/native-pane.electron.mjs:26:24)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+
+Node.js v24.18.0

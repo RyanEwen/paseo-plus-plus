@@ -1,0 +1,380 @@
+[
+  {
+    "package": "react",
+    "version": "19.1.0",
+    "license": "MIT",
+    "qualifiedPackageSha256": "8f3eb41d5562d73fd0b367319a8b7f03b36740f2dbd58214581307e0b5aa7a04",
+    "immutableRoot": "/home/rewen/development/paseo/node_modules/react",
+    "existingStagedRootLink": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/node_modules/react",
+    "proposedAppLink": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react",
+    "proposedLinkTarget": "../../../node_modules/react",
+    "fileCount": 27,
+    "bytes": 167000,
+    "fileHashes": [
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/LICENSE",
+        "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+        "bytes": 1088
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/README.md",
+        "sha256": "faf7a5814bedadb9ecabcb8cf727a3477696bb0d3a5b57d5433110aa6094b85e",
+        "bytes": 1158
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-compiler-runtime.development.js",
+        "sha256": "7ae8fa77a54c404572cba7065e14fe599a3d8cc0b68d34d649d8acc776e4e096",
+        "bytes": 1090
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-compiler-runtime.production.js",
+        "sha256": "f7d518f5c043cd008514b4fd8c665a9d2fa5686bd36c6e7d44d78187c0438700",
+        "bytes": 463
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-compiler-runtime.profiling.js",
+        "sha256": "821fc2969277b5bc7814965e0ac07f815aafb3880d8bca31bcb53ce5d875edd3",
+        "bytes": 462
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-dev-runtime.development.js",
+        "sha256": "80559d8b05600fdb0591d76ce273701023bb35210d2298fb5daca44a7352da5b",
+        "bytes": 11844
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-dev-runtime.production.js",
+        "sha256": "ba9b367119971ed746925a600256d342eb4cc3f2389de013f61e36ff1f3594a5",
+        "bytes": 387
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-dev-runtime.profiling.js",
+        "sha256": "c89fe850b7e66b6e1a10496321ea9d778a64512960d01dccf49ff0fd5d256b20",
+        "bytes": 386
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-dev-runtime.react-server.development.js",
+        "sha256": "698ef52d40cf99548667662024d4d9424f7b07bf563cf18e059ed342bd697277",
+        "bytes": 13089
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-dev-runtime.react-server.production.js",
+        "sha256": "c56f744270c8cd4d733575757eaf48de91edfa04d0f5e01ef5043bf9848263b3",
+        "bytes": 1316
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-runtime.development.js",
+        "sha256": "5e732ecbf381bf7f89c9c0383a46dc8a27288de2ccf33ef75738a2f7db8f8aa1",
+        "bytes": 12242
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-runtime.production.js",
+        "sha256": "1e46f15002696985e80c61d47aaa30dabb03c954270a690f5f7dfbbacfa9002b",
+        "bytes": 976
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-runtime.profiling.js",
+        "sha256": "27b2fb3d04f9878687ab58717172592650e256de727e910366340be87e0f8352",
+        "bytes": 975
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-runtime.react-server.development.js",
+        "sha256": "cfa7befb3579ecbce60237f4a18f51507b7555b6f722a196da756ce076654b1d",
+        "bytes": 13085
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react-jsx-runtime.react-server.production.js",
+        "sha256": "44bdd0dbbf51d5d49ac46ece12e919151c7f27b7f5b174790c4ca6aef0b6a1eb",
+        "bytes": 1312
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react.development.js",
+        "sha256": "57335d2bab6f25e06643103ee1ce119f911e036eabd53a50a09cc1154bbc1cc9",
+        "bytes": 45031
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react.production.js",
+        "sha256": "66fdfbcc9c1c7e1c35f8ccf462ea24ead8fba28172ac9d6cbc13a9d6d650094e",
+        "bytes": 17075
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react.react-server.development.js",
+        "sha256": "2b254d98a584f4e3587a3999cdf0a335cd9149e02c70850a9c99555cf963fb36",
+        "bytes": 28748
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/cjs/react.react-server.production.js",
+        "sha256": "b87a05361ae0526f69c26b23ef0c636bdfe44f9f405f209a0041f4dd0a02d64b",
+        "bytes": 13307
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/compiler-runtime.js",
+        "sha256": "5c00456a0180b7b6b2366348f7218b0ea2c3a85c7fefe24c18533ed54126f601",
+        "bytes": 412
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/index.js",
+        "sha256": "60caffdecbdc5db3bc4ec4e83df9488345ccb271d07533b9210bf5750918d97e",
+        "bytes": 186
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/jsx-dev-runtime.js",
+        "sha256": "486589120a962721c8281b5acec2f6d49e60ce5f9d908cc814ddfe71c6163ace",
+        "bytes": 218
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/jsx-dev-runtime.react-server.js",
+        "sha256": "29cbe21640848ed3e8aebfdc47af7ff24eddcaea57b29f98958dc2c3e8fd279d",
+        "bytes": 244
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/jsx-runtime.js",
+        "sha256": "b392951a77d0a2e6a6bd017e49d768481ae5b63c4109c6c31f622cf7b2433edc",
+        "bytes": 210
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/jsx-runtime.react-server.js",
+        "sha256": "47346212fa0ec5c7f3a9ab36c658cdce7bb02d4f66f00aa5e11cadc0ee258853",
+        "bytes": 236
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/package.json",
+        "sha256": "8f3eb41d5562d73fd0b367319a8b7f03b36740f2dbd58214581307e0b5aa7a04",
+        "bytes": 1248
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react/react.react-server.js",
+        "sha256": "ced6f228807a193b8a0ec436304b96ca44492bae8899c3e84c2a88162843dc14",
+        "bytes": 212
+      }
+    ]
+  },
+  {
+    "package": "react-dom",
+    "version": "19.1.0",
+    "license": "MIT",
+    "qualifiedPackageSha256": "adf6bb7b4bf078406a677e0bb0123d002a5b706945c213e7abba2381fa1e991c",
+    "immutableRoot": "/home/rewen/development/paseo/node_modules/react-dom",
+    "existingStagedRootLink": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/node_modules/react-dom",
+    "proposedAppLink": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react-dom",
+    "proposedLinkTarget": "../../../node_modules/react-dom",
+    "fileCount": 43,
+    "bytes": 6552660,
+    "fileHashes": [
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/LICENSE",
+        "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+        "bytes": 1088
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/README.md",
+        "sha256": "80589e00067a57cb9b4fbc618afe7aff06ff1fec7b2840dda1c1165d8bd35080",
+        "bytes": 1096
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-client.development.js",
+        "sha256": "45f5ab58e68170dcea7e131aeed40256696311bb1b283410b94e1100b3f50f93",
+        "bytes": 949834
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-client.production.js",
+        "sha256": "2f60615d2504361fadca40064af1b64b3657a85e32fdac09ce22b424dab522c5",
+        "bytes": 515019
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-profiling.development.js",
+        "sha256": "1658876dcdc55220e267fac47fc227f2e26dc2acce5699b2d5fabef057e4333b",
+        "bytes": 966275
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-profiling.profiling.js",
+        "sha256": "10e2e44d164b914e51f4b96879e7ee25c97f7d15fe65e35dd50b75fa5ff2443c",
+        "bytes": 545357
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server-legacy.browser.development.js",
+        "sha256": "c8048db1f74ce0ff10eddd65e1baa6e7cca2683820f237c88611ab3eaa010e01",
+        "bytes": 362331
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server-legacy.browser.production.js",
+        "sha256": "09a5213ba5fade4de4426ec32390e9ad5919caa3c5923fbbb8f07527526fb670",
+        "bytes": 210975
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js",
+        "sha256": "243b48630daf16bd55f63001a5b88527dd747731325fedbb326db873149156d4",
+        "bytes": 362328
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server-legacy.node.production.js",
+        "sha256": "b17407d0fed227213bf315efd647b20b21ea74df79cc070d8454d01399c1f092",
+        "bytes": 215490
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server.browser.development.js",
+        "sha256": "5d976810f2211956fd220f24c73087bdca9a2c1e96d49fc419382aac2b54496d",
+        "bytes": 378010
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server.browser.production.js",
+        "sha256": "c3258205c130a250482401bde0b64519ca7a84eeec2ee4b928dd51589a10c6ba",
+        "bytes": 230061
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server.bun.development.js",
+        "sha256": "b06896a641e41b1cb878da9acc18b645143146352188b5bdd4e1255d4ed1468e",
+        "bytes": 322642
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server.bun.production.js",
+        "sha256": "98135c1bc6f2d920c388509d604417b4009c553b752d303e72fd211b95c876d3",
+        "bytes": 215385
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server.edge.development.js",
+        "sha256": "530bc39e98faed401aa4556087509eb349cf0f50e59c3dea3c765f501fdd6ee4",
+        "bytes": 378791
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server.edge.production.js",
+        "sha256": "1029aed55b135b655ee7a1e17e0a6d03f6f9201e7cac88d641f61c8c42d9cd91",
+        "bytes": 235259
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server.node.development.js",
+        "sha256": "046c5f4d381c23f48f0a1c22ca6c3f04ab51d28dbfb214abd4fdcfd13748724b",
+        "bytes": 374549
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-server.node.production.js",
+        "sha256": "ccd639395c3fd2cbaed564ae29aca3b8fc0ef023f2f97a9769656a860a891b40",
+        "bytes": 231787
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-test-utils.development.js",
+        "sha256": "a691b913756753dd769c1559b8efbd3d8157feb4c9368d2cb4b79eba67441841",
+        "bytes": 793
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom-test-utils.production.js",
+        "sha256": "d41ce0bee80299c8330fc080936da31afa5f307dfe4912bc8a6c68f9f566d344",
+        "bytes": 686
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom.development.js",
+        "sha256": "042921aabbb9243d51f8755d2573c8033f65a67ec194eb858bd2dabb6137da88",
+        "bytes": 17673
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom.production.js",
+        "sha256": "990df13c2852940eb124f51f005abdfcd0436700e7bc661ddee202a84ca140cb",
+        "bytes": 6655
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom.react-server.development.js",
+        "sha256": "2d070856b45bc2b63ac1acb44c57d7866bc7bde2fac19a08dc13f461a172f6be",
+        "bytes": 14211
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/cjs/react-dom.react-server.production.js",
+        "sha256": "4713838965aa3db258499526585b4d093e170b3378c17cd6415e368b0d2fbfaa",
+        "bytes": 4878
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/client.js",
+        "sha256": "00e348ab3d6bc2eef908345d0bc4e008c95bcfecec060dfda5c4967953761396",
+        "bytes": 1373
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/client.react-server.js",
+        "sha256": "93fc36199826bbc50a5c79944653a6685bd3acfb9f80b587110804e92c1c964b",
+        "bytes": 101
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/index.js",
+        "sha256": "ba1a3e33489f868371561777607e3ee5091df0f7ea3f1a10f789d6b86e4c1505",
+        "bytes": 1359
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/package.json",
+        "sha256": "adf6bb7b4bf078406a677e0bb0123d002a5b706945c213e7abba2381fa1e991c",
+        "bytes": 3063
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/profiling.js",
+        "sha256": "8ce82daa2079581a9127bdcf2947ec4c2c87a0f12aa5db04f80a0de650e12eea",
+        "bytes": 1378
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/profiling.react-server.js",
+        "sha256": "aec5671628a9cd521026187569e2bd33e60783ab5b4b4fe6bb05ee1dbbd921a5",
+        "bytes": 104
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/react-dom.react-server.js",
+        "sha256": "cdd8a1f284daf7eff271da65863c2e504bda04fd33c3cb89ad17ed952488d811",
+        "bytes": 220
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/server.browser.js",
+        "sha256": "e49efba9ee1e9fd900b62beca8dedd666a8f85d9faf2d585bffc89e2b42a848b",
+        "bytes": 583
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/server.bun.js",
+        "sha256": "24155ec19173f7a9b18ec6137f8beae5ec6380470f576b06d8889456255adb72",
+        "bytes": 579
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/server.edge.js",
+        "sha256": "b42606e23a6906fd3565c25d6597cab1ac942d8398ef298eedcbd10f09fb4e58",
+        "bytes": 581
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/server.js",
+        "sha256": "8a05db291adfdedb4e9509e524e4f499adec95f6ffb6b8d2e04ea73aa2950684",
+        "bytes": 58
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/server.node.js",
+        "sha256": "6056218e2e6e4a88a78b143a3653bc4d9e0c715ef42d2142673baee4d3a97274",
+        "bytes": 619
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/server.react-server.js",
+        "sha256": "0b18f1c65dae3eed74e6341930d31cc68f946afb75427b1fdc65fce26b5177f3",
+        "bytes": 101
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/static.browser.js",
+        "sha256": "34433b7ad1306a49a8c34995f505586fe0752acc0d7c94d2f8f53a1654e7cae0",
+        "bytes": 319
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/static.edge.js",
+        "sha256": "82f7d5be1d84db14a79291edef511d1a008ddbf62822d5969865f203a4fb79dc",
+        "bytes": 313
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/static.js",
+        "sha256": "2ed52da7c38592c3e0677b6a87ac08c3e74a365597ae7165b79231d446f11c31",
+        "bytes": 58
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/static.node.js",
+        "sha256": "47083d40d0a0466b3fb1a499e1d35457eed983473877ee031b78d513d4a694a6",
+        "bytes": 361
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/static.react-server.js",
+        "sha256": "53220a11ec9a9212e3372912f4f704c6c6e12dea2ee008ea01f4f4690936892a",
+        "bytes": 101
+      },
+      {
+        "path": "/home/rewen/development/paseo/node_modules/react-dom/test-utils.js",
+        "sha256": "9fe1733413e1437d8602ed78ee14e932bebc8b4193657d2430f42ff0fc529cc1",
+        "bytes": 216
+      }
+    ]
+  }
+]

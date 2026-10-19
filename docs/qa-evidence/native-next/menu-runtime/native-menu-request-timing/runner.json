@@ -1,0 +1,1793 @@
+{
+  "label": "native-menu-request-timing",
+  "startedAtUtc": "2026-10-15T04:08:37.615Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T04:08:39.400Z",
+      "incrementalAllocatedBytes": 61440,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 3241
+    },
+    {
+      "atUtc": "2026-10-15T04:08:40.394Z",
+      "incrementalAllocatedBytes": 65536,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 3376
+    },
+    {
+      "atUtc": "2026-10-15T04:08:41.402Z",
+      "incrementalAllocatedBytes": 569344,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5662
+    },
+    {
+      "atUtc": "2026-10-15T04:08:42.390Z",
+      "incrementalAllocatedBytes": 569344,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5662
+    },
+    {
+      "atUtc": "2026-10-15T04:08:43.400Z",
+      "incrementalAllocatedBytes": 569344,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5662
+    },
+    {
+      "atUtc": "2026-10-15T04:08:44.412Z",
+      "incrementalAllocatedBytes": 569344,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5662
+    },
+    {
+      "atUtc": "2026-10-15T04:08:45.427Z",
+      "incrementalAllocatedBytes": 581632,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 6447
+    },
+    {
+      "atUtc": "2026-10-15T04:08:46.474Z",
+      "incrementalAllocatedBytes": 1171456,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 15932
+    },
+    {
+      "atUtc": "2026-10-15T04:08:47.480Z",
+      "incrementalAllocatedBytes": 1183744,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 25779
+    },
+    {
+      "atUtc": "2026-10-15T04:08:48.418Z",
+      "incrementalAllocatedBytes": 1191936,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 30072
+    },
+    {
+      "atUtc": "2026-10-15T04:08:49.445Z",
+      "incrementalAllocatedBytes": 1191936,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 30072
+    },
+    {
+      "atUtc": "2026-10-15T04:08:50.434Z",
+      "incrementalAllocatedBytes": 1191936,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 30160
+    },
+    {
+      "atUtc": "2026-10-15T04:08:51.472Z",
+      "incrementalAllocatedBytes": 1208320,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 36953
+    },
+    {
+      "atUtc": "2026-10-15T04:08:52.463Z",
+      "incrementalAllocatedBytes": 1208320,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 36953
+    },
+    {
+      "atUtc": "2026-10-15T04:08:53.429Z",
+      "incrementalAllocatedBytes": 6033408,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 38558
+    },
+    {
+      "atUtc": "2026-10-15T04:08:54.430Z",
+      "incrementalAllocatedBytes": 6139904,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 38992
+    },
+    {
+      "atUtc": "2026-10-15T04:08:55.431Z",
+      "incrementalAllocatedBytes": 6594560,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39346
+    },
+    {
+      "atUtc": "2026-10-15T04:08:56.431Z",
+      "incrementalAllocatedBytes": 6856704,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39687
+    },
+    {
+      "atUtc": "2026-10-15T04:08:57.485Z",
+      "incrementalAllocatedBytes": 6975488,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39687
+    },
+    {
+      "atUtc": "2026-10-15T04:08:58.514Z",
+      "incrementalAllocatedBytes": 7081984,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39778
+    },
+    {
+      "atUtc": "2026-10-15T04:08:59.443Z",
+      "incrementalAllocatedBytes": 7593984,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39778
+    },
+    {
+      "atUtc": "2026-10-15T04:09:00.438Z",
+      "incrementalAllocatedBytes": 7843840,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39778
+    },
+    {
+      "atUtc": "2026-10-15T04:09:01.443Z",
+      "incrementalAllocatedBytes": 10338304,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39869
+    },
+    {
+      "atUtc": "2026-10-15T04:09:02.440Z",
+      "incrementalAllocatedBytes": 13471744,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39869
+    },
+    {
+      "atUtc": "2026-10-15T04:09:03.461Z",
+      "incrementalAllocatedBytes": 13475840,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39869
+    },
+    {
+      "atUtc": "2026-10-15T04:09:04.469Z",
+      "incrementalAllocatedBytes": 13475840,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39869
+    },
+    {
+      "atUtc": "2026-10-15T04:09:05.468Z",
+      "incrementalAllocatedBytes": 13475840,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 41134
+    },
+    {
+      "atUtc": "2026-10-15T04:09:06.449Z",
+      "incrementalAllocatedBytes": 13479936,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 43473
+    },
+    {
+      "atUtc": "2026-10-15T04:09:07.465Z",
+      "incrementalAllocatedBytes": 13631488,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 44629
+    },
+    {
+      "atUtc": "2026-10-15T04:09:08.466Z",
+      "incrementalAllocatedBytes": 13672448,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 45310
+    },
+    {
+      "atUtc": "2026-10-15T04:09:09.460Z",
+      "incrementalAllocatedBytes": 14598144,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 45310
+    },
+    {
+      "atUtc": "2026-10-15T04:09:10.463Z",
+      "incrementalAllocatedBytes": 15507456,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 45310
+    },
+    {
+      "atUtc": "2026-10-15T04:09:11.480Z",
+      "incrementalAllocatedBytes": 18677760,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 45310
+    },
+    {
+      "atUtc": "2026-10-15T04:09:12.471Z",
+      "incrementalAllocatedBytes": 20979712,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 46559
+    },
+    {
+      "atUtc": "2026-10-15T04:09:13.465Z",
+      "incrementalAllocatedBytes": 20979712,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 46559
+    },
+    {
+      "atUtc": "2026-10-15T04:09:14.470Z",
+      "incrementalAllocatedBytes": 20979712,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 46559
+    },
+    {
+      "atUtc": "2026-10-15T04:09:15.531Z",
+      "incrementalAllocatedBytes": 20979712,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 46652
+    },
+    {
+      "atUtc": "2026-10-15T04:09:16.472Z",
+      "incrementalAllocatedBytes": 20983808,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 50243
+    },
+    {
+      "atUtc": "2026-10-15T04:09:17.477Z",
+      "incrementalAllocatedBytes": 20983808,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 50243
+    },
+    {
+      "atUtc": "2026-10-15T04:09:18.467Z",
+      "incrementalAllocatedBytes": 20983808,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 50243
+    },
+    {
+      "atUtc": "2026-10-15T04:09:19.514Z",
+      "incrementalAllocatedBytes": 21028864,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 50336
+    },
+    {
+      "atUtc": "2026-10-15T04:09:20.473Z",
+      "incrementalAllocatedBytes": 21262336,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 53200
+    },
+    {
+      "atUtc": "2026-10-15T04:09:21.504Z",
+      "incrementalAllocatedBytes": 21676032,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 53200
+    },
+    {
+      "atUtc": "2026-10-15T04:09:22.469Z",
+      "incrementalAllocatedBytes": 21676032,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 53200
+    },
+    {
+      "atUtc": "2026-10-15T04:09:23.479Z",
+      "incrementalAllocatedBytes": 21987328,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 53293
+    },
+    {
+      "atUtc": "2026-10-15T04:09:24.476Z",
+      "incrementalAllocatedBytes": 22388736,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 55033
+    },
+    {
+      "atUtc": "2026-10-15T04:09:25.477Z",
+      "incrementalAllocatedBytes": 22507520,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 55033
+    },
+    {
+      "atUtc": "2026-10-15T04:09:26.464Z",
+      "incrementalAllocatedBytes": 22929408,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 56292
+    },
+    {
+      "atUtc": "2026-10-15T04:09:27.542Z",
+      "incrementalAllocatedBytes": 23445504,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 58640
+    },
+    {
+      "atUtc": "2026-10-15T04:09:28.493Z",
+      "incrementalAllocatedBytes": 24207360,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 58640
+    },
+    {
+      "atUtc": "2026-10-15T04:09:29.518Z",
+      "incrementalAllocatedBytes": 24207360,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 58640
+    },
+    {
+      "atUtc": "2026-10-15T04:09:30.503Z",
+      "incrementalAllocatedBytes": 24207360,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 58733
+    },
+    {
+      "atUtc": "2026-10-15T04:09:31.503Z",
+      "incrementalAllocatedBytes": 25047040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 58733
+    },
+    {
+      "atUtc": "2026-10-15T04:09:32.534Z",
+      "incrementalAllocatedBytes": 25272320,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 58733
+    },
+    {
+      "atUtc": "2026-10-15T04:09:33.504Z",
+      "incrementalAllocatedBytes": 25288704,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 58826
+    },
+    {
+      "atUtc": "2026-10-15T04:09:34.504Z",
+      "incrementalAllocatedBytes": 25288704,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 58826
+    },
+    {
+      "atUtc": "2026-10-15T04:09:35.514Z",
+      "incrementalAllocatedBytes": 25288704,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 59427
+    },
+    {
+      "atUtc": "2026-10-15T04:09:36.504Z",
+      "incrementalAllocatedBytes": 31260672,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 59427
+    },
+    {
+      "atUtc": "2026-10-15T04:09:37.521Z",
+      "incrementalAllocatedBytes": 43667456,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 59520
+    },
+    {
+      "atUtc": "2026-10-15T04:09:38.504Z",
+      "incrementalAllocatedBytes": 44179456,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 59520
+    },
+    {
+      "atUtc": "2026-10-15T04:09:39.550Z",
+      "incrementalAllocatedBytes": 46235648,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 62314
+    },
+    {
+      "atUtc": "2026-10-15T04:09:40.572Z",
+      "incrementalAllocatedBytes": 46350336,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 62314
+    },
+    {
+      "atUtc": "2026-10-15T04:09:42.089Z",
+      "incrementalAllocatedBytes": 47222784,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 62407
+    },
+    {
+      "atUtc": "2026-10-15T04:09:43.244Z",
+      "incrementalAllocatedBytes": 47792128,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 62407
+    },
+    {
+      "atUtc": "2026-10-15T04:09:43.623Z",
+      "incrementalAllocatedBytes": 47792128,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 62407
+    },
+    {
+      "atUtc": "2026-10-15T04:09:44.666Z",
+      "incrementalAllocatedBytes": 47792128,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 62500
+    },
+    {
+      "atUtc": "2026-10-15T04:09:46.933Z",
+      "incrementalAllocatedBytes": 48287744,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 65912
+    },
+    {
+      "atUtc": "2026-10-15T04:09:47.169Z",
+      "incrementalAllocatedBytes": 48287744,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 65912
+    },
+    {
+      "atUtc": "2026-10-15T04:09:48.146Z",
+      "incrementalAllocatedBytes": 48852992,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 65912
+    },
+    {
+      "atUtc": "2026-10-15T04:09:49.114Z",
+      "incrementalAllocatedBytes": 48852992,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 66005
+    },
+    {
+      "atUtc": "2026-10-15T04:09:50.118Z",
+      "incrementalAllocatedBytes": 48852992,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 66005
+    },
+    {
+      "atUtc": "2026-10-15T04:09:51.139Z",
+      "incrementalAllocatedBytes": 49401856,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 66005
+    },
+    {
+      "atUtc": "2026-10-15T04:09:52.134Z",
+      "incrementalAllocatedBytes": 49401856,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 66005
+    },
+    {
+      "atUtc": "2026-10-15T04:09:53.146Z",
+      "incrementalAllocatedBytes": 50049024,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 66098
+    },
+    {
+      "atUtc": "2026-10-15T04:09:54.149Z",
+      "incrementalAllocatedBytes": 52150272,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 67288
+    },
+    {
+      "atUtc": "2026-10-15T04:09:55.130Z",
+      "incrementalAllocatedBytes": 53248000,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 67288
+    },
+    {
+      "atUtc": "2026-10-15T04:09:56.132Z",
+      "incrementalAllocatedBytes": 54099968,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 67381
+    },
+    {
+      "atUtc": "2026-10-15T04:09:57.152Z",
+      "incrementalAllocatedBytes": 56119296,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 67381
+    },
+    {
+      "atUtc": "2026-10-15T04:09:58.140Z",
+      "incrementalAllocatedBytes": 57622528,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68563
+    },
+    {
+      "atUtc": "2026-10-15T04:09:59.135Z",
+      "incrementalAllocatedBytes": 60481536,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68563
+    },
+    {
+      "atUtc": "2026-10-15T04:10:00.130Z",
+      "incrementalAllocatedBytes": 62431232,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68656
+    },
+    {
+      "atUtc": "2026-10-15T04:10:01.144Z",
+      "incrementalAllocatedBytes": 64782336,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68656
+    },
+    {
+      "atUtc": "2026-10-15T04:10:02.132Z",
+      "incrementalAllocatedBytes": 68702208,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68656
+    },
+    {
+      "atUtc": "2026-10-15T04:10:03.128Z",
+      "incrementalAllocatedBytes": 71180288,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68749
+    },
+    {
+      "atUtc": "2026-10-15T04:10:04.123Z",
+      "incrementalAllocatedBytes": 71704576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68749
+    },
+    {
+      "atUtc": "2026-10-15T04:10:05.119Z",
+      "incrementalAllocatedBytes": 73576448,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68749
+    },
+    {
+      "atUtc": "2026-10-15T04:10:06.124Z",
+      "incrementalAllocatedBytes": 74878976,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68749
+    },
+    {
+      "atUtc": "2026-10-15T04:10:07.124Z",
+      "incrementalAllocatedBytes": 76738560,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 68842
+    },
+    {
+      "atUtc": "2026-10-15T04:10:08.132Z",
+      "incrementalAllocatedBytes": 79310848,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 69450
+    },
+    {
+      "atUtc": "2026-10-15T04:10:09.131Z",
+      "incrementalAllocatedBytes": 79310848,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 69450
+    },
+    {
+      "atUtc": "2026-10-15T04:10:10.126Z",
+      "incrementalAllocatedBytes": 79310848,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 69450
+    },
+    {
+      "atUtc": "2026-10-15T04:10:11.159Z",
+      "incrementalAllocatedBytes": 79310848,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 69450
+    },
+    {
+      "atUtc": "2026-10-15T04:10:12.139Z",
+      "incrementalAllocatedBytes": 79310848,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 69450
+    },
+    {
+      "atUtc": "2026-10-15T04:10:13.128Z",
+      "incrementalAllocatedBytes": 79310848,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 69450
+    },
+    {
+      "atUtc": "2026-10-15T04:10:14.214Z",
+      "incrementalAllocatedBytes": 79310848,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 69450
+    },
+    {
+      "atUtc": "2026-10-15T04:10:15.220Z",
+      "incrementalAllocatedBytes": 79310848,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 69450
+    },
+    {
+      "atUtc": "2026-10-15T04:10:16.195Z",
+      "incrementalAllocatedBytes": 79314944,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:17.150Z",
+      "incrementalAllocatedBytes": 79314944,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:18.163Z",
+      "incrementalAllocatedBytes": 79319040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:19.188Z",
+      "incrementalAllocatedBytes": 79319040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:20.148Z",
+      "incrementalAllocatedBytes": 79319040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:21.155Z",
+      "incrementalAllocatedBytes": 79319040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:22.188Z",
+      "incrementalAllocatedBytes": 79319040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:23.153Z",
+      "incrementalAllocatedBytes": 79319040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:24.158Z",
+      "incrementalAllocatedBytes": 79319040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:25.158Z",
+      "incrementalAllocatedBytes": 79319040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:26.153Z",
+      "incrementalAllocatedBytes": 79319040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72862
+    },
+    {
+      "atUtc": "2026-10-15T04:10:27.148Z",
+      "incrementalAllocatedBytes": 79507456,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 73517
+    },
+    {
+      "atUtc": "2026-10-15T04:10:28.170Z",
+      "incrementalAllocatedBytes": 81285120,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 74109
+    },
+    {
+      "atUtc": "2026-10-15T04:10:29.163Z",
+      "incrementalAllocatedBytes": 82702336,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 74690
+    },
+    {
+      "atUtc": "2026-10-15T04:10:30.285Z",
+      "incrementalAllocatedBytes": 83922944,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 74690
+    },
+    {
+      "atUtc": "2026-10-15T04:10:31.175Z",
+      "incrementalAllocatedBytes": 89796608,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 74783
+    },
+    {
+      "atUtc": "2026-10-15T04:10:32.203Z",
+      "incrementalAllocatedBytes": 91152384,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 76486
+    },
+    {
+      "atUtc": "2026-10-15T04:10:33.186Z",
+      "incrementalAllocatedBytes": 92643328,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 76486
+    },
+    {
+      "atUtc": "2026-10-15T04:10:34.179Z",
+      "incrementalAllocatedBytes": 94310400,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 76579
+    },
+    {
+      "atUtc": "2026-10-15T04:10:35.186Z",
+      "incrementalAllocatedBytes": 95141888,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 76579
+    },
+    {
+      "atUtc": "2026-10-15T04:10:36.196Z",
+      "incrementalAllocatedBytes": 98844672,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 76579
+    },
+    {
+      "atUtc": "2026-10-15T04:10:37.180Z",
+      "incrementalAllocatedBytes": 99360768,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 77167
+    },
+    {
+      "atUtc": "2026-10-15T04:10:38.184Z",
+      "incrementalAllocatedBytes": 100696064,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 77167
+    },
+    {
+      "atUtc": "2026-10-15T04:10:39.196Z",
+      "incrementalAllocatedBytes": 105009152,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 77260
+    },
+    {
+      "atUtc": "2026-10-15T04:10:40.191Z",
+      "incrementalAllocatedBytes": 108273664,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 77260
+    },
+    {
+      "atUtc": "2026-10-15T04:10:43.116Z",
+      "incrementalAllocatedBytes": 111181824,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 77951
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 2295085,
+      "birth": "4318056",
+      "parent": 2294915,
+      "group": 2294914,
+      "session": 2294913,
+      "state": "R"
+    },
+    {
+      "pid": 2295103,
+      "birth": "4318101",
+      "parent": 2294915,
+      "group": 2295103,
+      "session": 2295103,
+      "state": "R"
+    },
+    {
+      "pid": 2295291,
+      "birth": "4318123",
+      "parent": 2294915,
+      "group": 2295291,
+      "session": 2295291,
+      "state": "R"
+    },
+    {
+      "pid": 2295499,
+      "birth": "4318277",
+      "parent": 2295291,
+      "group": 2295499,
+      "session": 2295499,
+      "state": "R"
+    },
+    {
+      "pid": 2295511,
+      "birth": "4318289",
+      "parent": 2295499,
+      "group": 2295499,
+      "session": 2295499,
+      "state": "S"
+    },
+    {
+      "pid": 2295694,
+      "birth": "4318717",
+      "parent": 2295499,
+      "group": 2295499,
+      "session": 2295499,
+      "state": "S"
+    },
+    {
+      "pid": 2295702,
+      "birth": "4318722",
+      "parent": 2295499,
+      "group": 2295499,
+      "session": 2295499,
+      "state": "S"
+    },
+    {
+      "pid": 2295718,
+      "birth": "4318753",
+      "parent": 2295499,
+      "group": 2295499,
+      "session": 2295499,
+      "state": "R"
+    },
+    {
+      "pid": 2295719,
+      "birth": "4318755",
+      "parent": 2295499,
+      "group": 2295499,
+      "session": 2295499,
+      "state": "R"
+    },
+    {
+      "pid": 2295725,
+      "birth": "4318763",
+      "parent": 2295499,
+      "group": 2295499,
+      "session": 2295499,
+      "state": "Z"
+    },
+    {
+      "pid": 2295726,
+      "birth": "4318764",
+      "parent": 2295499,
+      "group": 2295499,
+      "session": 2295499,
+      "state": "R"
+    },
+    {
+      "pid": 2295731,
+      "birth": "4318774",
+      "parent": 2295499,
+      "group": 2295499,
+      "session": 2295499,
+      "state": "Z"
+    },
+    {
+      "pid": 2295733,
+      "birth": "4318787",
+      "parent": 2295291,
+      "group": 2295291,
+      "session": 2295291,
+      "state": "S"
+    },
+    {
+      "pid": 2295739,
+      "birth": "4318793",
+      "parent": 2295291,
+      "group": 2295291,
+      "session": 2295291,
+      "state": "S"
+    },
+    {
+      "pid": 2295745,
+      "birth": "4318800",
+      "parent": 2295291,
+      "group": 2295745,
+      "session": 2295745,
+      "state": "R"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "private-window-manager",
+      "identity": {
+        "pid": 2295103,
+        "birth": "4318101",
+        "parent": 2294915,
+        "group": 2295103,
+        "session": 2295103,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "43181030799059",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "43308701630371"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "43308720349348"
+      }
+    },
+    {
+      "role": "native-journey",
+      "identity": {
+        "pid": 2295291,
+        "birth": "4318123",
+        "parent": 2294915,
+        "group": 2295291,
+        "session": 2295291,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "43181246281811",
+      "exit": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "43310657622916"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "43311103220685"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "daemonPort",
+      "port": 43767,
+      "refused": true,
+      "listenerBefore": {
+        "port": 43767,
+        "atMonotonicNs": "43312397164616",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:43767",
+        "startedMonotonicNs": "43312397381867",
+        "endedMonotonicNs": "43312399070726"
+      },
+      "listenerAfter": {
+        "port": 43767,
+        "atMonotonicNs": "43312412611575",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "expoPort",
+      "port": 34107,
+      "refused": true,
+      "listenerBefore": {
+        "port": 34107,
+        "atMonotonicNs": "43312399111593",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:34107",
+        "startedMonotonicNs": "43312399137223",
+        "endedMonotonicNs": "43312406408998"
+      },
+      "listenerAfter": {
+        "port": 34107,
+        "atMonotonicNs": "43312415428158",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "cdpPort",
+      "port": 40493,
+      "refused": false,
+      "listenerBefore": {
+        "port": 40493,
+        "atMonotonicNs": "43312406453396",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      },
+      "notAttemptedReason": "Listener present or ownership UNKNOWN; no connection or signal attempted",
+      "listenerAfter": {
+        "port": 40493,
+        "atMonotonicNs": "43312415452476",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "inspectorPort",
+      "port": 40329,
+      "refused": false,
+      "listenerBefore": {
+        "port": 40329,
+        "atMonotonicNs": "43312406477412",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      },
+      "notAttemptedReason": "Listener present or ownership UNKNOWN; no connection or signal attempted",
+      "listenerAfter": {
+        "port": 40329,
+        "atMonotonicNs": "43312415507873",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "targetPort",
+      "port": 44135,
+      "refused": true,
+      "listenerBefore": {
+        "port": 44135,
+        "atMonotonicNs": "43312406496887",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:44135",
+        "startedMonotonicNs": "43312406526452",
+        "endedMonotonicNs": "43312406747133"
+      },
+      "listenerAfter": {
+        "port": 44135,
+        "atMonotonicNs": "43312415527045",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    }
+  ],
+  "inputsBefore": {
+    "files": 14537,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160595968,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "runtimeRoot": "/tmp/pnm-aNjZ0U",
+  "shortAlias": null,
+  "runtimeLayout": "physical-short-directory",
+  "runtimeDirectoryIdentity": {
+    "dev": 2096,
+    "ino": 5653642
+  },
+  "diagnostic": null,
+  "budgetTelemetryValid": false,
+  "mode": "native",
+  "phase": "cleanup-deadline",
+  "privateDisplay": {
+    "DISPLAY": ":44180",
+    "XAUTHORITY": "/tmp/paseo-browser-display-IFEh7a/authority",
+    "authorityDirectory": "/tmp/paseo-browser-display-IFEh7a",
+    "authorityMode": 384,
+    "authorityBytes": 49,
+    "executable": "/usr/bin/Xvfb"
+  },
+  "privateOutputRoot": {
+    "root": "/tmp/pnm-aNjZ0U",
+    "identity": {
+      "version": 1,
+      "dev": 2096,
+      "ino": 5653642,
+      "uid": 1000,
+      "mode": 448
+    },
+    "directories": {
+      "PASEO_METRO_CACHE_ROOT": "/tmp/pnm-aNjZ0U/metro-cache",
+      "NODE_COMPILE_CACHE": "/tmp/pnm-aNjZ0U/node-compile-cache",
+      "__UNSAFE_EXPO_HOME_DIRECTORY": "/tmp/pnm-aNjZ0U/expo-home",
+      "TMPDIR": "/tmp/pnm-aNjZ0U/tmp",
+      "TMP": "/tmp/pnm-aNjZ0U/tmp",
+      "TEMP": "/tmp/pnm-aNjZ0U/tmp",
+      "XDG_CACHE_HOME": "/tmp/pnm-aNjZ0U/cache",
+      "XDG_CONFIG_HOME": "/tmp/pnm-aNjZ0U/config",
+      "XDG_DATA_HOME": "/tmp/pnm-aNjZ0U/data",
+      "XDG_STATE_HOME": "/tmp/pnm-aNjZ0U/state",
+      "XDG_RUNTIME_DIR": "/tmp/pnm-aNjZ0U/runtime",
+      "npm_config_cache": "/tmp/pnm-aNjZ0U/npm-cache",
+      "NPM_CONFIG_CACHE": "/tmp/pnm-aNjZ0U/npm-cache",
+      "PASEO_HOME": "/tmp/pnm-aNjZ0U/paseo-home",
+      "PASEO_ELECTRON_USER_DATA_DIR": "/tmp/pnm-aNjZ0U/electron-user-data",
+      "metroFileMap": "/tmp/pnm-aNjZ0U/metro-cache/file-map",
+      "metroTransform": "/tmp/pnm-aNjZ0U/metro-cache/transform"
+    }
+  },
+  "authenticatedXlibAdmission": "0",
+  "peakIncrementalBytes": 111181824,
+  "createdPorts": [
+    [
+      "daemonPort",
+      43767
+    ],
+    [
+      "expoPort",
+      34107
+    ],
+    [
+      "cdpPort",
+      40493
+    ],
+    [
+      "inspectorPort",
+      40329
+    ],
+    [
+      "targetPort",
+      44135
+    ]
+  ],
+  "portOwnerAdmissions": [
+    {
+      "name": "targetPort",
+      "port": 44135,
+      "identity": {
+        "pid": 2295291,
+        "birth": "4318123",
+        "parent": 2294915,
+        "group": 2295291,
+        "session": 2295291,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "29",
+          "inode": "7927243"
+        }
+      ],
+      "admittedMonotonicNs": "43182835825342"
+    },
+    {
+      "name": "daemonPort",
+      "port": 43767,
+      "identity": {
+        "pid": 2295499,
+        "birth": "4318277",
+        "parent": 2295291,
+        "group": 2295499,
+        "session": 2295499,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "35",
+          "inode": "7927572"
+        }
+      ],
+      "admittedMonotonicNs": "43187764265340"
+    },
+    {
+      "name": "expoPort",
+      "port": 34107,
+      "identity": {
+        "pid": 2295745,
+        "birth": "4318800",
+        "parent": 2295291,
+        "group": 2295745,
+        "session": 2295745,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "21",
+          "inode": "7927680"
+        }
+      ],
+      "admittedMonotonicNs": "43192479190806"
+    }
+  ],
+  "error": "Error: Owned runtime stopped: sampler-error",
+  "cleanupWindow": {
+    "startedMonotonicNs": "43308421634299",
+    "maxMs": 5000,
+    "endedMonotonicNs": "43316974606162",
+    "elapsedMs": 8553.002433000001,
+    "exceeded": true
+  },
+  "stop": {
+    "kind": "sampler-error",
+    "error": "spawnSync du ETIMEDOUT"
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "43308607212925",
+      "ports": [
+        {
+          "port": 43767,
+          "atMonotonicNs": "43308606816466",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "7927572",
+              "ownedBy": [
+                {
+                  "pid": 2295499,
+                  "birth": "4318277",
+                  "parent": 2295291,
+                  "group": 2295499,
+                  "session": 2295499,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2295499,
+                "birth": "4318277",
+                "parent": 2295291,
+                "group": 2295499,
+                "session": 2295499,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2295499,
+                "birth": "4318277",
+                "parent": 2295291,
+                "group": 2295499,
+                "session": 2295499,
+                "state": "S"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2295499,
+                "birth": "4318277",
+                "parent": 2295291,
+                "group": 2295499,
+                "session": 2295499,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2295499,
+                "birth": "4318277",
+                "parent": 2295291,
+                "group": 2295499,
+                "session": 2295499,
+                "state": "S"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "35",
+              "inode": "7927572",
+              "target": "socket:[7927572]"
+            }
+          ]
+        },
+        {
+          "port": 34107,
+          "atMonotonicNs": "43308607084368",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "7927680",
+              "ownedBy": [
+                {
+                  "pid": 2295745,
+                  "birth": "4318800",
+                  "parent": 2295291,
+                  "group": 2295745,
+                  "session": 2295745,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2295745,
+                "birth": "4318800",
+                "parent": 2295291,
+                "group": 2295745,
+                "session": 2295745,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2295745,
+                "birth": "4318800",
+                "parent": 2295291,
+                "group": 2295745,
+                "session": 2295745,
+                "state": "R"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2295745,
+                "birth": "4318800",
+                "parent": 2295291,
+                "group": 2295745,
+                "session": 2295745,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2295745,
+                "birth": "4318800",
+                "parent": 2295291,
+                "group": 2295745,
+                "session": 2295745,
+                "state": "R"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "21",
+              "inode": "7927680",
+              "target": "socket:[7927680]"
+            }
+          ]
+        },
+        {
+          "port": 40493,
+          "atMonotonicNs": "43308607145168",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 40329,
+          "atMonotonicNs": "43308607154242",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 44135,
+          "atMonotonicNs": "43308607157166",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "7927243",
+              "ownedBy": [
+                {
+                  "pid": 2295291,
+                  "birth": "4318123",
+                  "parent": 2294915,
+                  "group": 2295291,
+                  "session": 2295291,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2295291,
+                "birth": "4318123",
+                "parent": 2294915,
+                "group": 2295291,
+                "session": 2295291,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2295291,
+                "birth": "4318123",
+                "parent": 2294915,
+                "group": 2295291,
+                "session": 2295291,
+                "state": "S"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2295291,
+                "birth": "4318123",
+                "parent": 2294915,
+                "group": 2295291,
+                "session": 2295291,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2295291,
+                "birth": "4318123",
+                "parent": 2294915,
+                "group": 2295291,
+                "session": 2295291,
+                "state": "S"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "29",
+              "inode": "7927243",
+              "target": "socket:[7927243]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "43311628035399",
+      "ports": [
+        {
+          "port": 43767,
+          "atMonotonicNs": "43311627928052",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 34107,
+          "atMonotonicNs": "43311627999079",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 40493,
+          "atMonotonicNs": "43311628006545",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 40329,
+          "atMonotonicNs": "43311628025109",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 44135,
+          "atMonotonicNs": "43311628028438",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "43312418177941",
+      "ports": [
+        {
+          "port": 43767,
+          "atMonotonicNs": "43312418140202",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 34107,
+          "atMonotonicNs": "43312418150192",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 40493,
+          "atMonotonicNs": "43312418152815",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 40329,
+          "atMonotonicNs": "43312418163007",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 44135,
+          "atMonotonicNs": "43312418165126",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 14537,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "43308421719903",
+      "endedMonotonicNs": "43308603978739"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "43308603990031",
+      "endedMonotonicNs": "43308615740727"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "43308615748591",
+      "endedMonotonicNs": "43311625294717"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "43311625301477",
+      "endedMonotonicNs": "43311625410438"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "43311625412254",
+      "endedMonotonicNs": "43311625423957"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "43311625425672",
+      "endedMonotonicNs": "43312075933106"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "43312075944912",
+      "endedMonotonicNs": "43312394019283"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "43312394026548",
+      "endedMonotonicNs": "43312394080431"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "43312394082651",
+      "endedMonotonicNs": "43312415662865",
+      "error": "Error: Named fixture TCP port remains open or unknown"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "43312415679615",
+      "endedMonotonicNs": "43312436179531"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "43312436191640",
+      "endedMonotonicNs": "43312436447839"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "43312436450261",
+      "endedMonotonicNs": "43312795548883"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "43312795585511",
+      "endedMonotonicNs": "43312796104268"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "43312796113955",
+      "endedMonotonicNs": "43316951161122"
+    },
+    {
+      "name": "final-ownership-checkpoint",
+      "startedMonotonicNs": "43316951207955",
+      "endedMonotonicNs": "43316974596472"
+    },
+    {
+      "name": "global-cleanup-deadline",
+      "startedMonotonicNs": "43308421634299",
+      "endedMonotonicNs": "43316974606162",
+      "error": "Observed cleanup exceeded5000ms"
+    },
+    {
+      "name": "global-deadline-checkpoint",
+      "startedMonotonicNs": "43316974637148",
+      "endedMonotonicNs": "43316984741415"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T04:10:55.045Z",
+  "budgetQualification": "UNQUALIFIED measurement failure or stop"
+}

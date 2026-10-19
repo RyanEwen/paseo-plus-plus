@@ -1,0 +1,397 @@
+{
+  "outcome": "WRITE PASS; READ PASS, one existing native profile restart pair",
+  "backend": "actual production NativeBrowserViewOwner, Electron 44.5.1, Linux ARM64 private authenticated X11",
+  "command": "taskset -c 0,1 node --import tsx docs/qa-evidence/native-next/prepared-runtime.ts profile context-menu",
+  "independentGates": {
+    "mainCreatorProfileAndRendererClaimRejection": "PASS",
+    "sharedCookiesLocalStorageExtensionStorageAndCatalogProcessRestart": "PASS",
+    "repositoryMV3ContentScriptsEnableDisablePopup": "PASS",
+    "documentStartIdentityThenFreshSelectedIdentity": "PASS, early snapshot inactive; same native identity active after explicit fixture selection",
+    "frameDocumentSenderTabWindowMessagingAndEvents": "PASS",
+    "publicResourcesPrivateResourceDenialAndPermissionBoundaries": "PASS",
+    "popoutIdentityReuseRemovalGenericWindowIsolation": "PASS",
+    "subscribedWorkerWakeAndListenerIsolation": "PASS",
+    "workerWebsocket75SecondsTraffic35SecondsIdle": "PASS, existing real 110-second gate unchanged",
+    "workerNaturalSleepAndAlarmWake": "PASS",
+    "contextMenuActualPresentedPaintSinglePrivateXTestRightClick": "PASS in both phases, actual Electron context-menu request before existing action callback",
+    "contextMenuWorkerActionFrameTabIdentity": "PASS",
+    "finallyRestoredPriorNativeBoundsAndHiddenView": "PASS",
+    "actualReactExtensionToolbarOverlappingMenus": "UNRUN",
+    "thirdPartyExtensionsStoreInstallAndUpdates": "UNRUN, repository fixture plus offline Store notification shim only",
+    "nativeWindowsMacMinimizedDPR15NonUnitHostZoom": "UNRUN by this pair",
+    "crashRecoveryUpdateShutdownIMEClipboardAccessibility": "UNRUN by this pair"
+  },
+  "writeChecks": [
+    {
+      "group": "browser-profile",
+      "check": "store-install-notification",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "trusted-main-created-identity",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "shared-profile-data",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-content-scripts",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-enable-disable",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-popup",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-compatibility",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-event-subscriptions",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-worker-websocket-activity",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-worker-alarm-wake",
+      "pass": true
+    }
+  ],
+  "readChecks": [
+    {
+      "group": "browser-profile",
+      "check": "store-install-notification",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "trusted-main-created-identity",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "shared-profile-data",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-content-scripts",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-enable-disable",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-popup",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-compatibility",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-event-subscriptions",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "process-restart-persistence",
+      "pass": true
+    }
+  ],
+  "identityReceipts": [
+    {
+      "stage": "document-start:identity-before-selection",
+      "status": "observed",
+      "recordedAtUtc": "2026-10-14T19:54:27.709Z",
+      "actual": {
+        "active": false,
+        "highlighted": false,
+        "id": 8,
+        "incognito": false,
+        "index": 1,
+        "status": "loading",
+        "title": "Shared browser profile",
+        "url": "http://127.0.0.1:45279/",
+        "windowId": 5
+      },
+      "expected": {
+        "tabId": 8,
+        "windowId": 5,
+        "hostContentsId": 7
+      },
+      "profileMatches": true,
+      "selectedBrowserId": null,
+      "registration": {
+        "browserId": "browser-first",
+        "hostWebContentsId": 7
+      }
+    },
+    {
+      "stage": "document-start:identity-after-selection",
+      "status": "observed",
+      "recordedAtUtc": "2026-10-14T19:54:27.712Z",
+      "actual": {
+        "id": 8,
+        "windowId": 5,
+        "active": true,
+        "highlighted": true,
+        "url": "http://127.0.0.1:45279/",
+        "title": "Shared browser profile",
+        "incognito": false,
+        "status": "complete",
+        "index": 1
+      },
+      "expected": {
+        "tabId": 8,
+        "windowId": 5,
+        "hostContentsId": 7
+      },
+      "profileMatches": true,
+      "selectedBrowserId": "browser-first",
+      "registration": {
+        "browserId": "browser-first",
+        "hostWebContentsId": 7
+      }
+    },
+    {
+      "stage": "document-start:identity-before-selection",
+      "status": "observed",
+      "recordedAtUtc": "2026-10-14T19:56:27.700Z",
+      "actual": {
+        "active": false,
+        "highlighted": false,
+        "id": 8,
+        "incognito": false,
+        "index": 1,
+        "status": "loading",
+        "title": "Shared browser profile",
+        "url": "http://127.0.0.1:45279/",
+        "windowId": 5
+      },
+      "expected": {
+        "tabId": 8,
+        "windowId": 5,
+        "hostContentsId": 7
+      },
+      "profileMatches": true,
+      "selectedBrowserId": null,
+      "registration": {
+        "browserId": "browser-first",
+        "hostWebContentsId": 7
+      }
+    },
+    {
+      "stage": "document-start:identity-after-selection",
+      "status": "observed",
+      "recordedAtUtc": "2026-10-14T19:56:27.703Z",
+      "actual": {
+        "id": 8,
+        "windowId": 5,
+        "active": true,
+        "highlighted": true,
+        "url": "http://127.0.0.1:45279/",
+        "title": "Shared browser profile",
+        "incognito": false,
+        "status": "complete",
+        "index": 1
+      },
+      "expected": {
+        "tabId": 8,
+        "windowId": 5,
+        "hostContentsId": 7
+      },
+      "profileMatches": true,
+      "selectedBrowserId": "browser-first",
+      "registration": {
+        "browserId": "browser-first",
+        "hostWebContentsId": 7
+      }
+    }
+  ],
+  "contextRequestReceipts": [
+    {
+      "stage": "context-menu:real-request",
+      "status": "observed",
+      "recordedAtUtc": "2026-10-14T19:54:36.882Z",
+      "phase": "write",
+      "params": {
+        "x": 112,
+        "y": 120,
+        "pageURL": "http://127.0.0.1:45279/",
+        "frameURL": "http://127.0.0.1:45279/",
+        "mediaType": "none"
+      },
+      "guestEvents": [
+        {
+          "type": "mousedown",
+          "trusted": true,
+          "button": 2,
+          "target": "native-context-hit",
+          "x": 112,
+          "y": 120,
+          "at": 2000.199999999255
+        },
+        {
+          "type": "contextmenu",
+          "trusted": true,
+          "button": 2,
+          "target": "native-context-hit",
+          "x": 112,
+          "y": 120,
+          "at": 2001.300000000745
+        },
+        {
+          "type": "mouseup",
+          "trusted": true,
+          "button": 2,
+          "target": "native-context-hit",
+          "x": 112,
+          "y": 120,
+          "at": 2008.300000000745
+        }
+      ],
+      "hostEvents": [],
+      "presentation": {
+        "hostWindowId": 2,
+        "hostContentsId": 2,
+        "guestContentsId": 3,
+        "nativeWindowId": 2097160,
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 453
+        },
+        "rootVisible": true,
+        "childBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 480
+        },
+        "childVisible": true,
+        "directAttached": true,
+        "hostContentBounds": {
+          "x": 3188,
+          "y": 3375,
+          "width": 640,
+          "height": 453
+        },
+        "hostVisible": true,
+        "hostFocused": true,
+        "guestFocused": true,
+        "hostZoom": 1,
+        "guestZoom": 1
+      },
+      "profileMatches": true
+    },
+    {
+      "stage": "context-menu:real-request",
+      "status": "observed",
+      "recordedAtUtc": "2026-10-14T19:56:37.016Z",
+      "phase": "read",
+      "params": {
+        "x": 112,
+        "y": 120,
+        "pageURL": "http://127.0.0.1:45279/",
+        "frameURL": "http://127.0.0.1:45279/",
+        "mediaType": "none"
+      },
+      "guestEvents": [
+        {
+          "type": "mousedown",
+          "trusted": true,
+          "button": 2,
+          "target": "native-context-hit",
+          "x": 112,
+          "y": 120,
+          "at": 2078.89999999851
+        },
+        {
+          "type": "contextmenu",
+          "trusted": true,
+          "button": 2,
+          "target": "native-context-hit",
+          "x": 112,
+          "y": 120,
+          "at": 2079.199999999255
+        },
+        {
+          "type": "mouseup",
+          "trusted": true,
+          "button": 2,
+          "target": "native-context-hit",
+          "x": 112,
+          "y": 120,
+          "at": 2079.89999999851
+        }
+      ],
+      "hostEvents": [],
+      "presentation": {
+        "hostWindowId": 2,
+        "hostContentsId": 2,
+        "guestContentsId": 3,
+        "nativeWindowId": 2097160,
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 453
+        },
+        "rootVisible": true,
+        "childBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 480
+        },
+        "childVisible": true,
+        "directAttached": true,
+        "hostContentBounds": {
+          "x": 3188,
+          "y": 3375,
+          "width": 640,
+          "height": 453
+        },
+        "hostVisible": true,
+        "hostFocused": true,
+        "guestFocused": true,
+        "hostZoom": 1,
+        "guestZoom": 1
+      },
+      "profileMatches": true
+    }
+  ],
+  "scope": "Synthetic native fixture page and extension documents; actual React toolbar/menu presentation remains separate. Actual host pixels 640x453 with retained page CSS 640x480 are not a full-viewport capture claim. Normal private mouse focus is observed, not repaired. No human display/profile/account used. Finite input observations are not exhaustive focus routing proof.",
+  "peakIncrementalBytes": 11127880,
+  "sourceAndProductUnchanged": true,
+  "cleanup": "teardown.json: all 41 recorded owned PIDs absent, named TCP 45279/36113 closed, private display/socket/authority/alias/profile removed",
+  "historicalFailuresPreserved": [
+    "../../profile/qualification.json",
+    "../../profile-correction/runtime/qualification.json"
+  ],
+  "warnings": "Manifest API warnings and socket CLOSING warnings remain in runtime.txt; final compatibility, worker lifetime and security assertions passed. No general API-compatibility claim.",
+  "featureComplete": false
+}

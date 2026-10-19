@@ -1,0 +1,630 @@
+{
+  "status": "SOURCE/PROVENANCE PLAN ONLY; no links applied or runtime launched",
+  "existingInputCount": 11616,
+  "existingInputSha256": "779898eaa85f58a9be8d0bc0dce6e5338a8142da88ba791e962453fc4f4039e5",
+  "proposedInputCount": 11686,
+  "proposedInputSha256": "46df412b3056de80d8985174800b15a9ab6407ee7b38528a10fef530d0df6692",
+  "linkOnlyEnvironmentCorrection": [
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react",
+      "target": "../../../node_modules/react",
+      "immutableRealTarget": "/home/rewen/development/paseo/node_modules/react"
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react-dom",
+      "target": "../../../node_modules/react-dom",
+      "immutableRealTarget": "/home/rewen/development/paseo/node_modules/react-dom"
+    }
+  ],
+  "configSha256": "2a4a73abd8ce4e4a96083434fdc8caa79513da0e6daeda61ce541af1c411f0f6",
+  "explicitExtraNodeModules": [
+    {
+      "name": "react",
+      "configuredPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react",
+      "configuredExistsBefore": false,
+      "proposedResolvedPath": "/home/rewen/development/paseo/node_modules/react",
+      "existsAfterProposedLinkBySourceProof": true,
+      "resolvedFileSha256": null
+    },
+    {
+      "name": "react-dom",
+      "configuredPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react-dom",
+      "configuredExistsBefore": false,
+      "proposedResolvedPath": "/home/rewen/development/paseo/node_modules/react-dom",
+      "existsAfterProposedLinkBySourceProof": true,
+      "resolvedFileSha256": null
+    },
+    {
+      "name": "react/jsx-runtime",
+      "configuredPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react/jsx-runtime",
+      "configuredExistsBefore": false,
+      "proposedResolvedPath": "/home/rewen/development/paseo/node_modules/react/jsx-runtime.js",
+      "existsAfterProposedLinkBySourceProof": true,
+      "resolvedFileSha256": "b392951a77d0a2e6a6bd017e49d768481ae5b63c4109c6c31f622cf7b2433edc"
+    },
+    {
+      "name": "react/jsx-dev-runtime",
+      "configuredPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react/jsx-dev-runtime",
+      "configuredExistsBefore": false,
+      "proposedResolvedPath": "/home/rewen/development/paseo/node_modules/react/jsx-dev-runtime.js",
+      "existsAfterProposedLinkBySourceProof": true,
+      "resolvedFileSha256": "486589120a962721c8281b5acec2f6d49e60ce5f9d908cc814ddfe71c6163ace"
+    }
+  ],
+  "reusedWatchRoots": [
+    "/home/rewen/development/paseo/node_modules",
+    "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/packages/app/node_modules",
+    "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/node_modules/react-native-draggable-flatlist"
+  ],
+  "workspaceAliasesExpected": 13,
+  "localWorkspaceLinkCountAudited": 130,
+  "allWorkspaceAliasesLocal": true,
+  "workspaceLinks": [
+    {
+      "path": "node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "packages/app/node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "packages/cli/node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "packages/desktop/node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "packages/expo-two-way-audio/node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "packages/plugin/node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "packages/protocol/node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "packages/relay/node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "packages/server/node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/app",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/cli",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/cli"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/client",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/client"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/desktop",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/expo-two-way-audio",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/expo-two-way-audio"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/highlight",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/highlight"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/plugin",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/plugin"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/protocol",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/protocol"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/relay",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/relay"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/server",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/server"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/website",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/website"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/plugin-example-modal-ui",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugin-examples/modal-ui"
+    },
+    {
+      "path": "packages/website/node_modules/@getpaseo/builtin-plugins",
+      "resolved": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/plugins"
+    }
+  ],
+  "duplicateReactPolicy": "Both existing root and proposed app aliases resolve to exactly one qualified React19.1.0 tree and one ReactDOM19.1.0 tree; no second payload or alternate version. No symlink is created by this plan.",
+  "configAndCodeChanges": 0,
+  "dependencyPayloadCopiedBytes": 0,
+  "installRequired": false,
+  "producerRebuildRequired": false,
+  "cachePolicy": "Fresh future label/profile/TMP/Metro/npm caches; no copying or reuse of prior deleted runtime caches. Staged .expo contains README and generated router declarations only; earlier outputs remain fixed and accounted as source baseline.",
+  "preservedImmutablePackets": [
+    "original11616-input manifest779898...",
+    "fixture6200...",
+    "wrapper00828...",
+    "menu13v7 84864...",
+    "desktopowner e725..."
+  ],
+  "readOnlyResolveScope": "Literal Metro override path inventory plus realpath/file existence/content proof; no Metro resolver/bundle runtime executed. Existing code selects these exact app-local paths for reused inputs.",
+  "nextAdmission": {
+    "permission": "Separate coordinator grant required",
+    "applyOnly": "Add two admitted local symlinks after verifying absent targets; preserve original manifest then install proposed input manifest at existing wrapper path. Verify all existing11616 plus added immutable package payload/link entries before/after. Product/menu/fixtures/wrapper unchanged.",
+    "command": [
+      "taskset",
+      "-c",
+      "0,1",
+      "env",
+      "TSX_DISABLE_CACHE=1",
+      "node",
+      "--import",
+      "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/node_modules/tsx/dist/loader.mjs",
+      "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runner-source.ts",
+      "menu-alias-closure"
+    ],
+    "sandboxPermissions": "require_escalated for already demonstrated spawnSync/localIPC/private-display sandbox boundary",
+    "limits": "ONE300s program,CPU0/1,oneworker,retries0,125bundle90UI25stage,384MiBhard350stop incremental,8PNG64MiB/log4MiB; first failure stop/no replay.",
+    "resourcesAdded": {
+      "aliasCount": 2,
+      "payloadCopies": 0,
+      "sourceBytesChanged": 0,
+      "readOnlyPackageBytesHashed": 6719660
+    },
+    "acceptanceUnchanged": true
+  },
+  "nodeResolveAudit": "node-resolve-audit.json",
+  "existingNodeVsMetroResolution": "Read-only createRequire.resolve from both staged app and root resolves all4 names to the same immutable tree. Metro deliberately bypasses that fallback for reused inputs and targets the absent app-local aliases, matching the actual HTTP500 cause.",
+  "knownConvention": {
+    "source": "Read-only root .dev/user-test-delivery/preview/metro.cjs",
+    "behavior": "Root private preview maps the same4 overrides to existing root React/ReactDOM/JSX files. Proposed stage fix makes its unchanged existing app-path config valid via two immutable leaf links. Root override and caches untouched.",
+    "papercut": "Shared PAPERCUTS1076 symlink watch-root convention;1105 records actual native-menu React app-leaf failure."
+  }
+}

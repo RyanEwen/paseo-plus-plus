@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/desktop/e2e/native-pane.electron.mjs docs/native-browser-feasibility.md docs/qa-evidence/native-react-pane/admission/inactive-resize-diagnosis.md
+
+Finished in 198ms on 3 files using 2 threads.

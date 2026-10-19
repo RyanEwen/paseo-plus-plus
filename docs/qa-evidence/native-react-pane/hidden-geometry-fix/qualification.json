@@ -1,0 +1,73 @@
+{
+  "result": "hidden-viewport-corrected-native-input-gate-failed",
+  "branch": "feat/bundled-chromium-browser",
+  "platform": "LinuxARM64 Electron44.5.1 Chromium152.0.7977.130",
+  "hostZoom": 1,
+  "devicePixelRatio": 1,
+  "static": {
+    "changedExistingOwnershipTests": 22,
+    "targetedLint": "pass0warnings0errors",
+    "desktopTypecheck": "pass",
+    "ownBuildMain": "pass",
+    "fixtureJsPythonSyntax": "pass"
+  },
+  "viewport": {
+    "nativeCSSAndPhysical": [
+      412,
+      915
+    ],
+    "freshChangedTopBottomPixels": true,
+    "top": [
+      51,
+      85,
+      170
+    ],
+    "bottom": [
+      136,
+      153,
+      119
+    ],
+    "draft": "unsaveddraft",
+    "sameContents2Owner1": true,
+    "hiddenGeometry": "both native child and clipping parent at origin with full412x915 size"
+  },
+  "privacy": {
+    "paintResult": "no observed pixel spill at two measured selected-host points",
+    "sampleCycles": 52603,
+    "measuredWindowNs": 2608538191,
+    "largestSampleGapNs": 12946919,
+    "coverage": "finite sampled compositor points; not exhaustive transient-layer event proof",
+    "inputResult": "FAIL selected injected host input received no key event/value; actual receiver unknown",
+    "nativeInputApiAcknowledged": true,
+    "selectedInputFocused": true,
+    "selectedRouteUnchanged": true,
+    "hiddenDraftUnchanged": true,
+    "scope": "injected selected-host DOM input, native hit/focus primitive only",
+    "sourceAudit": "existing capture visibility setters true then false synchronously without await/yield; capture queue, priming and owner focus guards unchanged"
+  },
+  "failedStage": [
+    {
+      "name": "inactive-native-painted-frame-with-privacy-observer",
+      "state": "failed",
+      "recordedAtUtc": "2026-10-14T18:35:00.048Z",
+      "elapsedMs": 3140,
+      "error": "Error: Observed hidden browser spill or native input interception; see privacy-observation.json"
+    }
+  ],
+  "unrun": [
+    "workspace return after inactive resize",
+    "explicit tab close"
+  ],
+  "source": "source-manifest.json",
+  "teardown": "teardown.json",
+  "resource": {
+    "peakIncrementalBytes": 192927875,
+    "retainedEvidenceBytes": 624363
+  },
+  "productStatus": "unqualified uncommitted correction, not integrated/deployed",
+  "causeLimits": [
+    "The geometry change has an actual counterfactual pass.",
+    "The failed native input destination must be diagnosed; no baseline qualifies this injected receiver independently of capture, so do not attribute it to browser interception or focus stealing yet.",
+    "No further runtime or retry authorized in this stage."
+  ]
+}

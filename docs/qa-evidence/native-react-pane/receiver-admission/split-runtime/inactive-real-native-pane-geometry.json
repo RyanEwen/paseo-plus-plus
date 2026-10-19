@@ -1,0 +1,124 @@
+{
+  "requested": {
+    "width": 412,
+    "height": 915
+  },
+  "beforeCapture": {
+    "id": 2,
+    "type": "window",
+    "url": "http://127.0.0.1:40155/next",
+    "title": "Native target /next",
+    "loading": false,
+    "visible": false,
+    "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "clipVisible": true,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "rootVisible": true,
+    "rootBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 800
+    },
+    "rootChildCount": 2,
+    "clipChildCount": 1,
+    "hostContentsId": 1,
+    "actualOwnerContentsId": 1,
+    "hostBounds": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "hostFocused": true,
+    "hostContentsFocused": true,
+    "pageFocused": false,
+    "nativeWindowId": 2097155
+  },
+  "afterCapture": {
+    "id": 2,
+    "type": "window",
+    "url": "http://127.0.0.1:40155/next",
+    "title": "Native target /next",
+    "loading": false,
+    "visible": false,
+    "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "clipVisible": true,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "rootVisible": true,
+    "rootBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 800
+    },
+    "rootChildCount": 2,
+    "clipChildCount": 1,
+    "hostContentsId": 1,
+    "actualOwnerContentsId": 1,
+    "hostBounds": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "hostFocused": true,
+    "hostContentsFocused": true,
+    "pageFocused": false,
+    "nativeWindowId": 2097155
+  },
+  "pixels": {
+    "size": {
+      "width": 412,
+      "height": 915
+    },
+    "top": [
+      51,
+      85,
+      170
+    ],
+    "bottom": [
+      136,
+      153,
+      119
+    ]
+  },
+  "markers": {
+    "top": [
+      51,
+      85,
+      170
+    ],
+    "bottom": [
+      136,
+      153,
+      119
+    ]
+  },
+  "metrics": {
+    "width": 412,
+    "height": 915,
+    "scale": 1,
+    "draft": "unsaveddraft"
+  }
+}

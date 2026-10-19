@@ -1,0 +1,26 @@
+[
+  {
+    "name": "react",
+    "viaApp": "/home/rewen/development/paseo/node_modules/react/index.js",
+    "viaRoot": "/home/rewen/development/paseo/node_modules/react/index.js",
+    "same": true
+  },
+  {
+    "name": "react-dom",
+    "viaApp": "/home/rewen/development/paseo/node_modules/react-dom/index.js",
+    "viaRoot": "/home/rewen/development/paseo/node_modules/react-dom/index.js",
+    "same": true
+  },
+  {
+    "name": "react/jsx-runtime",
+    "viaApp": "/home/rewen/development/paseo/node_modules/react/jsx-runtime.js",
+    "viaRoot": "/home/rewen/development/paseo/node_modules/react/jsx-runtime.js",
+    "same": true
+  },
+  {
+    "name": "react/jsx-dev-runtime",
+    "viaApp": "/home/rewen/development/paseo/node_modules/react/jsx-dev-runtime.js",
+    "viaRoot": "/home/rewen/development/paseo/node_modules/react/jsx-dev-runtime.js",
+    "same": true
+  }
+]

@@ -1,0 +1,15 @@
+Browser desktop browser E2E failed. Artifacts: /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane
+Error: Electron CDP process exited before opening its port; see /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/desktop.log
+    at waitForPort (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:67:13)
+    at async main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1384:5)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1521:1
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: Electron CDP process exited before opening its port; see /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/desktop.log
+    at waitForPort (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:67:13)
+    at async main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1384:5)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1521:1
+
+Node.js v24.18.0

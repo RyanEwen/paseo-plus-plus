@@ -1,0 +1,32 @@
+{
+  "verifiedDateToronto": "2026-10-14",
+  "branch": "feat/bundled-chromium-browser",
+  "head": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "cpuAffinity": [0, 1],
+  "results": {
+    "changedExistingSuite": {
+      "file": "packages/desktop/src/features/browser-webviews/index.test.ts",
+      "passed": 12
+    },
+    "targetedLint": "passed, zero errors/warnings",
+    "desktopTypecheck": "passed",
+    "sourceFormat": "passed"
+  },
+  "sourceSha256": {
+    "packages/desktop/src/features/browser-webviews/index.ts": "dd0d89484ac56ce0031f55bcfbf832815fc9061ec42043874948c9ced83a37fd",
+    "packages/desktop/src/features/browser-webviews/index.test.ts": "08d0017a5c6d4622f213dd674227b55e81e25fd3f1c137e5573a8168b03ffb63"
+  },
+  "commands": [
+    "taskset -c 0,1 npm run format:files -- packages/desktop/src/features/browser-webviews/index.ts packages/desktop/src/features/browser-webviews/index.test.ts",
+    "taskset -c 0,1 npx --no-install vitest run packages/desktop/src/features/browser-webviews/index.test.ts --bail=1",
+    "taskset -c 0,1 npm run lint -- packages/desktop/src/features/browser-webviews/index.ts packages/desktop/src/features/browser-webviews/index.test.ts",
+    "taskset -c 0,1 npm run typecheck --workspace=@getpaseo/desktop"
+  ],
+  "boundaries": [
+    "No browser/native runtime",
+    "No installs, downloads, dependency copies or declaration rebuild",
+    "No unrelated/full test suites",
+    "No live host/daemon/tab controls",
+    "Uncommitted and unintegrated; native presentation/capture/extensions unqualified"
+  ]
+}

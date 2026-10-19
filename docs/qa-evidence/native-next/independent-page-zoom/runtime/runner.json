@@ -1,0 +1,47 @@
+{
+  "display": ":40829",
+  "shortRoot": "/tmp/pnc-XLeSkc",
+  "startedAtUtc": "2026-10-14T20:53:51.248Z",
+  "beforeBytes": 8280,
+  "gate": "zoom",
+  "evidenceLabel": "independent-page-zoom",
+  "fixtureScaleFlag": null,
+  "watchdogMs": 45000,
+  "peakIncrementalBytes": 0,
+  "privateDisplayEnvironment": {
+    "DISPLAY": ":40829",
+    "XAUTHORITY": "/tmp/paseo-browser-display-CELrSX/authority",
+    "authorityMode": 384,
+    "authorityBytes": 49
+  },
+  "displayChildBirths": [
+    {
+      "pid": 812505,
+      "birthStat": "812505 (Xvfb) R 812482 812481 812481 0 -1 4194304 35132 1287 23 2 2 7 1 0 20 0 1 0 1676787 260755456 29519 18446744073709551615 200788861059072 200788863174772 281474588126096 0 0 0 0 4096 1098933487 0 0 0 17 1 0 0 0 0 0 200788863271664 200788863321952 200788863565824 281474588129375 281474588129519 281474588129519 281474588131306 0\n",
+      "executable": "/usr/bin/Xvfb"
+    }
+  ],
+  "authenticatedXlibAdmission": {
+    "passed": true,
+    "wmAlreadyPresent": false
+  },
+  "wmPid": 812513,
+  "wmBirth": "812513 (openbox) D 812482 812481 812481 0 -1 4194304 103 0 0 0 0 0 0 0 20 0 1 0 1676806 815104 33 18446744073709551615 200236863651840 200236864068560 281474804244176 0 0 0 0 0 0 1 0 0 17 0 0 0 0 0 0 200236864171488 200236864177804 200236864180224 281474804245659 281474804245933 281474804245933 281474804248450 0\n",
+  "pid": 812541,
+  "birthStat": "812541 (electron) R 812482 812541 812541 0 -1 4194304 106 0 1 0 0 0 0 0 20 0 1 0 1676819 222244864 65 18446744073709551615 200712551923712 200712711633712 281473941563392 0 0 0 0 0 0 0 0 0 17 0 0 0 0 0 0 200712718123008 200712719368193 200712720601088 281473941566639 281473941566902 281473941566902 281473941569419 0\n",
+  "exitCode": 1,
+  "ownedProcessBirths": [
+    {
+      "pid": 812541,
+      "birth": "1676819"
+    }
+  ],
+  "ownedProcessesStillPresent": [],
+  "displayStopped": true,
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "shortAliasRemoved": true,
+  "runtimeProfileRemoved": true,
+  "finishedAtUtc": "2026-10-14T20:53:52.398Z",
+  "afterBytes": 21403
+}

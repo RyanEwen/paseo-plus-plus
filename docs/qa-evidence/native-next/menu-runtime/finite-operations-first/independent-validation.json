@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "checks": {
+    "exit0": true,
+    "noStopOrError": true,
+    "noCleanupErrors": true,
+    "all10ExpectedCases": true,
+    "lateLocatorNoDispatch": true,
+    "unknownCloseNoLaterDispatch": true,
+    "heldReplyWasActualOpenSocket": true,
+    "freshIdentityAccepted": true,
+    "actualHeldSocketClosed": true,
+    "unknownCloseOperationFailed": true,
+    "stateAfterNeverDispatched": true,
+    "inputsUnchanged": true,
+    "preControlConnected": true,
+    "actualExitClose": true,
+    "cleanupUnder5s": true,
+    "physicalRootGone": true,
+    "noNativeDisplay": true,
+    "noPng": true,
+    "exactFailure-discoveryStall": true,
+    "exactFailure-socketClose": true,
+    "exactFailure-responseStall": true,
+    "exactFailure-cancelled": true,
+    "exactFailure-changedTarget": true,
+    "exactFailure-wrongHost": true,
+    "exactFailure-oldRequestIgnored": true,
+    "exactFailure-lateReply": true,
+    "exactFailure-stalledCleanup": true,
+    "exactFailure-lateLocator": true,
+    "birthPublishedBeforeControls": true,
+    "portPublishedBeforeControls": true,
+    "birthGone1827687": true,
+    "ownedGroupsGone": true,
+    "rawRefused39405": true,
+    "wrapperRawRefusal": true,
+    "closeBeforeRefusal": true
+  },
+  "births": [
+    {
+      "expected": {
+        "pid": 1827687,
+        "birth": "3641544",
+        "parent": 1827549,
+        "group": 1827687,
+        "session": 1827687,
+        "state": "R"
+      },
+      "actual": null,
+      "gone": true
+    }
+  ],
+  "groupsOrSessions": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 39405,
+      "errno": 111,
+      "errnoName": "ECONNREFUSED",
+      "startedMonotonicNs": "36468152792226",
+      "endedMonotonicNs": "36468152967843"
+    }
+  ],
+  "cleanupMs": 655.7896620000001,
+  "caseMaxElapsedMs": 162.6007770000001,
+  "finiteSamples": 3,
+  "observedPeakIncrementalBytes": 36864,
+  "journalBytes": 12030,
+  "operationJournalBytes": 11799,
+  "scope": "One controlled run using real owned HTTP/WS transport with synthetic identity envelopes and dispatch counter. No Electron/window/menu/OS-input proof; no full transient process or peak timeline."
+}

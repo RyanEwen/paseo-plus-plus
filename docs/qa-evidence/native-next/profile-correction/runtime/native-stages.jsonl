@@ -1,0 +1,10 @@
+{"stage":"browser-profile:write","status":"started","recordedAtUtc":"2026-10-14T19:35:39.650Z","timeoutMs":180000}
+{"stage":"browser-profile:server","status":"listening","recordedAtUtc":"2026-10-14T19:35:39.860Z","phase":"write","origin":"http://127.0.0.1:46215","port":46215}
+{"stage":"document-start:stored-tab","status":"started","recordedAtUtc":"2026-10-14T19:35:42.454Z","timeoutMs":15000}
+{"stage":"document-start:stored-tab","status":"completed","recordedAtUtc":"2026-10-14T19:35:42.460Z"}
+{"stage":"document-start:identity-before-selection","status":"observed","recordedAtUtc":"2026-10-14T19:35:42.461Z","actual":{"active":false,"highlighted":false,"id":8,"incognito":false,"index":1,"status":"loading","title":"Shared browser profile","url":"http://127.0.0.1:46215/","windowId":5},"expected":{"tabId":8,"windowId":5,"hostContentsId":7},"profileMatches":true,"selectedBrowserId":null,"registration":{"browserId":"browser-first","hostWebContentsId":7}}
+{"stage":"document-start:fresh-selected-tab","status":"started","recordedAtUtc":"2026-10-14T19:35:42.461Z","timeoutMs":15000}
+{"stage":"document-start:fresh-selected-tab","status":"completed","recordedAtUtc":"2026-10-14T19:35:42.465Z"}
+{"stage":"document-start:identity-after-selection","status":"observed","recordedAtUtc":"2026-10-14T19:35:42.466Z","actual":{"id":8,"windowId":5,"active":true,"highlighted":true,"url":"http://127.0.0.1:46215/","title":"Shared browser profile","incognito":false,"status":"complete","index":1},"expected":{"tabId":8,"windowId":5,"hostContentsId":7},"profileMatches":true,"selectedBrowserId":"browser-first","registration":{"browserId":"browser-first","hostWebContentsId":7}}
+{"stage":"browser-profile:server","status":"closed","recordedAtUtc":"2026-10-14T19:36:05.721Z","phase":"write","origin":"http://127.0.0.1:46215","port":46215}
+{"stage":"browser-profile:write","status":"failed","recordedAtUtc":"2026-10-14T19:36:05.722Z","error":"Error: native browser context menu timed out after 15000ms"}

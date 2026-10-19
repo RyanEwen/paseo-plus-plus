@@ -1,0 +1,122 @@
+{
+  "status": "STATIC AND TWO CONTROLLED CLEANUP CASES PASS; NO METRO/NATIVE RUNTIME",
+  "sourcePatchSha256": "109490da13710ed21a9cf07ffafd82836082f2f38defdff02627cb5d6f0f24ab",
+  "sourceFiles": [
+    {
+      "path": "docs/qa-evidence/native-next/menu-runtime/prepared/runner-source.ts",
+      "sha256": "e501f582b4294f086f8092e40d13cce60f169af7290998464b21aabcd7f0afc2",
+      "bytes": 13589,
+      "staticCopyMatches": true
+    },
+    {
+      "path": "docs/qa-evidence/native-next/menu-runtime/prepared/runtime-control.ts",
+      "sha256": "247b2793a6591575a2cb08314e64d8a344bc434efdb26d1e65590e13ab91e328",
+      "bytes": 2685,
+      "staticCopyMatches": true
+    },
+    {
+      "path": "docs/qa-evidence/native-next/menu-runtime/prepared/runtime-finalize.ts",
+      "sha256": "71ef0749512a9244e47b22e710a39883f361968b381eedc857a4c02bdc021e34",
+      "bytes": 6640,
+      "staticCopyMatches": true
+    },
+    {
+      "path": "docs/qa-evidence/native-next/menu-runtime/prepared/runtime-native.ts",
+      "sha256": "ee6df4802b240058fc5e66cb6dd6f26bb4c5f98e490ef361c710025c047513d7",
+      "bytes": 5286,
+      "staticCopyMatches": true
+    },
+    {
+      "path": "docs/qa-evidence/native-next/menu-runtime/prepared/runtime-probe.ts",
+      "sha256": "0b45e7c8eff81435a1614026c1137ffc916ac70eda0bf27f0edcac057fc6e41c",
+      "bytes": 1880,
+      "staticCopyMatches": true
+    },
+    {
+      "path": "docs/qa-evidence/native-next/menu-runtime/prepared/runtime-types.ts",
+      "sha256": "087b118d4b7bbaa9b1e00c141f77b453da258b671c233d5a9a6ccdb617c53080",
+      "bytes": 2893,
+      "staticCopyMatches": true
+    }
+  ],
+  "inputManifestSha256": "c7d3e65a561c37c694862bc2f468cc5ed85bc5ecaf829362f7106b69b32ec39b",
+  "inputCount": 11691,
+  "oldRecordsDropped": 0,
+  "qaSourceSha256": "bfc1be93713e418829b42c1f86a76b04263ce46508a04ffeac0b3212898cd2dd",
+  "qaSyntaxLintFormatPass": true,
+  "monitorStandaloneTypecheckLintFormatPass": true,
+  "preservedInitialLintFailures": [
+    "static-1.log",
+    "static-corrected-4.log"
+  ],
+  "cases": [
+    {
+      "label": "monitor-refactor-sampler",
+      "independentPass": true,
+      "reason": {
+        "kind": "sampler-error",
+        "error": "Controlled sampler failure, no browser/display launched"
+      },
+      "ownedBirths": [
+        {
+          "pid": 1367508,
+          "birth": "2824566",
+          "parent": 1367410,
+          "group": 1367508,
+          "session": 1367508,
+          "state": "R"
+        }
+      ],
+      "ports": [
+        {
+          "port": 36473,
+          "connectErrno": 111
+        }
+      ],
+      "inputFilesBeforeAfter": 11691,
+      "noInputChanges": true,
+      "budgetQualification": "UNQUALIFIED measurement failure or stop",
+      "measurementCount": 0,
+      "observedPeakBytes": null,
+      "subintervalPeakUnmeasured": true,
+      "evidencePath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/monitor-refactor-sampler"
+    },
+    {
+      "label": "monitor-refactor-cancel",
+      "independentPass": true,
+      "reason": {
+        "kind": "cancelled",
+        "error": ""
+      },
+      "ownedBirths": [
+        {
+          "pid": 1368919,
+          "birth": "2827936",
+          "parent": 1368894,
+          "group": 1368919,
+          "session": 1368919,
+          "state": "R"
+        }
+      ],
+      "ports": [
+        {
+          "port": 35987,
+          "connectErrno": 111
+        }
+      ],
+      "inputFilesBeforeAfter": 11691,
+      "noInputChanges": true,
+      "budgetQualification": "observed samples only; finite coverage",
+      "measurementCount": 2,
+      "observedPeakBytes": 24576,
+      "subintervalPeakUnmeasured": true,
+      "evidencePath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/monitor-refactor-cancel"
+    }
+  ],
+  "nativeRuntime": "UNRUN",
+  "productMenuRuntime": "UNRUN",
+  "product13DesktopDistFixturesUnchanged": true,
+  "noSharedWrites": true,
+  "slot": "RELEASED",
+  "measurementCaveats": "Controlled sampler is deliberately UNQUALIFIED. Cancel sampled twice at25ms; no zero or universal peak claim. Journal monotonicNs establishes order where UTC changed. Cleanup guarantee scope is catchable errors/signals, not SIGKILL."
+}

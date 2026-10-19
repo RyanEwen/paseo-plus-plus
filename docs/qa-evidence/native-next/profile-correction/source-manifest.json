@@ -1,0 +1,35 @@
+{
+  "packages/desktop/capture-harness/main.js": {
+    "beforeSha256": "bab66ea377b345f6af6856dd5b9ac992db3a1f162fca49cd301d6c20ac79285e",
+    "sha256": "2fbd5b837c2dd307cb7dbceaa601185fa9d1ae1c0ab86beae05b4ec3793e5e8f",
+    "bytes": 152176
+  },
+  "packages/desktop/capture-harness/native-view-fixture.js": {
+    "beforeSha256": "5e872fc3f1f95855f6172a9b9ce37a7743280a1e53654f6f0e2295d512111492",
+    "sha256": "3fb7c0af03a34fcb9982ef179d5c8c172682bc5a36a952439b2542d7f8ea5afe",
+    "bytes": 15563
+  },
+  "packages/desktop/capture-harness/native-parent-clip-fixture.js": {
+    "beforeSha256": "6b661fbf1d2ab094c5c1d6cee25a0b7efdd6f2ffe6d19d18a8eeb4a8038678b6",
+    "sha256": "1d22d77d62837579e5405d4a531612a36781f3391b74f625fd9c8cf8fda0dd15",
+    "bytes": 17089
+  },
+  "packages/desktop/capture-harness/worker-activity-fixture.js": {
+    "beforeSha256": "a8ca26b054424afe10dc9ff4ed618939b2896f1d50b1c6bc08ab138472df186b",
+    "sha256": "987154092e6b54b6f761a31538c6862860c453685070a175e7e9e8c4f6c38ab3",
+    "bytes": 4475
+  },
+  "docs/qa-evidence/native-next/prepared-runtime.ts": {
+    "beforeSha256": "6f40e1d280552181f966cb29f21daa012379496b773fd54c4b38a1146ed33f90",
+    "sha256": "8fcfe91cde4acc6917c70f7699320108f4803080007035b743690a2d486c1987",
+    "bytes": 11697
+  },
+  "docs/qa-evidence/native-next/profile-correction/admission.md": {
+    "sha256": "0a36e60b266cd65cf02445bacde89aa76b9c9fd631c2bb45b4238c21a4e78143",
+    "bytes": 3506
+  },
+  "docs/native-browser-feasibility.md": {
+    "sha256": "98fca4ce1174794848723e1d66be23644a7c1ff590aa09416bf7f95a88349127",
+    "bytes": 39763
+  }
+}

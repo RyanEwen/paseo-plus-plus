@@ -1,0 +1,7 @@
+{
+  "packages/desktop/capture-harness/main.js": "bab66ea377b345f6af6856dd5b9ac992db3a1f162fca49cd301d6c20ac79285e",
+  "packages/desktop/capture-harness/native-view-fixture.js": "5e872fc3f1f95855f6172a9b9ce37a7743280a1e53654f6f0e2295d512111492",
+  "packages/desktop/capture-harness/native-parent-clip-fixture.js": "6b661fbf1d2ab094c5c1d6cee25a0b7efdd6f2ffe6d19d18a8eeb4a8038678b6",
+  "packages/desktop/capture-harness/worker-activity-fixture.js": "a8ca26b054424afe10dc9ff4ed618939b2896f1d50b1c6bc08ab138472df186b",
+  "docs/qa-evidence/native-next/prepared-runtime.ts": "6f40e1d280552181f966cb29f21daa012379496b773fd54c4b38a1146ed33f90"
+}

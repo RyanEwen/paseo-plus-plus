@@ -1,0 +1,10 @@
+{
+  "runtimeDir": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-react-e2e/paseo-desktop-browser-e2e-G5ZHyl",
+  "daemonPort": 37791,
+  "expoPort": 39741,
+  "cdpPort": 44309,
+  "inspectorPort": 37311,
+  "targetUrl": "http://127.0.0.1:33965/",
+  "privateDisplay": ":40531",
+  "nativePaneOnly": true
+}

@@ -1,0 +1,1131 @@
+diff --git a/.dev/native-next/profile-qualified-source/docs/native-browser-feasibility.md b/docs/native-browser-feasibility.md
+index da8130b3e..eebb782c8 100644
+--- a/.dev/native-next/profile-qualified-source/docs/native-browser-feasibility.md
++++ b/docs/native-browser-feasibility.md
+@@ -356,8 +356,10 @@ actual runtime crash/recovery or update test.
+ owns the source audit and practical extension corpus. The later
+ [zoom diagnostic](qa-evidence/native-next/zoom/qualification.json) failed exact
+ CSS preset fidelity at host zoom 1.25, despite fresh native paint, crop and clip
+-containment. Its one-DIP hit-coordinate discrepancy is retained. Page zoom policy
+-is pending; no reset, emulation or image rescaling was applied.
++containment. Its one-DIP hit-coordinate discrepancy is retained. Ryan approved independent page zoom and exact CSS presets. The
++[source correction](qa-evidence/native-next/zoom-policy/admission.md) passed 19
++selected native/renderer cases, targeted lint, desktop/app typechecks and owning
++main build. Runtime at nonunit zoom is still unqualified; no reset, emulation or image rescaling was applied.
+ 
+ The [native profile restart pair](qa-evidence/native-next/context-menu/runtime/qualification.json)
+ passed through the production native owner on Linux ARM64. Repository-owned MV3
+@@ -375,6 +377,13 @@ finite focus observations, warnings and cleanup. Earlier document-start selectio
+ and hidden-context-input failures remain in the evidence history; their corrected
+ fixture ordering/presentation does not establish a product focus defect or fix.
+ 
++The [next native fixture gates](qa-evidence/native-next/minimized-scale/admission.md)
++separate actual private-WM minimization from flag-based observed DPR 1.5; neither
++has run. The [publisher proposal](qa-evidence/native-next/third-party/proposal.md)
++records one unchanged third-party artifact and concrete API risks before any download.
++The [overlap source plan](qa-evidence/native-next/menu-overlap/source-plan.md) follows
++the canonical overlay registrations and approved blank-on-failure policy.
++
+ Source preparation and runtime execution need separate admission. Extend existing
+ ownership/capture/profile suites and harness groups; do not create another test
+ framework or repeat unchanged green cases.
+@@ -383,7 +392,7 @@ framework or repeat unchanged green cases.
+ | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+ | Host/page zoom and DPR        | Distinct host CSS, native DIP, page CSS and physical PNG units; preserve the preset and real native hit/crop fidelity without emulation or silent scaling                   |
+ | Practical extensions          | Actual persistent-session content scripts, workers/storage, tab/frame identity, popup UI and catalog lifecycle; report each unsupported API and third-party incompatibility |
+-| Real overlapping UI           | Ryan approved a brief static menu freeze; its capture-failure policy remains pending. No blank or stale substitute                                                          |
++| Real overlapping UI           | Ryan approved a fresh still frame, or blank browser area on capture failure, only during menu overlap; same-page restoration remains unqualified                            |
+ | Native platforms              | Windows x64 and native ARM64, macOS and supported Linux lanes require their own execution/package receipts                                                                  |
+ | Minimized and device scale    | Independently observe real minimization and native display scale, including 150% Windows scale                                                                              |
+ | Remaining lifecycle/workflows | Concurrent capture/input cancellation, crash/recovery, restart/update/shutdown, DevTools, permissions, downloads/uploads, keyboard containment, IME/accessibility/clipboard |
+diff --git a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/native-page.electron.ts b/packages/app/src/desktop/browser/native-page.electron.ts
+index edd9405ae..311949a1e 100644
+--- a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/native-page.electron.ts
++++ b/packages/app/src/desktop/browser/native-page.electron.ts
+@@ -16,7 +16,13 @@ export interface BrowserPage extends EventTarget {
+   focus(): void;
+ }
+ export interface NativeBrowserPage extends BrowserPage {
+-  present(bounds: BrowserBounds, visible: boolean, clip?: BrowserBounds): Promise<void>;
++  present(
++    bounds: BrowserBounds,
++    visible: boolean,
++    clip: BrowserBounds | undefined,
++    viewportMode: "fixed" | "responsive",
++  ): Promise<void>;
++  getPresentationScale(): number;
+   close(): Promise<void>;
+ }
+ export interface BrowserBounds {
+@@ -47,11 +53,19 @@ export function createNativeBrowserPage(
+     const event = Object.assign(new Event(name), fields);
+     events.dispatchEvent(event);
+   }
++  /** Keep native focus and frame-layout observations separate from document events. */
++  function emitPresentationChanges(
++    next: DesktopNativeBrowserState,
++    previous: DesktopNativeBrowserState | null,
++  ): void {
++    if (next.presentationScale !== previous?.presentationScale) emit("presentation-changed");
++    if (next.focused && !previous?.focused) emit("focus");
++  }
+   function receive(next: DesktopNativeBrowserState): void {
+     if (!connected) return;
+     const previous = state;
+     state = next;
+-    if (next.focused && !previous?.focused) emit("focus");
++    emitPresentationChanges(next, previous);
+     if (next.url !== previous?.url) emit("did-navigate", { url: next.url });
+     if (next.title !== previous?.title) emit("page-title-updated", { title: next.title });
+     if (next.faviconUrl !== previous?.faviconUrl)
+@@ -103,7 +117,8 @@ export function createNativeBrowserPage(
+     focus: () => {
+       void command((session) => session.focus());
+     },
+-    present(bounds, visible, clip) {
++    getPresentationScale: () => state?.presentationScale ?? 1,
++    present(bounds, visible, clip, viewportMode) {
+       const version = ++presentationVersion;
+       const previous = presentationTail;
+       const next = async () => {
+@@ -114,7 +129,7 @@ export function createNativeBrowserPage(
+         }
+         const session = await ready;
+         if (!connected || version !== presentationVersion) return;
+-        await session.present(bounds, visible, clip);
++        await session.present(bounds, visible, clip, viewportMode);
+       };
+       presentationTail = next();
+       return presentationTail;
+diff --git a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/native-session.electron.ts b/packages/app/src/desktop/browser/native-session.electron.ts
+index 2bd4e0a1b..c8acc8f07 100644
+--- a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/native-session.electron.ts
++++ b/packages/app/src/desktop/browser/native-session.electron.ts
+@@ -5,7 +5,8 @@ export interface NativeBrowserSession {
+   present(
+     bounds: { x: number; y: number; width: number; height: number },
+     visible: boolean,
+-    clip?: { x: number; y: number; width: number; height: number },
++    clip: { x: number; y: number; width: number; height: number } | undefined,
++    viewportMode: "fixed" | "responsive",
+   ): Promise<void>;
+   navigate(url: string): Promise<void>;
+   executeScript(code: string): Promise<unknown>;
+@@ -35,6 +36,7 @@ export async function createNativeBrowserSession(input: {
+   const buffered: DesktopNativeBrowserState[] = [];
+   let detached = false;
+   let closed = false;
++  let viewportMode: "fixed" | "responsive" = "fixed";
+   let bounds = { x: 0, y: 0, width: 1280, height: 800 };
+   const unsubscribe = await subscribe("browser-view-state", (payload: unknown) => {
+     if (detached || !payload || typeof payload !== "object") return;
+@@ -84,18 +86,21 @@ export async function createNativeBrowserSession(input: {
+       browserId: input.browserId,
+       webContentsId: state().webContentsId,
+       visible: false,
++      viewportMode,
+       bounds,
+     });
+   }
+   return {
+     state,
+-    async present(nextBounds, visible, clip) {
++    async present(nextBounds, visible, clip, mode) {
+       assertAttached();
+       bounds = nextBounds;
++      viewportMode = mode;
+       current = await views.present({
+         browserId: input.browserId,
+         webContentsId: state().webContentsId,
+         visible,
++        viewportMode,
+         bounds,
+         ...(clip ? { clip } : {}),
+       });
+diff --git a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/pane/element-selector.electron.test.ts b/packages/app/src/desktop/browser/pane/element-selector.electron.test.ts
+index 34da44d35..5a5057ca5 100644
+--- a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/pane/element-selector.electron.test.ts
++++ b/packages/app/src/desktop/browser/pane/element-selector.electron.test.ts
+@@ -1,4 +1,5 @@
+ import { describe, expect, it, vi } from "vitest";
++import type { DesktopNativeBrowserState } from "@/desktop/host";
+ import { createNativeBrowserPage } from "../native-page.electron";
+ import { resolveNativeBrowserGeometry } from "../resident-native-pages.electron";
+ import type { NativeBrowserSession } from "../native-session.electron";
+@@ -18,10 +19,66 @@ describe("native pane viewport and retained page commands", () => {
+       { mode: "fixed", width: 1920, height: 1080 },
+     );
+     expect(geometry.bounds).toEqual({ x: -400.5, y: -500.5, width: 1920, height: 1080 });
+-    expect(geometry.clip).toEqual({ x: 201, y: 101, width: 599, height: 478 });
++    expect(geometry.clip).toEqual({ x: 200.25, y: 100.25, width: 600, height: 479.25 });
+     expect(geometry.visible).toBe(true);
+   });
+ 
++  it("fixed page CSS extents do not enlarge the host CSS frame intersection", () => {
++    // Page zoom 1 / host zoom 1.25 produces a 537.6 by 1197.6 host CSS frame.
++    const geometry = resolveNativeBrowserGeometry(
++      { x: -68.8, y: -438.8, width: 537.6, height: 1197.6 },
++      { x: 0, y: 0, width: 400, height: 320 },
++      { mode: "fixed", width: 672, height: 1497 },
++    );
++    expect(geometry.bounds).toEqual({ x: -68.8, y: -438.8, width: 672, height: 1497 });
++    expect(geometry.clip).toEqual({ x: 0, y: 0, width: 400, height: 320 });
++    expect(geometry.visible).toBe(true);
++    const responsive = resolveNativeBrowserGeometry(
++      { x: 10, y: 20, width: 400, height: 320 },
++      { x: 10, y: 20, width: 400, height: 320 },
++      { mode: "responsive" },
++    );
++    expect(responsive.bounds).toEqual({ x: 10, y: 20, width: 400, height: 320 });
++    expect(responsive.clip).toEqual(responsive.bounds);
++  });
++
++  it("late main zoom observations update the frame ratio but cannot revive a closed page", async () => {
++    let receive!: (state: DesktopNativeBrowserState) => void;
++    const close = vi.fn(async () => {});
++    const page = createNativeBrowserPage(
++      { browserId: "zoom-page", workspaceId: "workspace", url: "https://example.com" },
++      async (input) => {
++        receive = input.onState;
++        return { close } as unknown as NativeBrowserSession;
++      },
++    );
++    const changed = vi.fn();
++    page.addEventListener("presentation-changed", changed);
++    const state: DesktopNativeBrowserState = {
++      browserId: "zoom-page",
++      workspaceId: "workspace",
++      webContentsId: 123,
++      url: "https://example.com",
++      title: "Fixture",
++      faviconUrl: null,
++      isLoading: false,
++      canGoBack: false,
++      canGoForward: false,
++      visible: true,
++      focused: false,
++      lastError: null,
++      presentationScale: 0.8,
++    };
++    receive(state);
++    expect(page.getPresentationScale()).toBe(0.8);
++    expect(changed).toHaveBeenCalledTimes(1);
++    await page.close();
++    receive({ ...state, presentationScale: 1.25 });
++    expect(page.getPresentationScale()).toBe(0.8);
++    expect(changed).toHaveBeenCalledTimes(1);
++    expect(close).toHaveBeenCalledTimes(1);
++  });
++
+   it("a late mount presentation cannot override a newer hide request", async () => {
+     let resolveSession!: (session: NativeBrowserSession) => void;
+     const pending = new Promise<NativeBrowserSession>((resolve) => {
+@@ -33,12 +90,12 @@ describe("native pane viewport and retained page commands", () => {
+       () => pending,
+     );
+     const bounds = { x: 10, y: 30, width: 672, height: 1497 };
+-    const mounted = page.present(bounds, true);
+-    const hidden = page.present(bounds, false);
++    const mounted = page.present(bounds, true, undefined, "fixed");
++    const hidden = page.present(bounds, false, undefined, "fixed");
+     resolveSession({ present } as unknown as NativeBrowserSession);
+     await Promise.all([mounted, hidden]);
+     expect(present).toHaveBeenCalledTimes(1);
+-    expect(present).toHaveBeenCalledWith(bounds, false, undefined);
++    expect(present).toHaveBeenCalledWith(bounds, false, undefined, "fixed");
+   });
+ 
+   it("closing during creation prevents queued presentation from showing a retired tab", async () => {
+@@ -52,7 +109,7 @@ describe("native pane viewport and retained page commands", () => {
+       { browserId: "closing", workspaceId: "workspace", url: "https://example.com" },
+       () => pending,
+     );
+-    const showing = page.present({ x: 0, y: 0, width: 800, height: 600 }, true);
++    const showing = page.present({ x: 0, y: 0, width: 800, height: 600 }, true, undefined, "fixed");
+     const closing = page.close();
+     resolveSession({ present, close } as unknown as NativeBrowserSession);
+     await Promise.all([showing, closing]);
+diff --git a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/pane/index.electron.tsx b/packages/app/src/desktop/browser/pane/index.electron.tsx
+index f2a605f43..569a4c8f5 100644
+--- a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/pane/index.electron.tsx
++++ b/packages/app/src/desktop/browser/pane/index.electron.tsx
+@@ -593,6 +593,7 @@ export function BrowserPane({
+   const updateBrowser = useBrowserStore((state) => state.updateBrowser);
+   const setBrowserViewport = useBrowserStore((state) => state.setBrowserViewport);
+   const browserViewport = paneValues.viewport;
++  const [presentationScale, setPresentationScale] = useState(1);
+   const browserViewportRef = useRef(browserViewport);
+   browserViewportRef.current = browserViewport;
+   const isPresented = useRetainedPanelActive();
+@@ -735,6 +736,9 @@ export function BrowserPane({
+       url: initialUnsafeNavigationMessage ? "about:blank" : initialUrlRef.current,
+     });
+     webviewRef.current = webview;
++    const syncPresentationScale = () => setPresentationScale(webview.getPresentationScale());
++    syncPresentationScale();
++    webview.addEventListener("presentation-changed", syncPresentationScale);
+     const updatePresentation = () => {
+       const operation = isPresentedRef.current
+         ? presentResidentNativeBrowser(browserId, host, clip, browserViewportRef.current)
+@@ -863,6 +867,7 @@ export function BrowserPane({
+     }
+ 
+     return () => {
++      webview.removeEventListener("presentation-changed", syncPresentationScale);
+       sizeObserver?.disconnect();
+       window.removeEventListener("resize", updatePresentation);
+       document.removeEventListener("scroll", updatePresentation, true);
+@@ -1373,15 +1378,17 @@ export function BrowserPane({
+             background: theme.colors.surface0,
+           }
+         : {
+-            // Fixed-size device frame, centered within webviewWrap (see styles).
++            // The DOM frame must retain the same full extent as the native page.
++            // Flex shrinking would move its center and shadow inside a small pane.
+             display: "flex",
+-            width: browserViewport.width,
+-            height: browserViewport.height,
++            flexShrink: 0,
++            width: browserViewport.width * presentationScale,
++            height: browserViewport.height * presentationScale,
+             minHeight: 0,
+             background: theme.colors.surface0,
+             boxShadow: "0 2px 16px rgba(0,0,0,0.25)",
+           },
+-    [browserViewport, isResponsiveDevice, theme.colors.surface0],
++    [browserViewport, isResponsiveDevice, presentationScale, theme.colors.surface0],
+   );
+ 
+   const webviewWrapStyle = useMemo(
+diff --git a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/resident-native-pages.electron.ts b/packages/app/src/desktop/browser/resident-native-pages.electron.ts
+index 15f046b11..68f6a6da9 100644
+--- a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/browser/resident-native-pages.electron.ts
++++ b/packages/app/src/desktop/browser/resident-native-pages.electron.ts
+@@ -11,6 +11,7 @@ interface ResidentPage {
+   bounds: BrowserBounds;
+   clip?: BrowserBounds;
+   visible: boolean;
++  viewportMode: BrowserViewport["mode"];
+ }
+ const pages = new Map<string, ResidentPage>();
+ 
+@@ -32,13 +33,15 @@ export function ensureResidentNativeBrowser(input: {
+     workspaceId: input.workspaceId,
+     bounds: { x: 0, y: 0, width: 1280, height: 800 },
+     visible: false,
++    viewportMode: "fixed",
+   });
+   return page;
+ }
+ 
+ /** Preserve a full page viewport and separately intersect its native presentation.
+- * Integer edges follow resident-webviews: ceil near edges, floor far edges, and
+- * never shrink the page to the clipped region. Coordinates are renderer CSS pixels.
++ * Origins, anchor and clip use host CSS; fixed extents use page CSS. The DOM
++ * frame already includes pageZoom/hostZoom. Keep fractional edges here: main
++ * converts to DIP before rounding inward. Never shrink the page to the clip.
+  */
+ export function resolveNativeBrowserGeometry(
+   anchor: BrowserBounds,
+@@ -49,10 +52,10 @@ export function resolveNativeBrowserGeometry(
+     ...anchor,
+     ...(viewport.mode === "fixed" ? { width: viewport.width, height: viewport.height } : {}),
+   };
+-  const x = Math.ceil(Math.max(bounds.x, clip.x));
+-  const y = Math.ceil(Math.max(bounds.y, clip.y));
+-  const right = Math.floor(Math.min(bounds.x + bounds.width, clip.x + clip.width));
+-  const bottom = Math.floor(Math.min(bounds.y + bounds.height, clip.y + clip.height));
++  const x = Math.max(bounds.x, clip.x);
++  const y = Math.max(bounds.y, clip.y);
++  const right = Math.min(anchor.x + anchor.width, clip.x + clip.width);
++  const bottom = Math.min(anchor.y + anchor.height, clip.y + clip.height);
+   return {
+     bounds,
+     clip: { x, y, width: Math.max(1, right - x), height: Math.max(1, bottom - y) },
+@@ -79,7 +82,8 @@ export function presentResidentNativeBrowser(
+   resident.bounds = geometry.bounds;
+   resident.clip = geometry.clip;
+   resident.visible = geometry.visible;
+-  return resident.page.present(geometry.bounds, geometry.visible, geometry.clip);
++  resident.viewportMode = viewport.mode;
++  return resident.page.present(geometry.bounds, geometry.visible, geometry.clip, viewport.mode);
+ }
+ 
+ /** Hide presentation while preserving viewport, document drafts and profile ownership. */
+@@ -90,9 +94,10 @@ export function hideResidentNativeBrowser(
+   const resident = pages.get(browserId);
+   if (!resident) return Promise.resolve();
+   resident.visible = false;
++  if (viewport) resident.viewportMode = viewport.mode;
+   if (viewport?.mode === "fixed")
+     resident.bounds = { ...resident.bounds, width: viewport.width, height: viewport.height };
+-  return resident.page.present(resident.bounds, false, resident.clip);
++  return resident.page.present(resident.bounds, false, resident.clip, resident.viewportMode);
+ }
+ 
+ /** Resize the actual native page even if no renderer pane is mounted. */
+@@ -112,8 +117,14 @@ export async function resizeResidentNativeBrowser(input: {
+     return null;
+   const dimensions = { width: Math.round(input.width), height: Math.round(input.height) };
+   resident.bounds = { ...resident.bounds, ...dimensions };
++  resident.viewportMode = "fixed";
+   // Store selection updates the mounted pane; an unmounted target remains hidden.
+-  await resident.page.present(resident.bounds, resident.visible, resident.clip);
++  await resident.page.present(
++    resident.bounds,
++    resident.visible,
++    resident.clip,
++    resident.viewportMode,
++  );
+   return dimensions;
+ }
+ 
+diff --git a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/host.ts b/packages/app/src/desktop/host.ts
+index da0f98d41..3f34826f9 100644
+--- a/.dev/native-next/profile-qualified-source/packages/app/src/desktop/host.ts
++++ b/packages/app/src/desktop/host.ts
+@@ -155,6 +155,8 @@ export interface DesktopNativeBrowserState {
+   canGoBack: boolean;
+   canGoForward: boolean;
+   visible: boolean;
++  /** Observed page zoom / host UI zoom; never a command to change either. */
++  presentationScale: number;
+   focused: boolean;
+   lastError: string | null;
+ }
+@@ -168,6 +170,7 @@ export interface DesktopNativeBrowserBridge {
+     browserId: string;
+     webContentsId: number;
+     visible: boolean;
++    viewportMode: "fixed" | "responsive";
+     bounds: { x: number; y: number; width: number; height: number };
+     clip?: { x: number; y: number; width: number; height: number };
+   }): Promise<DesktopNativeBrowserState>;
+diff --git a/.dev/native-next/profile-qualified-source/packages/desktop/capture-harness/main.js b/packages/desktop/capture-harness/main.js
+index 0064cf180..d2b2a99e3 100644
+--- a/.dev/native-next/profile-qualified-source/packages/desktop/capture-harness/main.js
++++ b/packages/desktop/capture-harness/main.js
+@@ -4082,7 +4082,9 @@ async function main() {
+             process.env.PASEO_CAPTURE_HARNESS_NATIVE_GATE === "parent-clip-host-zoom" ? 1.25 : 1,
+         });
+     } else {
+-      automationResults = await require("./native-view-fixture.js").runNativeViewFixture(OUT_DIR);
++      automationResults = await require("./native-view-fixture.js").runNativeViewFixture(OUT_DIR, {
++        gate: process.env.PASEO_CAPTURE_HARNESS_NATIVE_GATE ?? "hidden",
++      });
+     }
+     await fsp.writeFile(
+       path.join(OUT_DIR, "results.json"),
+diff --git a/.dev/native-next/profile-qualified-source/packages/desktop/capture-harness/native-input-fixture.js b/packages/desktop/capture-harness/native-input-fixture.js
+index 5169fc14e..c9711c45a 100644
+--- a/.dev/native-next/profile-qualified-source/packages/desktop/capture-harness/native-input-fixture.js
++++ b/packages/desktop/capture-harness/native-input-fixture.js
+@@ -156,6 +156,7 @@ async function requestPresentedNativeContextMenu({ nativeOwner, host, guest, pro
+     await installContextProbe(host.webContents, false);
+     await installContextProbe(guest, true);
+     nativeOwner.present(host.webContents.id, {
++      viewportMode: "fixed",
+       browserId: registration.browserId,
+       visible: true,
+       bounds: before.childBounds,
+@@ -241,6 +242,7 @@ async function requestPresentedNativeContextMenu({ nativeOwner, host, guest, pro
+       record("context-menu:final-guest-events", "observed", { events });
+       await guest.executeJavaScript("window.__nativeContextProbe?.dispose()");
+       nativeOwner.present(host.webContents.id, {
++        viewportMode: "fixed",
+         browserId: registration.browserId,
+         visible: priorVisible,
+         bounds: before.childBounds,
+diff --git a/.dev/native-next/profile-qualified-source/packages/desktop/capture-harness/native-parent-clip-fixture.js b/packages/desktop/capture-harness/native-parent-clip-fixture.js
+index 6ab423a85..dc1a58745 100644
+--- a/.dev/native-next/profile-qualified-source/packages/desktop/capture-harness/native-parent-clip-fixture.js
++++ b/packages/desktop/capture-harness/native-parent-clip-fixture.js
+@@ -40,7 +40,7 @@ async function runNativeParentClipFixture(outDir, { hostZoom = 1 } = {}) {
+     height: zoomDiagnostic ? 320 : 480,
+   };
+   const inHostDip = (value) => Math.round(value * hostZoom);
+-  const nativeViewport = { width: inHostDip(bounds.width), height: inHostDip(bounds.height) };
++  const nativeViewport = { width: bounds.width, height: bounds.height };
+   const pointer = path.join(__dirname, "private-display-pointer.py");
+   try {
+     await step(
+@@ -100,6 +100,8 @@ async function runNativeParentClipFixture(outDir, { hostZoom = 1 } = {}) {
+     assert.deepEqual(anchor, clip);
+     assert.equal(host.webContents.getZoomFactor(), hostZoom);
+     const guestZoom = contents.getZoomFactor();
++    nativeViewport.width = Math.round(bounds.width * guestZoom);
++    nativeViewport.height = Math.round(bounds.height * guestZoom);
+     record("zoom-contract", "observed", {
+       requestedCss: bounds,
+       hostZoom,
+@@ -219,13 +221,19 @@ async function runNativeParentClipFixture(outDir, { hostZoom = 1 } = {}) {
+       assert.equal(matched, true, `${name}: expected fresh native composition not observed`);
+       return nativeImage.createFromPath(capturePath);
+     }
+-    owner.present(host.webContents.id, { browserId: identity.browserId, visible: true, bounds });
++    owner.present(host.webContents.id, {
++      viewportMode: "fixed",
++      browserId: identity.browserId,
++      visible: true,
++      bounds,
++    });
+     host.showInactive();
+     await geometry("direct-after-show");
+     await rootComposition("direct", false);
+     await geometry("direct-after-composition");
+     // The production correction moves this same page into an already attached parent.
+     owner.present(host.webContents.id, {
++      viewportMode: "fixed",
+       browserId: identity.browserId,
+       visible: true,
+       bounds,
+diff --git a/.dev/native-next/profile-qualified-source/packages/desktop/capture-harness/native-view-fixture.js b/packages/desktop/capture-harness/native-view-fixture.js
+index b8cf928ab..eee37f92d 100644
+--- a/.dev/native-next/profile-qualified-source/packages/desktop/capture-harness/native-view-fixture.js
++++ b/packages/desktop/capture-harness/native-view-fixture.js
+@@ -4,7 +4,7 @@ const { appendFileSync } = require("node:fs");
+ const http = require("node:http");
+ const path = require("node:path");
+ const { randomUUID } = require("node:crypto");
+-const { BrowserWindow, session, webContents } = require("electron");
++const { BrowserWindow, session, webContents, screen, nativeImage } = require("electron");
+ const { NativeBrowserViewOwner } = require("../dist/features/browser-views/owner.js");
+ const { getNativeBrowserSurface } = require("../dist/features/browser-views/surfaces.js");
+ const { BrowserKeyboard } = require("../dist/features/browser-keyboard/index.js");
+@@ -42,6 +42,7 @@ async function createNativeBrowserProfileFixture(host, profile, sourceUrl, optio
+       const contents = webContents.fromId(identity.webContentsId);
+       assert.equal(contents.session, profile);
+       owner.present(host.webContents.id, {
++        viewportMode: "fixed",
+         browserId,
+         visible: false,
+         bounds: { x: 0, y: 0, width: 640, height: 480 },
+@@ -184,16 +185,60 @@ function createNativeFixtureDiagnostics(outDir) {
+   return { record, step };
+ }
+ 
+-/** Exercise the production native owner in the existing automation group.
+- * This fixture proves surface freshness and owner lifetime only. Trusted OS input,
+- * real workspace presentation, extensions and process restart remain separate gates.
+- * It never shows or activates a host window, and uses a fresh in-memory profile.
++/** Observe a real WM transition after one request, without focus repair or replay.
++ * Event receipts alone are insufficient: the actual native window predicate must
++ * acknowledge the requested state within two seconds on the private display.
+  */
+-async function runNativeViewFixture(outDir) {
++async function acknowledgeNativeWindowState(host, request, predicate) {
++  await new Promise((resolve, reject) => {
++    const events = ["show", "hide", "minimize", "restore"];
++    const cleanup = () => {
++      clearTimeout(timer);
++      for (const event of events) host.removeListener(event, observe);
++    };
++    const observe = () => {
++      if (!predicate()) return;
++      cleanup();
++      resolve();
++    };
++    const timer = setTimeout(() => {
++      cleanup();
++      reject(new Error("Private WM did not acknowledge actual native window state"));
++    }, 2000);
++    for (const event of events) host.on(event, observe);
++    try {
++      request();
++      observe();
++    } catch (error) {
++      cleanup();
++      reject(error);
++    }
++  });
++}
++
++/** Reject an unowned display before any presented or scale-specific fixture page. */
++function admitNativeFixtureDisplay(gate) {
++  assert.ok(["hidden", "minimized", "dpr15"].includes(gate));
++  if (gate !== "hidden") {
++    assert.equal(process.platform, "linux");
++    assert.equal(process.env.PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY, "1");
++    assert.match(process.env.DISPLAY ?? "", /^:[2-9]\d{4}$/);
++    assert.ok(process.env.XAUTHORITY, "Owned authenticated display is required");
++  }
++}
++
++/** Exercise production capture in the existing automation group with owned pages.
++ * The default hidden baseline is retained. Separate admitted modes observe actual
++ * private-WM minimization or a flag-based scale factor, never native Windows DPI.
++ * No OS input, real workspace, third-party extension or lifecycle claim follows.
++ */
++async function runNativeViewFixture(outDir, { gate = "hidden" } = {}) {
++  admitNativeFixtureDisplay(gate);
+   const { record, step } = createNativeFixtureDiagnostics(outDir);
+   record("fixture", "started", {
+     platform: process.platform,
+     architecture: process.arch,
++    gate,
+     electron: process.versions.electron,
+   });
+   const server = http.createServer((_request, response) => {
+@@ -213,6 +258,8 @@ async function runNativeViewFixture(outDir) {
+           server.listen(0, "127.0.0.1", resolve);
+         }),
+     );
++    const serverPort = server.address().port;
++    record("server-port", "listening", { host: "127.0.0.1", port: serverPort });
+     const profile = session.fromPartition(`native-fixture-${randomUUID()}`);
+     const keyboard = new BrowserKeyboard(getPaseoBrowserWebviewRegistry());
+     const owner = new NativeBrowserViewOwner({
+@@ -227,10 +274,14 @@ async function runNativeViewFixture(outDir) {
+     const hostId = host.webContents.id;
+     const address = `http://127.0.0.1:${server.address().port}`;
+     const receipts = [];
+-    for (const [index, dimensions] of [
+-      [672, 1497],
+-      [1008, 2246],
+-    ].entries()) {
++    const viewports =
++      gate === "hidden"
++        ? [
++            [672, 1497],
++            [1008, 2246],
++          ]
++        : [[672, 1497]];
++    for (const [index, dimensions] of viewports.entries()) {
+       const browserId = `native-fixture-${index}`;
+       const state = await step(`${index}:create`, () =>
+         owner.create(hostId, {
+@@ -258,6 +309,7 @@ async function runNativeViewFixture(outDir) {
+       );
+       record(`${index}:resize`, "started");
+       owner.present(hostId, {
++        viewportMode: "fixed",
+         browserId,
+         visible: false,
+         bounds: { x: 0, y: 0, width: dimensions[0], height: dimensions[1] },
+@@ -286,9 +338,67 @@ async function runNativeViewFixture(outDir) {
+       );
+       const surface = getNativeBrowserSurface(contents.id);
+       assert.ok(surface);
+-      for (const phase of ["background"]) {
+-        const color = index === 0 ? [68, 85, 102] : [119, 136, 153];
+-        const topColor = index === 0 ? [170, 51, 85] : [34, 153, 102];
++      const phases =
++        gate === "minimized" ? ["background", "minimized", "restored"] : ["background"];
++      const guestZoom = contents.getZoomFactor();
++      assert.equal(guestZoom, 1, "Observe the admitted guest zoom, never repair it");
++      for (const [phaseIndex, phase] of phases.entries()) {
++        if (phase === "minimized") {
++          await step(
++            "wm:show-inactive",
++            () =>
++              acknowledgeNativeWindowState(
++                host,
++                () => host.showInactive(),
++                () => host.isVisible(),
++              ),
++            3000,
++          );
++          await step(
++            "wm:minimize",
++            () =>
++              acknowledgeNativeWindowState(
++                host,
++                () => host.minimize(),
++                () => host.isMinimized(),
++              ),
++            3000,
++          );
++        } else if (phase === "restored") {
++          await step(
++            "wm:restore",
++            () =>
++              acknowledgeNativeWindowState(
++                host,
++                () => host.restore(),
++                () => !host.isMinimized() && host.isVisible(),
++              ),
++            3000,
++          );
++          owner.present(hostId, {
++            viewportMode: "fixed",
++            browserId,
++            visible: true,
++            bounds: { x: 0, y: 0, width: dimensions[0], height: dimensions[1] },
++          });
++        }
++        const stateBefore = {
++          hostVisible: host.isVisible(),
++          hostMinimized: host.isMinimized(),
++          hostFocused: host.isFocused(),
++          guestFocused: contents.isFocused(),
++          nativeBounds: nativeView.getBounds(),
++          viewVisible: nativeView.getVisible(),
++          display: screen.getDisplayMatching(host.getBounds()),
++          hostZoom: host.webContents.getZoomFactor(),
++          guestZoom: contents.getZoomFactor(),
++        };
++        record(`${index}:${phase}:native-state-before`, "observed", stateBefore);
++        if (gate !== "hidden") assert.equal(stateBefore.hostZoom, 1);
++        if (phase === "minimized") assert.equal(stateBefore.hostMinimized, true);
++        if (phase === "restored") assert.equal(stateBefore.hostMinimized, false);
++        const color = [(68 + phaseIndex * 37 + index * 51) % 256, 85, 102];
++        const topColor = [(170 + phaseIndex * 23) % 256, 51 + index * 17, 85];
+         await step(`${index}:${phase}:paint-change`, () =>
+           contents.executeJavaScript(
+             `document.querySelector('#bottom').style.background='rgb(${color.join(",")})';document.querySelector('#top').style.background='rgb(${topColor.join(",")})'`,
+@@ -299,36 +409,62 @@ async function runNativeViewFixture(outDir) {
+           () => surface.capture(AbortSignal.timeout(10000)),
+           12000,
+         );
+-        await fs.writeFile(path.join(outDir, `native-${index}-${phase}.png`), image.toPNG());
++        const png = image.toPNG();
++        await fs.writeFile(path.join(outDir, `native-${index}-${phase}.png`), png);
++        // Decode the returned PNG as physical pixels. NativeImage.getSize() may
++        // describe a DIP representation; no resize or resampling is performed.
++        const decoded = nativeImage.createFromBuffer(png);
+         const metrics = await step(`${index}:${phase}:metrics`, () =>
+           contents.executeJavaScript(
+             "({width:innerWidth,height:innerHeight,scale:devicePixelRatio,draft:document.querySelector('#draft').value,cookie:document.cookie})",
+           ),
+         );
+         record(`${index}:${phase}:post-capture-css-geometry`, "observed", metrics);
++        const size = decoded.getSize();
++        record(`${index}:${phase}:physical-image`, "observed", {
++          pngSize: size,
++          nativeImageSize: image.getSize(),
++          representations: image.getScaleFactors(),
++        });
+         assert.equal(metrics.width, dimensions[0]);
+         assert.equal(metrics.height, dimensions[1]);
+         assert.equal(metrics.draft, "unsaved draft");
+         assert.match(metrics.cookie, /fixture=retained/);
+-        assert.equal(nativeView.getVisible(), false);
+-        assert.equal(host.isVisible(), false);
+-        const size = image.getSize();
++        if (gate === "dpr15") {
++          assert.equal(stateBefore.display.scaleFactor, 1.5);
++          assert.equal(metrics.scale, 1.5);
++        }
++        assert.equal(stateBefore.nativeBounds.width, dimensions[0]);
++        assert.equal(stateBefore.nativeBounds.height, dimensions[1]);
++        assert.deepEqual(nativeView.getBounds(), stateBefore.nativeBounds);
++        assert.equal(nativeView.getVisible(), phase === "restored");
++        assert.equal(host.isVisible(), stateBefore.hostVisible);
++        assert.equal(host.isMinimized(), stateBefore.hostMinimized);
++        assert.equal(contents.getZoomFactor(), guestZoom);
++        assert.equal(contents.session, profile);
++        assert.equal(owner.snapshot(hostId, browserId).webContentsId, state.webContentsId);
+         assert.equal(size.width, Math.round(metrics.width * metrics.scale));
+         assert.equal(size.height, Math.round(metrics.height * metrics.scale));
+-        const bitmap = image.toBitmap();
++        const bitmap = decoded.toBitmap();
+         const pixel = (y) => {
+           const offset = (y * size.width + Math.floor(size.width / 2)) * 4;
+           return [bitmap[offset + 2], bitmap[offset + 1], bitmap[offset]];
+         };
+         assert.deepEqual(pixel(Math.round(8 * metrics.scale)), topColor);
+         assert.deepEqual(pixel(size.height - Math.round(8 * metrics.scale)), color);
+-        assert.equal(host.isFocused(), false);
+-        assert.equal(owner.focus(hostId, browserId), false);
++        assert.equal(host.isFocused(), stateBefore.hostFocused, "Capture never changes host focus");
++        assert.equal(
++          contents.isFocused(),
++          stateBefore.guestFocused,
++          "Capture never changes guest focus",
++        );
++        if (phase !== "restored") assert.equal(owner.focus(hostId, browserId), false);
+         receipts.push({
+           browserId,
+           phase,
+           metrics,
+           size,
++          stateBefore,
+           hostFocused: host.isFocused(),
+           hostVisible: host.isVisible(),
+           hostMinimized: host.isMinimized(),
+@@ -342,9 +478,15 @@ async function runNativeViewFixture(outDir) {
+       platform: process.platform,
+       architecture: process.arch,
+       versions: process.versions,
++      gate,
+       receipts,
++      scaleScope:
++        gate === "dpr15"
++          ? "Electron force-device-scale-factor fixture, not native Windows 150%"
++          : "Observed private X11 display",
+       unverified: [
+-        "Minimized host (no private window manager in this hidden-only run)",
++        ...(gate === "minimized" ? [] : ["Actual minimized host"]),
++        "Native Windows/macOS scale and minimized lifecycle",
+         "OS keyboard input and external application focus",
+         "real inactive workspace and overlays",
+         "reload and profile restart",
+@@ -356,8 +498,10 @@ async function runNativeViewFixture(outDir) {
+   } finally {
+     record("cleanup", "started");
+     if (host && !host.isDestroyed()) host.destroy();
++    const port = server.address()?.port;
+     server.closeAllConnections();
+     await step("server-close", () => new Promise((resolve) => server.close(resolve)), 2000);
++    record("server-port", "closed", { host: "127.0.0.1", port });
+     record("cleanup", "completed");
+   }
+ }
+diff --git a/.dev/native-next/profile-qualified-source/packages/desktop/src/features/browser-views/contracts.ts b/packages/desktop/src/features/browser-views/contracts.ts
+index bec164a27..2423e8d69 100644
+--- a/.dev/native-next/profile-qualified-source/packages/desktop/src/features/browser-views/contracts.ts
++++ b/packages/desktop/src/features/browser-views/contracts.ts
+@@ -18,10 +18,12 @@ export const BrowserViewIdentitySchema = z.strictObject({
+   browserId: BrowserId,
+   webContentsId: ContentsId,
+ });
++/** Origin/clip are host CSS. Fixed extents are page CSS; responsive extents are host CSS. */
+ export const BrowserViewPresentationSchema = z.strictObject({
+   browserId: BrowserId,
+   webContentsId: ContentsId,
+   visible: z.boolean(),
++  viewportMode: z.enum(["fixed", "responsive"]),
+   bounds: BoundsSchema,
+   clip: BoundsSchema.optional(),
+ });
+@@ -51,6 +53,8 @@ export interface NativeBrowserViewState {
+   canGoBack: boolean;
+   canGoForward: boolean;
+   visible: boolean;
++  /** Page zoom / host UI zoom, for the DOM frame footprint in host CSS. */
++  presentationScale: number;
+   focused: boolean;
+   lastError: string | null;
+ }
+diff --git a/.dev/native-next/profile-qualified-source/packages/desktop/src/features/browser-views/owner.ts b/packages/desktop/src/features/browser-views/owner.ts
+index 7beecea00..c154558df 100644
+--- a/.dev/native-next/profile-qualified-source/packages/desktop/src/features/browser-views/owner.ts
++++ b/packages/desktop/src/features/browser-views/owner.ts
+@@ -154,7 +154,7 @@ export class NativeBrowserViewOwner {
+     }
+   }
+ 
+-  /** Apply full viewport bounds and an independent native parent clip in host DIP.
++  /** Convert host CSS origin/clip to DIP and preserve independent page CSS presets.
+    * Fixed presets retain their full dimensions; their visible region clips at the
+    * pane boundary. No device emulation or image presentation is used here.
+    */
+@@ -163,24 +163,42 @@ export class NativeBrowserViewOwner {
+     input: {
+       browserId: string;
+       visible: boolean;
++      viewportMode: "fixed" | "responsive";
+       bounds: { x: number; y: number; width: number; height: number };
+       clip?: { x: number; y: number; width: number; height: number };
+     },
+   ): NativeBrowserViewState {
+     const owned = this.get(hostId, input.browserId);
+-    const zoom = owned.host.webContents.getZoomFactor();
++    const hostZoom = owned.host.webContents.getZoomFactor();
++    const extentZoom =
++      input.viewportMode === "fixed" ? owned.view.webContents.getZoomFactor() : hostZoom;
++    const viewportInDip = {
++      width: Math.max(1, Math.round(input.bounds.width * extentZoom)),
++      height: Math.max(1, Math.round(input.bounds.height * extentZoom)),
++    };
+     // A hidden viewport must still intersect its native ancestors when capture
+     // primes it. Reusing a centered pane offset after shrinking the viewport can
+     // put the entire native widget outside its clip and leave renderer size stale.
+     if (!input.visible) owned.view.setVisible(false);
+     const bounds = input.visible ? input.bounds : { ...input.bounds, x: 0, y: 0 };
+     const clip = input.visible ? (input.clip ?? bounds) : bounds;
+-    const clipBoundsInHostDip = {
+-      x: Math.round(clip.x * zoom),
+-      y: Math.round(clip.y * zoom),
+-      width: Math.max(1, Math.round(clip.width * zoom)),
+-      height: Math.max(1, Math.round(clip.height * zoom)),
++    // Convert each edge in its own coordinate space, then round once. Hidden
++    // ancestors intersect the entire native viewport regardless of host UI zoom.
++    const originInDip = {
++      x: input.visible ? Math.round(bounds.x * hostZoom) : 0,
++      y: input.visible ? Math.round(bounds.y * hostZoom) : 0,
+     };
++    const nearX = Math.ceil(clip.x * hostZoom);
++    const nearY = Math.ceil(clip.y * hostZoom);
++    const clipBoundsInHostDip =
++      input.visible && input.clip
++        ? {
++            x: nearX,
++            y: nearY,
++            width: Math.max(1, Math.floor((clip.x + clip.width) * hostZoom) - nearX),
++            height: Math.max(1, Math.floor((clip.y + clip.height) * hostZoom) - nearY),
++          }
++        : { ...originInDip, ...viewportInDip };
+     if (input.clip && !owned.clipView) {
+       const parent = this.dependencies.createClipView?.() ?? new View();
+       parent.setBounds(clipBoundsInHostDip);
+@@ -193,10 +211,9 @@ export class NativeBrowserViewOwner {
+       owned.clipView?.setBounds(clipBoundsInHostDip);
+     }
+     owned.view.setBounds({
+-      x: Math.round((bounds.x - (owned.clipView ? clip.x : 0)) * zoom),
+-      y: Math.round((bounds.y - (owned.clipView ? clip.y : 0)) * zoom),
+-      width: Math.max(1, Math.round(bounds.width * zoom)),
+-      height: Math.max(1, Math.round(bounds.height * zoom)),
++      x: originInDip.x - (owned.clipView ? clipBoundsInHostDip.x : 0),
++      y: originInDip.y - (owned.clipView ? clipBoundsInHostDip.y : 0),
++      ...viewportInDip,
+     });
+     owned.visible = input.visible;
+     owned.view.setVisible(input.visible);
+@@ -286,6 +303,7 @@ export class NativeBrowserViewOwner {
+       canGoBack: contents.navigationHistory.canGoBack(),
+       canGoForward: contents.navigationHistory.canGoForward(),
+       visible: owned.visible,
++      presentationScale: contents.getZoomFactor() / owned.host.webContents.getZoomFactor(),
+       focused: owned.visible && owned.host.isFocused() && contents.isFocused(),
+       lastError: owned.lastError,
+     };
+diff --git a/.dev/native-next/profile-qualified-source/packages/desktop/src/features/browser-webviews/index.test.ts b/packages/desktop/src/features/browser-webviews/index.test.ts
+index 743d0b068..acc321137 100644
+--- a/.dev/native-next/profile-qualified-source/packages/desktop/src/features/browser-webviews/index.test.ts
++++ b/packages/desktop/src/features/browser-webviews/index.test.ts
+@@ -1,7 +1,11 @@
+ import { EventEmitter } from "node:events";
+ import type { BrowserWindow, WebContentsView, Session, View } from "electron";
+ import { NativeBrowserViewOwner } from "../browser-views/owner.js";
+-import { BrowserViewIdentitySchema, CreateBrowserViewSchema } from "../browser-views/contracts.js";
++import {
++  BrowserViewIdentitySchema,
++  BrowserViewPresentationSchema,
++  CreateBrowserViewSchema,
++} from "../browser-views/contracts.js";
+ import { describe, expect, test, vi } from "vitest";
+ import { PASEO_BROWSER_PROFILE_PARTITION } from "../browser-profile.js";
+ import {
+@@ -363,8 +367,9 @@ function nativeOwnerFixture() {
+     public getTitle(): string {
+       return "Native test page";
+     }
++    public zoomFactor = 1;
+     public getZoomFactor(): number {
+-      return 1;
++      return this.zoomFactor;
+     }
+     public isLoading(): boolean {
+       return false;
+@@ -420,10 +425,93 @@ function nativeOwnerFixture() {
+ }
+ 
+ describe("native view creator and retained presentation", () => {
++  test.each([
++    { hostZoom: 1.25, pageZoom: 1, mode: "fixed" as const, width: 672, height: 1497 },
++    { hostZoom: 1, pageZoom: 1.25, mode: "fixed" as const, width: 840, height: 1871 },
++    { hostZoom: 1.25, pageZoom: 1.5, mode: "responsive" as const, width: 840, height: 1871 },
++  ])(
++    "$mode viewport separates host $hostZoom from page $pageZoom zoom",
++    ({ hostZoom, pageZoom, mode, width, height }) => {
++      const { owner, host, view, clip, input } = nativeOwnerFixture();
++      host.webContents.zoomFactor = hostZoom;
++      view.webContents.zoomFactor = pageZoom;
++      const identity = owner.create(host.webContents.id, input);
++      owner.present(host.webContents.id, {
++        browserId: input.browserId,
++        viewportMode: mode,
++        visible: true,
++        bounds: { x: -80, y: -100, width: 672, height: 1497 },
++        clip: { x: 200, y: 100, width: 400, height: 320 },
++      });
++      expect(clip.setBounds).toHaveBeenLastCalledWith({
++        x: Math.round(200 * hostZoom),
++        y: Math.round(100 * hostZoom),
++        width: Math.round(400 * hostZoom),
++        height: Math.round(320 * hostZoom),
++      });
++      expect(view.setBounds).toHaveBeenLastCalledWith({
++        x: Math.round(-280 * hostZoom),
++        y: Math.round(-200 * hostZoom),
++        width,
++        height,
++      });
++      const hidden = owner.present(host.webContents.id, {
++        browserId: input.browserId,
++        viewportMode: mode,
++        visible: false,
++        bounds: { x: -80, y: -100, width: 672, height: 1497 },
++      });
++      expect(view.setBounds).toHaveBeenLastCalledWith({ x: 0, y: 0, width, height });
++      expect(clip.setBounds).toHaveBeenLastCalledWith({ x: 0, y: 0, width, height });
++      expect(hidden.webContentsId).toBe(identity.webContentsId);
++      expect(hidden.presentationScale).toBe(pageZoom / hostZoom);
++      expect(view.webContents.zoomFactor).toBe(pageZoom);
++      expect(host.webContents.zoomFactor).toBe(hostZoom);
++      expect(view.webContents.focus).not.toHaveBeenCalled();
++      owner.close(host.webContents.id, input.browserId);
++    },
++  );
++
++  test("fractional clip edges convert before rounding inward, including a negative origin", () => {
++    const { owner, host, view, clip, input } = nativeOwnerFixture();
++    host.webContents.zoomFactor = 1.25;
++    owner.create(host.webContents.id, input);
++    owner.present(host.webContents.id, {
++      browserId: input.browserId,
++      viewportMode: "fixed",
++      visible: true,
++      bounds: { x: -68.8, y: -438.8, width: 672, height: 1497 },
++      clip: { x: 10.2, y: 20.2, width: 400.4, height: 320.4 },
++    });
++    expect(clip.setBounds).toHaveBeenLastCalledWith({ x: 13, y: 26, width: 500, height: 399 });
++    expect(view.setBounds).toHaveBeenLastCalledWith({ x: -99, y: -574, width: 672, height: 1497 });
++    owner.close(host.webContents.id, input.browserId);
++  });
++
++  test("presentation IPC requires an explicit dimension space", () => {
++    const request = {
++      browserId: "page",
++      webContentsId: 9951,
++      visible: true,
++      bounds: { x: 0, y: 0, width: 672, height: 1497 },
++    };
++    expect(BrowserViewPresentationSchema.safeParse(request).success).toBe(false);
++    expect(
++      BrowserViewPresentationSchema.safeParse({ ...request, viewportMode: "fixed" }).success,
++    ).toBe(true);
++    expect(
++      BrowserViewPresentationSchema.safeParse({ ...request, viewportMode: "responsive" }).success,
++    ).toBe(true);
++    expect(
++      BrowserViewPresentationSchema.safeParse({ ...request, viewportMode: "automatic" }).success,
++    ).toBe(false);
++  });
++
+   test("hidden resize parks the full native viewport before restoring exact pane clipping", () => {
+     const { owner, host, view, clip, createView, input } = nativeOwnerFixture();
+     const original = owner.create(host.webContents.id, input);
+     const pane = {
++      viewportMode: "fixed" as const,
+       browserId: input.browserId,
+       visible: true,
+       bounds: { x: -200, y: 120, width: 1920, height: 1080 },
+@@ -467,6 +555,7 @@ describe("native view creator and retained presentation", () => {
+     const { owner, host, view, clip, input } = nativeOwnerFixture();
+     owner.create(host.webContents.id, input);
+     owner.present(host.webContents.id, {
++      viewportMode: "fixed",
+       browserId: input.browserId,
+       visible: true,
+       bounds: { x: -400, y: -500, width: 1920, height: 1080 },
+@@ -516,6 +605,7 @@ describe("native view creator and retained presentation", () => {
+     const { owner, host, view, input } = nativeOwnerFixture();
+     owner.create(host.webContents.id, input);
+     owner.present(host.webContents.id, {
++      viewportMode: "fixed",
+       browserId: input.browserId,
+       visible: true,
+       bounds: { x: 0, y: 0, width: 672, height: 1497 },
+@@ -530,6 +620,7 @@ describe("native view creator and retained presentation", () => {
+     const { owner, host, view, createView, input } = nativeOwnerFixture();
+     const first = owner.create(host.webContents.id, input);
+     owner.present(host.webContents.id, {
++      viewportMode: "fixed",
+       browserId: input.browserId,
+       visible: true,
+       bounds: { x: 10, y: 40, width: 672, height: 1497 },
+@@ -548,6 +639,7 @@ describe("native view creator and retained presentation", () => {
+     owner.create(host.webContents.id, input);
+     expect(owner.focus(host.webContents.id, input.browserId)).toBe(false);
+     owner.present(host.webContents.id, {
++      viewportMode: "fixed",
+       browserId: input.browserId,
+       visible: true,
+       bounds: { x: 10, y: 40, width: 672, height: 1497 },
+diff --git a/.dev/native-next/profile-qualified-source/packages/desktop/src/preload.ts b/packages/desktop/src/preload.ts
+index b5a9c0366..4f05615d9 100644
+--- a/.dev/native-next/profile-qualified-source/packages/desktop/src/preload.ts
++++ b/packages/desktop/src/preload.ts
+@@ -121,6 +121,7 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
+         browserId: string;
+         webContentsId: number;
+         visible: boolean;
++        viewportMode: "fixed" | "responsive";
+         bounds: { x: number; y: number; width: number; height: number };
+         clip?: { x: number; y: number; width: number; height: number };
+       }) => ipcRenderer.invoke("paseo:browser-view:present", input),
+diff --git a/.dev/native-next/minimized-scale-baseline/docs/qa-evidence/native-next/prepared-runtime.ts b/docs/qa-evidence/native-next/prepared-runtime.ts
+index 451e87bae..c2c60f5ab 100644
+--- a/.dev/native-next/minimized-scale-baseline/docs/qa-evidence/native-next/prepared-runtime.ts
++++ b/docs/qa-evidence/native-next/prepared-runtime.ts
+@@ -5,7 +5,9 @@ import fs from "node:fs";
+ import path from "node:path";
+ const root = process.cwd();
+ const gate = process.argv[2];
+-if (gate !== "zoom" && gate !== "profile") throw new Error("Choose exactly zoom or profile");
++if (gate !== "zoom" && gate !== "profile" && gate !== "minimized" && gate !== "dpr15")
++  throw new Error("Choose exactly zoom, profile, minimized or dpr15");
++const automation = gate !== "profile";
+ const evidenceLabel = process.argv[3];
+ if (evidenceLabel && !/^[a-z0-9-]{1,48}$/.test(evidenceLabel))
+   throw new Error("Invalid evidence label");
+@@ -165,6 +167,20 @@ async function retireOwnedProcesses(
+   );
+ }
+ 
++/** Launch the existing group/script with one owned profile and only the admitted DPI flag. */
++function fixtureCommand(profileDirectory: string): { executable: string; args: string[] } {
++  const executable = automation ? root + "/node_modules/electron/dist/electron" : "/bin/sh";
++  const args = [
++    ...(gate === "dpr15" ? ["--force-device-scale-factor=1.5"] : []),
++    root +
++      (automation
++        ? "/packages/desktop/capture-harness/main.js"
++        : "/packages/desktop/capture-harness/run.sh"),
++    "--user-data-dir=" + profileDirectory,
++  ];
++  return { executable, args };
++}
++
+ (async () => {
+   const { createPrivateVirtualDisplay } = await import(privateDisplayModulePath);
+   if (fs.existsSync(runtimeRoot) && fs.readdirSync(runtimeRoot).length) {
+@@ -195,16 +211,17 @@ async function retireOwnedProcesses(
+     beforeBytes: before,
+     gate,
+     evidenceLabel,
+-    watchdogMs: gate === "zoom" ? 45000 : 250000,
++    fixtureScaleFlag: gate === "dpr15" ? "--force-device-scale-factor=1.5" : null,
++    watchdogMs: automation ? 45000 : 250000,
+     peakIncrementalBytes: 0,
+   };
+   const env = {
+     ...process.env,
+     ...display.launchEnvironment,
+     PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY: "1",
+-    PASEO_CAPTURE_HARNESS_GROUP: gate === "zoom" ? "automation" : "browser-profile",
++    PASEO_CAPTURE_HARNESS_GROUP: automation ? "automation" : "browser-profile",
+     PASEO_CAPTURE_HARNESS_BROWSER_BACKEND: "native",
+-    PASEO_CAPTURE_HARNESS_NATIVE_GATE: "parent-clip-host-zoom",
++    PASEO_CAPTURE_HARNESS_NATIVE_GATE: gate === "zoom" ? "parent-clip-host-zoom" : gate,
+     PASEO_CAPTURE_HARNESS_OUT_DIR: out,
+     XDG_CONFIG_HOME: shortRoot + "/config",
+     XDG_CACHE_HOME: shortRoot + "/cache",
+@@ -241,14 +258,7 @@ async function retireOwnedProcesses(
+       await new Promise((r) => setTimeout(r, 30));
+     }
+     const log = fs.openSync(out + "/runtime.txt", "w");
+-    const executable = gate === "zoom" ? root + "/node_modules/electron/dist/electron" : "/bin/sh";
+-    const args = [
+-      root +
+-        (gate === "zoom"
+-          ? "/packages/desktop/capture-harness/main.js"
+-          : "/packages/desktop/capture-harness/run.sh"),
+-      "--user-data-dir=" + shortRoot + "/profile",
+-    ];
++    const { executable, args } = fixtureCommand(shortRoot + "/profile");
+     child = spawn(executable, args, {
+       env,
+       detached: true,
+@@ -272,7 +282,7 @@ async function retireOwnedProcesses(
+         observeOwnedGroup(child!.pid!);
+         signalOwnedGroup("SIGTERM");
+       },
+-      gate === "zoom" ? 45000 : 250000,
++      automation ? 45000 : 250000,
+     );
+     receipt.exitCode = await new Promise((resolve, reject) => {
+       child!.once("exit", resolve);

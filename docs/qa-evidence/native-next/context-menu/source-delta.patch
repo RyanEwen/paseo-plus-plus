@@ -1,0 +1,386 @@
+diff --git a/packages/desktop/capture-harness/main.js b/packages/desktop/capture-harness/main.js
+index 51dde92c3..0064cf180 100644
+--- a/packages/desktop/capture-harness/main.js
++++ b/packages/desktop/capture-harness/main.js
+@@ -3315,7 +3315,14 @@ function findNativeFixtureContextAction(menu) {
+ }
+ 
+ /** Exercise the actual browser right-click parameters and wake an idle worker for a native menu action. */
+-async function assertBrowserExtensionContextMenus({ owner, profile, runtime, guest, extension }) {
++async function assertBrowserExtensionContextMenus({
++  owner,
++  profile,
++  runtime,
++  guest,
++  extension,
++  nativeOwner,
++}) {
+   const { openBrowserExtensionPopup } = require("../dist/features/browser-extensions/actions.js");
+   const {
+     buildBrowserExtensionContextMenuItems,
+@@ -3342,16 +3349,28 @@ async function assertBrowserExtensionContextMenus({ owner, profile, runtime, gue
+         `context menu registration did not preserve Chrome create semantics: ${JSON.stringify(registration)}`,
+       );
+     }
+-    const requested = new Promise((resolve) =>
+-      guest.once("context-menu", (_event, params) => resolve(params)),
+-    );
+-    guest.sendInputEvent({ type: "mouseDown", button: "right", x: 20, y: 20, clickCount: 1 });
+-    guest.sendInputEvent({ type: "mouseUp", button: "right", x: 20, y: 20, clickCount: 1 });
+-    const params = await withTimeout(
+-      requested,
+-      "native browser context menu",
+-      BROWSER_PROFILE_TIMEOUT_MS,
+-    );
++    let params;
++    if (nativeOwner) {
++      const { requestPresentedNativeContextMenu } = require("./native-input-fixture.js");
++      params = await requestPresentedNativeContextMenu({
++        nativeOwner,
++        host: owner,
++        guest,
++        profile,
++        outDir: OUT_DIR,
++      });
++    } else {
++      const requested = new Promise((resolve) =>
++        guest.once("context-menu", (_event, requestedParams) => resolve(requestedParams)),
++      );
++      guest.sendInputEvent({ type: "mouseDown", button: "right", x: 20, y: 20, clickCount: 1 });
++      guest.sendInputEvent({ type: "mouseUp", button: "right", x: 20, y: 20, clickCount: 1 });
++      params = await withTimeout(
++        requested,
++        "native browser context menu",
++        BROWSER_PROFILE_TIMEOUT_MS,
++      );
++    }
+     const items = buildBrowserExtensionContextMenuItems(guest, params);
+     if (items.length !== 1 || items[0].label !== "Fixture parent") {
+       fail("the real browser right-click menu did not include the registered extension action");
+@@ -3650,6 +3669,7 @@ async function assertBrowserExtensionCompatibility(
+   runtime,
+   firstGuest,
+   secondGuest,
++  nativeOwner,
+ ) {
+   const browserWebviews = require("../dist/features/browser-webviews/index.js");
+   for (const [guest, browserId] of NATIVE_BROWSER_BACKEND
+@@ -3801,6 +3821,7 @@ async function assertBrowserExtensionCompatibility(
+       runtime,
+       guest: firstGuest,
+       extension,
++      nativeOwner,
+     });
+   } finally {
+     if (popup) {
+@@ -3913,6 +3934,7 @@ async function runBrowserProfileGroup() {
+       compatibility,
+       firstGuest,
+       secondGuest,
++      profileWindow.nativeOwner,
+     );
+ 
+     if (BROWSER_PROFILE_PHASE === "write") {
+diff --git a/packages/desktop/capture-harness/private-display-pointer.py b/packages/desktop/capture-harness/private-display-pointer.py
+index 82c5d2a47..3c7f97641 100644
+--- a/packages/desktop/capture-harness/private-display-pointer.py
++++ b/packages/desktop/capture-harness/private-display-pointer.py
+@@ -172,16 +172,22 @@ try:
+     operation = sys.argv[1]
+     if operation == "observe-capture":
+         observe_capture(d, json.loads(sys.argv[2]))
+-    elif operation == "click":
++    elif operation in ("click", "context-click"):
+         px, py = map(int, sys.argv[2:4])
++        button = 3 if operation == "context-click" else 1
++        before_focus = read_native_focus(d) if operation == "context-click" else None
+         if not t.XTestFakeMotionEvent(d, -1, px, py, 0):
+             raise RuntimeError("XTest motion failed")
+-        if not t.XTestFakeButtonEvent(d, 1, 1, 0):
++        if not t.XTestFakeButtonEvent(d, button, 1, 0):
+             raise RuntimeError("XTest button press failed")
+-        if not t.XTestFakeButtonEvent(d, 1, 0, 0):
++        if not t.XTestFakeButtonEvent(d, button, 0, 0):
+             raise RuntimeError("XTest button release failed")
+         x.XSync(d, 0)
+-        print(json.dumps({"mechanism": "X11 XTest", "x": px, "y": py}))
++        result = {"mechanism": "X11 XTest", "x": px, "y": py}
++        if operation == "context-click":
++            result.update({"button": button, "beforeFocus": before_focus,
++                           "afterFocus": read_native_focus(d)})
++        print(json.dumps(result))
+     elif operation == "probe":
+         points = json.loads(sys.argv[2])
+         x.XSync(d, 0)
+diff --git a/packages/desktop/capture-harness/native-input-fixture.js b/packages/desktop/capture-harness/native-input-fixture.js
+new file mode 100644
+index 000000000..5169fc14e
+--- /dev/null
++++ b/packages/desktop/capture-harness/native-input-fixture.js
+@@ -0,0 +1,266 @@
++const assert = require("node:assert/strict");
++const path = require("node:path");
++const { execFile } = require("node:child_process");
++const { promisify } = require("node:util");
++const { createNativeFixtureDiagnostics } = require("./native-view-fixture.js");
++const { getPaseoBrowserWebviewRegistry } = require("../dist/features/browser-webviews/index.js");
++const execFileAsync = promisify(execFile);
++
++/** Install disposable receiver observations, with a painted guest hit target.
++ * The marker belongs only to the repository fixture page. Events are observed,
++ * never synthesized; disposal removes both the marker and listeners.
++ */
++async function installContextProbe(contents, guest) {
++  await contents.executeJavaScript(`(() => {
++    if (window.__nativeContextProbe) throw new Error('Context probe already installed');
++    const events = [];
++    const observe = (event) => events.push({
++      type: event.type, trusted: event.isTrusted, button: event.button,
++      target: event.target?.id || event.target?.tagName,
++      x: event.clientX, y: event.clientY, at: performance.now()
++    });
++    const names = ['mousedown', 'mouseup', 'contextmenu', 'focusin'];
++    for (const name of names) addEventListener(name, observe, true);
++    let marker;
++    if (${guest}) {
++      marker = document.createElement('div');
++      marker.id = 'native-context-hit';
++      marker.style.cssText = 'position:fixed;left:32px;top:80px;width:160px;height:80px;background:rgb(34,153,102);z-index:2147483647';
++      document.body.append(marker);
++    }
++    window.__nativeContextProbe = {events, dispose() {
++      for (const name of names) removeEventListener(name, observe, true);
++      marker?.remove();
++      delete window.__nativeContextProbe;
++    }};
++  })()`);
++}
++
++/** Observe native ownership/visibility before changing this disposable presentation. */
++function nativeContextState(host, guest, view) {
++  return {
++    hostWindowId: host.id,
++    hostContentsId: host.webContents.id,
++    guestContentsId: guest.id,
++    nativeWindowId: host.getNativeWindowHandle().readUInt32LE(0),
++    rootBounds: host.contentView.getBounds(),
++    rootVisible: host.contentView.getVisible(),
++    childBounds: view.getBounds(),
++    childVisible: view.getVisible(),
++    directAttached: host.contentView.children.includes(view),
++    hostContentBounds: host.getContentBounds(),
++    hostVisible: host.isVisible(),
++    hostFocused: host.isFocused(),
++    guestFocused: guest.isFocused(),
++    hostZoom: host.webContents.getZoomFactor(),
++    guestZoom: guest.getZoomFactor(),
++  };
++}
++
++/** Admit an actually painted native target using bounded read-only observations.
++ * Neither geometry nor visibility is replayed while waiting. XSync alone is not
++ * Chromium readiness: both actual CSS dimensions and composed marker pixels gate input.
++ */
++async function observePresentedTarget({ host, guest, view, pointer, step, record }) {
++  let observation;
++  const deadline = Date.now() + 2000;
++  await step(
++    "context-menu:paint-admission",
++    async () => {
++      do {
++        const page = await guest.executeJavaScript(`(() => {
++        const r = document.querySelector('#native-context-hit').getBoundingClientRect();
++        return {width:innerWidth,height:innerHeight,dpr:devicePixelRatio,
++          hit:{x:r.x+r.width/2,y:r.y+r.height/2},rect:{x:r.x,y:r.y,width:r.width,height:r.height}};
++      })()`);
++        const native = nativeContextState(host, guest, view);
++        const point = {
++          x: Math.round(native.hostContentBounds.x + native.childBounds.x + page.hit.x),
++          y: Math.round(native.hostContentBounds.y + native.childBounds.y + page.hit.y),
++        };
++        const probe = JSON.parse(
++          (
++            await execFileAsync(
++              "python3",
++              [pointer, "probe", JSON.stringify([[point.x, point.y]])],
++              { timeout: 1000 },
++            )
++          ).stdout,
++        );
++        observation = { page, native, point, probe };
++        if (
++          page.width === native.childBounds.width &&
++          page.height === native.childBounds.height &&
++          page.dpr === 1 &&
++          probe.pixels[0].every((v, i) => v === [34, 153, 102][i])
++        )
++          break;
++      } while (Date.now() < deadline);
++    },
++    3000,
++  );
++  record("context-menu:paint-observation", "observed", observation);
++  assert.equal(observation.page.dpr, 1);
++  assert.equal(observation.page.width, observation.native.childBounds.width);
++  assert.equal(observation.page.height, observation.native.childBounds.height);
++  assert.deepEqual(observation.probe.pixels[0], [34, 153, 102]);
++  return observation;
++}
++
++/** Request a real visible-pane context menu from the same main-created native page.
++ * This is a private fixture presentation, not a background input/focus workaround.
++ * One measured XTest right-click is allowed after paint admission. Prior geometry
++ * and visibility are restored; natural OS mouse focus changes are recorded, not repaired.
++ */
++async function requestPresentedNativeContextMenu({ nativeOwner, host, guest, profile, outDir }) {
++  assert.equal(process.platform, "linux");
++  assert.equal(process.env.PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY, "1");
++  const diagnostics = createNativeFixtureDiagnostics(outDir);
++  const { step } = diagnostics;
++  const phase = process.env.PASEO_CAPTURE_HARNESS_PHASE;
++  assert.ok(phase === "write" || phase === "read");
++  const record = (stage, status, fields = {}) =>
++    diagnostics.record(stage, status, { phase, ...fields });
++  const registration = getPaseoBrowserWebviewRegistry().getRegistrationForWebContents(guest.id);
++  assert.equal(registration?.hostWebContentsId, host.webContents.id);
++  assert.equal(guest.session, profile);
++  nativeOwner.assertTarget(host.webContents.id, registration.browserId, guest.id);
++  const view = host.contentView.children.find((child) => child.webContents === guest);
++  assert.ok(view, "Fixture page must be the actual direct native child");
++  const before = nativeContextState(host, guest, view);
++  const priorPage = await guest.executeJavaScript(
++    "({width:innerWidth,height:innerHeight,dpr:devicePixelRatio})",
++  );
++  const nativeWindow = JSON.parse(
++    (
++      await execFileAsync(
++        path.resolve(__dirname, "../../../.dev/x11-surface"),
++        ["inspect", String(before.nativeWindowId)],
++        { timeout: 2000 },
++      )
++    ).stdout,
++  );
++  record("context-menu:prior-presentation", "observed", {
++    ...before,
++    nativeWindow,
++    priorPage,
++    profileMatches: guest.session === profile,
++  });
++  assert.equal(before.hostVisible, true);
++  assert.equal(before.hostZoom, 1);
++  assert.equal(before.guestZoom, 1);
++  const priorVisible = nativeOwner.snapshot(host.webContents.id, registration.browserId).visible;
++  const pointer = path.join(__dirname, "private-display-pointer.py");
++  let listener;
++  try {
++    await installContextProbe(host.webContents, false);
++    await installContextProbe(guest, true);
++    nativeOwner.present(host.webContents.id, {
++      browserId: registration.browserId,
++      visible: true,
++      bounds: before.childBounds,
++    });
++    const observed = await observePresentedTarget({ host, guest, view, pointer, step, record });
++    await step("context-menu:painted-host", () =>
++      execFileAsync(
++        "python3",
++        [
++          pointer,
++          "capture",
++          String(observed.native.hostContentBounds.x),
++          String(observed.native.hostContentBounds.y),
++          String(observed.native.hostContentBounds.width),
++          String(observed.native.hostContentBounds.height),
++          path.join(outDir, `context-visible-native-${phase}.png`),
++        ],
++        { timeout: 3000 },
++      ),
++    );
++    const requested = new Promise((resolve) => {
++      listener = (_event, params) => resolve(params);
++      guest.once("context-menu", listener);
++    });
++    const params = await step(
++      "context-menu:one-os-request",
++      async () => {
++        const input = JSON.parse(
++          (
++            await execFileAsync(
++              "python3",
++              [pointer, "context-click", String(observed.point.x), String(observed.point.y)],
++              { timeout: 3000 },
++            )
++          ).stdout,
++        );
++        record("context-menu:os-input", "observed", input);
++        return requested;
++      },
++      15000,
++    );
++    const guestEvents = await guest.executeJavaScript("window.__nativeContextProbe.events");
++    const hostEvents = await host.webContents.executeJavaScript(
++      "window.__nativeContextProbe.events",
++    );
++    record("context-menu:real-request", "observed", {
++      params: {
++        x: params.x,
++        y: params.y,
++        pageURL: params.pageURL,
++        frameURL: params.frameURL,
++        mediaType: params.mediaType,
++        frameId: params.frameId,
++      },
++      guestEvents,
++      hostEvents,
++      presentation: nativeContextState(host, guest, view),
++      profileMatches: guest.session === profile,
++    });
++    assert.ok(
++      guestEvents.some(
++        (e) => e.type === "contextmenu" && e.trusted && e.target === "native-context-hit",
++      ),
++    );
++    assert.ok(
++      guestEvents.some(
++        (e) =>
++          e.type === "mousedown" &&
++          e.trusted &&
++          e.button === 2 &&
++          e.target === "native-context-hit",
++      ),
++    );
++    assert.equal(
++      hostEvents.filter((e) => ["mousedown", "mouseup", "contextmenu"].includes(e.type)).length,
++      0,
++    );
++    return params;
++  } finally {
++    if (listener) guest.removeListener("context-menu", listener);
++    if (!guest.isDestroyed()) {
++      const events = await guest.executeJavaScript("window.__nativeContextProbe?.events ?? []");
++      record("context-menu:final-guest-events", "observed", { events });
++      await guest.executeJavaScript("window.__nativeContextProbe?.dispose()");
++      nativeOwner.present(host.webContents.id, {
++        browserId: registration.browserId,
++        visible: priorVisible,
++        bounds: before.childBounds,
++      });
++      const restored = nativeContextState(host, guest, view);
++      record("context-menu:restored-presentation", "observed", restored);
++      assert.deepEqual(restored.childBounds, before.childBounds);
++      assert.equal(restored.childVisible, before.childVisible);
++    }
++    if (!host.webContents.isDestroyed()) {
++      const events = await host.webContents.executeJavaScript(
++        "window.__nativeContextProbe?.events ?? []",
++      );
++      record("context-menu:final-host-events", "observed", {
++        events,
++        hostFocused: host.isFocused(),
++      });
++      await host.webContents.executeJavaScript("window.__nativeContextProbe?.dispose()");
++    }
++  }
++}
++
++module.exports = { requestPresentedNativeContextMenu };

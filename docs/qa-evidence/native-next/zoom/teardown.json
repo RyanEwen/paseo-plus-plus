@@ -1,0 +1,31 @@
+{
+  "sourceAndProductHashUnchanged": true,
+  "checkedOwnedPids": [
+    529299,
+    529302,
+    529303,
+    529305,
+    529330,
+    529332,
+    529350,
+    529370,
+    529504,
+    529292,
+    529284
+  ],
+  "remainingOwnedPids": [],
+  "remainingOwnedTcpListeners": [],
+  "serverCloseStageCompleted": true,
+  "exactDynamicServerPort": "not recorded by this fixture; completed server-close and retired process/listener proof are available",
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "shortAliasRemoved": true,
+  "runtimeProfileRemoved": true,
+  "pngCount": 4,
+  "pngBytes": 22056,
+  "logBytes": 12140,
+  "observedPeakIncrementalBytes": 4518785,
+  "platform": "Linux ARM64 private X11 fixture",
+  "scope": "Synthetic anchor geometry primitive; actual React at host zoom 1.25 unqualified",
+  "tcpObservation": "Fresh read-only ss -ltnp after teardown; scoped to recorded fixture PIDs, plus no remaining processes and completed server-close receipt"
+}

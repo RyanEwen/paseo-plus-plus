@@ -1,0 +1,94 @@
+{
+  "baseline": ".dev/native-browser-profile-handoff/handoff.json",
+  "changedAndPreparedFiles": {
+    "docs/native-browser-feasibility.md": {
+      "sha256": "e42adf601d669eefb15daf4d6b61c0bf72a1c442bd8acd529066a15f8a235d7b",
+      "bytes": 41012
+    },
+    "packages/app/src/desktop/browser/native-page.electron.ts": {
+      "sha256": "6a4bad7f8fbe54773148426e6ff90df71d6620b5d24f6d9116ba7e6f29c86804",
+      "bytes": 4962
+    },
+    "packages/app/src/desktop/browser/native-session.electron.ts": {
+      "sha256": "eb873171e7490aa596eca6333faac20f1f34ac0660f4dbac854784f27ae6637b",
+      "bytes": 4607
+    },
+    "packages/app/src/desktop/browser/pane/element-selector.electron.test.ts": {
+      "sha256": "317a13d692cf6a3ad653c5ea8c1b10b43b88cc02a5ec35254ecad16792cb78f0",
+      "bytes": 8962
+    },
+    "packages/app/src/desktop/browser/pane/index.electron.tsx": {
+      "sha256": "acf29a95f8bf8362d0cd56bbf20906d2b0db2c5947efa3e3871fc22f25f8342d",
+      "bytes": 60992
+    },
+    "packages/app/src/desktop/browser/resident-native-pages.electron.ts": {
+      "sha256": "5862c77dc24f90ec5f192d8e03ef33ac9459dce8ca4a3c47fb0d4506cfc4d966",
+      "bytes": 4889
+    },
+    "packages/app/src/desktop/host.ts": {
+      "sha256": "3f2b2663e3cee03b210e52a2f55904061694f5c24aaff161afabcc7930795ac5",
+      "bytes": 9560
+    },
+    "packages/desktop/capture-harness/main.js": {
+      "sha256": "1fe041512bcab0768a00ad8384401746aac4f2419aa62c8f128d357bc877d561",
+      "bytes": 152699
+    },
+    "packages/desktop/capture-harness/native-input-fixture.js": {
+      "sha256": "3e39604192ab493ef17fb652c27b102112cea584c679bac27815e992e4c69f28",
+      "bytes": 10709
+    },
+    "packages/desktop/capture-harness/native-parent-clip-fixture.js": {
+      "sha256": "aa1cf207046811817cb05d97af83a1c4c2aa1343bd4ce1623692507f266c8e13",
+      "bytes": 17280
+    },
+    "packages/desktop/capture-harness/native-view-fixture.js": {
+      "sha256": "71bf03c150cd7160d86d8aeda8f72fe9bd5e2e465b8077b618920cd412dd3048",
+      "bytes": 21152
+    },
+    "packages/desktop/src/features/browser-views/contracts.ts": {
+      "sha256": "72e6a6f2a173a8090ae58157ff912839a161a96597659b87a743618af6112945",
+      "bytes": 2026
+    },
+    "packages/desktop/src/features/browser-views/owner.ts": {
+      "sha256": "6825844f46b0ebdfc185b151fbe3f7a52efe512bfd95a5be9f28cd417a5f3cd3",
+      "bytes": 14655
+    },
+    "packages/desktop/src/features/browser-webviews/index.test.ts": {
+      "sha256": "111ea8b7e4d35b0ac51f0e2a36dfea746780fc20ee249e88dac21534a98de475",
+      "bytes": 25665
+    },
+    "packages/desktop/src/preload.ts": {
+      "sha256": "7c2262b2f639b46dda51f44cc7f8fa5623067ade9a291d1485aa064f6b93ffd6",
+      "bytes": 8841
+    },
+    "docs/qa-evidence/native-next/prepared-runtime.ts": {
+      "sha256": "fca372a22c7c395200fdc89a78d306f8dc681c60a798c472047767bb192cd214",
+      "bytes": 11955
+    },
+    "docs/qa-evidence/native-next/minimized-scale/admission.md": {
+      "sha256": "a7c68cca856c135360ca3ecbb6c4806ac5aefb24ad3938bd697edae04510373d",
+      "bytes": 3182
+    },
+    "docs/qa-evidence/native-next/zoom-policy/admission.md": {
+      "sha256": "4f72df3c67fe2adf6a422a7ee26cc498ed9bc01f49d76260f9da65f3819571f7",
+      "bytes": 5135
+    },
+    "docs/qa-evidence/native-next/menu-overlap/source-plan.md": {
+      "sha256": "3614e9b05535e06537cd4b72eede371e2743542bfe287f43d114420653e1eecd",
+      "bytes": 3466
+    },
+    "docs/qa-evidence/native-next/third-party/proposal.md": {
+      "sha256": "c2e4c50ddc639912481aaeb6cebdf4ecdc786f0a017ee3a752a041091d8d35ff",
+      "bytes": 3776
+    },
+    "docs/qa-evidence/native-next/third-party/publisher-metadata.json": {
+      "sha256": "c5906117be86049010671f3c17fd6b7db355a291c3402f4e9554645d9ea83452",
+      "bytes": 1373
+    }
+  },
+  "sourceDeltaSha256": "5cb6ea21dae30bef2fdedd7d047ddf31f49336346f409912fc54953cc28dd6ed",
+  "sourceDeltaBytes": 54224,
+  "staticStatus": "SOURCE PREPARED: format/syntax/diff-check only; lint, affected tests, desktop/app TC and production build pending serial grant",
+  "runtimeStatus": "UNRUN; old production dist is not qualified for new contract",
+  "historicalPacketsUnchanged": true
+}

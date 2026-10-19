@@ -1,0 +1,89 @@
+{
+  "label": "monitor-refactor-sampler",
+  "startedAtUtc": "2026-10-15T00:01:56.522Z",
+  "measurements": [],
+  "ownedBirths": [
+    {
+      "pid": 1367508,
+      "birth": "2824566",
+      "parent": 1367410,
+      "group": 1367508,
+      "session": 1367508,
+      "state": "R"
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 36473,
+      "refused": true
+    }
+  ],
+  "inputsBefore": {
+    "files": 11691,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160354304,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "runtimeRoot": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/.dev/menu-runtime-monitor-refactor-sampler",
+  "shortAlias": "/tmp/pnm-I8tYGi",
+  "diagnostic": "sampler-throw",
+  "budgetTelemetryValid": false,
+  "phase": "cleanup-complete",
+  "createdPorts": [
+    [
+      "diagnosticPort",
+      36473
+    ]
+  ],
+  "error": "Error: Owned runtime stopped: sampler-error",
+  "stop": {
+    "kind": "sampler-error",
+    "error": "Controlled sampler failure, no browser/display launched"
+  },
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 11691,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup"
+    },
+    {
+      "name": "birth-fenced-process-teardown"
+    },
+    {
+      "name": "display-stop"
+    },
+    {
+      "name": "close-diagnostic-listener"
+    },
+    {
+      "name": "named-ports-closed"
+    },
+    {
+      "name": "display-auth-and-socket-gone"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile"
+    },
+    {
+      "name": "close-owned-logs"
+    },
+    {
+      "name": "frozen-inputs-after"
+    },
+    {
+      "name": "final-ownership-checkpoint"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T00:01:56.981Z",
+  "budgetQualification": "UNQUALIFIED measurement failure or stop",
+  "diagnosticPassed": true
+}

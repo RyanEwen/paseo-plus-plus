@@ -1,0 +1,16 @@
+{
+  "monitorFiles": {
+    "runtime-probe.ts": "0b45e7c8eff81435a1614026c1137ffc916ac70eda0bf27f0edcac057fc6e41c",
+    "runtime-native.ts": "ee6df4802b240058fc5e66cb6dd6f26bb4c5f98e490ef361c710025c047513d7",
+    "runtime-control.ts": "247b2793a6591575a2cb08314e64d8a344bc434efdb26d1e65590e13ab91e328",
+    "runner-source.ts": "e501f582b4294f086f8092e40d13cce60f169af7290998464b21aabcd7f0afc2",
+    "runtime-finalize.ts": "71ef0749512a9244e47b22e710a39883f361968b381eedc857a4c02bdc021e34",
+    "runtime-types.ts": "087b118d4b7bbaa9b1e00c141f77b453da258b671c233d5a9a6ccdb617c53080"
+  },
+  "inputsSha256": "c7d3e65a561c37c694862bc2f468cc5ed85bc5ecaf829362f7106b69b32ec39b",
+  "inputCount": 11691,
+  "changedManifestRecords": [
+    "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runtime-types.ts"
+  ],
+  "qaSourceSha256": "bfc1be93713e418829b42c1f86a76b04263ce46508a04ffeac0b3212898cd2dd"
+}

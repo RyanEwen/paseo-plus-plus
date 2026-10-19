@@ -1,0 +1,657 @@
+{
+  "rows": [
+    {
+      "kind": "native-view",
+      "phase": "other-workspace",
+      "action": "click",
+      "ok": true,
+      "before": {
+        "windowFocused": true,
+        "focusedContents": 1,
+        "host": {
+          "active": "composer",
+          "text": "a",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            }
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "",
+          "inputs": [],
+          "width": 1280,
+          "height": 800,
+          "visibility": "hidden"
+        }
+      },
+      "after": {
+        "windowFocused": true,
+        "focusedContents": 1,
+        "host": {
+          "active": "composer",
+          "text": "ab",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            },
+            {
+              "text": "ab",
+              "trusted": true
+            }
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "",
+          "inputs": [
+            {
+              "event": "click",
+              "trusted": true
+            }
+          ],
+          "width": 1280,
+          "height": 800,
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "kind": "native-view",
+      "phase": "other-workspace",
+      "action": "type",
+      "ok": true,
+      "before": {
+        "windowFocused": true,
+        "focusedContents": 1,
+        "host": {
+          "active": "composer",
+          "text": "a",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            }
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "",
+          "inputs": [],
+          "width": 1280,
+          "height": 800,
+          "visibility": "hidden"
+        }
+      },
+      "after": {
+        "windowFocused": true,
+        "focusedContents": 1,
+        "host": {
+          "active": "composer",
+          "text": "abb",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            },
+            {
+              "text": "ab",
+              "trusted": true
+            },
+            {
+              "text": "abb",
+              "trusted": true
+            }
+          ]
+        },
+        "guest": {
+          "active": "draft",
+          "draft": "agent",
+          "inputs": [
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agent"
+            }
+          ],
+          "width": 1280,
+          "height": 800,
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "kind": "native-view",
+      "phase": "other-workspace",
+      "action": "keypress",
+      "ok": true,
+      "before": {
+        "windowFocused": true,
+        "focusedContents": 1,
+        "host": {
+          "active": "composer",
+          "text": "a",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            }
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "",
+          "inputs": [],
+          "width": 1280,
+          "height": 800,
+          "visibility": "hidden"
+        }
+      },
+      "after": {
+        "windowFocused": true,
+        "focusedContents": 1,
+        "host": {
+          "active": "composer",
+          "text": "abbb",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            },
+            {
+              "text": "ab",
+              "trusted": true
+            },
+            {
+              "text": "abb",
+              "trusted": true
+            },
+            {
+              "text": "abbb",
+              "trusted": true
+            }
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "agent",
+          "inputs": [
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agent"
+            }
+          ],
+          "width": 1280,
+          "height": 800,
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "kind": "native-view",
+      "phase": "other-application",
+      "action": "click",
+      "ok": true,
+      "before": {
+        "focused": true,
+        "state": {
+          "active": "editor",
+          "text": "c",
+          "events": [
+            {
+              "text": "c",
+              "trusted": true
+            }
+          ]
+        }
+      },
+      "after": {
+        "focused": true,
+        "state": {
+          "active": "editor",
+          "text": "cd",
+          "events": [
+            {
+              "text": "c",
+              "trusted": true
+            },
+            {
+              "text": "cd",
+              "trusted": true
+            }
+          ]
+        }
+      },
+      "browser": {
+        "windowFocused": false,
+        "focusedContents": null,
+        "host": {
+          "active": "composer",
+          "text": "abbb",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            },
+            {
+              "text": "ab",
+              "trusted": true
+            },
+            {
+              "text": "abb",
+              "trusted": true
+            },
+            {
+              "text": "abbb",
+              "trusted": true
+            },
+            "blur"
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "agent",
+          "inputs": [
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agent"
+            },
+            {
+              "event": "click",
+              "trusted": true
+            }
+          ],
+          "width": 1280,
+          "height": 800,
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "kind": "native-view",
+      "phase": "other-application",
+      "action": "type",
+      "ok": true,
+      "before": {
+        "focused": true,
+        "state": {
+          "active": "editor",
+          "text": "c",
+          "events": [
+            {
+              "text": "c",
+              "trusted": true
+            }
+          ]
+        }
+      },
+      "after": {
+        "focused": true,
+        "state": {
+          "active": "editor",
+          "text": "cdd",
+          "events": [
+            {
+              "text": "c",
+              "trusted": true
+            },
+            {
+              "text": "cd",
+              "trusted": true
+            },
+            {
+              "text": "cdd",
+              "trusted": true
+            }
+          ]
+        }
+      },
+      "browser": {
+        "windowFocused": false,
+        "focusedContents": null,
+        "host": {
+          "active": "composer",
+          "text": "abbb",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            },
+            {
+              "text": "ab",
+              "trusted": true
+            },
+            {
+              "text": "abb",
+              "trusted": true
+            },
+            {
+              "text": "abbb",
+              "trusted": true
+            },
+            "blur"
+          ]
+        },
+        "guest": {
+          "active": "draft",
+          "draft": "agentmore",
+          "inputs": [
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agent"
+            },
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agentmore"
+            }
+          ],
+          "width": 1280,
+          "height": 800,
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "kind": "native-view",
+      "phase": "other-application",
+      "action": "keypress",
+      "ok": true,
+      "before": {
+        "focused": true,
+        "state": {
+          "active": "editor",
+          "text": "c",
+          "events": [
+            {
+              "text": "c",
+              "trusted": true
+            }
+          ]
+        }
+      },
+      "after": {
+        "focused": true,
+        "state": {
+          "active": "editor",
+          "text": "cddd",
+          "events": [
+            {
+              "text": "c",
+              "trusted": true
+            },
+            {
+              "text": "cd",
+              "trusted": true
+            },
+            {
+              "text": "cdd",
+              "trusted": true
+            },
+            {
+              "text": "cddd",
+              "trusted": true
+            }
+          ]
+        }
+      },
+      "browser": {
+        "windowFocused": false,
+        "focusedContents": null,
+        "host": {
+          "active": "composer",
+          "text": "abbb",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            },
+            {
+              "text": "ab",
+              "trusted": true
+            },
+            {
+              "text": "abb",
+              "trusted": true
+            },
+            {
+              "text": "abbb",
+              "trusted": true
+            },
+            "blur"
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "agentmore",
+          "inputs": [
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agent"
+            },
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agentmore"
+            }
+          ],
+          "width": 1280,
+          "height": 800,
+          "visibility": "hidden"
+        }
+      }
+    },
+    {
+      "kind": "native-view",
+      "phase": "visible",
+      "ok": true,
+      "after": {
+        "windowFocused": true,
+        "focusedContents": 1,
+        "host": {
+          "active": "composer",
+          "text": "abbb",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            },
+            {
+              "text": "ab",
+              "trusted": true
+            },
+            {
+              "text": "abb",
+              "trusted": true
+            },
+            {
+              "text": "abbb",
+              "trusted": true
+            },
+            "blur"
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "agentmore",
+          "inputs": [
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agent"
+            },
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agentmore"
+            }
+          ],
+          "width": 672,
+          "height": 1497,
+          "visibility": "hidden"
+        }
+      },
+      "size": {
+        "width": 672,
+        "height": 1497
+      },
+      "top": [20, 40, 60],
+      "bottom": [100, 120, 140],
+      "markersCorrect": true
+    },
+    {
+      "kind": "native-view",
+      "phase": "hidden",
+      "ok": true,
+      "after": {
+        "windowFocused": false,
+        "focusedContents": null,
+        "host": {
+          "active": "composer",
+          "text": "abbb",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            },
+            {
+              "text": "ab",
+              "trusted": true
+            },
+            {
+              "text": "abb",
+              "trusted": true
+            },
+            {
+              "text": "abbb",
+              "trusted": true
+            },
+            "blur",
+            "blur"
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "agentmore",
+          "inputs": [
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agent"
+            },
+            {
+              "event": "click",
+              "trusted": true
+            },
+            {
+              "event": "input",
+              "trusted": true,
+              "value": "agentmore"
+            }
+          ],
+          "width": 672,
+          "height": 1497,
+          "visibility": "hidden"
+        }
+      },
+      "size": {
+        "width": 672,
+        "height": 1497
+      },
+      "top": [20, 40, 60],
+      "bottom": [100, 120, 140],
+      "markersCorrect": true
+    },
+    {
+      "kind": "native-view",
+      "phase": "hidden-reload",
+      "ok": false,
+      "error": {
+        "code": "capture-page-timeout"
+      },
+      "after": {
+        "windowFocused": false,
+        "focusedContents": null,
+        "host": {
+          "active": "composer",
+          "text": "abbb",
+          "events": [
+            {
+              "text": "a",
+              "trusted": true
+            },
+            {
+              "text": "ab",
+              "trusted": true
+            },
+            {
+              "text": "abb",
+              "trusted": true
+            },
+            {
+              "text": "abbb",
+              "trusted": true
+            },
+            "blur",
+            "blur"
+          ]
+        },
+        "guest": {
+          "active": "",
+          "draft": "",
+          "inputs": [],
+          "width": 672,
+          "height": 1497,
+          "visibility": "visible"
+        }
+      }
+    }
+  ]
+}

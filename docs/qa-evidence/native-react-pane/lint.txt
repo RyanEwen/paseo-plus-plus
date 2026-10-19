@@ -1,0 +1,297 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/e2e/browser-tabs.e2e.mjs packages/desktop/e2e/native-pane.electron.mjs packages/app/metro.config.cjs
+
+
+  x eslint(no-unused-vars): Parameter 'timeoutMs' is declared but never used. Unused parameters should start with a '_'.
+    ,-[packages/desktop/e2e/native-pane.electron.mjs:23:3]
+ 22 |   rootDir,
+ 23 |   timeoutMs,
+    :   ^^^^|^^^^
+    :       `-- 'timeoutMs' is declared here
+ 24 | }) {
+    `----
+  help: Consider removing this parameter.
+
+  x eslint(complexity): async function `main` has a complexity of 24. Maximum allowed is 20.
+      ,-[packages/desktop/e2e/browser-tabs.e2e.mjs:1234:1]
+ 1233 |     
+ 1234 | ,-> async function main() {
+ 1235 | |     const artifactDir =
+ 1236 | |       process.env.PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR ??
+ 1237 | |       fs.mkdtempSync(path.join(os.tmpdir(), "paseo-desktop-browser-e2e-artifacts-"));
+ 1238 | |     const runtimeParent = process.env.PASEO_DESKTOP_BROWSER_E2E_RUNTIME_ROOT ?? os.tmpdir();
+ 1239 | |     fs.mkdirSync(runtimeParent, { recursive: true });
+ 1240 | |     const runtimeDir = fs.mkdtempSync(path.join(runtimeParent, "paseo-desktop-browser-e2e-"));
+ 1241 | |     fs.mkdirSync(artifactDir, { recursive: true });
+ 1242 | |     const paseoHome = path.join(runtimeDir, "paseo-home");
+ 1243 | |     const userData = path.join(runtimeDir, "electron-user-data");
+ 1244 | |     const workspaceRoot = path.join(runtimeDir, "workspaces");
+ 1245 | |     fs.mkdirSync(paseoHome, { recursive: true });
+ 1246 | |   
+ 1247 | |     const [daemonPort, expoPort, cdpPort, inspectorPort, remotePort] = await Promise.all([
+ 1248 | |       reservePort(),
+ 1249 | |       reservePort(),
+ 1250 | |       reservePort(),
+ 1251 | |       reservePort(),
+ 1252 | |       reservePort(),
+ 1253 | |     ]);
+ 1254 | |     const listen = `127.0.0.1:${daemonPort}`;
+ 1255 | |     seedPaseoHome(paseoHome, listen, workspaceRoot);
+ 1256 | |     const extensionFixtures = nativePaneOnly ? null : seedBrowserExtensions(userData);
+ 1257 | |     const target = await startTargetPage();
+ 1258 | |     if (!nativePaneOnly) seedPluginLinks(paseoHome, workspaceIds[0], target.url, workspaceIds[1]);
+ 1259 | |     const remoteHome = path.join(runtimeDir, "remote-home");
+ 1260 | |     seedPaseoHome(remoteHome, `127.0.0.1:${remotePort}`, path.join(runtimeDir, "remote-workspaces"));
+ 1261 | |     const children = [];
+ 1262 | |     let browser = null;
+ 1263 | |     let client = null;
+ 1264 | |     let appPage = null;
+ 1265 | |   
+ 1266 | |     try {
+ 1267 | |       // Observe the real Electron shell handoff without launching a user's browser.
+ 1268 | |       const openerDirectory = path.join(runtimeDir, "url-handler");
+ 1269 | |       const externalOpenLog = path.join(artifactDir, "external-opens.txt");
+ 1270 | |       fs.mkdirSync(openerDirectory, { recursive: true });
+ 1271 | |       fs.writeFileSync(externalOpenLog, "");
+ 1272 | |       fs.writeFileSync(
+ 1273 | |         path.join(openerDirectory, "xdg-open"),
+ 1274 | |         '#!/bin/sh\nprintf "%s\\n" "$1" >> "$PASEO_TEST_EXTERNAL_OPEN_LOG"\n',
+ 1275 | |         { mode: 0o755 },
+ 1276 | |       );
+ 1277 | |       const commonEnv = {
+ 1278 | |         ...process.env,
+ 1279 | |         PATH: `${openerDirectory}${path.delimiter}${process.env.PATH}`,
+ 1280 | |         PASEO_TEST_EXTERNAL_OPEN_LOG: externalOpenLog,
+ 1281 | |         PASEO_HOME: paseoHome,
+ 1282 | |         PASEO_LISTEN: listen,
+ 1283 | |         PASEO_DAEMON_ENDPOINT: `localhost:${daemonPort}`,
+ 1284 | |         PASEO_CORS_ORIGINS: "*",
+ 1285 | |         PASEO_LOCAL_SPEECH_AUTO_DOWNLOAD: "0",
+ 1286 | |         PASEO_DICTATION_ENABLED: "0",
+ 1287 | |         PASEO_VOICE_MODE_ENABLED: "0",
+ 1288 | |         FORCE_COLOR: "0",
+ 1289 | |         NO_COLOR: "1",
+ 1290 | |         ...(nativePaneOnly
+ 1291 | |           ? {
+ 1292 | |               PASEO_METRO_CACHE_ROOT: path.join(runtimeDir, "metro-cache"),
+ 1293 | |               PASEO_METRO_MAX_WORKERS: "1",
+ 1294 | |               TMPDIR: path.join(runtimeDir, "tmp"),
+ 1295 | |               XDG_CACHE_HOME: path.join(runtimeDir, "xdg-cache"),
+ 1296 | |               XDG_CONFIG_HOME: path.join(runtimeDir, "xdg-config"),
+ 1297 | |             }
+ 1298 | |           : {}),
+ 1299 | |       };
+ 1300 | |       if (nativePaneOnly) fs.mkdirSync(commonEnv.TMPDIR, { recursive: true });
+ 1301 | |       writeJson(path.join(artifactDir, "runtime-context.json"), {
+ 1302 | |         runtimeDir,
+ 1303 | |         daemonPort,
+ 1304 | |         expoPort,
+ 1305 | |         cdpPort,
+ 1306 | |         inspectorPort,
+ 1307 | |         targetUrl: target.url,
+ 1308 | |         privateDisplay: process.env.DISPLAY,
+ 1309 | |         nativePaneOnly,
+ 1310 | |       });
+ 1311 | |       const daemon = spawnLogged(
+ 1312 | |         "daemon",
+ 1313 | |         process.execPath,
+ 1314 | |         ["--import", "tsx", path.join(rootDir, "packages/server/scripts/dev-runner.ts")],
+ 1315 | |         { cwd: rootDir, env: { ...commonEnv, PASEO_NODE_ENV: "development" } },
+ 1316 | |         artifactDir,
+ 1317 | |       );
+ 1318 | |       children.push(daemon.child);
+ 1319 | |       await waitForPort(daemonPort, "daemon", daemon);
+ 1320 | |   
+ 1321 | |       if (!nativePaneOnly) {
+ 1322 | |         const remoteDaemon = spawnLogged(
+ 1323 | |           "remote-daemon",
+ 1324 | |           process.execPath,
+ 1325 | |           ["--import", "tsx", path.join(rootDir, "packages/server/scripts/dev-runner.ts")],
+ 1326 | |           {
+ 1327 | |             cwd: rootDir,
+ 1328 | |             env: {
+ 1329 | |               ...commonEnv,
+ 1330 | |               PASEO_HOME: remoteHome,
+ 1331 | |               PASEO_LISTEN: `127.0.0.1:${remotePort}`,
+ 1332 | |               PASEO_SERVER_ID: "plugin-links-remote",
+ 1333 | |               PASEO_NODE_ENV: "development",
+ 1334 | |             },
+ 1335 | |           },
+ 1336 | |           artifactDir,
+ 1337 | |         );
+ 1338 | |         children.push(remoteDaemon.child);
+ 1339 | |         await waitForPort(remotePort, "remote daemon", remoteDaemon);
+ 1340 | |       }
+ 1341 | |   
+ 1342 | |       const desktopArgs = [
+ 1343 | |         process.execPath,
+ 1344 | |         devRunner,
+ 1345 | |         `--inspect=127.0.0.1:${inspectorPort}`,
+ 1346 | |         ...(process.platform === "linux" ? ["--no-sandbox"] : []),
+ 1347 | |       ];
+ 1348 | |       const useOwnPrivateDisplay =
+ 1349 | |         nativePaneOnly && process.env.PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY === "1";
+ 1350 | |       const desktopCommand =
+ 1351 | |         process.platform === "linux" && !useOwnPrivateDisplay ? "xvfb-run" : desktopArgs.shift();
+ 1352 | |       const desktopCommandArgs =
+ 1353 | |         process.platform === "linux" && !useOwnPrivateDisplay
+ 1354 | |           ? ["-a", "--server-args=-screen 0 1280x800x24", ...desktopArgs]
+ 1355 | |           : desktopArgs;
+ 1356 | |       const desktop = spawnLogged(
+ 1357 | |         "desktop",
+ 1358 | |         desktopCommand,
+ 1359 | |         desktopCommandArgs,
+ 1360 | |         {
+ 1361 | |           cwd: rootDir,
+ 1362 | |           env: {
+ 1363 | |             ...commonEnv,
+ 1364 | |             EXPO_PORT: String(expoPort),
+ 1365 | |             EXPO_DEV_URL: `http://localhost:${expoPort}`,
+ 1366 | |             PASEO_ELECTRON_REMOTE_DEBUGGING_PORT: String(cdpPort),
+ 1367 | |             PASEO_ELECTRON_USER_DATA_DIR: userData,
+ 1368 | |             PASEO_ELECTRON_FLAGS: `--remote-debugging-address=127.0.0.1 --remote-debugging-port=${cdpPort}`,
+ 1369 | |           },
+ 1370 | |         },
+ 1371 | |         artifactDir,
+ 1372 | |       );
+ 1373 | |       children.push(desktop.child);
+ 1374 | |       await waitForPort(cdpPort, "Electron CDP", desktop);
+ 1375 | |   
+ 1376 | |       browser = await chromium.connectOverCDP(`http://127.0.0.1:${cdpPort}`);
+ 1377 | |       let page = await waitForAppPage(browser, expoPort);
+ 1378 | |       appPage = page;
+ 1379 | |       page.on("pageerror", (error) =>
+ 1380 | |         fs.appendFileSync(path.join(artifactDir, "renderer-errors.txt"), `${error.stack}\n`),
+ 1381 | |       );
+ 1382 | |       const status = await waitForDesktopStatus(page);
+ 1383 | |       // Main-process readiness can precede the cold Metro bundle and renderer bootstrap.
+ 1384 | |       await page
+ 1385 | |         .getByRole("button", { name: "Settings", exact: true })
+ 1386 | |         .waitFor({ state: "visible", timeout: timeoutMs });
+ 1387 | |   
+ 1388 | |       if (nativePaneOnly) {
+ 1389 | |         const callerAgentId = await createCallerAgent(daemonPort);
+ 1390 | |         const transport = new StreamableHTTPClientTransport(
+ 1391 | |           new URL(
+ 1392 | |             `http://127.0.0.1:${daemonPort}/mcp/agents?callerAgentId=${encodeURIComponent(callerAgentId)}`,
+ 1393 | |           ),
+ 1394 | |         );
+ 1395 | |         client = await experimental_createMCPClient({ transport });
+ 1396 | |         const report = await runNativePaneRegression({
+ 1397 | |           page,
+ 1398 | |           client,
+ 1399 | |           serverId: status.serverId,
+ 1400 | |           targetUrl: target.url,
+ 1401 | |           workspaceIds,
+ 1402 | |           artifactDir,
+ 1403 | |           inspectorPort,
+ 1404 | |           inspectWindowPresentation,
+ 1405 | |           callBrowserTool,
+ 1406 | |           assert,
+ 1407 | |           rootDir,
+ 1408 | |           timeoutMs,
+ 1409 | |         });
+ 1410 | |         writeJson(path.join(artifactDir, "native-pane-report.json"), report);
+ 1411 | |         console.log("Actual native React browser pane journey passed.");
+ 1412 | |         return;
+ 1413 | |       }
+ 1414 | |       const checkPluginLinks = () =>
+ 1415 | |         runPluginLinksRegression({
+ 1416 | |           page,
+ 1417 | |           remotePort,
+ 1418 | |           workspaceId: workspaceIds[0],
+ 1419 | |           remoteWorkspaceId: workspaceIds[1],
+ 1420 | |           url: target.url,
+ 1421 | |           artifactDir,
+ 1422 | |           externalOpenLog: process.platform === "linux" ? externalOpenLog : null,
+ 1423 | |         });
+ 1424 | |       if (process.env.PASEO_DESKTOP_PLUGIN_LINKS_ONLY === "1") {
+ 1425 | |         const pluginLinks = await checkPluginLinks();
+ 1426 | |         writeJson(path.join(artifactDir, "result.json"), { pluginLinks });
+ 1427 | |         console.log("Plugin external links and workspace browser passed.");
+ 1428 | |         return;
+ 1429 | |       }
+ 1430 | |       const settingsMemory = await runSettingsMemoryRegression(page);
+ 1431 | |       if (process.env.PASEO_DESKTOP_SETTINGS_MEMORY_ONLY === "1") {
+ 1432 | |         writeJson(path.join(artifactDir, "result.json"), { settingsMemory });
+ 1433 | |         console.log(
+ 1434 | |           `Desktop Settings memory regression passed: ${settingsMemory.detachedAfterWarmRound} detached panes after warm and stress rotations.`,
+ 1435 | |         );
+ 1436 | |         return;
+ 1437 | |       }
+ 1438 | |   
+ 1439 | |       await runAppearanceFontSizeRegression(page);
+ 1440 | |   
+ 1441 | |       const callerAgentId = await createCallerAgent(daemonPort);
+ 1442 | |       const typingAgent = {
+ 1443 | |         workspaceId: workspaceIds.at(-1),
+ 1444 | |         agentId: await createCallerAgent(daemonPort, workspaceIds.at(-1)),
+ 1445 | |       };
+ 1446 | |       const transport = new StreamableHTTPClientTransport(
+ 1447 | |         new URL(
+ 1448 | |           `http://127.0.0.1:${daemonPort}/mcp/agents?callerAgentId=${encodeURIComponent(callerAgentId)}`,
+ 1449 | |         ),
+ 1450 | |       );
+ 1451 | |       client = await experimental_createMCPClient({ transport });
+ 1452 | |       const report = await runRegression({
+ 1453 | |         page,
+ 1454 | |         client,
+ 1455 | |         serverId: status.serverId,
+ 1456 | |         targetUrl: target.url,
+ 1457 | |         inspectorPort,
+ 1458 | |         extensionFixtures,
+ 1459 | |         // Playwright's session owns a visible-capture lease on the host. A second
+ 1460 | |         // CDP session cannot release it, so detach the observer for native idle QA.
+ 1461 | |         withoutPlaywrightObservation: async (task) => {
+ 1462 | |           await browser.close();
+ 1463 | |           try {
+ 1464 | |             await task();
+ 1465 | |           } finally {
+ 1466 | |             browser = await chromium.connectOverCDP(`http://127.0.0.1:${cdpPort}`);
+ 1467 | |             page = await waitForAppPage(browser, expoPort);
+ 1468 | |             appPage = page;
+ 1469 | |           }
+ 1470 | |           return appPage;
+ 1471 | |         },
+ 1472 | |         callerAgentId,
+ 1473 | |         typingAgent,
+ 1474 | |         artifactDir,
+ 1475 | |       });
+ 1476 | |       writeJson(path.join(artifactDir, "browser-report.json"), report);
+ 1477 | |       const pluginLinks = await checkPluginLinks();
+ 1478 | |       writeJson(path.join(artifactDir, "result.json"), { ...report, settingsMemory, pluginLinks });
+ 1479 | |       console.log(
+ 1480 | |         `Browser desktop browser E2E passed: WebContents ${report.originalWebContentsId} remained ${report.finalWebContentsId}; viewport, inactive capture, focus continuity, list, snapshot, click, local-page selectors passed.`,
+ 1481 | |       );
+ 1482 | |     } catch (error) {
+ 1483 | |       if (appPage && !appPage.isClosed()) {
+ 1484 | |         await appPage
+ 1485 | |           .screenshot({ path: path.join(artifactDir, "failure.png") })
+ 1486 | |           .catch(() => undefined);
+ 1487 | |         fs.writeFileSync(
+ 1488 | |           path.join(artifactDir, "failure.html"),
+ 1489 | |           await appPage.content().catch(() => "Renderer closed"),
+ 1490 | |         );
+ 1491 | |       }
+ 1492 | |       console.error(`Browser desktop browser E2E failed. Artifacts: ${artifactDir}`);
+ 1493 | |       console.error(error);
+ 1494 | |       throw error;
+ 1495 | |     } finally {
+ 1496 | |       await client?.close().catch(() => undefined);
+ 1497 | |       await browser?.close().catch(() => undefined);
+ 1498 | |       for (const child of children.toReversed()) stopProcess(child);
+ 1499 | |       await closeServer(target.server);
+ 1500 | |       await delay(1_000);
+ 1501 | |       try {
+ 1502 | |         fs.rmSync(runtimeDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+ 1503 | |       } catch (error) {
+ 1504 | |         console.warn(`Failed to remove isolated E2E state ${runtimeDir}`, error);
+ 1505 | |       }
+ 1506 | |     }
+ 1507 | `-> }
+ 1508 |     
+      `----
+
+Found 0 warnings and 2 errors.
+Finished in 78ms on 3 files with 177 rules using 2 threads.

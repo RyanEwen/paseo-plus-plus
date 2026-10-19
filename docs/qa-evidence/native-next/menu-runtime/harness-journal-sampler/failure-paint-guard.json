@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "missing",
+      "captures": 1,
+      "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/missing/failure.png",
+      "innerPreserved": true
+    },
+    {
+      "name": "empty",
+      "captures": 1,
+      "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/empty/failure.png",
+      "innerPreserved": true
+    },
+    {
+      "name": "truncated",
+      "captures": 1,
+      "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/truncated/failure.png",
+      "innerPreserved": true
+    },
+    {
+      "name": "valid",
+      "captures": 0,
+      "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/valid/menu-failure-before-cleanup.png",
+      "innerPreserved": true
+    },
+    {
+      "name": "opt-out",
+      "captures": 1,
+      "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/opt-out/failure.png",
+      "innerPreserved": true
+    }
+  ],
+  "original": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/native-menu-admission-first/failure.png",
+  "originalHash": "5dd9892956f77457451e8ca16d42b641abbba01abcad3d7bbbadadf1ca0aaf1f",
+  "originalPreserved": true,
+  "captureErrorPropagates": true,
+  "scope": "Filesystem guard regression with historical PNG data and injected screenshot callback; no browser/paint proof"
+}

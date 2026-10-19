@@ -1,0 +1,424 @@
+{
+  "phase": "baseline",
+  "character": "a",
+  "expectedValue": "a",
+  "admitted": {
+    "state": "ready",
+    "baseline": [
+      [
+        251,
+        247,
+        239
+      ],
+      [
+        251,
+        247,
+        239
+      ]
+    ],
+    "startedMonotonicNs": 8974432716173,
+    "nativeFocus": {
+      "recordedMonotonicNs": 8974432781329,
+      "focusWindow": 4194307,
+      "revertTo": 1,
+      "pointerWindowPath": [
+        543,
+        2097523,
+        4194307
+      ],
+      "pointerRootXY": [
+        2084,
+        2171
+      ],
+      "pointerMask": 0
+    }
+  },
+  "beforeNative": {
+    "id": 2,
+    "type": "window",
+    "url": "http://127.0.0.1:38077/next",
+    "title": "Native target /next",
+    "loading": false,
+    "visible": false,
+    "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "clipVisible": true,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "rootVisible": true,
+    "rootBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 800
+    },
+    "rootChildCount": 2,
+    "clipChildCount": 1,
+    "hostContentsId": 1,
+    "actualOwnerContentsId": 1,
+    "hostBounds": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "hostFocused": true,
+    "hostContentsFocused": false,
+    "pageFocused": false,
+    "nativeWindowId": 4194307
+  },
+  "beforeReceiver": {
+    "route": "http://localhost:36113/h/srv_vXf9iKELwK89/workspace/desktop-browser-evict-one",
+    "documentFocused": true,
+    "value": "",
+    "selectedInputFocused": true,
+    "activeElement": {
+      "tag": "INPUT",
+      "id": "native-capture-privacy-input"
+    },
+    "events": [
+      {
+        "type": "focusout",
+        "trusted": true,
+        "target": {
+          "tag": "BUTTON",
+          "id": ""
+        },
+        "recordedAtUtc": "2026-10-14T18:47:22.586Z"
+      },
+      {
+        "type": "focusin",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:47:22.586Z"
+      }
+    ]
+  },
+  "beforeHost": {
+    "area": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "presentation": {
+      "runtime": "44.5.1",
+      "arch": "arm64",
+      "visible": true,
+      "minimized": false,
+      "focused": true,
+      "contents": [
+        {
+          "id": 3,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:38077/background",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 2,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:38077/next",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 1,
+          "type": "window",
+          "throttling": true,
+          "url": "http://localhost:36113/h/srv_vXf9iKELwK89/workspace/desktop-browser-evict-one",
+          "captured": true,
+          "widgetVisibility": "visible"
+        }
+      ]
+    },
+    "output": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/receiver-admission/runtime/baseline-selected-workspace-before.png"
+  },
+  "receipt": {
+    "pid": 416356,
+    "birth": "416356 (python3) R 410873 410814 410814 0 -1 4194304 140 0 0 0 0 0 0 0 20 0 1 0 897439 11198464 181 18446744073709551615 4194304 10541512 281474757838064 0 0 0 0 0 0 0 0 0 17 0 0 0 0 0 0 10616216 12102016 12115968 281474757842165 281474757842442 281474757842442 281474757844967 0\n",
+    "phase": "baseline",
+    "character": "a"
+  },
+  "report": {
+    "state": "finished",
+    "samples": 35857,
+    "character": "a",
+    "nativeFocus": {
+      "ready": {
+        "recordedMonotonicNs": 8974432781329,
+        "focusWindow": 4194307,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          2097523,
+          4194307
+        ],
+        "pointerRootXY": [
+          2084,
+          2171
+        ],
+        "pointerMask": 0
+      },
+      "beforeGesture": {
+        "recordedMonotonicNs": 8974764931110,
+        "focusWindow": 4194307,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          2097523,
+          4194307
+        ],
+        "pointerRootXY": [
+          2084,
+          2171
+        ],
+        "pointerMask": 0
+      },
+      "afterGesture": {
+        "recordedMonotonicNs": 8974766506272,
+        "focusWindow": 4194307,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          2097523,
+          4194307
+        ],
+        "pointerRootXY": [
+          1480,
+          1715
+        ],
+        "pointerMask": 256
+      },
+      "finished": {
+        "recordedMonotonicNs": 8976769230658,
+        "focusWindow": 4194307,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          2097523,
+          4194307
+        ],
+        "pointerRootXY": [
+          1480,
+          1715
+        ],
+        "pointerMask": 0
+      }
+    },
+    "startedMonotonicNs": 8974432716173,
+    "finishedMonotonicNs": 8976769235246,
+    "largestSampleGapNs": 10775507,
+    "changes": [],
+    "sentInput": true,
+    "ended": "done",
+    "coverage": "finite XGetImage samples and one XTest gesture; not exhaustive native-layer events"
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "stderr": "",
+  "afterNative": {
+    "id": 2,
+    "type": "window",
+    "url": "http://127.0.0.1:38077/next",
+    "title": "Native target /next",
+    "loading": false,
+    "visible": false,
+    "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "clipVisible": true,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "rootVisible": true,
+    "rootBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 800
+    },
+    "rootChildCount": 2,
+    "clipChildCount": 1,
+    "hostContentsId": 1,
+    "actualOwnerContentsId": 1,
+    "hostBounds": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "hostFocused": true,
+    "hostContentsFocused": true,
+    "pageFocused": false,
+    "nativeWindowId": 4194307
+  },
+  "receiver": {
+    "route": "http://localhost:36113/h/srv_vXf9iKELwK89/workspace/desktop-browser-evict-one",
+    "documentFocused": true,
+    "value": "",
+    "selectedInputFocused": true,
+    "activeElement": {
+      "tag": "INPUT",
+      "id": "native-capture-privacy-input"
+    },
+    "events": [
+      {
+        "type": "focusout",
+        "trusted": true,
+        "target": {
+          "tag": "BUTTON",
+          "id": ""
+        },
+        "recordedAtUtc": "2026-10-14T18:47:22.586Z"
+      },
+      {
+        "type": "focusin",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:47:22.586Z"
+      },
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:47:22.982Z"
+      },
+      {
+        "type": "mousedown",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:47:22.982Z"
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:47:22.990Z"
+      },
+      {
+        "type": "mouseup",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:47:22.990Z"
+      }
+    ]
+  },
+  "guest": {
+    "documentFocused": true,
+    "draft": "unsaveddraft",
+    "events": []
+  },
+  "afterHost": {
+    "area": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "presentation": {
+      "runtime": "44.5.1",
+      "arch": "arm64",
+      "visible": true,
+      "minimized": false,
+      "focused": true,
+      "contents": [
+        {
+          "id": 3,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:38077/background",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 2,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:38077/next",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 1,
+          "type": "window",
+          "throttling": true,
+          "url": "http://localhost:36113/h/srv_vXf9iKELwK89/workspace/desktop-browser-evict-one",
+          "captured": true,
+          "widgetVisibility": "visible"
+        }
+      ]
+    },
+    "output": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/receiver-admission/runtime/baseline-selected-workspace-after.png"
+  },
+  "probe": {
+    "route": "http://localhost:36113/h/srv_vXf9iKELwK89/workspace/desktop-browser-evict-one",
+    "points": [
+      [
+        32,
+        148
+      ],
+      [
+        296,
+        148
+      ]
+    ],
+    "input": [
+      160,
+      195
+    ]
+  },
+  "scope": "injected selected-host DOM input; native hit/focus primitive only"
+}

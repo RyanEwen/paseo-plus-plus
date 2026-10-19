@@ -1,0 +1,11 @@
+{
+  "runtimeDir": "/tmp/pnm-aNjZ0U/paseo-desktop-browser-e2e-OLihEO",
+  "daemonPort": 43767,
+  "expoPort": 34107,
+  "cdpPort": 40493,
+  "inspectorPort": 40329,
+  "targetUrl": "http://127.0.0.1:44135/",
+  "privateDisplay": ":44180",
+  "nativePaneOnly": true,
+  "nativeMenuOnly": true
+}

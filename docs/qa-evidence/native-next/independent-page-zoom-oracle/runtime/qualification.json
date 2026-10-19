@@ -1,0 +1,156 @@
+{
+  "outcome": "PASS, ONE corrected existing native zoom primitive",
+  "command": "taskset -c 0,1 node --import tsx docs/qa-evidence/native-next/prepared-runtime.ts zoom independent-page-zoom-oracle",
+  "platform": "Linux ARM64 Electron44.5.1 private authenticated X11/Openbox, synthetic renderer anchor",
+  "sourceAndInputsUnchanged": true,
+  "independentGates": {
+    "actualHost125GuestReadOnly1": "PASS",
+    "CSSAndNativeDIP672x1497": "PASS",
+    "freshFullPhysicalFrame672x1497WithTopBottomBeyond700pxHost": "PASS",
+    "nativeDIPCrop64x16FreshTopMarker": "PASS",
+    "nativeParentHostScaledClipAndAbsoluteOrigin": "PASS, parent250,188,500,399; child-125,-63,672,1497",
+    "realHostCompositionInsideOutsideClip": "PASS",
+    "outsideTrustedClickOnlyHost": "PASS, host150,250 trusted; guest0events",
+    "insideTrustedClickOnlyGuest": "PASS, guest313,250 trusted and exact expected coordinates",
+    "captureFocusPreserved": "PASS hostfalse/guestfalse before and after capture",
+    "creatorHostPageIdentityAndCloseCleanup": "PASS",
+    "draftRetention": "NOT EXERCISED, no draft field in this primitive; prior realReact retention remains separate",
+    "actualReactFixedFrameCenteringShadow": "UNRUN",
+    "nonUnitGuestZoomMinimizedDPR15NativeWindowsMac": "UNRUN"
+  },
+  "capture": {
+    "stage": "capture-contract",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T20:58:07.589Z",
+    "metrics": {
+      "width": 672,
+      "height": 1497,
+      "scale": 1
+    },
+    "imageSize": {
+      "width": 672,
+      "height": 1497
+    },
+    "nativeViewport": {
+      "width": 672,
+      "height": 1497
+    },
+    "guestZoom": 1,
+    "captureFocus": {
+      "host": false,
+      "guest": false
+    },
+    "afterFocus": {
+      "host": false,
+      "guest": false
+    }
+  },
+  "crop": {
+    "stage": "native-dip-crop",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T20:58:07.596Z",
+    "cropRect": {
+      "x": 0,
+      "y": 0,
+      "width": 64,
+      "height": 16
+    },
+    "size": {
+      "width": 64,
+      "height": 16
+    },
+    "pixel": [
+      170,
+      51,
+      85
+    ]
+  },
+  "paintedClip": {
+    "stage": "native-painted-clip",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T20:58:07.892Z",
+    "inside": [
+      34,
+      153,
+      102
+    ],
+    "outsideLeft": [
+      153,
+      34,
+      85
+    ],
+    "outsideRight": [
+      153,
+      34,
+      85
+    ],
+    "outsideBottom": [
+      153,
+      34,
+      85
+    ]
+  },
+  "outsideInput": {
+    "stage": "outside-hit-result",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T20:58:07.944Z",
+    "outsidePageHits": [],
+    "outsideHostHits": [
+      {
+        "x": 150,
+        "y": 250,
+        "trusted": true
+      }
+    ]
+  },
+  "insideInput": {
+    "stage": "input-contract",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T20:58:08.001Z",
+    "hostZoom": 1.25,
+    "guestZoom": 1,
+    "expectedHit": {
+      "x": 313,
+      "y": 250
+    },
+    "actual": {
+      "x": 313,
+      "y": 250,
+      "trusted": true
+    }
+  },
+  "exactCSS": {
+    "stage": "requested-css-gate",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T20:58:08.001Z",
+    "exactRequestedCss": true,
+    "requested": {
+      "width": 672,
+      "height": 1497
+    },
+    "actual": {
+      "width": 672,
+      "height": 1497,
+      "scale": 1
+    }
+  },
+  "imagesInspected": [
+    "native-full-viewport.png",
+    "native-dip-crop.png",
+    "nested-host-composition.png"
+  ],
+  "resourceScope": {
+    "sampledPeakIncrementalBytes": 4516748,
+    "retainedRunnerFinishBytes": 41619,
+    "pngBytes": 19871,
+    "logBytes": 11351,
+    "samplerLimit": "One-second process/disk sampling misses startup and between-sample peaks; reported peak is sampled, not an exhaustive maximum."
+  },
+  "cleanup": "teardown.json,11recordedPIDs absent and original detached group empty, actualTCP43509 closed, display/socket/auth/shortalias/profile removed",
+  "priorFailuresPreserved": [
+    "../../zoom/qualification.json",
+    "../../independent-page-zoom/runtime/qualification.json"
+  ],
+  "featureComplete": false,
+  "next": "Menu executable source preparation authorized; actualReact nonunit frame, minimized/DPR and platforms remain independently gated"
+}

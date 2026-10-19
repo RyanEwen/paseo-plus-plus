@@ -1,0 +1,146 @@
+{
+  "processReceipt": {
+    "pid": 376490,
+    "birth": "376490 (python3) R 370364 370254 370254 0 -1 4194304 107 0 0 0 0 0 0 0 20 0 1 0 821615 9097216 113 18446744073709551615 4194304 10541512 281474065726576 0 0 0 0 0 0 0 0 0 17 0 0 0 0 0 0 10616216 12102016 12115968 281474065728780 281474065729041 281474065729041 281474065731559 0\n"
+  },
+  "beforeHost": {
+    "area": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "presentation": {
+      "runtime": "44.5.1",
+      "arch": "arm64",
+      "visible": true,
+      "minimized": false,
+      "focused": true,
+      "contents": [
+        {
+          "id": 3,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40611/background",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 2,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40611/next",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 1,
+          "type": "window",
+          "throttling": true,
+          "url": "http://localhost:35829/h/srv_5v7o5G9uCION/workspace/desktop-browser-evict-one",
+          "captured": true,
+          "widgetVisibility": "visible"
+        }
+      ]
+    },
+    "output": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/hidden-geometry-fix/selected-workspace-before-capture.png"
+  },
+  "afterHost": {
+    "area": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "presentation": {
+      "runtime": "44.5.1",
+      "arch": "arm64",
+      "visible": true,
+      "minimized": false,
+      "focused": true,
+      "contents": [
+        {
+          "id": 3,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40611/background",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 2,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40611/next",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 1,
+          "type": "window",
+          "throttling": true,
+          "url": "http://localhost:35829/h/srv_5v7o5G9uCION/workspace/desktop-browser-evict-one",
+          "captured": true,
+          "widgetVisibility": "visible"
+        }
+      ]
+    },
+    "output": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/hidden-geometry-fix/selected-workspace-after-capture.png"
+  },
+  "admitted": {
+    "state": "ready",
+    "baseline": [
+      [
+        251,
+        247,
+        239
+      ],
+      [
+        251,
+        247,
+        239
+      ]
+    ],
+    "startedMonotonicNs": 8216212401986
+  },
+  "report": {
+    "state": "finished",
+    "samples": 52603,
+    "startedMonotonicNs": 8216212401986,
+    "finishedMonotonicNs": 8218820940177,
+    "largestSampleGapNs": 12946919,
+    "changes": [],
+    "sentInput": true,
+    "ended": "done",
+    "coverage": "finite XGetImage samples and one XTest gesture; not exhaustive native-layer events"
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "stderr": "",
+  "receiver": {
+    "route": "http://localhost:35829/h/srv_5v7o5G9uCION/workspace/desktop-browser-evict-one",
+    "value": "",
+    "selectedInputFocused": true,
+    "events": []
+  },
+  "probe": {
+    "route": "http://localhost:35829/h/srv_5v7o5G9uCION/workspace/desktop-browser-evict-one",
+    "points": [
+      [
+        32,
+        148
+      ],
+      [
+        296,
+        148
+      ]
+    ],
+    "input": [
+      156,
+      192
+    ]
+  },
+  "scope": "injected selected-host DOM input; native hit/focus primitive only"
+}

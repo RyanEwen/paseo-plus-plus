@@ -1,0 +1,480 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/capture-harness/main.js packages/desktop/capture-harness/native-view-fixture.js packages/desktop/capture-harness/native-parent-clip-fixture.js docs/qa-evidence/native-next/prepared-runtime.ts
+
+
+  x eslint(complexity): async function has a complexity of 30. Maximum allowed is 20.
+     ,-[docs/qa-evidence/native-next/prepared-runtime.ts:67:2]
+  66 |     }
+  67 | ,-> (async () => {
+  68 | |     const { createPrivateVirtualDisplay } = await import(privateDisplayModulePath);
+  69 | |     if (fs.existsSync(runtimeRoot) && fs.readdirSync(runtimeRoot).length) {
+  70 | |       throw new Error("Fresh fixture runtime directory required; preserve earlier evidence");
+  71 | |     }
+  72 | |     fs.mkdirSync(runtimeRoot, { recursive: true });
+  73 | |     const shortRoot = fs.mkdtempSync("/tmp/pnc-");
+  74 | |     fs.rmdirSync(shortRoot);
+  75 | |     fs.symlinkSync(runtimeRoot, shortRoot, "dir");
+  76 | |     const before = storage(runtimeRoot) + storage(out);
+  77 | |     let display;
+  78 | |     try {
+  79 | |       display = await createPrivateVirtualDisplay();
+  80 | |       if (!display) throw new Error("Private display unavailable");
+  81 | |     } catch (error) {
+  82 | |       fs.unlinkSync(shortRoot);
+  83 | |       fs.rmSync(runtimeRoot, { recursive: true, force: true });
+  84 | |       throw error;
+  85 | |     }
+  86 | |     let wm: ChildProcess | undefined;
+  87 | |     let child: ChildProcess | undefined;
+  88 | |     let monitor: ReturnType<typeof setInterval> | undefined;
+  89 | |     let watchdog: ReturnType<typeof setTimeout> | undefined;
+  90 | |     const receipt: Record<string, unknown> = {
+  91 | |       display: display.launchEnvironment.DISPLAY,
+  92 | |       shortRoot,
+  93 | |       startedAtUtc: new Date().toISOString(),
+  94 | |       beforeBytes: before,
+  95 | |       gate,
+  96 | |       watchdogMs: gate === "zoom" ? 45000 : 250000,
+  97 | |       peakIncrementalBytes: 0,
+  98 | |     };
+  99 | |     const env = {
+ 100 | |       ...process.env,
+ 101 | |       ...display.launchEnvironment,
+ 102 | |       PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY: "1",
+ 103 | |       PASEO_CAPTURE_HARNESS_GROUP: gate === "zoom" ? "automation" : "browser-profile",
+ 104 | |       PASEO_CAPTURE_HARNESS_BROWSER_BACKEND: "native",
+ 105 | |       PASEO_CAPTURE_HARNESS_NATIVE_GATE: "parent-clip-host-zoom",
+ 106 | |       PASEO_CAPTURE_HARNESS_OUT_DIR: out,
+ 107 | |       XDG_CONFIG_HOME: shortRoot + "/config",
+ 108 | |       XDG_CACHE_HOME: shortRoot + "/cache",
+ 109 | |       TMPDIR: shortRoot,
+ 110 | |       LD_LIBRARY_PATH: root + "/.dev/native-embed-tools/root/usr/lib/aarch64-linux-gnu",
+ 111 | |       XDG_DATA_DIRS: root + "/.dev/native-embed-tools/root/usr/share:/usr/share",
+ 112 | |       CI: "1",
+ 113 | |     };
+ 114 | |     delete env.ELECTRON_RUN_AS_NODE;
+ 115 | |     try {
+ 116 | |       // The helper authenticates its protocol connection. Independently admit the
+ 117 | |       // actual Xlib client before spawning the WM, never a human display or TCP.
+ 118 | |       display.assertAvailable();
+ 119 | |       const authority = fs.statSync(env.XAUTHORITY);
+ 120 | |       receipt.privateDisplayEnvironment = {
+ 121 | |         DISPLAY: env.DISPLAY,
+ 122 | |         XAUTHORITY: env.XAUTHORITY,
+ 123 | |         authorityMode: authority.mode & 0o777,
+ 124 | |         authorityBytes: authority.size,
+ 125 | |       };
+ 126 | |       if ((authority.mode & 0o777) !== 0o600 || authority.size === 0)
+ 127 | |         throw new Error("Private authority metadata invalid");
+ 128 | |       const childrenBeforeWM = fs
+ 129 | |         .readFileSync("/proc/self/task/" + process.pid + "/children", "utf8")
+ 130 | |         .trim()
+ 131 | |         .split(/\s+/)
+ 132 | |         .filter(Boolean);
+ 133 | |       const displayChildBirths = childrenBeforeWM.flatMap((pid) => {
+ 134 | |         try {
+ 135 | |           const args = fs
+ 136 | |             .readFileSync("/proc/" + pid + "/cmdline")
+ 137 | |             .toString()
+ 138 | |             .split("\0");
+ 139 | |           return args.includes(env.XAUTHORITY)
+ 140 | |             ? [
+ 141 | |                 {
+ 142 | |                   pid: Number(pid),
+ 143 | |                   birthStat: fs.readFileSync("/proc/" + pid + "/stat", "utf8"),
+ 144 | |                   executable: fs.readlinkSync("/proc/" + pid + "/exe"),
+ 145 | |                 },
+ 146 | |               ]
+ 147 | |             : [];
+ 148 | |         } catch {
+ 149 | |           return [];
+ 150 | |         }
+ 151 | |       });
+ 152 | |       receipt.displayChildBirths = displayChildBirths;
+ 153 | |       if (displayChildBirths.length !== 1)
+ 154 | |         throw new Error("Owned display process identity unavailable");
+ 155 | |       try {
+ 156 | |         const result = execFileSync(root + "/.dev/x11-surface", ["wm", "0"], {
+ 157 | |           env,
+ 158 | |           encoding: "utf8",
+ 159 | |           timeout: 2000,
+ 160 | |         }).trim();
+ 161 | |         if (result !== "0") throw new Error("Fresh private display unexpectedly has a WM");
+ 162 | |         receipt.authenticatedXlibAdmission = { passed: true, wmAlreadyPresent: false };
+ 163 | |       } catch (error) {
+ 164 | |         receipt.authenticatedXlibAdmission = { passed: false, error: String(error) };
+ 165 | |         throw new Error("Private Xlib admission failed before WM spawn", { cause: error });
+ 166 | |       }
+ 167 | |       display.assertAvailable();
+ 168 | |       const wmLog = fs.openSync(out + "/window-manager.txt", "w");
+ 169 | |       wm = spawn(
+ 170 | |         root + "/.dev/native-embed-tools/root/usr/bin/openbox",
+ 171 | |         [
+ 172 | |           "--sm-disable",
+ 173 | |           "--config-file",
+ 174 | |           root + "/packages/desktop/native-embedding-prototype/openbox.xml",
+ 175 | |         ],
+ 176 | |         { env, stdio: ["ignore", wmLog, wmLog] },
+ 177 | |       );
+ 178 | |       receipt.wmPid = wm.pid;
+ 179 | |       receipt.wmBirth = fs.readFileSync("/proc/" + wm.pid + "/stat", "utf8");
+ 180 | |       const readyDeadline = Date.now() + 5000;
+ 181 | |       while (
+ 182 | |         execFileSync(root + "/.dev/x11-surface", ["wm", "0"], {
+ 183 | |           env,
+ 184 | |           encoding: "utf8",
+ 185 | |           timeout: 1000,
+ 186 | |         }).trim() !== "1"
+ 187 | |       ) {
+ 188 | |         if (Date.now() > readyDeadline || wm.exitCode !== null) throw new Error("Private WM failed");
+ 189 | |         await new Promise((r) => setTimeout(r, 30));
+ 190 | |       }
+ 191 | |       const log = fs.openSync(out + "/runtime.txt", "w");
+ 192 | |       const executable = gate === "zoom" ? root + "/node_modules/electron/dist/electron" : "/bin/sh";
+ 193 | |       const args = [
+ 194 | |         root +
+ 195 | |           (gate === "zoom"
+ 196 | |             ? "/packages/desktop/capture-harness/main.js"
+ 197 | |             : "/packages/desktop/capture-harness/run.sh"),
+ 198 | |       ];
+ 199 | |       child = spawn(executable, args, {
+ 200 | |         env,
+ 201 | |         detached: true,
+ 202 | |         stdio: ["ignore", log, log],
+ 203 | |       });
+ 204 | |       receipt.pid = child.pid;
+ 205 | |       receipt.birthStat = fs.readFileSync("/proc/" + child.pid + "/stat", "utf8");
+ 206 | |       observeOwnedGroup(child.pid!);
+ 207 | |       monitor = setInterval(() => {
+ 208 | |         observeOwnedGroup(child!.pid!);
+ 209 | |         const growth = storage(runtimeRoot) + storage(out) - before;
+ 210 | |         receipt.peakIncrementalBytes = Math.max(Number(receipt.peakIncrementalBytes), growth);
+ 211 | |         if (growth > 220 * 1024 * 1024) {
+ 212 | |           receipt.budgetStopped = true;
+ 213 | |           signalOwnedGroup("SIGTERM");
+ 214 | |         }
+ 215 | |       }, 1000);
+ 216 | |       watchdog = setTimeout(
+ 217 | |         () => {
+ 218 | |           receipt.deadlineStopped = true;
+ 219 | |           observeOwnedGroup(child!.pid!);
+ 220 | |           signalOwnedGroup("SIGTERM");
+ 221 | |         },
+ 222 | |         gate === "zoom" ? 45000 : 250000,
+ 223 | |       );
+ 224 | |       receipt.exitCode = await new Promise((resolve, reject) => {
+ 225 | |         child!.once("exit", resolve);
+ 226 | |         child!.once("error", reject);
+ 227 | |       });
+ 228 | |       clearTimeout(watchdog);
+ 229 | |       clearInterval(monitor);
+ 230 | |       fs.closeSync(log);
+ 231 | |       fs.closeSync(wmLog);
+ 232 | |     } finally {
+ 233 | |       if (watchdog) clearTimeout(watchdog);
+ 234 | |       if (monitor) clearInterval(monitor);
+ 235 | |       if (child?.pid) observeOwnedGroup(child.pid);
+ 236 | |       signalOwnedGroup("SIGTERM");
+ 237 | |       await stop(child);
+ 238 | |       const cleanupDeadline = Date.now() + 2000;
+ 239 | |       while (
+ 240 | |         [...ownedBirths].some(([pid, birth]) => processIdentity(pid)?.birth === birth) &&
+ 241 | |         Date.now() < cleanupDeadline
+ 242 | |       ) {
+ 243 | |         await new Promise((resolve) => setTimeout(resolve, 25));
+ 244 | |       }
+ 245 | |       signalOwnedGroup("SIGKILL");
+ 246 | |       const killDeadline = Date.now() + 2000;
+ 247 | |       while (
+ 248 | |         [...ownedBirths].some(([pid, birth]) => processIdentity(pid)?.birth === birth) &&
+ 249 | |         Date.now() < killDeadline
+ 250 | |       ) {
+ 251 | |         await new Promise((resolve) => setTimeout(resolve, 25));
+ 252 | |       }
+ 253 | |       receipt.ownedProcessBirths = [...ownedBirths].map(([pid, birth]) => ({ pid, birth }));
+ 254 | |       receipt.ownedProcessesStillPresent = [...ownedBirths].filter(
+ 255 | |         ([pid, birth]) => processIdentity(pid)?.birth === birth,
+ 256 | |       );
+ 257 | |   
+ 258 | |       await stop(wm);
+ 259 | |       await display.stop();
+ 260 | |       receipt.displayStopped = true;
+ 261 | |       receipt.authorityRemoved = !fs.existsSync(env.XAUTHORITY);
+ 262 | |       receipt.displaySocketRemoved = !fs.existsSync("/tmp/.X11-unix/X" + env.DISPLAY.slice(1));
+ 263 | |       fs.unlinkSync(shortRoot);
+ 264 | |       receipt.shortAliasRemoved = true;
+ 265 | |       fs.rmSync(runtimeRoot, { recursive: true, force: true });
+ 266 | |       receipt.runtimeProfileRemoved = !fs.existsSync(runtimeRoot);
+ 267 | |       receipt.finishedAtUtc = new Date().toISOString();
+ 268 | |       receipt.afterBytes = storage(runtimeRoot) + storage(out);
+ 269 | |       fs.writeFileSync(out + "/runner.json", JSON.stringify(receipt, null, 2) + "\n");
+ 270 | |     }
+ 271 | |     if (
+ 272 | |       receipt.exitCode !== 0 ||
+ 273 | |       (receipt.ownedProcessesStillPresent as unknown[]).length ||
+ 274 | |       !receipt.authorityRemoved ||
+ 275 | |       !receipt.displaySocketRemoved
+ 276 | |     )
+ 277 | |       process.exitCode = 1;
+ 278 | `-> })().catch((e) => {
+ 279 |       console.error(e);
+     `----
+
+  x eslint(complexity): async function `main` has a complexity of 21. Maximum allowed is 20.
+      ,-[packages/desktop/capture-harness/main.js:3965:1]
+ 3964 |     
+ 3965 | ,-> async function main() {
+ 3966 | |     ensureDirSync(OUT_DIR);
+ 3967 | |     if (
+ 3968 | |       ![
+ 3969 | |         "all",
+ 3970 | |         "existing",
+ 3971 | |         "permanent-parking",
+ 3972 | |         "automation",
+ 3973 | |         "browser-profile",
+ 3974 | |         "titlebar-drag",
+ 3975 | |       ].includes(HARNESS_GROUP)
+ 3976 | |     ) {
+ 3977 | |       fail(`unknown harness group ${HARNESS_GROUP}`);
+ 3978 | |     }
+ 3979 | |   
+ 3980 | |     if (HARNESS_GROUP === "titlebar-drag") {
+ 3981 | |       const { runTitlebarDragGroup } = require("./titlebar-drag.js");
+ 3982 | |       await runTitlebarDragGroup(OUT_DIR);
+ 3983 | |       pass(`capture harness titlebar-drag complete output=${OUT_DIR}`);
+ 3984 | |       return;
+ 3985 | |     }
+ 3986 | |   
+ 3987 | |     if (HARNESS_GROUP === "browser-profile") {
+ 3988 | |       const browserProfileResults = NATIVE_BROWSER_BACKEND
+ 3989 | |         ? await require("./native-view-fixture.js")
+ 3990 | |             .createNativeFixtureDiagnostics(OUT_DIR)
+ 3991 | |             .step(
+ 3992 | |               `browser-profile:${BROWSER_PROFILE_PHASE}`,
+ 3993 | |               runBrowserProfileGroup,
+ 3994 | |               BROWSER_PROFILE_PHASE === "write" ? 180000 : 60000,
+ 3995 | |             )
+ 3996 | |         : await runBrowserProfileGroup();
+ 3997 | |       const result = `${JSON.stringify(
+ 3998 | |         {
+ 3999 | |           generatedAt: new Date().toISOString(),
+ 4000 | |           browserBackend: NATIVE_BROWSER_BACKEND ? "production-native-owner" : "webview",
+ 4001 | |           browserProfileResults,
+ 4002 | |         },
+ 4003 | |         null,
+ 4004 | |         2,
+ 4005 | |       )}\n`;
+ 4006 | |       await fsp.writeFile(path.join(OUT_DIR, "results.json"), result);
+ 4007 | |       if (NATIVE_BROWSER_BACKEND) {
+ 4008 | |         await fsp.writeFile(path.join(OUT_DIR, `results-${BROWSER_PROFILE_PHASE}.json`), result);
+ 4009 | |       }
+ 4010 | |       pass(`capture harness browser-profile complete output=${OUT_DIR}`);
+ 4011 | |       return;
+ 4012 | |     }
+ 4013 | |   
+ 4014 | |     if (HARNESS_GROUP === "automation") {
+ 4015 | |       let automationResults;
+ 4016 | |       if (process.env.PASEO_CAPTURE_HARNESS_BROWSER_BACKEND !== "native") {
+ 4017 | |         automationResults = await runAutomationGroup();
+ 4018 | |       } else if (
+ 4019 | |         ["parent-clip", "parent-clip-host-zoom"].includes(
+ 4020 | |           process.env.PASEO_CAPTURE_HARNESS_NATIVE_GATE,
+ 4021 | |         )
+ 4022 | |       ) {
+ 4023 | |         automationResults =
+ 4024 | |           await require("./native-parent-clip-fixture.js").runNativeParentClipFixture(OUT_DIR, {
+ 4025 | |             hostZoom:
+ 4026 | |               process.env.PASEO_CAPTURE_HARNESS_NATIVE_GATE === "parent-clip-host-zoom" ? 1.25 : 1,
+ 4027 | |           });
+ 4028 | |       } else {
+ 4029 | |         automationResults = await require("./native-view-fixture.js").runNativeViewFixture(OUT_DIR);
+ 4030 | |       }
+ 4031 | |       await fsp.writeFile(
+ 4032 | |         path.join(OUT_DIR, "results.json"),
+ 4033 | |         `${JSON.stringify(
+ 4034 | |           {
+ 4035 | |             generatedAt: new Date().toISOString(),
+ 4036 | |             automationResults,
+ 4037 | |           },
+ 4038 | |           null,
+ 4039 | |           2,
+ 4040 | |         )}\n`,
+ 4041 | |       );
+ 4042 | |       pass(`capture harness automation complete output=${OUT_DIR}`);
+ 4043 | |       return;
+ 4044 | |     }
+ 4045 | |   
+ 4046 | |     if (HARNESS_GROUP === "permanent-parking") {
+ 4047 | |       const permanentParkingResults = await runPermanentParkingGroup();
+ 4048 | |       await fsp.writeFile(
+ 4049 | |         path.join(OUT_DIR, "results.json"),
+ 4050 | |         `${JSON.stringify(
+ 4051 | |           {
+ 4052 | |             generatedAt: new Date().toISOString(),
+ 4053 | |             permanentParkingResults,
+ 4054 | |           },
+ 4055 | |           null,
+ 4056 | |           2,
+ 4057 | |         )}\n`,
+ 4058 | |       );
+ 4059 | |       pass(`capture harness permanent-parking complete output=${OUT_DIR}`);
+ 4060 | |       return;
+ 4061 | |     }
+ 4062 | |   
+ 4063 | |     const attachedGuests = [];
+ 4064 | |     const freshGuestWaiters = [];
+ 4065 | |     let resolveGuests;
+ 4066 | |     const guestsPromise = new Promise((resolve) => {
+ 4067 | |       resolveGuests = resolve;
+ 4068 | |     });
+ 4069 | |     const waitForNextAttachedGuest = () =>
+ 4070 | |       new Promise((resolve) => {
+ 4071 | |         freshGuestWaiters.push(resolve);
+ 4072 | |       });
+ 4073 | |     const handle = createInactiveHarnessWindow({
+ 4074 | |       width: 1000,
+ 4075 | |       height: 700,
+ 4076 | |       backgroundColor: "#202020",
+ 4077 | |       webPreferences: {
+ 4078 | |         webviewTag: true,
+ 4079 | |         contextIsolation: true,
+ 4080 | |         nodeIntegration: false,
+ 4081 | |         sandbox: false,
+ 4082 | |       },
+ 4083 | |     });
+ 4084 | |     const { win } = handle;
+ 4085 | |   
+ 4086 | |     win.webContents.on("will-attach-webview", (_event, webPreferences) => {
+ 4087 | |       webPreferences.nodeIntegration = false;
+ 4088 | |       webPreferences.contextIsolation = true;
+ 4089 | |     });
+ 4090 | |     win.webContents.on("did-attach-webview", (_event, contents) => {
+ 4091 | |       attachedGuests.push(contents);
+ 4092 | |       const waiter = freshGuestWaiters.shift();
+ 4093 | |       if (waiter) {
+ 4094 | |         waiter(contents);
+ 4095 | |       }
+ 4096 | |       if (attachedGuests.length >= 2) {
+ 4097 | |         resolveGuests(attachedGuests);
+ 4098 | |       }
+ 4099 | |     });
+ 4100 | |   
+ 4101 | |     await win.loadFile(path.join(ROOT, "index.html"), {
+ 4102 | |       query: { targetUrl: fileUrl(path.join(ROOT, "bright.html")), webviewCount: "2" },
+ 4103 | |     });
+ 4104 | |     await waitForInactiveReveal(handle, "capture harness window");
+ 4105 | |     await withTimeout(guestsPromise, "did-attach-webview");
+ 4106 | |     await Promise.all(attachedGuests.map((guest) => waitForGuestLoad(guest)));
+ 4107 | |     await renderer(win, "window.captureHarness.waitForFrames(2)");
+ 4108 | |     const webContentsIds = await renderer(win, "window.captureHarness.webContentsIds()");
+ 4109 | |     const guestsById = new Map(attachedGuests.map((guest) => [guest.id, guest]));
+ 4110 | |     const guests = webContentsIds.map((id) => guestsById.get(id));
+ 4111 | |     if (guests.some((guest) => !guest)) {
+ 4112 | |       fail(
+ 4113 | |         `could not map webviews to guest contents ids=${JSON.stringify(webContentsIds)} attached=${attachedGuests.map((guest) => guest.id).join(",")}`,
+ 4114 | |       );
+ 4115 | |     }
+ 4116 | |     const guestMetrics = await Promise.all(guests.map((guest) => readGuestMetrics(guest)));
+ 4117 | |   
+ 4118 | |     guestMetrics.forEach((metrics, index) => {
+ 4119 | |       if (metrics.innerWidth !== VIEWPORT_WIDTH || metrics.innerHeight !== VIEWPORT_HEIGHT) {
+ 4120 | |         fail(
+ 4121 | |           `guest viewport sizing webview ${index + 1} inner=${metrics.innerWidth}x${metrics.innerHeight} expected=${VIEWPORT_WIDTH}x${VIEWPORT_HEIGHT}`,
+ 4122 | |         );
+ 4123 | |       }
+ 4124 | |       pass(
+ 4125 | |         `guest viewport sizing webview ${index + 1} inner=${metrics.innerWidth}x${metrics.innerHeight} dpr=${metrics.devicePixelRatio}`,
+ 4126 | |       );
+ 4127 | |     });
+ 4128 | |   
+ 4129 | |     await renderer(win, "window.captureHarness.restoreParking()");
+ 4130 | |     try {
+ 4131 | |       const image = await capturePageSequence(guests[0]);
+ 4132 | |       const analysis = analyzeImage(
+ 4133 | |         image,
+ 4134 | |         { width: VIEWPORT_WIDTH, height: VIEWPORT_HEIGHT, minBrightRatio: 0.65 },
+ 4135 | |         guestMetrics[0],
+ 4136 | |       );
+ 4137 | |       fail(
+ 4138 | |         `parked webview unexpectedly captured size=${analysis.width}x${analysis.height} bright=${analysis.brightRatio.toFixed(4)}`,
+ 4139 | |       );
+ 4140 | |     } catch (error) {
+ 4141 | |       const message = error instanceof Error ? error.message : String(error);
+ 4142 | |       pass(`parked webview has no copyable viewport frame error=${message}`);
+ 4143 | |     }
+ 4144 | |   
+ 4145 | |     await expectLegacySecondWebviewFailure({
+ 4146 | |       win,
+ 4147 | |       contents: guests[1],
+ 4148 | |       mode: "viewport",
+ 4149 | |       guestMetrics: guestMetrics[1],
+ 4150 | |     });
+ 4151 | |     await expectLegacySecondWebviewFailure({
+ 4152 | |       win,
+ 4153 | |       contents: guests[1],
+ 4154 | |       mode: "full-page",
+ 4155 | |       guestMetrics: guestMetrics[1],
+ 4156 | |     });
+ 4157 | |   
+ 4158 | |     await renderer(win, "window.captureHarness.restoreParking()");
+ 4159 | |   
+ 4160 | |     await captureFreshDelayedWebview({ win, waitForNextAttachedGuest, mode: "viewport" });
+ 4161 | |     await renderer(win, "window.captureHarness.restoreParking()");
+ 4162 | |     await captureFreshDelayedWebview({ win, waitForNextAttachedGuest, mode: "full-page" });
+ 4163 | |     await renderer(win, "window.captureHarness.restoreParking()");
+ 4164 | |   
+ 4165 | |     const results = [];
+ 4166 | |     for (const targetIndex of [0, 1]) {
+ 4167 | |       for (let index = 1; index <= REPEAT_COUNT; index += 1) {
+ 4168 | |         results.push(
+ 4169 | |           await captureWithPrep({
+ 4170 | |             win,
+ 4171 | |             contents: guests[targetIndex],
+ 4172 | |             mode: "viewport",
+ 4173 | |             repeatIndex: index,
+ 4174 | |             targetIndex,
+ 4175 | |             guestMetrics: guestMetrics[targetIndex],
+ 4176 | |           }),
+ 4177 | |         );
+ 4178 | |       }
+ 4179 | |       for (let index = 1; index <= REPEAT_COUNT; index += 1) {
+ 4180 | |         results.push(
+ 4181 | |           await captureWithPrep({
+ 4182 | |             win,
+ 4183 | |             contents: guests[targetIndex],
+ 4184 | |             mode: "full-page",
+ 4185 | |             repeatIndex: index,
+ 4186 | |             targetIndex,
+ 4187 | |             guestMetrics: guestMetrics[targetIndex],
+ 4188 | |           }),
+ 4189 | |         );
+ 4190 | |       }
+ 4191 | |     }
+ 4192 | |   
+ 4193 | |     const permanentParkingResults = HARNESS_GROUP === "all" ? await runPermanentParkingGroup() : [];
+ 4194 | |   
+ 4195 | |     await fsp.writeFile(
+ 4196 | |       path.join(OUT_DIR, "results.json"),
+ 4197 | |       `${JSON.stringify(
+ 4198 | |         {
+ 4199 | |           generatedAt: new Date().toISOString(),
+ 4200 | |           guestMetrics,
+ 4201 | |           results,
+ 4202 | |           permanentParkingResults,
+ 4203 | |         },
+ 4204 | |         null,
+ 4205 | |         2,
+ 4206 | |       )}\n`,
+ 4207 | |     );
+ 4208 | |     pass(`capture harness complete output=${OUT_DIR}`);
+ 4209 | |   
+ 4210 | |     if (!win.isDestroyed()) {
+ 4211 | |       win.close();
+ 4212 | |     }
+ 4213 | `-> }
+ 4214 |     
+      `----
+
+Found 0 warnings and 2 errors.
+Finished in 54ms on 4 files with 177 rules using 2 threads.

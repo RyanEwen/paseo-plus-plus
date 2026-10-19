@@ -1,0 +1,40 @@
+{
+  "status": "SOURCE + SHORT STATIC qualified, runtime unrun",
+  "checks": [
+    {
+      "file": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-runtime-fixture/static/lint-corrected-checks.json",
+      "checks": 2,
+      "elapsedSeconds": 0.5862669110028946
+    },
+    {
+      "file": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-runtime-fixture/static/initial-checks.json",
+      "checks": 2,
+      "elapsedSeconds": 0.8179736279998906
+    },
+    {
+      "file": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-runtime-fixture/static/final-checks.json",
+      "checks": 10,
+      "elapsedSeconds": 1.8972588809992885
+    }
+  ],
+  "recordedUniqueStaticBirths": 28,
+  "matchingBirthsNow": [],
+  "product13Unchanged": true,
+  "producerDesktopOutputCountUnchanged": 3087,
+  "fixturePatchSha256": "6200fb84121273cc70395c445aef2ec3743a73893d84e3dfae666cffbb6421d9",
+  "runtimeInputsSha256": "779898eaa85f58a9be8d0bc0dce6e5338a8142da88ba791e962453fc4f4039e5",
+  "wrapperSha256": "00828da49365f3733447770f10cecece123f981f7d9bc6e6ae6f8879da9302ae",
+  "futureCommand": [
+    "taskset",
+    "-c",
+    "0,1",
+    "env",
+    "TSX_DISABLE_CACHE=1",
+    "node",
+    "--import",
+    "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/node_modules/tsx/dist/loader.mjs",
+    "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runner-source.ts",
+    "menu-first"
+  ],
+  "missingExternalPrerequisitesObserved": []
+}

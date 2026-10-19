@@ -1,0 +1,221 @@
+{
+  "registry": "https://cef-builds.spotifycdn.com/index.json",
+  "etag": "38410c975fbd81837975a9528857de16",
+  "registryBytes": 10514265,
+  "rangeResponseBytesThisPass": 360448,
+  "platforms": {
+    "windows64": {
+      "cef_version": "150.0.22+gc1a097e+chromium-150.0.7871.256",
+      "channel": "stable",
+      "chromium_version": "150.0.7871.256",
+      "files": [
+        {
+          "last_modified": "2026-10-09T04:54:19.859000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windows64_signed.tar.xz",
+          "sha1": "019acc70d3dcba215c388073a06392335c48aa16",
+          "size": 130081868,
+          "type": "signed"
+        },
+        {
+          "last_modified": "2026-10-09T04:54:10.087000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windows64_tools.tar.bz2",
+          "sha1": "a7725d9b573c7b744e5e985b6b59a95a14f3fe84",
+          "size": 197752027,
+          "type": "tools"
+        },
+        {
+          "last_modified": "2026-10-09T04:53:55.076000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windows64_release_symbols.tar.bz2",
+          "sha1": "7526ed669bb14617b6f057912ffed741d1d88bba",
+          "size": 877694462,
+          "type": "release_symbols"
+        },
+        {
+          "last_modified": "2026-10-09T04:53:14.611000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windows64_minimal.tar.bz2",
+          "sha1": "01011e3f5b05caacb3b724c7965b047ffd33fd18",
+          "size": 164266201,
+          "type": "minimal"
+        },
+        {
+          "last_modified": "2026-10-09T04:52:56.995000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windows64_debug_symbols.tar.bz2",
+          "sha1": "1a2114a06b3f3ce221bf993c47ec3cf8573ccac8",
+          "size": 973351971,
+          "type": "debug_symbols"
+        },
+        {
+          "last_modified": "2026-10-09T04:52:04.145000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windows64_client.tar.bz2",
+          "sha1": "dc68d127cd1797aebbfe33a7d433d24d53ae7acb",
+          "size": 162654934,
+          "type": "client"
+        },
+        {
+          "last_modified": "2026-10-09T04:51:52.122000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windows64.tar.bz2",
+          "sha1": "598bf2224d04ffd07f1e430ccaf33e5f44766ae6",
+          "size": 347007937,
+          "type": "standard"
+        }
+      ],
+      "sandbox_compat": "6c5b35ad81055c14"
+    },
+    "windowsarm64": {
+      "cef_version": "150.0.22+gc1a097e+chromium-150.0.7871.256",
+      "channel": "stable",
+      "chromium_version": "150.0.7871.256",
+      "files": [
+        {
+          "last_modified": "2026-10-09T06:34:30.269000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windowsarm64_signed.tar.xz",
+          "sha1": "e1c054b6d0cb0046126f2b046413c49444628857",
+          "size": 117871844,
+          "type": "signed"
+        },
+        {
+          "last_modified": "2026-10-09T06:34:24.406000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windowsarm64_tools.tar.bz2",
+          "sha1": "04946ed8882c5d7f7b61bcee055c7f587571966e",
+          "size": 180567696,
+          "type": "tools"
+        },
+        {
+          "last_modified": "2026-10-09T06:34:08.910000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windowsarm64_release_symbols.tar.bz2",
+          "sha1": "63dfdd245260b27e08fcc1d657252fc718bfca7c",
+          "size": 917697311,
+          "type": "release_symbols"
+        },
+        {
+          "last_modified": "2026-10-09T06:32:51.859000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windowsarm64_minimal.tar.bz2",
+          "sha1": "65989dbafd0be1ae5289091e6259cc6461bdf413",
+          "size": 158787794,
+          "type": "minimal"
+        },
+        {
+          "last_modified": "2026-10-09T06:32:31.233000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windowsarm64_debug_symbols.tar.bz2",
+          "sha1": "350346e222b6b8b44711b6c8030a12f59d418439",
+          "size": 1013514796,
+          "type": "debug_symbols"
+        },
+        {
+          "last_modified": "2026-10-09T06:31:31.511000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windowsarm64_client.tar.bz2",
+          "sha1": "3a19df86c6955112d3d31a8aa638bb193127e5c6",
+          "size": 157232601,
+          "type": "client"
+        },
+        {
+          "last_modified": "2026-10-09T06:31:22.517000Z",
+          "name": "cef_binary_150.0.22+gc1a097e+chromium-150.0.7871.256_windowsarm64.tar.bz2",
+          "sha1": "7f128dbed8e4c5bc20e10d38400034bdbd7a2f57",
+          "size": 323556356,
+          "type": "standard"
+        }
+      ],
+      "sandbox_compat": "6c5b35ad81055c14"
+    }
+  },
+  "artifactHeadChecks": [
+    {
+      "platform": "windows64",
+      "type": "minimal",
+      "url": "https://cef-builds.spotifycdn.com/cef_binary_150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256_windows64_minimal.tar.bz2",
+      "status": 200,
+      "compressedBytes": 164266201,
+      "registrySha1": "01011e3f5b05caacb3b724c7965b047ffd33fd18",
+      "etag": "\"017abd4778cd5f18c5cf1adefbe8726d\""
+    },
+    {
+      "platform": "windows64",
+      "type": "standard",
+      "url": "https://cef-builds.spotifycdn.com/cef_binary_150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256_windows64.tar.bz2",
+      "status": 200,
+      "compressedBytes": 347007937,
+      "registrySha1": "598bf2224d04ffd07f1e430ccaf33e5f44766ae6",
+      "etag": "\"d841da1bf55ca2c86badfdc29319f82f\"",
+      "companionSha1": "598bf2224d04ffd07f1e430ccaf33e5f44766ae6"
+    },
+    {
+      "platform": "windowsarm64",
+      "type": "minimal",
+      "url": "https://cef-builds.spotifycdn.com/cef_binary_150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256_windowsarm64_minimal.tar.bz2",
+      "status": 200,
+      "compressedBytes": 158787794,
+      "registrySha1": "65989dbafd0be1ae5289091e6259cc6461bdf413",
+      "etag": "\"51b06d26194d45b99b967a3db264c259\""
+    },
+    {
+      "platform": "windowsarm64",
+      "type": "standard",
+      "url": "https://cef-builds.spotifycdn.com/cef_binary_150.0.22%2Bgc1a097e%2Bchromium-150.0.7871.256_windowsarm64.tar.bz2",
+      "status": 200,
+      "compressedBytes": 323556356,
+      "registrySha1": "7f128dbed8e4c5bc20e10d38400034bdbd7a2f57",
+      "etag": "\"dc1088fe93395c952cdc5f9ef20df1c4\"",
+      "companionSha1": "7f128dbed8e4c5bc20e10d38400034bdbd7a2f57"
+    }
+  ],
+  "apiSourceChecks": [
+    {
+      "path": "include/internal/cef_types_runtime.h",
+      "url": "https://raw.githubusercontent.com/chromiumembedded/cef/c1a097e/include/internal/cef_types_runtime.h",
+      "bytes": 3533,
+      "sourceSha256": "e91f62718fd81a8cf0434e1f75e9bcf5df5ea7e244c335a4ac078d6dc1a00f0c",
+      "relevantLines": [
+        "/// Windowless rendering will always use Alloy style. Windowed rendering with a"
+      ]
+    },
+    {
+      "path": "include/internal/cef_types_mac.h",
+      "url": "https://raw.githubusercontent.com/chromiumembedded/cef/c1a097e/include/internal/cef_types_mac.h",
+      "bytes": 6317,
+      "sourceSha256": "112154288332dac0dfb9b147d4910a18995cb11942267ecbf9731938723c9845",
+      "relevantLines": [
+        "/// |windowless_rendering_enabled| is true or if |parent_view| is provided."
+      ]
+    },
+    {
+      "path": "include/cef_browser.h",
+      "url": "https://raw.githubusercontent.com/chromiumembedded/cef/c1a097e/include/cef_browser.h",
+      "bytes": 44625,
+      "sourceSha256": "8429b3d0390fcbb9694368cdb51d8deebc9d038903c67d91dcfdde02aadf6ea7",
+      "relevantLines": [
+        "/// may be discarded without notification. Prefer ExecuteDevToolsMethod if a",
+        "/// delivered to the observer(s) registered with AddDevToolsMessageObserver.",
+        "/// Usage of the SendDevToolsMessage, ExecuteDevToolsMethod and",
+        "/// AddDevToolsMessageObserver methods does not require an active DevTools",
+        "virtual int ExecuteDevToolsMethod(int message_id,",
+        "virtual CefRefPtr<CefRegistration> AddDevToolsMessageObserver("
+      ]
+    },
+    {
+      "path": "include/cef_devtools_message_observer.h",
+      "url": "https://raw.githubusercontent.com/chromiumembedded/cef/c1a097e/include/cef_devtools_message_observer.h",
+      "bytes": 6451,
+      "sourceSha256": "79b4de9079d7dd09675c7e8ba0a152dbde4136e305562a8420e1323a3c33a37e",
+      "relevantLines": [
+        "/// Callback interface for CefBrowserHost::AddDevToolsMessageObserver. The"
+      ]
+    }
+  ],
+  "observedDateToronto": "2026-10-14",
+  "scope": "Published metadata and source only; no archive download, binary digest computation, extraction, compile or runtime proof",
+  "metadataBodyBytes": 1472077,
+  "unpackedFootprint": null,
+  "windowsToolchain": {
+    "visualStudioCommunity": "17.14.37502.11",
+    "visualStudioBuildTools": "17.14.37411.7",
+    "msvcDirectory": "14.44.35207",
+    "nativeHost": "arm64",
+    "compilerTargets": ["arm64", "x64"],
+    "clFileVersion": "19.44.35228.0",
+    "cmakeFileVersion": "3.31.6-msvc6",
+    "windowsSdkDirectory": "10.0.26100.0",
+    "resourceCompilerFileVersion": "10.0.26100.7705",
+    "qualification": "Read-only installed files/version metadata; no toolchain invocation"
+  }
+}

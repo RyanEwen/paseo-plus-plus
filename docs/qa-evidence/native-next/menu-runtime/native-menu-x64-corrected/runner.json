@@ -1,0 +1,2814 @@
+{
+  "label": "native-menu-x64-corrected",
+  "startedAtUtc": "2026-10-15T22:04:35.142Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T22:04:38.396Z",
+      "incrementalAllocatedBytes": 73728,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5677
+    },
+    {
+      "atUtc": "2026-10-15T22:04:39.443Z",
+      "incrementalAllocatedBytes": 77824,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 6751
+    },
+    {
+      "atUtc": "2026-10-15T22:04:40.430Z",
+      "incrementalAllocatedBytes": 585728,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 9992
+    },
+    {
+      "atUtc": "2026-10-15T22:04:41.407Z",
+      "incrementalAllocatedBytes": 589824,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10930
+    },
+    {
+      "atUtc": "2026-10-15T22:04:42.409Z",
+      "incrementalAllocatedBytes": 589824,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 11868
+    },
+    {
+      "atUtc": "2026-10-15T22:04:43.433Z",
+      "incrementalAllocatedBytes": 593920,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 12806
+    },
+    {
+      "atUtc": "2026-10-15T22:04:44.467Z",
+      "incrementalAllocatedBytes": 1200128,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 21272
+    },
+    {
+      "atUtc": "2026-10-15T22:04:45.525Z",
+      "incrementalAllocatedBytes": 1216512,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 34047
+    },
+    {
+      "atUtc": "2026-10-15T22:04:46.461Z",
+      "incrementalAllocatedBytes": 1224704,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 39278
+    },
+    {
+      "atUtc": "2026-10-15T22:04:47.481Z",
+      "incrementalAllocatedBytes": 1236992,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 40216
+    },
+    {
+      "atUtc": "2026-10-15T22:04:48.510Z",
+      "incrementalAllocatedBytes": 1253376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 46976
+    },
+    {
+      "atUtc": "2026-10-15T22:04:49.530Z",
+      "incrementalAllocatedBytes": 1257472,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 49022
+    },
+    {
+      "atUtc": "2026-10-15T22:04:50.551Z",
+      "incrementalAllocatedBytes": 1261568,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 49960
+    },
+    {
+      "atUtc": "2026-10-15T22:04:51.515Z",
+      "incrementalAllocatedBytes": 9281536,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 50898
+    },
+    {
+      "atUtc": "2026-10-15T22:04:52.585Z",
+      "incrementalAllocatedBytes": 9342976,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 53364
+    },
+    {
+      "atUtc": "2026-10-15T22:04:53.529Z",
+      "incrementalAllocatedBytes": 9494528,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 54933
+    },
+    {
+      "atUtc": "2026-10-15T22:04:54.499Z",
+      "incrementalAllocatedBytes": 10088448,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 56179
+    },
+    {
+      "atUtc": "2026-10-15T22:04:55.515Z",
+      "incrementalAllocatedBytes": 10280960,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 57208
+    },
+    {
+      "atUtc": "2026-10-15T22:04:56.599Z",
+      "incrementalAllocatedBytes": 10399744,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 58146
+    },
+    {
+      "atUtc": "2026-10-15T22:04:57.575Z",
+      "incrementalAllocatedBytes": 10956800,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 59084
+    },
+    {
+      "atUtc": "2026-10-15T22:04:58.562Z",
+      "incrementalAllocatedBytes": 11399168,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 60022
+    },
+    {
+      "atUtc": "2026-10-15T22:04:59.545Z",
+      "incrementalAllocatedBytes": 12943360,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 61051
+    },
+    {
+      "atUtc": "2026-10-15T22:05:00.654Z",
+      "incrementalAllocatedBytes": 16699392,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 61989
+    },
+    {
+      "atUtc": "2026-10-15T22:05:01.858Z",
+      "incrementalAllocatedBytes": 16703488,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 62927
+    },
+    {
+      "atUtc": "2026-10-15T22:05:02.618Z",
+      "incrementalAllocatedBytes": 16703488,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 63865
+    },
+    {
+      "atUtc": "2026-10-15T22:05:03.617Z",
+      "incrementalAllocatedBytes": 16707584,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 65954
+    },
+    {
+      "atUtc": "2026-10-15T22:05:04.641Z",
+      "incrementalAllocatedBytes": 16711680,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 66892
+    },
+    {
+      "atUtc": "2026-10-15T22:05:05.587Z",
+      "incrementalAllocatedBytes": 16834560,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 70456
+    },
+    {
+      "atUtc": "2026-10-15T22:05:06.630Z",
+      "incrementalAllocatedBytes": 16850944,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 72545
+    },
+    {
+      "atUtc": "2026-10-15T22:05:07.606Z",
+      "incrementalAllocatedBytes": 17240064,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 73483
+    },
+    {
+      "atUtc": "2026-10-15T22:05:08.623Z",
+      "incrementalAllocatedBytes": 17281024,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 74421
+    },
+    {
+      "atUtc": "2026-10-15T22:05:09.764Z",
+      "incrementalAllocatedBytes": 24002560,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 76401
+    },
+    {
+      "atUtc": "2026-10-15T22:05:10.787Z",
+      "incrementalAllocatedBytes": 24563712,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 77432
+    },
+    {
+      "atUtc": "2026-10-15T22:05:11.760Z",
+      "incrementalAllocatedBytes": 24567808,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 78370
+    },
+    {
+      "atUtc": "2026-10-15T22:05:12.899Z",
+      "incrementalAllocatedBytes": 24571904,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 79308
+    },
+    {
+      "atUtc": "2026-10-15T22:05:13.957Z",
+      "incrementalAllocatedBytes": 24576000,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 80339
+    },
+    {
+      "atUtc": "2026-10-15T22:05:14.863Z",
+      "incrementalAllocatedBytes": 24580096,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 84866
+    },
+    {
+      "atUtc": "2026-10-15T22:05:16.143Z",
+      "incrementalAllocatedBytes": 24584192,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 85804
+    },
+    {
+      "atUtc": "2026-10-15T22:05:17.191Z",
+      "incrementalAllocatedBytes": 24584192,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 86835
+    },
+    {
+      "atUtc": "2026-10-15T22:05:18.390Z",
+      "incrementalAllocatedBytes": 24641536,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 87773
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 2405983,
+      "birth": "11441688",
+      "parent": 2405495,
+      "group": 2405983,
+      "session": 2405983,
+      "state": "R"
+    },
+    {
+      "pid": 2405997,
+      "birth": "11441704",
+      "parent": 2405495,
+      "group": 2405494,
+      "session": 2405493,
+      "state": "R"
+    },
+    {
+      "pid": 2406015,
+      "birth": "11441731",
+      "parent": 2405495,
+      "group": 2406015,
+      "session": 2406015,
+      "state": "R"
+    },
+    {
+      "pid": 2406024,
+      "birth": "11441739",
+      "parent": 2405495,
+      "group": 2406024,
+      "session": 2406024,
+      "state": "R"
+    },
+    {
+      "pid": 2406030,
+      "birth": "11441740",
+      "parent": 2405495,
+      "group": 2406030,
+      "session": 2406030,
+      "state": "R"
+    },
+    {
+      "pid": 2406160,
+      "birth": "11441840",
+      "parent": 2405495,
+      "group": 2406160,
+      "session": 2406160,
+      "state": "R"
+    },
+    {
+      "pid": 2406236,
+      "birth": "11441863",
+      "parent": 2406024,
+      "group": 2406236,
+      "session": 2406236,
+      "state": "S"
+    },
+    {
+      "pid": 2406252,
+      "birth": "11441877",
+      "parent": 2406236,
+      "group": 2406236,
+      "session": 2406236,
+      "state": "S"
+    },
+    {
+      "pid": 2406332,
+      "birth": "11441940",
+      "parent": 2405495,
+      "group": 2406332,
+      "session": 2406332,
+      "state": "R"
+    },
+    {
+      "pid": 2406455,
+      "birth": "11442040",
+      "parent": 2405495,
+      "group": 2406455,
+      "session": 2406455,
+      "state": "R"
+    },
+    {
+      "pid": 2406598,
+      "birth": "11442140",
+      "parent": 2405495,
+      "group": 2406598,
+      "session": 2406598,
+      "state": "R"
+    },
+    {
+      "pid": 2406904,
+      "birth": "11442240",
+      "parent": 2405495,
+      "group": 2406904,
+      "session": 2406904,
+      "state": "R"
+    },
+    {
+      "pid": 2407008,
+      "birth": "11442284",
+      "parent": 2406236,
+      "group": 2406236,
+      "session": 2406236,
+      "state": "R"
+    },
+    {
+      "pid": 2407020,
+      "birth": "11442288",
+      "parent": 2406236,
+      "group": 2406236,
+      "session": 2406236,
+      "state": "S"
+    },
+    {
+      "pid": 2407112,
+      "birth": "11442319",
+      "parent": 2406236,
+      "group": 2406236,
+      "session": 2406236,
+      "state": "Z"
+    },
+    {
+      "pid": 2407118,
+      "birth": "11442331",
+      "parent": 2406024,
+      "group": 2406024,
+      "session": 2406024,
+      "state": "S"
+    },
+    {
+      "pid": 2407135,
+      "birth": "11442340",
+      "parent": 2405495,
+      "group": 2407135,
+      "session": 2407135,
+      "state": "R"
+    },
+    {
+      "pid": 2407127,
+      "birth": "11442337",
+      "parent": 2406024,
+      "group": 2406024,
+      "session": 2406024,
+      "state": "S"
+    },
+    {
+      "pid": 2407138,
+      "birth": "11442344",
+      "parent": 2406024,
+      "group": 2407138,
+      "session": 2407138,
+      "state": "R"
+    },
+    {
+      "pid": 2407361,
+      "birth": "11442444",
+      "parent": 2405495,
+      "group": 2407361,
+      "session": 2407361,
+      "state": "R"
+    },
+    {
+      "pid": 2407437,
+      "birth": "11442544",
+      "parent": 2405495,
+      "group": 2407437,
+      "session": 2407437,
+      "state": "R"
+    },
+    {
+      "pid": 2407545,
+      "birth": "11442644",
+      "parent": 2405495,
+      "group": 2407545,
+      "session": 2407545,
+      "state": "R"
+    },
+    {
+      "pid": 2407730,
+      "birth": "11442745",
+      "parent": 2405495,
+      "group": 2407730,
+      "session": 2407730,
+      "state": "R"
+    },
+    {
+      "pid": 2407822,
+      "birth": "11442846",
+      "parent": 2405495,
+      "group": 2407822,
+      "session": 2407822,
+      "state": "R"
+    },
+    {
+      "pid": 2408126,
+      "birth": "11442950",
+      "parent": 2405495,
+      "group": 2408126,
+      "session": 2408126,
+      "state": "R"
+    },
+    {
+      "pid": 2408264,
+      "birth": "11443049",
+      "parent": 2405495,
+      "group": 2408264,
+      "session": 2408264,
+      "state": "R"
+    },
+    {
+      "pid": 2408350,
+      "birth": "11443149",
+      "parent": 2405495,
+      "group": 2408350,
+      "session": 2408350,
+      "state": "R"
+    },
+    {
+      "pid": 2408475,
+      "birth": "11443249",
+      "parent": 2405495,
+      "group": 2408475,
+      "session": 2408475,
+      "state": "R"
+    },
+    {
+      "pid": 2408487,
+      "birth": "11443349",
+      "parent": 2405495,
+      "group": 2408487,
+      "session": 2408487,
+      "state": "R"
+    },
+    {
+      "pid": 2408551,
+      "birth": "11443450",
+      "parent": 2405495,
+      "group": 2408551,
+      "session": 2408551,
+      "state": "R"
+    },
+    {
+      "pid": 2408597,
+      "birth": "11443556",
+      "parent": 2405495,
+      "group": 2408597,
+      "session": 2408597,
+      "state": "R"
+    },
+    {
+      "pid": 2408660,
+      "birth": "11443655",
+      "parent": 2405495,
+      "group": 2408660,
+      "session": 2408660,
+      "state": "R"
+    },
+    {
+      "pid": 2408794,
+      "birth": "11443755",
+      "parent": 2405495,
+      "group": 2408794,
+      "session": 2408794,
+      "state": "R"
+    },
+    {
+      "pid": 2408872,
+      "birth": "11443855",
+      "parent": 2405495,
+      "group": 2408872,
+      "session": 2408872,
+      "state": "R"
+    },
+    {
+      "pid": 2408947,
+      "birth": "11443956",
+      "parent": 2405495,
+      "group": 2408947,
+      "session": 2408947,
+      "state": "R"
+    },
+    {
+      "pid": 2408964,
+      "birth": "11444057",
+      "parent": 2405495,
+      "group": 2408964,
+      "session": 2408964,
+      "state": "R"
+    },
+    {
+      "pid": 2409033,
+      "birth": "11444157",
+      "parent": 2405495,
+      "group": 2409033,
+      "session": 2409033,
+      "state": "R"
+    },
+    {
+      "pid": 2409158,
+      "birth": "11444257",
+      "parent": 2405495,
+      "group": 2409158,
+      "session": 2409158,
+      "state": "R"
+    },
+    {
+      "pid": 2409169,
+      "birth": "11444360",
+      "parent": 2405495,
+      "group": 2409169,
+      "session": 2409169,
+      "state": "R"
+    },
+    {
+      "pid": 2409256,
+      "birth": "11444459",
+      "parent": 2405495,
+      "group": 2409256,
+      "session": 2409256,
+      "state": "R"
+    },
+    {
+      "pid": 2409275,
+      "birth": "11444559",
+      "parent": 2405495,
+      "group": 2409275,
+      "session": 2409275,
+      "state": "R"
+    },
+    {
+      "pid": 2409328,
+      "birth": "11444661",
+      "parent": 2405495,
+      "group": 2409328,
+      "session": 2409328,
+      "state": "R"
+    },
+    {
+      "pid": 2409496,
+      "birth": "11444761",
+      "parent": 2405495,
+      "group": 2409496,
+      "session": 2409496,
+      "state": "R"
+    },
+    {
+      "pid": 2409536,
+      "birth": "11444862",
+      "parent": 2405495,
+      "group": 2409536,
+      "session": 2409536,
+      "state": "R"
+    },
+    {
+      "pid": 2409623,
+      "birth": "11444962",
+      "parent": 2405495,
+      "group": 2409623,
+      "session": 2409623,
+      "state": "R"
+    },
+    {
+      "pid": 2409667,
+      "birth": "11445062",
+      "parent": 2405495,
+      "group": 2409667,
+      "session": 2409667,
+      "state": "R"
+    },
+    {
+      "pid": 2409864,
+      "birth": "11445163",
+      "parent": 2405495,
+      "group": 2409864,
+      "session": 2409864,
+      "state": "R"
+    },
+    {
+      "pid": 2410011,
+      "birth": "11445271",
+      "parent": 2405495,
+      "group": 2410011,
+      "session": 2410011,
+      "state": "R"
+    },
+    {
+      "pid": 2410095,
+      "birth": "11445369",
+      "parent": 2405495,
+      "group": 2410095,
+      "session": 2410095,
+      "state": "R"
+    },
+    {
+      "pid": 2410272,
+      "birth": "11445469",
+      "parent": 2405495,
+      "group": 2410272,
+      "session": 2410272,
+      "state": "D"
+    },
+    {
+      "pid": 2410291,
+      "birth": "11445570",
+      "parent": 2405495,
+      "group": 2410291,
+      "session": 2410291,
+      "state": "R"
+    },
+    {
+      "pid": 2410337,
+      "birth": "11445670",
+      "parent": 2405495,
+      "group": 2410337,
+      "session": 2410337,
+      "state": "D"
+    },
+    {
+      "pid": 2410570,
+      "birth": "11445871",
+      "parent": 2405495,
+      "group": 2410570,
+      "session": 2410570,
+      "state": "R"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2405983,
+        "birth": "11441688",
+        "parent": 2405495,
+        "group": 2405983,
+        "session": 2405983,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114416891762538",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114417008440465"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114417009951749"
+      }
+    },
+    {
+      "role": "private-window-manager",
+      "identity": {
+        "pid": 2406015,
+        "birth": "11441731",
+        "parent": 2405495,
+        "group": 2406015,
+        "session": 2406015,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114417322678636",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114463250335459"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114463269355999"
+      }
+    },
+    {
+      "role": "native-journey",
+      "identity": {
+        "pid": 2406024,
+        "birth": "11441739",
+        "parent": 2405495,
+        "group": 2406024,
+        "session": 2406024,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114417397041065",
+      "exit": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "114465240623598"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "114465253505224"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2406030,
+        "birth": "11441740",
+        "parent": 2405495,
+        "group": 2406030,
+        "session": 2406030,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114417416091492",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114417454477427"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114417456075686"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2406160,
+        "birth": "11441840",
+        "parent": 2405495,
+        "group": 2406160,
+        "session": 2406160,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114418414200905",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114418501839540"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114418503738601"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2406332,
+        "birth": "11441940",
+        "parent": 2405495,
+        "group": 2406332,
+        "session": 2406332,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114419415050498",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114419487349854"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114419489913970"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2406455,
+        "birth": "11442040",
+        "parent": 2405495,
+        "group": 2406455,
+        "session": 2406455,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114420411190997",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114420465282768"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114420467304543"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2406598,
+        "birth": "11442140",
+        "parent": 2405495,
+        "group": 2406598,
+        "session": 2406598,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114421412102908",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114421467361389"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114421469380358"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2406904,
+        "birth": "11442240",
+        "parent": 2405495,
+        "group": 2406904,
+        "session": 2406904,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114422424122662",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114422490257515"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114422492385051"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2407135,
+        "birth": "11442340",
+        "parent": 2405495,
+        "group": 2407135,
+        "session": 2407135,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114423416045700",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114423522810224"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114423527566990"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2407361,
+        "birth": "11442444",
+        "parent": 2405495,
+        "group": 2407361,
+        "session": 2407361,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114424453647370",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114424571100621"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114424579560458"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2407437,
+        "birth": "11442544",
+        "parent": 2405495,
+        "group": 2407437,
+        "session": 2407437,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114425451683822",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114425519211513"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114425521485458"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2407545,
+        "birth": "11442644",
+        "parent": 2405495,
+        "group": 2407545,
+        "session": 2407545,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114426453745728",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114426535467732"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114426539600511"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2407730,
+        "birth": "11442745",
+        "parent": 2405495,
+        "group": 2407730,
+        "session": 2407730,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114427464673323",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114427564371531"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114427570265780"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2407822,
+        "birth": "11442846",
+        "parent": 2405495,
+        "group": 2407822,
+        "session": 2407822,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114428482010447",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114428581986483"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114428586094595"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408126,
+        "birth": "11442950",
+        "parent": 2405495,
+        "group": 2408126,
+        "session": 2408126,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114429515347165",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114429600651842"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114429603257016"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408264,
+        "birth": "11443049",
+        "parent": 2405495,
+        "group": 2408264,
+        "session": 2408264,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114430512619894",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114430572467711"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114430575078345"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408350,
+        "birth": "11443149",
+        "parent": 2405495,
+        "group": 2408350,
+        "session": 2408350,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114431528451062",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114431640779397"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114431645096947"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408475,
+        "birth": "11443249",
+        "parent": 2405495,
+        "group": 2408475,
+        "session": 2408475,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114432509057156",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114432585648533"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114432588412279"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408487,
+        "birth": "11443349",
+        "parent": 2405495,
+        "group": 2408487,
+        "session": 2408487,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114433508173018",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114433556812852"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114433559216663"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408551,
+        "birth": "11443450",
+        "parent": 2405495,
+        "group": 2408551,
+        "session": 2408551,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114434519179180",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114434573135654"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114434575547671"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408597,
+        "birth": "11443556",
+        "parent": 2405495,
+        "group": 2408597,
+        "session": 2408597,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114435580032973",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114435653222501"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114435657646113"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408660,
+        "birth": "11443655",
+        "parent": 2405495,
+        "group": 2408660,
+        "session": 2408660,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114436565259312",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114436632308233"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114436635579233"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408794,
+        "birth": "11443755",
+        "parent": 2405495,
+        "group": 2408794,
+        "session": 2408794,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114437564171776",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114437618546015"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114437621441100"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408872,
+        "birth": "11443855",
+        "parent": 2405495,
+        "group": 2408872,
+        "session": 2408872,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114438565313038",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114438602112266"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114438604962997"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408947,
+        "birth": "11443956",
+        "parent": 2405495,
+        "group": 2408947,
+        "session": 2408947,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114439582806626",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114439710871515"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114439713677131"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2408964,
+        "birth": "11444057",
+        "parent": 2405495,
+        "group": 2408964,
+        "session": 2408964,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114440592849204",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114440912679296"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114440916589472"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409033,
+        "birth": "11444157",
+        "parent": 2405495,
+        "group": 2409033,
+        "session": 2409033,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114441586930049",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114441672207824"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114441675888653"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409158,
+        "birth": "11444257",
+        "parent": 2405495,
+        "group": 2409158,
+        "session": 2409158,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114442585132231",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114442673533856"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114442676674378"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409169,
+        "birth": "11444360",
+        "parent": 2405495,
+        "group": 2409169,
+        "session": 2409169,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114443624390775",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114443697353662"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114443700344730"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409256,
+        "birth": "11444459",
+        "parent": 2405495,
+        "group": 2409256,
+        "session": 2409256,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114444604103667",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114444643395495"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114444646418944"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409275,
+        "birth": "11444559",
+        "parent": 2405495,
+        "group": 2409275,
+        "session": 2409275,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114445612088500",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114445686008036"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114445689344100"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409328,
+        "birth": "11444661",
+        "parent": 2405495,
+        "group": 2409328,
+        "session": 2409328,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114446622166824",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114446662305332"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114446665347127"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409496,
+        "birth": "11444761",
+        "parent": 2405495,
+        "group": 2409496,
+        "session": 2409496,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114447629128422",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114447676786569"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114447682389303"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409536,
+        "birth": "11444862",
+        "parent": 2405495,
+        "group": 2409536,
+        "session": 2409536,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114448633340079",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114448814197189"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114448817553942"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409623,
+        "birth": "11444962",
+        "parent": 2405495,
+        "group": 2409623,
+        "session": 2409623,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114449633707105",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114449843098666"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114449846660710"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409667,
+        "birth": "11445062",
+        "parent": 2405495,
+        "group": 2409667,
+        "session": 2409667,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114450639325708",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114450815220842"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114450819049823"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2409864,
+        "birth": "11445163",
+        "parent": 2405495,
+        "group": 2409864,
+        "session": 2409864,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114451649572060",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114451953948304"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114451957504307"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2410011,
+        "birth": "11445271",
+        "parent": 2405495,
+        "group": 2410011,
+        "session": 2410011,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114452726931314",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114453009778699"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114453015166154"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2410095,
+        "birth": "11445369",
+        "parent": 2405495,
+        "group": 2410095,
+        "session": 2410095,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114453710335473",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114453911752248"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114453917796903"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2410272,
+        "birth": "11445469",
+        "parent": 2405495,
+        "group": 2410272,
+        "session": 2410272,
+        "state": "D"
+      },
+      "registeredMonotonicNs": "114454730218770",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114455190649127"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114455198087783"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2410291,
+        "birth": "11445570",
+        "parent": 2405495,
+        "group": 2410291,
+        "session": 2410291,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114455729725739",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114456243945352"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114456249071890"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2410337,
+        "birth": "11445670",
+        "parent": 2405495,
+        "group": 2410337,
+        "session": 2410337,
+        "state": "D"
+      },
+      "registeredMonotonicNs": "114456717687533",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114457227904064"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114457313039307"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2410570,
+        "birth": "11445871",
+        "parent": 2405495,
+        "group": 2410570,
+        "session": 2410570,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "114459745325867",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114461298319707"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "114462645052781"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "daemonPort",
+      "port": 43651,
+      "refused": true,
+      "listenerBefore": {
+        "port": 43651,
+        "atMonotonicNs": "114465717557968",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:43651",
+        "startedMonotonicNs": "114465717790100",
+        "endedMonotonicNs": "114465721846483"
+      },
+      "listenerAfter": {
+        "port": 43651,
+        "atMonotonicNs": "114465727888503",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "expoPort",
+      "port": 44249,
+      "refused": true,
+      "listenerBefore": {
+        "port": 44249,
+        "atMonotonicNs": "114465721935372",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:44249",
+        "startedMonotonicNs": "114465721980578",
+        "endedMonotonicNs": "114465722619503"
+      },
+      "listenerAfter": {
+        "port": 44249,
+        "atMonotonicNs": "114465727940331",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "cdpPort",
+      "port": 39627,
+      "refused": false,
+      "listenerBefore": {
+        "port": 39627,
+        "atMonotonicNs": "114465722642838",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      },
+      "notAttemptedReason": "Listener present or ownership UNKNOWN; no connection or signal attempted",
+      "listenerAfter": {
+        "port": 39627,
+        "atMonotonicNs": "114465727949418",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "inspectorPort",
+      "port": 43245,
+      "refused": false,
+      "listenerBefore": {
+        "port": 43245,
+        "atMonotonicNs": "114465722659129",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      },
+      "notAttemptedReason": "Listener present or ownership UNKNOWN; no connection or signal attempted",
+      "listenerAfter": {
+        "port": 43245,
+        "atMonotonicNs": "114465728000065",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "targetPort",
+      "port": 35969,
+      "refused": true,
+      "listenerBefore": {
+        "port": 35969,
+        "atMonotonicNs": "114465722664178",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:35969",
+        "startedMonotonicNs": "114465722858548",
+        "endedMonotonicNs": "114465723163348"
+      },
+      "listenerAfter": {
+        "port": 35969,
+        "atMonotonicNs": "114465728028859",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    }
+  ],
+  "monitorTimings": {
+    "checkpoint": {
+      "count": 241,
+      "totalMs": 4425.216710999999,
+      "maxMs": 1197.802918,
+      "recent": [
+        {
+          "startedMonotonicNs": "114457313052222",
+          "endedMonotonicNs": "114457381036421",
+          "elapsedMs": 67.984199
+        },
+        {
+          "startedMonotonicNs": "114457481058964",
+          "endedMonotonicNs": "114457594964558",
+          "elapsedMs": 113.905594
+        },
+        {
+          "startedMonotonicNs": "114459009180689",
+          "endedMonotonicNs": "114459745275351",
+          "elapsedMs": 736.094662
+        },
+        {
+          "startedMonotonicNs": "114459747101103",
+          "endedMonotonicNs": "114460944904021",
+          "elapsedMs": 1197.802918
+        },
+        {
+          "startedMonotonicNs": "114461298338964",
+          "endedMonotonicNs": "114462407577907",
+          "elapsedMs": 1109.238943
+        },
+        {
+          "startedMonotonicNs": "114462645060856",
+          "endedMonotonicNs": "114462688926612",
+          "elapsedMs": 43.865756
+        },
+        {
+          "startedMonotonicNs": "114462748053908",
+          "endedMonotonicNs": "114462775036579",
+          "elapsedMs": 26.982671
+        },
+        {
+          "startedMonotonicNs": "114462956618766",
+          "endedMonotonicNs": "114462984803683",
+          "elapsedMs": 28.184917
+        },
+        {
+          "startedMonotonicNs": "114463250357691",
+          "endedMonotonicNs": "114463269299551",
+          "elapsedMs": 18.94186
+        },
+        {
+          "startedMonotonicNs": "114463269378411",
+          "endedMonotonicNs": "114463285262647",
+          "elapsedMs": 15.884236
+        },
+        {
+          "startedMonotonicNs": "114465240654797",
+          "endedMonotonicNs": "114465253411876",
+          "elapsedMs": 12.757079
+        },
+        {
+          "startedMonotonicNs": "114465253518900",
+          "endedMonotonicNs": "114465268972256",
+          "elapsedMs": 15.453356
+        },
+        {
+          "startedMonotonicNs": "114465585348789",
+          "endedMonotonicNs": "114465602831103",
+          "elapsedMs": 17.482314
+        },
+        {
+          "startedMonotonicNs": "114465734164627",
+          "endedMonotonicNs": "114465741776071",
+          "elapsedMs": 7.611444
+        },
+        {
+          "startedMonotonicNs": "114470734645076",
+          "endedMonotonicNs": "114470761102918",
+          "elapsedMs": 26.457842
+        },
+        {
+          "startedMonotonicNs": "114470761391787",
+          "endedMonotonicNs": "114470779438866",
+          "elapsedMs": 18.047079
+        }
+      ]
+    },
+    "collector": {
+      "count": 42,
+      "totalMs": 10745.755594,
+      "maxMs": 4070.227063,
+      "recent": [
+        {
+          "startedMonotonicNs": "114442575521304",
+          "endedMonotonicNs": "114442679791876",
+          "elapsedMs": 104.270572
+        },
+        {
+          "startedMonotonicNs": "114443591790943",
+          "endedMonotonicNs": "114443703019066",
+          "elapsedMs": 111.228123
+        },
+        {
+          "startedMonotonicNs": "114444591256577",
+          "endedMonotonicNs": "114444649262762",
+          "elapsedMs": 58.006185
+        },
+        {
+          "startedMonotonicNs": "114445594753546",
+          "endedMonotonicNs": "114445692128936",
+          "elapsedMs": 97.37539
+        },
+        {
+          "startedMonotonicNs": "114446609093324",
+          "endedMonotonicNs": "114446668756560",
+          "elapsedMs": 59.663236
+        },
+        {
+          "startedMonotonicNs": "114447609752637",
+          "endedMonotonicNs": "114447685217802",
+          "elapsedMs": 75.465165
+        },
+        {
+          "startedMonotonicNs": "114448619543524",
+          "endedMonotonicNs": "114448826836193",
+          "elapsedMs": 207.292669
+        },
+        {
+          "startedMonotonicNs": "114449620073009",
+          "endedMonotonicNs": "114449849694288",
+          "elapsedMs": 229.621279
+        },
+        {
+          "startedMonotonicNs": "114450621723926",
+          "endedMonotonicNs": "114450822119991",
+          "elapsedMs": 200.396065
+        },
+        {
+          "startedMonotonicNs": "114451631604693",
+          "endedMonotonicNs": "114451961257523",
+          "elapsedMs": 329.65283
+        },
+        {
+          "startedMonotonicNs": "114452703065691",
+          "endedMonotonicNs": "114453018228097",
+          "elapsedMs": 315.162406
+        },
+        {
+          "startedMonotonicNs": "114453695665296",
+          "endedMonotonicNs": "114453925102766",
+          "elapsedMs": 229.43747
+        },
+        {
+          "startedMonotonicNs": "114454695510508",
+          "endedMonotonicNs": "114455205207221",
+          "elapsedMs": 509.696713
+        },
+        {
+          "startedMonotonicNs": "114455696334752",
+          "endedMonotonicNs": "114456253187146",
+          "elapsedMs": 556.852394
+        },
+        {
+          "startedMonotonicNs": "114456696857062",
+          "endedMonotonicNs": "114457424818497",
+          "elapsedMs": 727.961435
+        },
+        {
+          "startedMonotonicNs": "114458621296587",
+          "endedMonotonicNs": "114462691523650",
+          "elapsedMs": 4070.227063
+        }
+      ]
+    },
+    "event-loop": {
+      "count": 397,
+      "totalMs": 5359.202362,
+      "maxMs": 3305.1127,
+      "recent": [
+        {
+          "startedMonotonicNs": "114455947739605",
+          "endedMonotonicNs": "114455947870394",
+          "elapsedMs": 0.130789
+        },
+        {
+          "startedMonotonicNs": "114456048039526",
+          "endedMonotonicNs": "114456050287301",
+          "elapsedMs": 2.247775
+        },
+        {
+          "startedMonotonicNs": "114456150103882",
+          "endedMonotonicNs": "114456150103882",
+          "elapsedMs": 0
+        },
+        {
+          "startedMonotonicNs": "114456250020914",
+          "endedMonotonicNs": "114456258535186",
+          "elapsedMs": 8.514272
+        },
+        {
+          "startedMonotonicNs": "114456358547330",
+          "endedMonotonicNs": "114456358547330",
+          "elapsedMs": 0
+        },
+        {
+          "startedMonotonicNs": "114456458402053",
+          "endedMonotonicNs": "114456458992116",
+          "elapsedMs": 0.590063
+        },
+        {
+          "startedMonotonicNs": "114456558813457",
+          "endedMonotonicNs": "114456558813457",
+          "elapsedMs": 0
+        },
+        {
+          "startedMonotonicNs": "114456658805723",
+          "endedMonotonicNs": "114456658805723",
+          "elapsedMs": 0
+        },
+        {
+          "startedMonotonicNs": "114456758803689",
+          "endedMonotonicNs": "114456758922656",
+          "elapsedMs": 0.118967
+        },
+        {
+          "startedMonotonicNs": "114456858922445",
+          "endedMonotonicNs": "114456859064516",
+          "elapsedMs": 0.142071
+        },
+        {
+          "startedMonotonicNs": "114456959067232",
+          "endedMonotonicNs": "114456959573475",
+          "elapsedMs": 0.506243
+        },
+        {
+          "startedMonotonicNs": "114457059430293",
+          "endedMonotonicNs": "114457059430293",
+          "elapsedMs": 0
+        },
+        {
+          "startedMonotonicNs": "114457159424812",
+          "endedMonotonicNs": "114457171246453",
+          "elapsedMs": 11.821641
+        },
+        {
+          "startedMonotonicNs": "114457272354931",
+          "endedMonotonicNs": "114457607341674",
+          "elapsedMs": 334.986743
+        },
+        {
+          "startedMonotonicNs": "114457706303109",
+          "endedMonotonicNs": "114461011415809",
+          "elapsedMs": 3305.1127
+        },
+        {
+          "startedMonotonicNs": "114461112058081",
+          "endedMonotonicNs": "114462431262526",
+          "elapsedMs": 1319.204445
+        }
+      ]
+    },
+    "observer": {
+      "count": 397,
+      "totalMs": 12676.093955000011,
+      "maxMs": 505.867541,
+      "recent": [
+        {
+          "startedMonotonicNs": "114455947884260",
+          "endedMonotonicNs": "114456021227320",
+          "elapsedMs": 73.34306
+        },
+        {
+          "startedMonotonicNs": "114456050298161",
+          "endedMonotonicNs": "114456079474093",
+          "elapsedMs": 29.175932
+        },
+        {
+          "startedMonotonicNs": "114456150596830",
+          "endedMonotonicNs": "114456180587330",
+          "elapsedMs": 29.9905
+        },
+        {
+          "startedMonotonicNs": "114456258541258",
+          "endedMonotonicNs": "114456295029113",
+          "elapsedMs": 36.487855
+        },
+        {
+          "startedMonotonicNs": "114456358620399",
+          "endedMonotonicNs": "114456386009482",
+          "elapsedMs": 27.389083
+        },
+        {
+          "startedMonotonicNs": "114456459007886",
+          "endedMonotonicNs": "114456480693193",
+          "elapsedMs": 21.685307
+        },
+        {
+          "startedMonotonicNs": "114456558821492",
+          "endedMonotonicNs": "114456582640547",
+          "elapsedMs": 23.819055
+        },
+        {
+          "startedMonotonicNs": "114456658823637",
+          "endedMonotonicNs": "114456685357724",
+          "elapsedMs": 26.534087
+        },
+        {
+          "startedMonotonicNs": "114456758936141",
+          "endedMonotonicNs": "114456802341812",
+          "elapsedMs": 43.405671
+        },
+        {
+          "startedMonotonicNs": "114456859073994",
+          "endedMonotonicNs": "114456903201527",
+          "elapsedMs": 44.127533
+        },
+        {
+          "startedMonotonicNs": "114456959590357",
+          "endedMonotonicNs": "114457007694021",
+          "elapsedMs": 48.103664
+        },
+        {
+          "startedMonotonicNs": "114457059448467",
+          "endedMonotonicNs": "114457170850771",
+          "elapsedMs": 111.402304
+        },
+        {
+          "startedMonotonicNs": "114457171255310",
+          "endedMonotonicNs": "114457224890513",
+          "elapsedMs": 53.635203
+        },
+        {
+          "startedMonotonicNs": "114457607814223",
+          "endedMonotonicNs": "114458113681764",
+          "elapsedMs": 505.867541
+        },
+        {
+          "startedMonotonicNs": "114461014212408",
+          "endedMonotonicNs": "114461167914779",
+          "elapsedMs": 153.702371
+        },
+        {
+          "startedMonotonicNs": "114462432048131",
+          "endedMonotonicNs": "114462627269564",
+          "elapsedMs": 195.221433
+        }
+      ]
+    }
+  },
+  "budgetTelemetryValid": false,
+  "inputsBefore": {
+    "files": 15271,
+    "changed": []
+  },
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "sampling": {
+    "launched": 42,
+    "coalescedTicks": 1,
+    "pending": false,
+    "closed": true,
+    "lastOutcome": "failed"
+  },
+  "phase": "cleanup-deadline",
+  "readOnlySourceAllocatedBaselineBytes": 620605440,
+  "fixedInputAccounting": {
+    "stagedSource": "/development/paseo.worktrees/bundled-chromium-browser/.dev/native-browser-menu-static",
+    "fixedRuntime": "/development/paseo.worktrees/bundled-chromium-browser/.dev/native-browser-x64-runtime",
+    "scope": "Both roots included in baseline and every sample"
+  },
+  "runtimeRoot": "/tmp/pnm-6Py2eL",
+  "shortAlias": null,
+  "runtimeLayout": "physical-short-directory",
+  "runtimeDirectoryIdentity": {
+    "dev": 66308,
+    "ino": 7501239
+  },
+  "diagnostic": null,
+  "mode": "native",
+  "privateDisplay": {
+    "DISPLAY": ":38418",
+    "XAUTHORITY": "/tmp/paseo-browser-display-moWfyA/authority",
+    "authorityDirectory": "/tmp/paseo-browser-display-moWfyA",
+    "authorityMode": 384,
+    "authorityBytes": 49,
+    "executable": "/development/paseo.worktrees/bundled-chromium-browser/.dev/native-browser-x64-runtime/tools/usr/bin/Xvfb"
+  },
+  "privateOutputRoot": {
+    "root": "/tmp/pnm-6Py2eL",
+    "identity": {
+      "version": 1,
+      "dev": 66308,
+      "ino": 7501239,
+      "uid": 1000,
+      "mode": 448
+    },
+    "directories": {
+      "PASEO_METRO_CACHE_ROOT": "/tmp/pnm-6Py2eL/metro-cache",
+      "NODE_COMPILE_CACHE": "/tmp/pnm-6Py2eL/node-compile-cache",
+      "__UNSAFE_EXPO_HOME_DIRECTORY": "/tmp/pnm-6Py2eL/expo-home",
+      "TMPDIR": "/tmp/pnm-6Py2eL/tmp",
+      "TMP": "/tmp/pnm-6Py2eL/tmp",
+      "TEMP": "/tmp/pnm-6Py2eL/tmp",
+      "XDG_CACHE_HOME": "/tmp/pnm-6Py2eL/cache",
+      "XDG_CONFIG_HOME": "/tmp/pnm-6Py2eL/config",
+      "XDG_DATA_HOME": "/tmp/pnm-6Py2eL/data",
+      "XDG_STATE_HOME": "/tmp/pnm-6Py2eL/state",
+      "XDG_RUNTIME_DIR": "/tmp/pnm-6Py2eL/runtime",
+      "npm_config_cache": "/tmp/pnm-6Py2eL/npm-cache",
+      "NPM_CONFIG_CACHE": "/tmp/pnm-6Py2eL/npm-cache",
+      "PASEO_HOME": "/tmp/pnm-6Py2eL/paseo-home",
+      "PASEO_ELECTRON_USER_DATA_DIR": "/tmp/pnm-6Py2eL/electron-user-data",
+      "metroFileMap": "/tmp/pnm-6Py2eL/metro-cache/file-map",
+      "metroTransform": "/tmp/pnm-6Py2eL/metro-cache/transform"
+    }
+  },
+  "authenticatedXlibAdmission": "0",
+  "peakIncrementalBytes": 24641536,
+  "createdPorts": [
+    [
+      "daemonPort",
+      43651
+    ],
+    [
+      "expoPort",
+      44249
+    ],
+    [
+      "cdpPort",
+      39627
+    ],
+    [
+      "inspectorPort",
+      43245
+    ],
+    [
+      "targetPort",
+      35969
+    ]
+  ],
+  "portOwnerAdmissions": [
+    {
+      "name": "targetPort",
+      "port": 35969,
+      "identity": {
+        "pid": 2406024,
+        "birth": "11441739",
+        "parent": 2405495,
+        "group": 2406024,
+        "session": 2406024,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "29",
+          "inode": "25929072"
+        }
+      ],
+      "admittedMonotonicNs": "114418645555824"
+    },
+    {
+      "name": "daemonPort",
+      "port": 43651,
+      "identity": {
+        "pid": 2406236,
+        "birth": "11441863",
+        "parent": 2406024,
+        "group": 2406236,
+        "session": 2406236,
+        "state": "S"
+      },
+      "descriptors": [
+        {
+          "fd": "35",
+          "inode": "25929415"
+        }
+      ],
+      "admittedMonotonicNs": "114423281468726"
+    },
+    {
+      "name": "expoPort",
+      "port": 44249,
+      "identity": {
+        "pid": 2407138,
+        "birth": "11442344",
+        "parent": 2406024,
+        "group": 2407138,
+        "session": 2407138,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "21",
+          "inode": "25929589"
+        }
+      ],
+      "admittedMonotonicNs": "114426945159378"
+    }
+  ],
+  "error": "Error: Owned runtime stopped: sampler-error",
+  "cleanupWindow": {
+    "startedMonotonicNs": "114462744341729",
+    "maxMs": 5000,
+    "endedMonotonicNs": "114470761149507",
+    "elapsedMs": 8017.270186999995,
+    "exceeded": true
+  },
+  "stop": {
+    "kind": "sampler-error",
+    "error": "Collector exceeded3000ms"
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "114462956573820",
+      "ports": [
+        {
+          "port": 43651,
+          "atMonotonicNs": "114462880135916",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "25929415",
+              "ownedBy": [
+                {
+                  "pid": 2406236,
+                  "birth": "11441863",
+                  "parent": 2406024,
+                  "group": 2406236,
+                  "session": 2406236,
+                  "state": "S"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2406236,
+                "birth": "11441863",
+                "parent": 2406024,
+                "group": 2406236,
+                "session": 2406236,
+                "state": "S"
+              },
+              "actual": {
+                "pid": 2406236,
+                "birth": "11441863",
+                "parent": 2406024,
+                "group": 2406236,
+                "session": 2406236,
+                "state": "S"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2406236,
+                "birth": "11441863",
+                "parent": 2406024,
+                "group": 2406236,
+                "session": 2406236,
+                "state": "S"
+              },
+              "actual": {
+                "pid": 2406236,
+                "birth": "11441863",
+                "parent": 2406024,
+                "group": 2406236,
+                "session": 2406236,
+                "state": "S"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "35",
+              "inode": "25929415",
+              "target": "socket:[25929415]"
+            }
+          ]
+        },
+        {
+          "port": 44249,
+          "atMonotonicNs": "114462948755613",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "25929589",
+              "ownedBy": [
+                {
+                  "pid": 2407138,
+                  "birth": "11442344",
+                  "parent": 2406024,
+                  "group": 2407138,
+                  "session": 2407138,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2407138,
+                "birth": "11442344",
+                "parent": 2406024,
+                "group": 2407138,
+                "session": 2407138,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2407138,
+                "birth": "11442344",
+                "parent": 2406024,
+                "group": 2407138,
+                "session": 2407138,
+                "state": "R"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2407138,
+                "birth": "11442344",
+                "parent": 2406024,
+                "group": 2407138,
+                "session": 2407138,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2407138,
+                "birth": "11442344",
+                "parent": 2406024,
+                "group": 2407138,
+                "session": 2407138,
+                "state": "R"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "21",
+              "inode": "25929589",
+              "target": "socket:[25929589]"
+            }
+          ]
+        },
+        {
+          "port": 39627,
+          "atMonotonicNs": "114462955383868",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 43245,
+          "atMonotonicNs": "114462956197815",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 35969,
+          "atMonotonicNs": "114462956208335",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "25929072",
+              "ownedBy": [
+                {
+                  "pid": 2406024,
+                  "birth": "11441739",
+                  "parent": 2405495,
+                  "group": 2406024,
+                  "session": 2406024,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2406024,
+                "birth": "11441739",
+                "parent": 2405495,
+                "group": 2406024,
+                "session": 2406024,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2406024,
+                "birth": "11441739",
+                "parent": 2405495,
+                "group": 2406024,
+                "session": 2406024,
+                "state": "S"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2406024,
+                "birth": "11441739",
+                "parent": 2405495,
+                "group": 2406024,
+                "session": 2406024,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2406024,
+                "birth": "11441739",
+                "parent": 2405495,
+                "group": 2406024,
+                "session": 2406024,
+                "state": "S"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "29",
+              "inode": "25929072",
+              "target": "socket:[25929072]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "114465585309544",
+      "ports": [
+        {
+          "port": 43651,
+          "atMonotonicNs": "114465582667159",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 44249,
+          "atMonotonicNs": "114465585070910",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 39627,
+          "atMonotonicNs": "114465585144380",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 43245,
+          "atMonotonicNs": "114465585191419",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 35969,
+          "atMonotonicNs": "114465585209273",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "114465734145321",
+      "ports": [
+        {
+          "port": 43651,
+          "atMonotonicNs": "114465734077361",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 44249,
+          "atMonotonicNs": "114465734095185",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 39627,
+          "atMonotonicNs": "114465734099103",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 43245,
+          "atMonotonicNs": "114465734110474",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 35969,
+          "atMonotonicNs": "114465734112087",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 15271,
+    "changed": []
+  },
+  "measurementScope": "One-second sample ticks, single-flight allocated-disk collection and100ms process observations. Coalesced ticks and actual collector timings are recorded; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "114462747993684",
+      "endedMonotonicNs": "114462779688044"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "114462779702041",
+      "endedMonotonicNs": "114462984849289"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "114462984853648",
+      "endedMonotonicNs": "114465562847971"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "114465562857379",
+      "endedMonotonicNs": "114465565672903"
+    },
+    {
+      "name": "settle-owned-disk-collection",
+      "startedMonotonicNs": "114465565701267",
+      "endedMonotonicNs": "114465565819452"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "114465565825583",
+      "endedMonotonicNs": "114465566220555"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "114465566228750",
+      "endedMonotonicNs": "114465602903641"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "114465602910734",
+      "endedMonotonicNs": "114465712922924"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "114465712929747",
+      "endedMonotonicNs": "114465712980313"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "114465712991795",
+      "endedMonotonicNs": "114465728149960",
+      "error": "Error: Named fixture TCP port remains open or unknown"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "114465728163115",
+      "endedMonotonicNs": "114465741804395"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "114465741811519",
+      "endedMonotonicNs": "114465742105127"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "114465742108213",
+      "endedMonotonicNs": "114465896655170"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "114465896664828",
+      "endedMonotonicNs": "114465896786800"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "114465896788934",
+      "endedMonotonicNs": "114470730666140"
+    },
+    {
+      "name": "final-ownership-checkpoint",
+      "startedMonotonicNs": "114470730753756",
+      "endedMonotonicNs": "114470761133176"
+    },
+    {
+      "name": "global-cleanup-deadline",
+      "startedMonotonicNs": "114462744341729",
+      "endedMonotonicNs": "114470761149507",
+      "error": "Observed cleanup exceeded5000ms"
+    },
+    {
+      "name": "global-deadline-checkpoint",
+      "startedMonotonicNs": "114470761348996",
+      "endedMonotonicNs": "114470779456389"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T22:05:31.668Z",
+  "budgetQualification": "UNQUALIFIED measurement failure or stop"
+}

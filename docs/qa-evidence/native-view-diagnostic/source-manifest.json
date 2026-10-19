@@ -1,0 +1,21 @@
+{
+  "packages/app/src/desktop/browser/native-session.electron.ts": "33658bdaf1a0ba7ab7549575ca62f253de7cbe5ca2b8bbabe76c8cf4c83039af",
+  "packages/app/src/desktop/host.ts": "1dfa4060df24a2dd4a2ad7294d789e760b9214472754b8454c91322563e3f23d",
+  "packages/desktop/capture-harness/main.js": "1339d0689a046e82ea2c186633a6d2f0d72a3e91039bbf3bdbd3f77133a39e33",
+  "packages/desktop/capture-harness/native-view-fixture.js": "0963602a7b9dfb0c6d6b8c2e8aaed84f96904abc387df48177726d4236622835",
+  "packages/desktop/electron-builder.yml": "181e27b26ae8f4d0a5a0bbcce005ba20ee2a605642f2d87da87cd423597b8d7e",
+  "packages/desktop/src/features/browser-automation/ipc.test.ts": "7342d89241d613281fac92310c544f47bb46e1c2180a4e636406c0ee51ef1f17",
+  "packages/desktop/src/features/browser-automation/ipc.ts": "e1eaecd206b6ad3f581bf38cc53484938ae726d1b799965f02d52313c4b8efcc",
+  "packages/desktop/src/features/browser-profile.test.ts": "1570a1e08da3e178a901cb20f4d7b511207c45dfe917f192dcf0e925013f70d2",
+  "packages/desktop/src/features/browser-profile.ts": "c7c0e0e2aaa46d9d2cea117297b24b8b94ea2ef64ad80a1383767df72caadbfc",
+  "packages/desktop/src/features/browser-views/MICROSOFT-LICENSE.txt": "a86220b08695d45b4016390dec8090d8ba02ea95bf1406c395698bed9d1d30cf",
+  "packages/desktop/src/features/browser-views/capture.ts": "463a5c61c27c51f0b4105393682a87b27f5f77ae5431ebcfc29b71062ab7500f",
+  "packages/desktop/src/features/browser-views/contracts.ts": "69ad7735e72707b2df064b0d7827c1e90a979bbfd7f5624f74584a931b1114f4",
+  "packages/desktop/src/features/browser-views/ipc.ts": "8f9f2266c22d900ee4e20fe4cd61d7754d71d043badac413f8c5307f1ad7ac41",
+  "packages/desktop/src/features/browser-views/owner.ts": "4783f314a11a0df5893ee4bed7168706ce5018371eedf798c08e24917e0f8acc",
+  "packages/desktop/src/features/browser-views/surfaces.ts": "c7074740fddadab613129e2458e8a320eb5936906997433248e33ddc75bcb13f",
+  "packages/desktop/src/features/browser-webviews/index.test.ts": "401c2c2438370fcfc4d064c2ad0583bab80f51b0db538ac40c868a32df3792ee",
+  "packages/desktop/src/features/browser-webviews/index.ts": "41fdf5f78a13c894d93d43d0b6e46348afd68577ef33f289d4fa914bf4d39674",
+  "packages/desktop/src/main.ts": "b30da5e1e15a3e4bbaf342f47cc1af41adcf43981174857bbb31594963d98b8d",
+  "packages/desktop/src/preload.ts": "f4660b3ebcc341ef33036391922bc645b305a2ef8ff9c44a4e940cfec2090c44"
+}

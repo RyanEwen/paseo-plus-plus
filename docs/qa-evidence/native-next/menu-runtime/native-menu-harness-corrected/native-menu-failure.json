@@ -1,0 +1,66 @@
+{
+  "error": "Error: Native pane stage deadline: menu-fresh-real-still-and-key-routing",
+  "receipts": [
+    {
+      "name": "menu-native-source-preconditions",
+      "result": {
+        "zoom": {
+          "host": 1
+        },
+        "guest": {
+          "width": 1920,
+          "height": 1080,
+          "dpr": 1
+        },
+        "info": {
+          "browserId": "fcb37f0e-4503-4003-9262-5ab78f227221",
+          "contentsId": 2,
+          "hostId": 1,
+          "profilePath": "/tmp/pnm-RhJJvw/paseo-desktop-browser-e2e-B5EW7K/electron-user-data/Partitions/paseo-browser",
+          "captureCount": 0,
+          "mode": "normal",
+          "held": null,
+          "events": [],
+          "nativeVisible": true,
+          "hostFocused": true,
+          "hostContentsFocused": false,
+          "guestFocused": true
+        }
+      }
+    }
+  ],
+  "paint": {
+    "area": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "presentation": {
+      "runtime": "44.2.0",
+      "arch": "arm64",
+      "visible": true,
+      "minimized": false,
+      "focused": true,
+      "contents": [
+        {
+          "id": 2,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:34839/next",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 1,
+          "type": "window",
+          "throttling": true,
+          "url": "http://localhost:35075/h/srv_Uau-u6oW1dVS/workspace/desktop-browser-original",
+          "captured": true,
+          "widgetVisibility": "visible"
+        }
+      ]
+    },
+    "output": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/native-menu-harness-corrected/menu-failure-before-cleanup.png"
+  }
+}

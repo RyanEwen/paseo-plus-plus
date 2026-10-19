@@ -1,0 +1,17 @@
+{
+  "result": "deadline-no-capture",
+  "timeoutSeconds": 45,
+  "frozenSourceHashesMatch": true,
+  "static": {
+    "ownershipTestsPassed": 20,
+    "targetedLint": "pass",
+    "desktopTypecheck": "pass",
+    "owningBuild": "pass"
+  },
+  "sourceDiagnosis": "WebContentsView creates WebContents through default preferences rather than assigning legacy BrowserView type; admission now requires exact creator view/contents pair and same profile/live host",
+  "runtimeStage": "unknown: no stage receipts before timeout",
+  "pixels": "no captures returned; unqualified",
+  "cleanup": "fixture PID2086253 and children absent; private display24945 stopped/socket absent",
+  "budget": "evidence and owning declarations far below256MiB; no downloads/copies",
+  "next": "Add nonsecret stage receipts and native admission facts before requesting another bounded run"
+}

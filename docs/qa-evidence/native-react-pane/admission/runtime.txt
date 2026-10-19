@@ -1,0 +1,25 @@
+Browser desktop browser E2E failed. Artifacts: /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/admission
+Error: Native CSS viewport mismatch: {"width":1920,"height":1080,"scale":1,"draft":"unsaveddraft"}
+    at assert (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:39:25)
+    at capture (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:168:5)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async recordStage (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:20:20)
+    at async stage (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:94:20)
+    at async runNativePaneRegression (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:307:18)
+    at async main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1414:22)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1529:1
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: Native CSS viewport mismatch: {"width":1920,"height":1080,"scale":1,"draft":"unsaveddraft"}
+    at assert (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:39:25)
+    at capture (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:168:5)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async recordStage (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:20:20)
+    at async stage (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:94:20)
+    at async runNativePaneRegression (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:307:18)
+    at async main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1414:22)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1529:1
+
+Node.js v24.18.0

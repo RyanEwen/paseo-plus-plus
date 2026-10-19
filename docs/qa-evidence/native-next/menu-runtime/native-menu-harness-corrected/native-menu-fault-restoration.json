@@ -1,0 +1,21 @@
+[
+  {
+    "name": "restore-faults",
+    "result": {
+      "surfaceRestored": true,
+      "ownerMethodsRestored": true,
+      "contentsId": 2
+    }
+  },
+  {
+    "name": "remove-host-listeners"
+  },
+  {
+    "name": "close-owned-tab",
+    "error": "[object ErrorEvent]"
+  },
+  {
+    "name": "remove-journey-subscription",
+    "error": "Error: page.evaluate: Target page, context or browser has been closed"
+  }
+]

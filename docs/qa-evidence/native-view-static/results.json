@@ -1,0 +1,47 @@
+{
+  "recordedAtUtc": "2026-10-14T06:00:54.506288+00:00",
+  "branch": "feat/bundled-chromium-browser",
+  "base": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "cpuAffinity": "0,1",
+  "sources": {
+    "packages/app/src/desktop/browser/native-session.electron.ts": "33658bdaf1a0ba7ab7549575ca62f253de7cbe5ca2b8bbabe76c8cf4c83039af",
+    "packages/app/src/desktop/host.ts": "1dfa4060df24a2dd4a2ad7294d789e760b9214472754b8454c91322563e3f23d",
+    "packages/desktop/capture-harness/main.js": "1339d0689a046e82ea2c186633a6d2f0d72a3e91039bbf3bdbd3f77133a39e33",
+    "packages/desktop/capture-harness/native-view-fixture.js": "7574e2c8c91667537b5406c6c9df43161158da6f35cde3898173a507fac3dc00",
+    "packages/desktop/electron-builder.yml": "181e27b26ae8f4d0a5a0bbcce005ba20ee2a605642f2d87da87cd423597b8d7e",
+    "packages/desktop/src/features/browser-automation/ipc.test.ts": "7342d89241d613281fac92310c544f47bb46e1c2180a4e636406c0ee51ef1f17",
+    "packages/desktop/src/features/browser-automation/ipc.ts": "e1eaecd206b6ad3f581bf38cc53484938ae726d1b799965f02d52313c4b8efcc",
+    "packages/desktop/src/features/browser-profile.test.ts": "1570a1e08da3e178a901cb20f4d7b511207c45dfe917f192dcf0e925013f70d2",
+    "packages/desktop/src/features/browser-profile.ts": "c7c0e0e2aaa46d9d2cea117297b24b8b94ea2ef64ad80a1383767df72caadbfc",
+    "packages/desktop/src/features/browser-views/MICROSOFT-LICENSE.txt": "a86220b08695d45b4016390dec8090d8ba02ea95bf1406c395698bed9d1d30cf",
+    "packages/desktop/src/features/browser-views/capture.ts": "463a5c61c27c51f0b4105393682a87b27f5f77ae5431ebcfc29b71062ab7500f",
+    "packages/desktop/src/features/browser-views/contracts.ts": "69ad7735e72707b2df064b0d7827c1e90a979bbfd7f5624f74584a931b1114f4",
+    "packages/desktop/src/features/browser-views/ipc.ts": "8f9f2266c22d900ee4e20fe4cd61d7754d71d043badac413f8c5307f1ad7ac41",
+    "packages/desktop/src/features/browser-views/owner.ts": "cc29645f1ea60f69f93cef0a143a25fc0a69663debc4414215fc79639f3645a7",
+    "packages/desktop/src/features/browser-views/surfaces.ts": "c7074740fddadab613129e2458e8a320eb5936906997433248e33ddc75bcb13f",
+    "packages/desktop/src/features/browser-webviews/index.test.ts": "abe749afd018fa30690940257671403075ad6294316c26af86fb84b7b42fc2b6",
+    "packages/desktop/src/features/browser-webviews/index.ts": "dd0d89484ac56ce0031f55bcfbf832815fc9061ec42043874948c9ced83a37fd",
+    "packages/desktop/src/main.ts": "b30da5e1e15a3e4bbaf342f47cc1af41adcf43981174857bbb31594963d98b8d",
+    "packages/desktop/src/preload.ts": "f4660b3ebcc341ef33036391922bc645b305a2ef8ff9c44a4e940cfec2090c44"
+  },
+  "checks": {
+    "affectedSuites": "54 passed across 3 existing suites",
+    "postFixAffectedSuites": "ownership/profile rechecked, automation unchanged after green",
+    "targetedLint": "passed, 0 warnings/errors",
+    "desktopTypecheck": "passed",
+    "format": "passed",
+    "diffCheck": "passed"
+  },
+  "runtimeRun": false,
+  "nativeAdmissionProposal": {
+    "maximumIncrementalBytes": 268435456,
+    "expectedPngBytesUpperBudget": 67108864,
+    "logsAndReceiptsBudget": 4194304,
+    "profile": "fresh in-memory session, no persistent profile directory",
+    "display": "existing authenticated isolated display required; no human display",
+    "server": "ephemeral localhost port closed in finally",
+    "newDependencies": false,
+    "newCopies": false,
+    "nativeRunRequiresSeparateGrant": true
+  }
+}

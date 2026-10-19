@@ -1,0 +1,55 @@
+{"stage":"fixture","status":"started","recordedAtUtc":"2026-10-14T21:08:42.971Z","platform":"linux","architecture":"arm64","gate":"minimized","electron":"44.5.1"}
+{"stage":"server-listen","status":"started","recordedAtUtc":"2026-10-14T21:08:42.972Z","timeoutMs":8000}
+{"stage":"server-listen","status":"completed","recordedAtUtc":"2026-10-14T21:08:42.976Z"}
+{"stage":"server-port","status":"listening","recordedAtUtc":"2026-10-14T21:08:42.976Z","host":"127.0.0.1","port":46693}
+{"stage":"0:create","status":"started","recordedAtUtc":"2026-10-14T21:08:43.024Z","timeoutMs":8000}
+{"stage":"0:create","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.032Z"}
+{"stage":"0:admission","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.033Z","type":"window","profileMatches":true,"hostId":1,"contentsId":2,"hostDestroyed":false,"contentsDestroyed":false}
+{"stage":"0:navigate","status":"started","recordedAtUtc":"2026-10-14T21:08:43.033Z","timeoutMs":8000}
+{"stage":"0:navigate","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.128Z"}
+{"stage":"0:draft","status":"started","recordedAtUtc":"2026-10-14T21:08:43.128Z","timeoutMs":8000}
+{"stage":"0:draft","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.130Z"}
+{"stage":"0:resize","status":"started","recordedAtUtc":"2026-10-14T21:08:43.130Z"}
+{"stage":"0:resize","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.131Z"}
+{"stage":"0:native-geometry","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.131Z","bounds":{"x":0,"y":0,"width":672,"height":1497},"viewVisible":false,"hostBounds":{"x":1760,"y":1827,"width":320,"height":213},"hostVisible":false,"hostMinimized":false}
+{"stage":"0:pre-capture-metrics","status":"started","recordedAtUtc":"2026-10-14T21:08:43.131Z","timeoutMs":8000}
+{"stage":"0:pre-capture-metrics","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.132Z"}
+{"stage":"0:pre-capture-css-geometry","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.132Z","width":1280,"height":800,"scale":1}
+{"stage":"0:background:native-state-before","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.132Z","hostVisible":false,"hostMinimized":false,"hostFocused":false,"guestFocused":false,"nativeBounds":{"x":0,"y":0,"width":672,"height":1497},"viewVisible":false,"display":{"accelerometerSupport":"unknown","bounds":{"x":0,"y":0,"width":3840,"height":3840},"colorDepth":24,"colorSpace":"{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}","depthPerComponent":8,"detected":true,"displayFrequency":0,"id":60,"internal":false,"label":"","maximumCursorSize":{"width":0,"height":0},"monochrome":false,"nativeOrigin":{"x":0,"y":0},"rotation":0,"scaleFactor":1,"size":{"width":3840,"height":3840},"workArea":{"x":0,"y":0,"width":3840,"height":3840},"workAreaSize":{"width":3840,"height":3840},"touchSupport":"unknown"},"hostZoom":1,"guestZoom":1}
+{"stage":"0:background:paint-change","status":"started","recordedAtUtc":"2026-10-14T21:08:43.132Z","timeoutMs":8000}
+{"stage":"0:background:paint-change","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.132Z"}
+{"stage":"0:background:capture","status":"started","recordedAtUtc":"2026-10-14T21:08:43.133Z","timeoutMs":12000}
+{"stage":"0:background:capture","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.188Z"}
+{"stage":"0:background:metrics","status":"started","recordedAtUtc":"2026-10-14T21:08:43.203Z","timeoutMs":8000}
+{"stage":"0:background:metrics","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.206Z"}
+{"stage":"0:background:post-capture-css-geometry","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.206Z","width":672,"height":1497,"scale":1,"draft":"unsaved draft","cookie":"fixture=retained"}
+{"stage":"0:background:physical-image","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.206Z","pngSize":{"width":672,"height":1497},"nativeImageSize":{"width":672,"height":1497},"representations":[1]}
+{"stage":"wm:show-inactive","status":"started","recordedAtUtc":"2026-10-14T21:08:43.209Z","timeoutMs":3000}
+{"stage":"wm:show-inactive","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.210Z"}
+{"stage":"wm:minimize","status":"started","recordedAtUtc":"2026-10-14T21:08:43.210Z","timeoutMs":3000}
+{"stage":"wm:minimize","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.217Z"}
+{"stage":"0:minimized:native-state-before","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.217Z","hostVisible":false,"hostMinimized":true,"hostFocused":false,"guestFocused":false,"nativeBounds":{"x":0,"y":0,"width":672,"height":1497},"viewVisible":false,"display":{"accelerometerSupport":"unknown","bounds":{"x":0,"y":0,"width":3840,"height":3840},"colorDepth":24,"colorSpace":"{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}","depthPerComponent":8,"detected":true,"displayFrequency":0,"id":60,"internal":false,"label":"","maximumCursorSize":{"width":0,"height":0},"monochrome":false,"nativeOrigin":{"x":0,"y":0},"rotation":0,"scaleFactor":1,"size":{"width":3840,"height":3840},"workArea":{"x":0,"y":0,"width":3840,"height":3840},"workAreaSize":{"width":3840,"height":3840},"touchSupport":"unknown"},"hostZoom":1,"guestZoom":1}
+{"stage":"0:minimized:paint-change","status":"started","recordedAtUtc":"2026-10-14T21:08:43.217Z","timeoutMs":8000}
+{"stage":"0:minimized:paint-change","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.219Z"}
+{"stage":"0:minimized:capture","status":"started","recordedAtUtc":"2026-10-14T21:08:43.219Z","timeoutMs":12000}
+{"stage":"0:minimized:capture","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.250Z"}
+{"stage":"0:minimized:metrics","status":"started","recordedAtUtc":"2026-10-14T21:08:43.262Z","timeoutMs":8000}
+{"stage":"0:minimized:metrics","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.263Z"}
+{"stage":"0:minimized:post-capture-css-geometry","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.263Z","width":672,"height":1497,"scale":1,"draft":"unsaved draft","cookie":"fixture=retained"}
+{"stage":"0:minimized:physical-image","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.263Z","pngSize":{"width":672,"height":1497},"nativeImageSize":{"width":672,"height":1497},"representations":[1]}
+{"stage":"wm:restore","status":"started","recordedAtUtc":"2026-10-14T21:08:43.265Z","timeoutMs":3000}
+{"stage":"wm:restore","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.266Z"}
+{"stage":"0:restored:native-state-before","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.267Z","hostVisible":true,"hostMinimized":false,"hostFocused":false,"guestFocused":false,"nativeBounds":{"x":0,"y":0,"width":672,"height":1497},"viewVisible":true,"display":{"accelerometerSupport":"unknown","bounds":{"x":0,"y":0,"width":3840,"height":3840},"colorDepth":24,"colorSpace":"{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}","depthPerComponent":8,"detected":true,"displayFrequency":0,"id":60,"internal":false,"label":"","maximumCursorSize":{"width":0,"height":0},"monochrome":false,"nativeOrigin":{"x":0,"y":0},"rotation":0,"scaleFactor":1,"size":{"width":3840,"height":3840},"workArea":{"x":0,"y":0,"width":3840,"height":3840},"workAreaSize":{"width":3840,"height":3840},"touchSupport":"unknown"},"hostZoom":1,"guestZoom":1}
+{"stage":"0:restored:paint-change","status":"started","recordedAtUtc":"2026-10-14T21:08:43.267Z","timeoutMs":8000}
+{"stage":"0:restored:paint-change","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.267Z"}
+{"stage":"0:restored:capture","status":"started","recordedAtUtc":"2026-10-14T21:08:43.268Z","timeoutMs":12000}
+{"stage":"0:restored:capture","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.274Z"}
+{"stage":"0:restored:metrics","status":"started","recordedAtUtc":"2026-10-14T21:08:43.286Z","timeoutMs":8000}
+{"stage":"0:restored:metrics","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.287Z"}
+{"stage":"0:restored:post-capture-css-geometry","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.287Z","width":672,"height":1497,"scale":1,"draft":"unsaved draft","cookie":"fixture=retained"}
+{"stage":"0:restored:physical-image","status":"observed","recordedAtUtc":"2026-10-14T21:08:43.287Z","pngSize":{"width":672,"height":1497},"nativeImageSize":{"width":672,"height":1497},"representations":[1]}
+{"stage":"cleanup","status":"started","recordedAtUtc":"2026-10-14T21:08:43.291Z"}
+{"stage":"server-close","status":"started","recordedAtUtc":"2026-10-14T21:08:43.294Z","timeoutMs":2000}
+{"stage":"server-close","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.295Z"}
+{"stage":"server-port","status":"closed","recordedAtUtc":"2026-10-14T21:08:43.295Z","host":"127.0.0.1","port":46693}
+{"stage":"cleanup","status":"completed","recordedAtUtc":"2026-10-14T21:08:43.295Z"}

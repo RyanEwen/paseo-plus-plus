@@ -1,0 +1,465 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/app/src/desktop/browser/native-page.electron.ts packages/app/src/desktop/browser/native-session.electron.ts packages/app/src/desktop/browser/pane/element-selector.electron.test.ts packages/app/src/desktop/browser/pane/index.electron.tsx packages/app/src/desktop/browser/resident-native-pages.electron.ts packages/app/src/desktop/host.ts packages/desktop/capture-harness/main.js packages/desktop/capture-harness/native-input-fixture.js packages/desktop/capture-harness/native-parent-clip-fixture.js packages/desktop/capture-harness/native-view-fixture.js packages/desktop/src/features/browser-views/contracts.ts packages/desktop/src/features/browser-views/owner.ts packages/desktop/src/features/browser-webviews/index.test.ts packages/desktop/src/preload.ts docs/qa-evidence/native-next/prepared-runtime.ts
+
+
+  x eslint(complexity): function `receive` has a complexity of 21. Maximum allowed is 20.
+    ,-[packages/app/src/desktop/browser/native-page.electron.ts:56:3]
+ 55 |       }
+ 56 | ,->   function receive(next: DesktopNativeBrowserState): void {
+ 57 | |       if (!connected) return;
+ 58 | |       const previous = state;
+ 59 | |       state = next;
+ 60 | |       if (next.presentationScale !== previous?.presentationScale) emit("presentation-changed");
+ 61 | |       if (next.focused && !previous?.focused) emit("focus");
+ 62 | |       if (next.url !== previous?.url) emit("did-navigate", { url: next.url });
+ 63 | |       if (next.title !== previous?.title) emit("page-title-updated", { title: next.title });
+ 64 | |       if (next.faviconUrl !== previous?.faviconUrl)
+ 65 | |         emit("page-favicon-updated", { favicons: next.faviconUrl ? [next.faviconUrl] : [] });
+ 66 | |       if (next.isLoading !== previous?.isLoading) {
+ 67 | |         emit(next.isLoading ? "did-start-loading" : "did-stop-loading");
+ 68 | |         if (!next.isLoading) emit("dom-ready");
+ 69 | |       }
+ 70 | |       if (next.lastError && next.lastError !== previous?.lastError)
+ 71 | |         emit("did-fail-load", { errorDescription: next.lastError, isMainFrame: true });
+ 72 | `->   }
+ 73 |       const ready = createSession({ ...input, onState: receive });
+    `----
+
+  x eslint(complexity): async function `runNativeViewFixture` has a complexity of 21. Maximum allowed is 20.
+     ,-[packages/desktop/capture-harness/native-view-fixture.js:224:1]
+ 223 |      */
+ 224 | ,-> async function runNativeViewFixture(outDir, { gate = "hidden" } = {}) {
+ 225 | |     assert.ok(["hidden", "minimized", "dpr15"].includes(gate));
+ 226 | |     if (gate !== "hidden") {
+ 227 | |       assert.equal(process.platform, "linux");
+ 228 | |       assert.equal(process.env.PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY, "1");
+ 229 | |       assert.match(process.env.DISPLAY ?? "", /^:[2-9]\d{4}$/);
+ 230 | |       assert.ok(process.env.XAUTHORITY, "Owned authenticated display is required");
+ 231 | |     }
+ 232 | |     const { record, step } = createNativeFixtureDiagnostics(outDir);
+ 233 | |     record("fixture", "started", {
+ 234 | |       platform: process.platform,
+ 235 | |       architecture: process.arch,
+ 236 | |       gate,
+ 237 | |       electron: process.versions.electron,
+ 238 | |     });
+ 239 | |     const server = http.createServer((_request, response) => {
+ 240 | |       response.setHeader("Content-Type", "text/html");
+ 241 | |       response.end(`<!doctype html><style>html,body{margin:0;background:#fff}
+ 242 | |         #top,#bottom{position:fixed;left:0;right:0;height:32px}
+ 243 | |         #top{top:0;background:rgb(17,34,51)}#bottom{bottom:0;background:rgb(68,85,102)}</style>
+ 244 | |         <div id=top></div><input id=draft style="margin-top:60px"><div id=bottom></div>`);
+ 245 | |     });
+ 246 | |     let host;
+ 247 | |     try {
+ 248 | |       await step(
+ 249 | |         "server-listen",
+ 250 | |         () =>
+ 251 | |           new Promise((resolve, reject) => {
+ 252 | |             server.once("error", reject);
+ 253 | |             server.listen(0, "127.0.0.1", resolve);
+ 254 | |           }),
+ 255 | |       );
+ 256 | |       const serverPort = server.address().port;
+ 257 | |       record("server-port", "listening", { host: "127.0.0.1", port: serverPort });
+ 258 | |       const profile = session.fromPartition(`native-fixture-${randomUUID()}`);
+ 259 | |       const keyboard = new BrowserKeyboard(getPaseoBrowserWebviewRegistry());
+ 260 | |       const owner = new NativeBrowserViewOwner({
+ 261 | |         profile: () => profile,
+ 262 | |         preloadPath: () =>
+ 263 | |           path.resolve(__dirname, "../dist/features/browser-keyboard/guest-preload.js"),
+ 264 | |         prepare: (contents, window) =>
+ 265 | |           keyboard.attach({ contents, hostContents: window.webContents }),
+ 266 | |       });
+ 267 | |       host = new BrowserWindow({ show: false, width: 320, height: 240 });
+ 268 | |       owner.registerHost(host);
+ 269 | |       const hostId = host.webContents.id;
+ 270 | |       const address = `http://127.0.0.1:${server.address().port}`;
+ 271 | |       const receipts = [];
+ 272 | |       const viewports =
+ 273 | |         gate === "hidden"
+ 274 | |           ? [
+ 275 | |               [672, 1497],
+ 276 | |               [1008, 2246],
+ 277 | |             ]
+ 278 | |           : [[672, 1497]];
+ 279 | |       for (const [index, dimensions] of viewports.entries()) {
+ 280 | |         const browserId = `native-fixture-${index}`;
+ 281 | |         const state = await step(`${index}:create`, () =>
+ 282 | |           owner.create(hostId, {
+ 283 | |             browserId,
+ 284 | |             workspaceId: `workspace-${index}`,
+ 285 | |             url: address,
+ 286 | |           }),
+ 287 | |         );
+ 288 | |         const contents = webContents.fromId(state.webContentsId);
+ 289 | |         record(`${index}:admission`, "observed", {
+ 290 | |           type: contents.getType(),
+ 291 | |           profileMatches: contents.session === profile,
+ 292 | |           hostId,
+ 293 | |           contentsId: contents.id,
+ 294 | |           hostDestroyed: host.isDestroyed(),
+ 295 | |           contentsDestroyed: contents.isDestroyed(),
+ 296 | |         });
+ 297 | |         await step(`${index}:navigate`, () =>
+ 298 | |           owner.navigate(hostId, browserId, `${address}/loaded-${index}`),
+ 299 | |         );
+ 300 | |         await step(`${index}:draft`, () =>
+ 301 | |           contents.executeJavaScript(
+ 302 | |             "document.querySelector('#draft').value='unsaved draft';document.cookie='fixture=retained;SameSite=Lax'",
+ 303 | |           ),
+ 304 | |         );
+ 305 | |         record(`${index}:resize`, "started");
+ 306 | |         owner.present(hostId, {
+ 307 | |           viewportMode: "fixed",
+ 308 | |           browserId,
+ 309 | |           visible: false,
+ 310 | |           bounds: { x: 0, y: 0, width: dimensions[0], height: dimensions[1] },
+ 311 | |         });
+ 312 | |         record(`${index}:resize`, "completed");
+ 313 | |         const nativeView = host.contentView.children.find((child) => child.webContents === contents);
+ 314 | |         assert.ok(nativeView, "Created native view remains attached to its actual host");
+ 315 | |         record(`${index}:native-geometry`, "observed", {
+ 316 | |           bounds: nativeView.getBounds(),
+ 317 | |           viewVisible: nativeView.getVisible(),
+ 318 | |           hostBounds: host.getContentBounds(),
+ 319 | |           hostVisible: host.isVisible(),
+ 320 | |           hostMinimized: host.isMinimized(),
+ 321 | |         });
+ 322 | |         // Record pre-capture geometry without gating the production readiness path.
+ 323 | |         // Hidden-view priming is owned by surface.capture, as in VS Code. Exact CSS
+ 324 | |         // dimensions and fresh pixels must both pass after that call returns.
+ 325 | |         record(
+ 326 | |           `${index}:pre-capture-css-geometry`,
+ 327 | |           "observed",
+ 328 | |           await step(`${index}:pre-capture-metrics`, () =>
+ 329 | |             contents.executeJavaScript(
+ 330 | |               "({width:innerWidth,height:innerHeight,scale:devicePixelRatio})",
+ 331 | |             ),
+ 332 | |           ),
+ 333 | |         );
+ 334 | |         const surface = getNativeBrowserSurface(contents.id);
+ 335 | |         assert.ok(surface);
+ 336 | |         const phases =
+ 337 | |           gate === "minimized" ? ["background", "minimized", "restored"] : ["background"];
+ 338 | |         const guestZoom = contents.getZoomFactor();
+ 339 | |         assert.equal(guestZoom, 1, "Observe the admitted guest zoom, never repair it");
+ 340 | |         for (const [phaseIndex, phase] of phases.entries()) {
+ 341 | |           if (phase === "minimized") {
+ 342 | |             await step(
+ 343 | |               "wm:show-inactive",
+ 344 | |               () =>
+ 345 | |                 acknowledgeNativeWindowState(
+ 346 | |                   host,
+ 347 | |                   () => host.showInactive(),
+ 348 | |                   () => host.isVisible(),
+ 349 | |                 ),
+ 350 | |               3000,
+ 351 | |             );
+ 352 | |             await step(
+ 353 | |               "wm:minimize",
+ 354 | |               () =>
+ 355 | |                 acknowledgeNativeWindowState(
+ 356 | |                   host,
+ 357 | |                   () => host.minimize(),
+ 358 | |                   () => host.isMinimized(),
+ 359 | |                 ),
+ 360 | |               3000,
+ 361 | |             );
+ 362 | |           } else if (phase === "restored") {
+ 363 | |             await step(
+ 364 | |               "wm:restore",
+ 365 | |               () =>
+ 366 | |                 acknowledgeNativeWindowState(
+ 367 | |                   host,
+ 368 | |                   () => host.restore(),
+ 369 | |                   () => !host.isMinimized() && host.isVisible(),
+ 370 | |                 ),
+ 371 | |               3000,
+ 372 | |             );
+ 373 | |             owner.present(hostId, {
+ 374 | |               viewportMode: "fixed",
+ 375 | |               browserId,
+ 376 | |               visible: true,
+ 377 | |               bounds: { x: 0, y: 0, width: dimensions[0], height: dimensions[1] },
+ 378 | |             });
+ 379 | |           }
+ 380 | |           const stateBefore = {
+ 381 | |             hostVisible: host.isVisible(),
+ 382 | |             hostMinimized: host.isMinimized(),
+ 383 | |             hostFocused: host.isFocused(),
+ 384 | |             guestFocused: contents.isFocused(),
+ 385 | |             nativeBounds: nativeView.getBounds(),
+ 386 | |             viewVisible: nativeView.getVisible(),
+ 387 | |             display: screen.getDisplayMatching(host.getBounds()),
+ 388 | |             hostZoom: host.webContents.getZoomFactor(),
+ 389 | |             guestZoom: contents.getZoomFactor(),
+ 390 | |           };
+ 391 | |           record(`${index}:${phase}:native-state-before`, "observed", stateBefore);
+ 392 | |           if (gate !== "hidden") assert.equal(stateBefore.hostZoom, 1);
+ 393 | |           if (phase === "minimized") assert.equal(stateBefore.hostMinimized, true);
+ 394 | |           if (phase === "restored") assert.equal(stateBefore.hostMinimized, false);
+ 395 | |           const color = [(68 + phaseIndex * 37 + index * 51) % 256, 85, 102];
+ 396 | |           const topColor = [(170 + phaseIndex * 23) % 256, 51 + index * 17, 85];
+ 397 | |           await step(`${index}:${phase}:paint-change`, () =>
+ 398 | |             contents.executeJavaScript(
+ 399 | |               `document.querySelector('#bottom').style.background='rgb(${color.join(",")})';document.querySelector('#top').style.background='rgb(${topColor.join(",")})'`,
+ 400 | |             ),
+ 401 | |           );
+ 402 | |           const image = await step(
+ 403 | |             `${index}:${phase}:capture`,
+ 404 | |             () => surface.capture(AbortSignal.timeout(10000)),
+ 405 | |             12000,
+ 406 | |           );
+ 407 | |           const png = image.toPNG();
+ 408 | |           await fs.writeFile(path.join(outDir, `native-${index}-${phase}.png`), png);
+ 409 | |           // Decode the returned PNG as physical pixels. NativeImage.getSize() may
+ 410 | |           // describe a DIP representation; no resize or resampling is performed.
+ 411 | |           const decoded = nativeImage.createFromBuffer(png);
+ 412 | |           const metrics = await step(`${index}:${phase}:metrics`, () =>
+ 413 | |             contents.executeJavaScript(
+ 414 | |               "({width:innerWidth,height:innerHeight,scale:devicePixelRatio,draft:document.querySelector('#draft').value,cookie:document.cookie})",
+ 415 | |             ),
+ 416 | |           );
+ 417 | |           record(`${index}:${phase}:post-capture-css-geometry`, "observed", metrics);
+ 418 | |           const size = decoded.getSize();
+ 419 | |           record(`${index}:${phase}:physical-image`, "observed", {
+ 420 | |             pngSize: size,
+ 421 | |             nativeImageSize: image.getSize(),
+ 422 | |             representations: image.getScaleFactors(),
+ 423 | |           });
+ 424 | |           assert.equal(metrics.width, dimensions[0]);
+ 425 | |           assert.equal(metrics.height, dimensions[1]);
+ 426 | |           assert.equal(metrics.draft, "unsaved draft");
+ 427 | |           assert.match(metrics.cookie, /fixture=retained/);
+ 428 | |           if (gate === "dpr15") {
+ 429 | |             assert.equal(stateBefore.display.scaleFactor, 1.5);
+ 430 | |             assert.equal(metrics.scale, 1.5);
+ 431 | |           }
+ 432 | |           assert.equal(stateBefore.nativeBounds.width, dimensions[0]);
+ 433 | |           assert.equal(stateBefore.nativeBounds.height, dimensions[1]);
+ 434 | |           assert.deepEqual(nativeView.getBounds(), stateBefore.nativeBounds);
+ 435 | |           assert.equal(nativeView.getVisible(), phase === "restored");
+ 436 | |           assert.equal(host.isVisible(), stateBefore.hostVisible);
+ 437 | |           assert.equal(host.isMinimized(), stateBefore.hostMinimized);
+ 438 | |           assert.equal(contents.getZoomFactor(), guestZoom);
+ 439 | |           assert.equal(contents.session, profile);
+ 440 | |           assert.equal(owner.snapshot(hostId, browserId).webContentsId, state.webContentsId);
+ 441 | |           assert.equal(size.width, Math.round(metrics.width * metrics.scale));
+ 442 | |           assert.equal(size.height, Math.round(metrics.height * metrics.scale));
+ 443 | |           const bitmap = decoded.toBitmap();
+ 444 | |           const pixel = (y) => {
+ 445 | |             const offset = (y * size.width + Math.floor(size.width / 2)) * 4;
+ 446 | |             return [bitmap[offset + 2], bitmap[offset + 1], bitmap[offset]];
+ 447 | |           };
+ 448 | |           assert.deepEqual(pixel(Math.round(8 * metrics.scale)), topColor);
+ 449 | |           assert.deepEqual(pixel(size.height - Math.round(8 * metrics.scale)), color);
+ 450 | |           assert.equal(host.isFocused(), stateBefore.hostFocused, "Capture never changes host focus");
+ 451 | |           assert.equal(
+ 452 | |             contents.isFocused(),
+ 453 | |             stateBefore.guestFocused,
+ 454 | |             "Capture never changes guest focus",
+ 455 | |           );
+ 456 | |           if (phase !== "restored") assert.equal(owner.focus(hostId, browserId), false);
+ 457 | |           receipts.push({
+ 458 | |             browserId,
+ 459 | |             phase,
+ 460 | |             metrics,
+ 461 | |             size,
+ 462 | |             stateBefore,
+ 463 | |             hostFocused: host.isFocused(),
+ 464 | |             hostVisible: host.isVisible(),
+ 465 | |             hostMinimized: host.isMinimized(),
+ 466 | |           });
+ 467 | |         }
+ 468 | |         owner.close(hostId, browserId);
+ 469 | |         assert.equal(getNativeBrowserSurface(state.webContentsId), undefined);
+ 470 | |       }
+ 471 | |       return {
+ 472 | |         backend: "production-native-owner",
+ 473 | |         platform: process.platform,
+ 474 | |         architecture: process.arch,
+ 475 | |         versions: process.versions,
+ 476 | |         gate,
+ 477 | |         receipts,
+ 478 | |         scaleScope:
+ 479 | |           gate === "dpr15"
+ 480 | |             ? "Electron force-device-scale-factor fixture, not native Windows 150%"
+ 481 | |             : "Observed private X11 display",
+ 482 | |         unverified: [
+ 483 | |           ...(gate === "minimized" ? [] : ["Actual minimized host"]),
+ 484 | |           "Native Windows/macOS scale and minimized lifecycle",
+ 485 | |           "OS keyboard input and external application focus",
+ 486 | |           "real inactive workspace and overlays",
+ 487 | |           "reload and profile restart",
+ 488 | |           "extensions",
+ 489 | |           "crash recovery",
+ 490 | |           "hardware GPU composition",
+ 491 | |         ],
+ 492 | |       };
+ 493 | |     } finally {
+ 494 | |       record("cleanup", "started");
+ 495 | |       if (host && !host.isDestroyed()) host.destroy();
+ 496 | |       const port = server.address()?.port;
+ 497 | |       server.closeAllConnections();
+ 498 | |       await step("server-close", () => new Promise((resolve) => server.close(resolve)), 2000);
+ 499 | |       record("server-port", "closed", { host: "127.0.0.1", port });
+ 500 | |       record("cleanup", "completed");
+ 501 | |     }
+ 502 | `-> }
+ 503 |     
+     `----
+
+  x eslint(complexity): async function has a complexity of 22. Maximum allowed is 20.
+     ,-[docs/qa-evidence/native-next/prepared-runtime.ts:170:2]
+ 169 |     
+ 170 | ,-> (async () => {
+ 171 | |     const { createPrivateVirtualDisplay } = await import(privateDisplayModulePath);
+ 172 | |     if (fs.existsSync(runtimeRoot) && fs.readdirSync(runtimeRoot).length) {
+ 173 | |       throw new Error("Fresh fixture runtime directory required; preserve earlier evidence");
+ 174 | |     }
+ 175 | |     fs.mkdirSync(runtimeRoot, { recursive: true });
+ 176 | |     const shortRoot = fs.mkdtempSync("/tmp/pnc-");
+ 177 | |     fs.rmdirSync(shortRoot);
+ 178 | |     fs.symlinkSync(runtimeRoot, shortRoot, "dir");
+ 179 | |     const before = storage(runtimeRoot) + storage(out);
+ 180 | |     let display;
+ 181 | |     try {
+ 182 | |       display = await createPrivateVirtualDisplay();
+ 183 | |       if (!display) throw new Error("Private display unavailable");
+ 184 | |     } catch (error) {
+ 185 | |       fs.unlinkSync(shortRoot);
+ 186 | |       fs.rmSync(runtimeRoot, { recursive: true, force: true });
+ 187 | |       throw error;
+ 188 | |     }
+ 189 | |     let wm: ChildProcess | undefined;
+ 190 | |     let child: ChildProcess | undefined;
+ 191 | |     let monitor: ReturnType<typeof setInterval> | undefined;
+ 192 | |     let watchdog: ReturnType<typeof setTimeout> | undefined;
+ 193 | |     const receipt: Record<string, unknown> = {
+ 194 | |       display: display.launchEnvironment.DISPLAY,
+ 195 | |       shortRoot,
+ 196 | |       startedAtUtc: new Date().toISOString(),
+ 197 | |       beforeBytes: before,
+ 198 | |       gate,
+ 199 | |       evidenceLabel,
+ 200 | |       fixtureScaleFlag: gate === "dpr15" ? "--force-device-scale-factor=1.5" : null,
+ 201 | |       watchdogMs: automation ? 45000 : 250000,
+ 202 | |       peakIncrementalBytes: 0,
+ 203 | |     };
+ 204 | |     const env = {
+ 205 | |       ...process.env,
+ 206 | |       ...display.launchEnvironment,
+ 207 | |       PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY: "1",
+ 208 | |       PASEO_CAPTURE_HARNESS_GROUP: automation ? "automation" : "browser-profile",
+ 209 | |       PASEO_CAPTURE_HARNESS_BROWSER_BACKEND: "native",
+ 210 | |       PASEO_CAPTURE_HARNESS_NATIVE_GATE: gate === "zoom" ? "parent-clip-host-zoom" : gate,
+ 211 | |       PASEO_CAPTURE_HARNESS_OUT_DIR: out,
+ 212 | |       XDG_CONFIG_HOME: shortRoot + "/config",
+ 213 | |       XDG_CACHE_HOME: shortRoot + "/cache",
+ 214 | |       TMPDIR: shortRoot,
+ 215 | |       LD_LIBRARY_PATH: root + "/.dev/native-embed-tools/root/usr/lib/aarch64-linux-gnu",
+ 216 | |       XDG_DATA_DIRS: root + "/.dev/native-embed-tools/root/usr/share:/usr/share",
+ 217 | |       CI: "1",
+ 218 | |     };
+ 219 | |     delete env.ELECTRON_RUN_AS_NODE;
+ 220 | |     delete env.PASEO_CAPTURE_HARNESS_PHASE;
+ 221 | |     try {
+ 222 | |       admitPrivateDisplay(display, env, receipt);
+ 223 | |       const wmLog = fs.openSync(out + "/window-manager.txt", "w");
+ 224 | |       wm = spawn(
+ 225 | |         root + "/.dev/native-embed-tools/root/usr/bin/openbox",
+ 226 | |         [
+ 227 | |           "--sm-disable",
+ 228 | |           "--config-file",
+ 229 | |           root + "/packages/desktop/native-embedding-prototype/openbox.xml",
+ 230 | |         ],
+ 231 | |         { env, stdio: ["ignore", wmLog, wmLog] },
+ 232 | |       );
+ 233 | |       receipt.wmPid = wm.pid;
+ 234 | |       receipt.wmBirth = fs.readFileSync("/proc/" + wm.pid + "/stat", "utf8");
+ 235 | |       const readyDeadline = Date.now() + 5000;
+ 236 | |       while (
+ 237 | |         execFileSync(root + "/.dev/x11-surface", ["wm", "0"], {
+ 238 | |           env,
+ 239 | |           encoding: "utf8",
+ 240 | |           timeout: 1000,
+ 241 | |         }).trim() !== "1"
+ 242 | |       ) {
+ 243 | |         if (Date.now() > readyDeadline || wm.exitCode !== null) throw new Error("Private WM failed");
+ 244 | |         await new Promise((r) => setTimeout(r, 30));
+ 245 | |       }
+ 246 | |       const log = fs.openSync(out + "/runtime.txt", "w");
+ 247 | |       const executable = automation ? root + "/node_modules/electron/dist/electron" : "/bin/sh";
+ 248 | |       const args = [
+ 249 | |         ...(gate === "dpr15" ? ["--force-device-scale-factor=1.5"] : []),
+ 250 | |         root +
+ 251 | |           (automation
+ 252 | |             ? "/packages/desktop/capture-harness/main.js"
+ 253 | |             : "/packages/desktop/capture-harness/run.sh"),
+ 254 | |         "--user-data-dir=" + shortRoot + "/profile",
+ 255 | |       ];
+ 256 | |       child = spawn(executable, args, {
+ 257 | |         env,
+ 258 | |         detached: true,
+ 259 | |         stdio: ["ignore", log, log],
+ 260 | |       });
+ 261 | |       receipt.pid = child.pid;
+ 262 | |       receipt.birthStat = fs.readFileSync("/proc/" + child.pid + "/stat", "utf8");
+ 263 | |       observeOwnedGroup(child.pid!);
+ 264 | |       monitor = setInterval(() => {
+ 265 | |         observeOwnedGroup(child!.pid!);
+ 266 | |         const growth = storage(runtimeRoot) + storage(out) - before;
+ 267 | |         receipt.peakIncrementalBytes = Math.max(Number(receipt.peakIncrementalBytes), growth);
+ 268 | |         if (growth > 220 * 1024 * 1024) {
+ 269 | |           receipt.budgetStopped = true;
+ 270 | |           signalOwnedGroup("SIGTERM");
+ 271 | |         }
+ 272 | |       }, 1000);
+ 273 | |       watchdog = setTimeout(
+ 274 | |         () => {
+ 275 | |           receipt.deadlineStopped = true;
+ 276 | |           observeOwnedGroup(child!.pid!);
+ 277 | |           signalOwnedGroup("SIGTERM");
+ 278 | |         },
+ 279 | |         automation ? 45000 : 250000,
+ 280 | |       );
+ 281 | |       receipt.exitCode = await new Promise((resolve, reject) => {
+ 282 | |         child!.once("exit", resolve);
+ 283 | |         child!.once("error", reject);
+ 284 | |       });
+ 285 | |       clearTimeout(watchdog);
+ 286 | |       clearInterval(monitor);
+ 287 | |       fs.closeSync(log);
+ 288 | |       fs.closeSync(wmLog);
+ 289 | |     } finally {
+ 290 | |       if (watchdog) clearTimeout(watchdog);
+ 291 | |       if (monitor) clearInterval(monitor);
+ 292 | |       await retireOwnedProcesses(child, receipt);
+ 293 | |       await stop(wm);
+ 294 | |       await display.stop();
+ 295 | |       receipt.displayStopped = true;
+ 296 | |       receipt.authorityRemoved = !fs.existsSync(env.XAUTHORITY);
+ 297 | |       receipt.displaySocketRemoved = !fs.existsSync("/tmp/.X11-unix/X" + env.DISPLAY.slice(1));
+ 298 | |       fs.unlinkSync(shortRoot);
+ 299 | |       receipt.shortAliasRemoved = true;
+ 300 | |       fs.rmSync(runtimeRoot, { recursive: true, force: true });
+ 301 | |       receipt.runtimeProfileRemoved = !fs.existsSync(runtimeRoot);
+ 302 | |       receipt.finishedAtUtc = new Date().toISOString();
+ 303 | |       receipt.afterBytes = storage(runtimeRoot) + storage(out);
+ 304 | |       fs.writeFileSync(out + "/runner.json", JSON.stringify(receipt, null, 2) + "\n");
+ 305 | |     }
+ 306 | |     if (
+ 307 | |       receipt.exitCode !== 0 ||
+ 308 | |       (receipt.ownedProcessesStillPresent as unknown[]).length ||
+ 309 | |       !receipt.authorityRemoved ||
+ 310 | |       !receipt.displaySocketRemoved
+ 311 | |     )
+ 312 | |       process.exitCode = 1;
+ 313 | `-> })().catch((e) => {
+ 314 |       console.error(e);
+     `----
+
+Found 0 warnings and 3 errors.
+Finished in 434ms on 15 files with 177 rules using 2 threads.

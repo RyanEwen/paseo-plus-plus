@@ -1,0 +1,293 @@
+diff --git a/packages/desktop/capture-harness/main.js b/packages/desktop/capture-harness/main.js
+index 12de598c4..51dde92c3 100644
+--- a/packages/desktop/capture-harness/main.js
++++ b/packages/desktop/capture-harness/main.js
+@@ -177,6 +177,15 @@ async function startBrowserProfileServer() {
+   if (BROWSER_PROFILE_PHASE === "write") {
+     await fsp.writeFile(BROWSER_PROFILE_ORIGIN_FILE, `${origin}\n`);
+   }
++  if (NATIVE_BROWSER_BACKEND) {
++    require("./native-view-fixture.js")
++      .createNativeFixtureDiagnostics(OUT_DIR)
++      .record("browser-profile:server", "listening", {
++        phase: BROWSER_PROFILE_PHASE,
++        origin,
++        port: address.port,
++      });
++  }
+   return { origin, server };
+ }
+ 
+@@ -3564,44 +3573,54 @@ async function assertBrowserExtensionEarlyRegistration({ profile, popup, sourceU
+     if (!started) {
+       fail("the document-start content script did not issue its native sender tab lookup");
+     }
+-    for (const [guest, browserId] of NATIVE_BROWSER_BACKEND
+-      ? []
+-      : [
+-          [first, "browser-first"],
+-          [second, "browser-second"],
+-        ]) {
+-      const registered = browserWebviews.registerAttachedPaseoBrowser({
+-        browserId,
++    if (NATIVE_BROWSER_BACKEND) {
++      const { assertNativeDocumentStartTab } = require("./native-view-fixture.js");
++      await assertNativeDocumentStartTab({
++        popup,
++        guest: first,
++        host: owner,
++        profile,
+         workspaceId: "early-registration-workspace",
+-        webContentsId: guest.id,
+-        sender: owner.webContents,
+-        profileSession: profile,
+-        findWebContents: (id) => require("electron").webContents.fromId(id),
++        outDir: OUT_DIR,
+       });
+-      if (!registered) {
+-        fail("document-start fixture could not bind its actual browser identity");
++    } else {
++      for (const [guest, browserId] of [
++        [first, "browser-first"],
++        [second, "browser-second"],
++      ]) {
++        const registered = browserWebviews.registerAttachedPaseoBrowser({
++          browserId,
++          workspaceId: "early-registration-workspace",
++          webContentsId: guest.id,
++          sender: owner.webContents,
++          profileSession: profile,
++          findWebContents: (id) => require("electron").webContents.fromId(id),
++        });
++        if (!registered) {
++          fail("document-start fixture could not bind its actual browser identity");
++        }
+       }
+-    }
+-    browserWebviews.setWorkspaceActivePaseoBrowserId({
+-      hostWebContentsId: owner.webContents.id,
+-      workspaceId: "early-registration-workspace",
+-      browserId: "browser-first",
+-    });
+-    const lookupDeadline = Date.now() + BROWSER_PROFILE_TIMEOUT_MS;
+-    let resolved = false;
+-    while (Date.now() < lookupDeadline) {
+-      const values = await popup.webContents.executeJavaScript(
+-        `chrome.storage.local.get(${JSON.stringify(key)})`,
+-      );
+-      if (values[key]?.tab) {
+-        assertBrowserTabIdentity(values[key].tab, first, owner);
+-        resolved = true;
+-        break;
++      browserWebviews.setWorkspaceActivePaseoBrowserId({
++        hostWebContentsId: owner.webContents.id,
++        workspaceId: "early-registration-workspace",
++        browserId: "browser-first",
++      });
++      const lookupDeadline = Date.now() + BROWSER_PROFILE_TIMEOUT_MS;
++      let resolved = false;
++      while (Date.now() < lookupDeadline) {
++        const values = await popup.webContents.executeJavaScript(
++          `chrome.storage.local.get(${JSON.stringify(key)})`,
++        );
++        if (values[key]?.tab) {
++          assertBrowserTabIdentity(values[key].tab, first, owner);
++          resolved = true;
++          break;
++        }
++        await delay(20);
++      }
++      if (!resolved) {
++        fail("document-start tab lookup did not resume when its actual renderer identity arrived");
+       }
+-      await delay(20);
+-    }
+-    if (!resolved) {
+-      fail("document-start tab lookup did not resume when its actual renderer identity arrived");
+     }
+     pass(
+       NATIVE_BROWSER_BACKEND
+@@ -3960,6 +3979,15 @@ async function runBrowserProfileGroup() {
+       await profileSession.clearCache();
+     }
+     await closeServer(fixture.server);
++    if (NATIVE_BROWSER_BACKEND) {
++      require("./native-view-fixture.js")
++        .createNativeFixtureDiagnostics(OUT_DIR)
++        .record("browser-profile:server", "closed", {
++          phase: BROWSER_PROFILE_PHASE,
++          origin: fixture.origin,
++          port: Number(new URL(fixture.origin).port),
++        });
++    }
+   }
+ }
+ 
+diff --git a/packages/desktop/capture-harness/native-view-fixture.js b/packages/desktop/capture-harness/native-view-fixture.js
+index a57917812..b8cf928ab 100644
+--- a/packages/desktop/capture-harness/native-view-fixture.js
++++ b/packages/desktop/capture-harness/native-view-fixture.js
+@@ -86,6 +86,66 @@ function assertNativeBrowserProfileIdentity(fixture, profile) {
+   }
+ }
+ 
++/** Check an early native sender snapshot before selection, then query selection fresh.
++ * The worker's stored response describes lookup time, not a later tab activation.
++ * Identity/profile and selected state have separate assertions and flushed receipts.
++ */
++async function assertNativeDocumentStartTab({ popup, guest, host, profile, workspaceId, outDir }) {
++  const browserWebviews = require("../dist/features/browser-webviews/index.js");
++  const registry = browserWebviews.getPaseoBrowserWebviewRegistry();
++  const { record, step } = createNativeFixtureDiagnostics(outDir);
++  const expected = { tabId: guest.id, windowId: host.id, hostContentsId: host.webContents.id };
++  const key = `earlyTab:${guest.id}`;
++  const early = await step(
++    "document-start:stored-tab",
++    async () => {
++      const deadline = Date.now() + 15000;
++      while (Date.now() < deadline) {
++        const stored = await popup.webContents.executeJavaScript(
++          `chrome.storage.local.get(${JSON.stringify(key)})`,
++        );
++        if (stored[key]?.tab) return stored[key].tab;
++        await new Promise((resolve) => setTimeout(resolve, 20));
++      }
++      throw new Error("Document-start sender did not receive its main-owned identity");
++    },
++    15000,
++  );
++  record("document-start:identity-before-selection", "observed", {
++    actual: early,
++    expected,
++    profileMatches: guest.session === profile,
++    selectedBrowserId: registry.getActiveBrowserIdForHostWindow(host.webContents.id),
++    registration: registry.getRegistrationForWebContents(guest.id),
++  });
++  assert.equal(guest.session, profile);
++  assert.equal(early.id, expected.tabId);
++  assert.equal(early.windowId, expected.windowId);
++
++  // Use the same fixture selection operation as the legacy path. Never repair
++  // native focus or reassign the already admitted native browser identity.
++  browserWebviews.setWorkspaceActivePaseoBrowserId({
++    hostWebContentsId: host.webContents.id,
++    workspaceId,
++    browserId: "browser-first",
++  });
++  const selected = await step(
++    "document-start:fresh-selected-tab",
++    () => popup.webContents.executeJavaScript(`chrome.tabs.get(${guest.id})`),
++    15000,
++  );
++  record("document-start:identity-after-selection", "observed", {
++    actual: selected,
++    expected,
++    profileMatches: guest.session === profile,
++    selectedBrowserId: registry.getActiveBrowserIdForHostWindow(host.webContents.id),
++    registration: registry.getRegistrationForWebContents(guest.id),
++  });
++  assert.equal(selected.id, expected.tabId);
++  assert.equal(selected.windowId, expected.windowId);
++  assert.equal(selected.active, true);
++}
++
+ /** Share flushed causal receipts and deadlines across the native harness gates. */
+ function createNativeFixtureDiagnostics(outDir) {
+   const stagePath = path.join(outDir, "native-stages.jsonl");
+@@ -307,4 +367,5 @@ module.exports = {
+   createNativeFixtureDiagnostics,
+   createNativeBrowserProfileFixture,
+   assertNativeBrowserProfileIdentity,
++  assertNativeDocumentStartTab,
+ };
+diff --git a/packages/desktop/capture-harness/native-parent-clip-fixture.js b/packages/desktop/capture-harness/native-parent-clip-fixture.js
+index a0a94e6ab..6ab423a85 100644
+--- a/packages/desktop/capture-harness/native-parent-clip-fixture.js
++++ b/packages/desktop/capture-harness/native-parent-clip-fixture.js
+@@ -51,6 +51,7 @@ async function runNativeParentClipFixture(outDir, { hostZoom = 1 } = {}) {
+           server.listen(0, "127.0.0.1", resolve);
+         }),
+     );
++    record("server-port", "listening", { host: "127.0.0.1", port: server.address().port });
+     host = new BrowserWindow({
+       show: false,
+       frame: false,
+@@ -405,7 +406,9 @@ async function runNativeParentClipFixture(outDir, { hostZoom = 1 } = {}) {
+     record("cleanup", "started");
+     if (host && !host.isDestroyed()) host.destroy();
+     server.closeAllConnections();
++    const address = server.address();
+     await step("server-close", () => new Promise((resolve) => server.close(resolve)), 2000);
++    record("server-port", "closed", { host: "127.0.0.1", port: address?.port });
+     record("cleanup", "completed");
+   }
+ }
+diff --git a/packages/desktop/capture-harness/worker-activity-fixture.js b/packages/desktop/capture-harness/worker-activity-fixture.js
+index 7897e07e5..381f01986 100644
+--- a/packages/desktop/capture-harness/worker-activity-fixture.js
++++ b/packages/desktop/capture-harness/worker-activity-fixture.js
+@@ -13,6 +13,8 @@ async function assertExtensionWorkerActivity({ profile, root, outputDir }) {
+   const extensions = new Map();
+   const inboundTimers = new Set();
+   const failures = [];
++  const serverReceiptPath = path.join(outputDir, "worker-activity-server.json");
++  let serverPort;
+   sockets.on("connection", (socket) => {
+     socket.once("message", (data) => {
+       const { mode, invariants } = JSON.parse(data.toString());
+@@ -45,6 +47,11 @@ async function assertExtensionWorkerActivity({ profile, root, outputDir }) {
+ 
+   try {
+     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
++    serverPort = server.address().port;
++    await fs.writeFile(
++      serverReceiptPath,
++      `${JSON.stringify({ host: "127.0.0.1", port: serverPort, closed: false })}\n`,
++    );
+     for (const mode of ["inbound", "outbound", "idle"]) {
+       const extensionPath = path.join(outputDir, `worker-activity-${mode}`);
+       await fs.mkdir(extensionPath, { recursive: true });
+@@ -107,6 +114,10 @@ async function assertExtensionWorkerActivity({ profile, root, outputDir }) {
+     }
+     await new Promise((resolve) => sockets.close(resolve));
+     await new Promise((resolve) => server.close(resolve));
++    await fs.writeFile(
++      serverReceiptPath,
++      `${JSON.stringify({ host: "127.0.0.1", port: serverPort, closed: true })}\n`,
++    );
+   }
+ }
+ 
+diff --git a/docs/qa-evidence/native-next/prepared-runtime.ts b/docs/qa-evidence/native-next/prepared-runtime.ts
+index 5ccc47dab..451e87bae 100644
+--- a/docs/qa-evidence/native-next/prepared-runtime.ts
++++ b/docs/qa-evidence/native-next/prepared-runtime.ts
+@@ -6,7 +6,19 @@ import path from "node:path";
+ const root = process.cwd();
+ const gate = process.argv[2];
+ if (gate !== "zoom" && gate !== "profile") throw new Error("Choose exactly zoom or profile");
+-const out = root + "/docs/qa-evidence/native-next/" + gate;
++const evidenceLabel = process.argv[3];
++if (evidenceLabel && !/^[a-z0-9-]{1,48}$/.test(evidenceLabel))
++  throw new Error("Invalid evidence label");
++const out =
++  root + "/docs/qa-evidence/native-next/" + (evidenceLabel ? evidenceLabel + "/runtime" : gate);
++// Preflight may write the hash freeze and redirect launch output. A prior runtime
++// receipt is never overwritten by a later, separately admitted diagnostic.
++if (
++  fs.existsSync(out) &&
++  fs.readdirSync(out).some((name) => !["frozen-source.json", "launch.txt"].includes(name))
++) {
++  throw new Error("Fresh evidence directory required; preserve earlier attempts");
++}
+ const runtimeRoot = root + "/.dev/native-next-" + gate;
+ fs.mkdirSync(out, { recursive: true });
+ const ownedBirths = new Map<number, string>();
+@@ -182,6 +194,7 @@ async function retireOwnedProcesses(
+     startedAtUtc: new Date().toISOString(),
+     beforeBytes: before,
+     gate,
++    evidenceLabel,
+     watchdogMs: gate === "zoom" ? 45000 : 250000,
+     peakIncrementalBytes: 0,
+   };

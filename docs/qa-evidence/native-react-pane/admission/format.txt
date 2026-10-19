@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/desktop/e2e/browser-tabs.e2e.mjs packages/desktop/e2e/native-pane.electron.mjs docs/native-browser-feasibility.md docs/qa-evidence/native-react-pane/readiness-plan.md
+
+Finished in 179ms on 4 files using 2 threads.

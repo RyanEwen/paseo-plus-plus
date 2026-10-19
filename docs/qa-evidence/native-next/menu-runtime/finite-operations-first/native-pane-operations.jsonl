@@ -1,0 +1,64 @@
+{"scopeId":"1:controlled-late-locator","id":"1:controlled-late-locator/1:input-locator-bounds","state":"started","mutating":false,"monotonicNs":"36415515108174"}
+{"scopeId":"1:controlled-late-locator","id":"1:controlled-late-locator/1:input-locator-bounds","state":"failed","mutating":false,"error":"Error: Fixture operation stopped: 1:controlled-late-locator","unknownOutcome":false,"monotonicNs":"36415615531982"}
+{"scopeId":"3:owned-inspector-admission","id":"3:owned-inspector-admission/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36415623537051"}
+{"scopeId":"3:owned-inspector-admission","id":"3:owned-inspector-admission/1:inspector-discovery-http","state":"failed","mutating":false,"error":"Error: Fixture operation stopped: 3:owned-inspector-admission","unknownOutcome":false,"monotonicNs":"36415778153987"}
+{"scopeId":"4:owned-inspector-admission","id":"4:owned-inspector-admission/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36415781883728"}
+{"scopeId":"4:owned-inspector-admission","id":"4:owned-inspector-admission/1:inspector-discovery-http","state":"completed","mutating":false,"monotonicNs":"36415791888409"}
+{"scopeId":"4:owned-inspector-admission","id":"4:owned-inspector-admission/2:inspector-discovery-json","state":"started","mutating":false,"monotonicNs":"36415794713220"}
+{"scopeId":"4:owned-inspector-admission","id":"4:owned-inspector-admission/2:inspector-discovery-json","state":"completed","mutating":false,"monotonicNs":"36415798885849"}
+{"scopeId":"4:owned-inspector-admission","id":"4:owned-inspector-admission/3:inspector-runtime-evaluate","state":"started","mutating":false,"monotonicNs":"36415805317745"}
+{"scopeId":"4:owned-inspector-admission","id":"4:owned-inspector-admission/3:inspector-runtime-evaluate","state":"completed","mutating":false,"monotonicNs":"36415812631705"}
+{"scopeId":"5:controlled-socket-close","id":"5:controlled-socket-close/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36415815246406"}
+{"scopeId":"5:controlled-socket-close","id":"5:controlled-socket-close/1:inspector-discovery-http","state":"completed","mutating":false,"monotonicNs":"36415824362604"}
+{"scopeId":"5:controlled-socket-close","id":"5:controlled-socket-close/2:inspector-discovery-json","state":"started","mutating":false,"monotonicNs":"36415836492262"}
+{"scopeId":"5:controlled-socket-close","id":"5:controlled-socket-close/2:inspector-discovery-json","state":"completed","mutating":false,"monotonicNs":"36415848475595"}
+{"scopeId":"5:controlled-socket-close","id":"5:controlled-socket-close/3:inspector-runtime-evaluate","state":"started","mutating":false,"monotonicNs":"36415852251370"}
+{"scopeId":"5:controlled-socket-close","id":"5:controlled-socket-close/3:inspector-runtime-evaluate","state":"failed","mutating":false,"error":"Error: Owned inspector closed before its response","unknownOutcome":false,"monotonicNs":"36415868458982"}
+{"scopeId":"6:controlled-response-stall","id":"6:controlled-response-stall/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36415871319397"}
+{"scopeId":"6:controlled-response-stall","id":"6:controlled-response-stall/1:inspector-discovery-http","state":"completed","mutating":false,"monotonicNs":"36415876019860"}
+{"scopeId":"6:controlled-response-stall","id":"6:controlled-response-stall/2:inspector-discovery-json","state":"started","mutating":false,"monotonicNs":"36415880217662"}
+{"scopeId":"6:controlled-response-stall","id":"6:controlled-response-stall/2:inspector-discovery-json","state":"completed","mutating":false,"monotonicNs":"36415882714520"}
+{"scopeId":"6:controlled-response-stall","id":"6:controlled-response-stall/3:inspector-runtime-evaluate","state":"started","mutating":false,"monotonicNs":"36415885109281"}
+{"scopeId":"6:controlled-response-stall","id":"6:controlled-response-stall/3:inspector-runtime-evaluate","state":"failed","mutating":false,"error":"Error: Fixture operation stopped: 6:controlled-response-stall","unknownOutcome":false,"monotonicNs":"36416022507466"}
+{"scopeId":"7:controlled-inspector-cancel","id":"7:controlled-inspector-cancel/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36416032483436"}
+{"scopeId":"7:controlled-inspector-cancel","id":"7:controlled-inspector-cancel/1:inspector-discovery-http","state":"completed","mutating":false,"monotonicNs":"36416037552304"}
+{"scopeId":"7:controlled-inspector-cancel","id":"7:controlled-inspector-cancel/2:inspector-discovery-json","state":"started","mutating":false,"monotonicNs":"36416040581522"}
+{"scopeId":"7:controlled-inspector-cancel","id":"7:controlled-inspector-cancel/2:inspector-discovery-json","state":"completed","mutating":false,"monotonicNs":"36416045879795"}
+{"scopeId":"7:controlled-inspector-cancel","id":"7:controlled-inspector-cancel/3:inspector-runtime-evaluate","state":"started","mutating":false,"monotonicNs":"36416047976846"}
+{"scopeId":"7:controlled-inspector-cancel","id":"7:controlled-inspector-cancel/3:inspector-runtime-evaluate","state":"failed","mutating":false,"error":"Error: Fixture operation stopped: 7:controlled-inspector-cancel","unknownOutcome":false,"monotonicNs":"36416051745155"}
+{"scopeId":"8:controlled-changed-target","id":"8:controlled-changed-target/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36416054398456"}
+{"scopeId":"8:controlled-changed-target","id":"8:controlled-changed-target/1:inspector-discovery-http","state":"completed","mutating":false,"monotonicNs":"36416058589246"}
+{"scopeId":"8:controlled-changed-target","id":"8:controlled-changed-target/2:inspector-discovery-json","state":"started","mutating":false,"monotonicNs":"36416061444154"}
+{"scopeId":"8:controlled-changed-target","id":"8:controlled-changed-target/2:inspector-discovery-json","state":"completed","mutating":false,"monotonicNs":"36416063963284"}
+{"scopeId":"9:controlled-wrong-host","id":"9:controlled-wrong-host/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36416067036758"}
+{"scopeId":"9:controlled-wrong-host","id":"9:controlled-wrong-host/1:inspector-discovery-http","state":"completed","mutating":false,"monotonicNs":"36416073050538"}
+{"scopeId":"9:controlled-wrong-host","id":"9:controlled-wrong-host/2:inspector-discovery-json","state":"started","mutating":false,"monotonicNs":"36416075079852"}
+{"scopeId":"9:controlled-wrong-host","id":"9:controlled-wrong-host/2:inspector-discovery-json","state":"completed","mutating":false,"monotonicNs":"36416079100947"}
+{"scopeId":"9:controlled-wrong-host","id":"9:controlled-wrong-host/3:inspector-runtime-evaluate","state":"started","mutating":false,"monotonicNs":"36416081329359"}
+{"scopeId":"9:controlled-wrong-host","id":"9:controlled-wrong-host/3:inspector-runtime-evaluate","state":"completed","mutating":false,"monotonicNs":"36416084749748"}
+{"scopeId":"10:controlled-old-reply","id":"10:controlled-old-reply/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36416087450716"}
+{"scopeId":"10:controlled-old-reply","id":"10:controlled-old-reply/1:inspector-discovery-http","state":"completed","mutating":false,"monotonicNs":"36416091281545"}
+{"scopeId":"10:controlled-old-reply","id":"10:controlled-old-reply/2:inspector-discovery-json","state":"started","mutating":false,"monotonicNs":"36416095260191"}
+{"scopeId":"10:controlled-old-reply","id":"10:controlled-old-reply/2:inspector-discovery-json","state":"completed","mutating":false,"monotonicNs":"36416099017562"}
+{"scopeId":"10:controlled-old-reply","id":"10:controlled-old-reply/3:inspector-runtime-evaluate","state":"started","mutating":false,"monotonicNs":"36416100830216"}
+{"scopeId":"10:controlled-old-reply","id":"10:controlled-old-reply/3:inspector-runtime-evaluate","state":"failed","mutating":false,"error":"Error: Fixture operation stopped: 10:controlled-old-reply","unknownOutcome":false,"monotonicNs":"36416236629945"}
+{"scopeId":"11:controlled-held-reply","id":"11:controlled-held-reply/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36416250154152"}
+{"scopeId":"11:controlled-held-reply","id":"11:controlled-held-reply/1:inspector-discovery-http","state":"completed","mutating":false,"monotonicNs":"36416255437773"}
+{"scopeId":"11:controlled-held-reply","id":"11:controlled-held-reply/2:inspector-discovery-json","state":"started","mutating":false,"monotonicNs":"36416258068395"}
+{"scopeId":"11:controlled-held-reply","id":"11:controlled-held-reply/2:inspector-discovery-json","state":"completed","mutating":false,"monotonicNs":"36416260680652"}
+{"scopeId":"11:controlled-held-reply","id":"11:controlled-held-reply/3:inspector-runtime-evaluate","state":"started","mutating":false,"monotonicNs":"36416265236120"}
+{"scopeId":"11:controlled-held-reply","id":"11:controlled-held-reply/3:inspector-runtime-evaluate","state":"failed","mutating":false,"error":"Error: Fixture operation stopped: 11:controlled-held-reply","unknownOutcome":false,"monotonicNs":"36416400354360"}
+{"scopeId":"12:controlled-held-socket-retirement","id":"12:controlled-held-socket-retirement/1:held-socket-closed","state":"started","mutating":false,"monotonicNs":"36416407306128"}
+{"scopeId":"12:controlled-held-socket-retirement","id":"12:controlled-held-socket-retirement/1:held-socket-closed","state":"completed","mutating":false,"monotonicNs":"36416409860583"}
+{"scopeId":"13:controlled-fresh-identity-after-late-reply","id":"13:controlled-fresh-identity-after-late-reply/1:inspector-discovery-http","state":"started","mutating":false,"monotonicNs":"36416413938879"}
+{"scopeId":"13:controlled-fresh-identity-after-late-reply","id":"13:controlled-fresh-identity-after-late-reply/1:inspector-discovery-http","state":"completed","mutating":false,"monotonicNs":"36416419364297"}
+{"scopeId":"13:controlled-fresh-identity-after-late-reply","id":"13:controlled-fresh-identity-after-late-reply/2:inspector-discovery-json","state":"started","mutating":false,"monotonicNs":"36416421889950"}
+{"scopeId":"13:controlled-fresh-identity-after-late-reply","id":"13:controlled-fresh-identity-after-late-reply/2:inspector-discovery-json","state":"completed","mutating":false,"monotonicNs":"36416423828546"}
+{"scopeId":"13:controlled-fresh-identity-after-late-reply","id":"13:controlled-fresh-identity-after-late-reply/3:inspector-runtime-evaluate","state":"started","mutating":false,"monotonicNs":"36416426574170"}
+{"scopeId":"13:controlled-fresh-identity-after-late-reply","id":"13:controlled-fresh-identity-after-late-reply/3:inspector-runtime-evaluate","state":"completed","mutating":false,"monotonicNs":"36416431512982"}
+{"scopeId":"14:menu-local-cleanup","id":"14:menu-local-cleanup/1:close-owned-tab-state-before","state":"started","mutating":false,"monotonicNs":"36416434549226"}
+{"scopeId":"14:menu-local-cleanup","id":"14:menu-local-cleanup/1:close-owned-tab-state-before","state":"completed","mutating":false,"monotonicNs":"36416436483606"}
+{"scopeId":"14:menu-local-cleanup","id":"14:menu-local-cleanup/2:close-owned-tab-mcp","state":"started","mutating":false,"monotonicNs":"36416438468564"}
+{"scopeId":"14:menu-local-cleanup","id":"14:menu-local-cleanup/3:controlled-unacknowledged-close","state":"started","mutating":true,"monotonicNs":"36416440301590"}
+{"scopeId":"14:menu-local-cleanup","id":"14:menu-local-cleanup/2:close-owned-tab-mcp","state":"failed","mutating":false,"error":"Error: Unknown remote outcome in 14:menu-local-cleanup","unknownOutcome":true,"monotonicNs":"36416585148030"}
+{"scopeId":"14:menu-local-cleanup","id":"14:menu-local-cleanup/3:controlled-unacknowledged-close","state":"failed","mutating":true,"error":"Error: Unknown remote outcome in 14:menu-local-cleanup","unknownOutcome":true,"monotonicNs":"36416592073808"}

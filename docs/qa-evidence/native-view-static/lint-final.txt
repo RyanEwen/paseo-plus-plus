@@ -1,0 +1,6 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/src/features/browser-views packages/desktop/src/features/browser-webviews/index.ts packages/desktop/src/features/browser-webviews/index.test.ts packages/desktop/src/features/browser-automation/ipc.ts packages/desktop/src/features/browser-automation/ipc.test.ts packages/desktop/src/features/browser-profile.ts packages/desktop/src/features/browser-profile.test.ts packages/desktop/src/main.ts packages/desktop/src/preload.ts packages/app/src/desktop/host.ts packages/app/src/desktop/browser/native-session.electron.ts packages/desktop/capture-harness/main.js packages/desktop/capture-harness/native-view-fixture.js
+
+Found 0 warnings and 0 errors.
+Finished in 68ms on 17 files with 177 rules using 2 threads.

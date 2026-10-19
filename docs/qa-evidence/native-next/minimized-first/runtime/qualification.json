@@ -1,0 +1,214 @@
+{
+  "outcome": "Hidden/minimized capture PASS; combined journey FAIL at restored host-focus equality, ONE program, no retry",
+  "command": "taskset -c 0,1 node --import tsx docs/qa-evidence/native-next/prepared-runtime.ts minimized minimized-first",
+  "platform": "Linux ARM64 Electron44.5.1 private authenticated X11/Openbox",
+  "sourceAndRuntimeInputsUnchanged": true,
+  "failureStage": "restored capture host focus assertion native-view-fixture.js455, after CSS/PNG/draft/cookie/nativeidentity/freshpixel assertions",
+  "focusFailure": {
+    "beforeHostFocused": false,
+    "afterHostFocused": true,
+    "guestAfterCapture": "UNRUN assertion/receipt because host assertion failed",
+    "causalLimit": "Actual focus transition observed between restored capture snapshots, not attributed to capture vs ordinary WM restore/native presentation. No OS focus/event timeline in this fixture.",
+    "sourceBoundary": "Restored phase called ordinary host.restore and owner.present visibletrue. Native surface capture skips hidden-view priming when presented; no production focus-policy change made."
+  },
+  "independentGates": {
+    "freshHiddenFull672x1497PixelsDraftCookieIdentityAndFocus": "PASS",
+    "actualWMMinimizedAcknowledgment": "PASS hostMinimizedtrue observed before capture",
+    "freshMinimizedFull672x1497PixelsBeyondHost": "PASS changedtop193/51/85 bottom105/85/102",
+    "minimizedDraftCookieSessionNativeIdentity": "PASS",
+    "minimizedHostGuestFocusVisibilityStatePreserved": "PASS, subsequent restore stage reached only after these assertions",
+    "ordinaryRestoreAcknowledgment": "PASS actualvisible/nonminimized",
+    "restoredFull672x1497PixelsDraftCookieIdentity": "PASS before focus assertion",
+    "restoredHostFocusPreserved": "FAIL false->true during observed window; cause unproven",
+    "restoredGuestFocusAndExplicitOwnerClose": "UNRUN after host assertion failure; finally hostdestroy cleanup completed",
+    "actualReactDPR15NonunitPagezoomNativePlatforms": "UNRUN"
+  },
+  "minimizedBefore": {
+    "stage": "0:minimized:native-state-before",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T21:08:43.217Z",
+    "hostVisible": false,
+    "hostMinimized": true,
+    "hostFocused": false,
+    "guestFocused": false,
+    "nativeBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 672,
+      "height": 1497
+    },
+    "viewVisible": false,
+    "display": {
+      "accelerometerSupport": "unknown",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 3840,
+        "height": 3840
+      },
+      "colorDepth": 24,
+      "colorSpace": "{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}",
+      "depthPerComponent": 8,
+      "detected": true,
+      "displayFrequency": 0,
+      "id": 60,
+      "internal": false,
+      "label": "",
+      "maximumCursorSize": {
+        "width": 0,
+        "height": 0
+      },
+      "monochrome": false,
+      "nativeOrigin": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "scaleFactor": 1,
+      "size": {
+        "width": 3840,
+        "height": 3840
+      },
+      "workArea": {
+        "x": 0,
+        "y": 0,
+        "width": 3840,
+        "height": 3840
+      },
+      "workAreaSize": {
+        "width": 3840,
+        "height": 3840
+      },
+      "touchSupport": "unknown"
+    },
+    "hostZoom": 1,
+    "guestZoom": 1
+  },
+  "minimizedMetrics": {
+    "stage": "0:minimized:post-capture-css-geometry",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T21:08:43.263Z",
+    "width": 672,
+    "height": 1497,
+    "scale": 1,
+    "draft": "unsaved draft",
+    "cookie": "fixture=retained"
+  },
+  "minimizedImage": {
+    "stage": "0:minimized:physical-image",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T21:08:43.263Z",
+    "pngSize": {
+      "width": 672,
+      "height": 1497
+    },
+    "nativeImageSize": {
+      "width": 672,
+      "height": 1497
+    },
+    "representations": [
+      1
+    ]
+  },
+  "restoredBefore": {
+    "stage": "0:restored:native-state-before",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T21:08:43.267Z",
+    "hostVisible": true,
+    "hostMinimized": false,
+    "hostFocused": false,
+    "guestFocused": false,
+    "nativeBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 672,
+      "height": 1497
+    },
+    "viewVisible": true,
+    "display": {
+      "accelerometerSupport": "unknown",
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 3840,
+        "height": 3840
+      },
+      "colorDepth": 24,
+      "colorSpace": "{primaries:BT709, transfer:SRGB, matrix:RGB, range:FULL}",
+      "depthPerComponent": 8,
+      "detected": true,
+      "displayFrequency": 0,
+      "id": 60,
+      "internal": false,
+      "label": "",
+      "maximumCursorSize": {
+        "width": 0,
+        "height": 0
+      },
+      "monochrome": false,
+      "nativeOrigin": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "scaleFactor": 1,
+      "size": {
+        "width": 3840,
+        "height": 3840
+      },
+      "workArea": {
+        "x": 0,
+        "y": 0,
+        "width": 3840,
+        "height": 3840
+      },
+      "workAreaSize": {
+        "width": 3840,
+        "height": 3840
+      },
+      "touchSupport": "unknown"
+    },
+    "hostZoom": 1,
+    "guestZoom": 1
+  },
+  "restoredMetrics": {
+    "stage": "0:restored:post-capture-css-geometry",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T21:08:43.287Z",
+    "width": 672,
+    "height": 1497,
+    "scale": 1,
+    "draft": "unsaved draft",
+    "cookie": "fixture=retained"
+  },
+  "restoredImage": {
+    "stage": "0:restored:physical-image",
+    "status": "observed",
+    "recordedAtUtc": "2026-10-14T21:08:43.287Z",
+    "pngSize": {
+      "width": 672,
+      "height": 1497
+    },
+    "nativeImageSize": {
+      "width": 672,
+      "height": 1497
+    },
+    "representations": [
+      1
+    ]
+  },
+  "imagesInspected": [
+    "native-0-minimized.png",
+    "native-0-restored.png"
+  ],
+  "resourceScope": {
+    "sampledPeakBytes": 0,
+    "peakCaveat": "No1s periodic disk sample before subsecond fixture exit; sampled0 is not measured zero peak.",
+    "retainedRunnerFinishBytes": 40502,
+    "pngBytes": 22588,
+    "logBytes": 9324
+  },
+  "cleanup": "teardown.json:4recordedPIDs absent and original detachedgroup empty; actualTCP46693closed; display/socket/auth/alias/profile removed",
+  "featureComplete": false,
+  "nextSourceOnlyDiagnosis": "Capture-free ordinary restore/native presentation focus event+OSidentity admission before invoking capture; no focus repair/delay/replay or production policy change without causal evidence."
+}

@@ -1,0 +1,33 @@
+{
+  "outcome": "FAIL: exact requested CSS viewport mismatch",
+  "platform": "Linux ARM64, Electron44.5.1/Chromium152.0.7977.130 private authenticated X11",
+  "scope": "Production native owner with synthetic host anchor, geometry primitive only",
+  "requestedCss": {
+    "width": 672,
+    "height": 1497
+  },
+  "hostZoom": 1.25,
+  "guestZoom": 1,
+  "dpr": 1,
+  "actualCssAndPng": {
+    "width": 840,
+    "height": 1871
+  },
+  "independentGates": {
+    "exactRequestedCss": "FAIL: 840x1871 instead of672x1497",
+    "fullFreshPaint": "PASS: actual fullviewportPNG visually inspected and changed top/bottom assertions passed beyond700px hostheight",
+    "nativeDipCrop": "PASS:64x16 top-marker crop, not production element-ref crop qualification",
+    "nativeParentClip": "PASS: XGetImage green inside, host background outside nativeclip",
+    "trustedHitContainment": "PASS: oneoutsideclick hosttrusted150,250/no guest; oneinsideclick guesttrusted313,249",
+    "exactHitCoordinates": "NOTQUALIFIED: observedy249 versus predicted250, within existing\u00b11DIP predicate; rounding discrepancy retained",
+    "captureFocus": "PASS: host/pagefalse before/after capture",
+    "actualReactHostZoom": "UNRUN",
+    "minimizedPhysicalScaleNativePlatforms": "UNRUN"
+  },
+  "sourcePolicy": "No guest zoom setters/reset/downsample/emulation/shrink/semantics change applied",
+  "cleanup": "teardown.json",
+  "freeze": "frozen-source.json; matches verified before and after the one program, before later correction source prep",
+  "runtimeAttempts": 1,
+  "productionUnchanged": true,
+  "next": "Zoom semantics pending Ryan/coordinator; no dependent implementation"
+}

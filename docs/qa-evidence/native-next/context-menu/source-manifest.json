@@ -1,0 +1,38 @@
+{
+  "packages/desktop/capture-harness/main.js": {
+    "sha256": "9154cc0273c5790db8ee2d9c7d977992d93678d1ce87c5ff81e1a55cbb62b276",
+    "bytes": 152615
+  },
+  "packages/desktop/capture-harness/private-display-pointer.py": {
+    "sha256": "44c7f75f458883eb395839692d685e3eb90869b49db8421c13998b70293941b9",
+    "bytes": 11162
+  },
+  "packages/desktop/capture-harness/native-input-fixture.js": {
+    "sha256": "01e230a07d3755886cab7a958600046f1920cd060d8fe1e2655feb0c11f7aef7",
+    "bytes": 10649
+  },
+  "packages/desktop/capture-harness/native-view-fixture.js": {
+    "sha256": "3fb7c0af03a34fcb9982ef179d5c8c172682bc5a36a952439b2542d7f8ea5afe",
+    "bytes": 15563
+  },
+  "packages/desktop/capture-harness/worker-activity-fixture.js": {
+    "sha256": "987154092e6b54b6f761a31538c6862860c453685070a175e7e9e8c4f6c38ab3",
+    "bytes": 4475
+  },
+  "packages/desktop/capture-harness/run.sh": {
+    "sha256": "a87a6d5f59cc211ddb5c34beb6147f587972a0e04e39fcbcc6e052b17920aaf4",
+    "bytes": 605
+  },
+  "docs/qa-evidence/native-next/prepared-runtime.ts": {
+    "sha256": "8fcfe91cde4acc6917c70f7699320108f4803080007035b743690a2d486c1987",
+    "bytes": 11697
+  },
+  "docs/qa-evidence/native-next/context-menu/admission.md": {
+    "sha256": "1be70421150f73a61674daaa2ef06e26623e07f87cd96d91baf48f2c63b2d361",
+    "bytes": 4481
+  },
+  "docs/native-browser-feasibility.md": {
+    "sha256": "2fb2a6df38b9f362d7f76c8b7e616ca70f392b077aa77f2ec2f70bc20a8a505f",
+    "bytes": 40090
+  }
+}

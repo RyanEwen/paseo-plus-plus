@@ -1,0 +1,118 @@
+{
+  "status": "SOURCE PREPARED ONLY, static review/grant pending",
+  "requestRelay": "95f5631f-26d0-44ba-b7ac-2bd17e62a2bd",
+  "qualifiedMenu13Sha256": "f72b3915746f34fee1b2b344f292cb7d3c3a2502657299c93b2b97ee3ccefdb1",
+  "deltaPatch": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-initialization/source.patch",
+  "deltaSha256": "c5a02a28d30424340c41664e3ccd7dd985631b4549f89da7907bf8e1f0a8a4db",
+  "deltaBytes": 15116,
+  "paths": 3,
+  "manifest": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-initialization/source-files.json",
+  "full13Patch": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-port-v4/source.patch",
+  "full13Sha256": "135e960477e68bc3c89eda55bee0d81a1fb0270ee9431ffa8c031dba495a0b6c",
+  "full13Bytes": 68040,
+  "full13Manifest": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-port-v4/source-files.json",
+  "sourceBasis": "Actual preload subscribe is synchronous attachment followed by Promise.resolve(unsubscribe). Previous installed=true preceded attachment/setup, so a synchronous throw could falsely claim initialization. Installer also assigned guard before notifications, without rollback if one threw.",
+  "change": [
+    "Commit listening/installed only after synchronous listener and guard setup both return successfully.",
+    "On failed setup, fence handler immediately, retire attached listener through its unsubscribe promise, block overlapping retry until cleanup settles; cleanup error blocks an unsafe duplicate subscription.",
+    "Presentation guard transaction clears partial installation, then notifies every actual registered scope to release partial native token/image lifetimes. Original error preserved, cleanup errors aggregated.",
+    "Existing DOM suite adds injected attach failure with subsequent successful retry, partial guard setup rollback/listener cleanup/retry, and detach failure refusing duplicate subscription."
+  ],
+  "normalPath": "No changes to native capture timeout/crop/blank/token/frame/geometry/page or focus policy. No main/desktop source changes.",
+  "checksRun": [
+    "Own-file npm format3 PASS",
+    "Readonly delta3 and full13 applicability PASS",
+    "Qualified v3 source/dist hash audit PASS"
+  ],
+  "checksNotRun": [
+    "Initialization regression tests",
+    "App TC",
+    "Lint3",
+    "Formatcheck3",
+    "Runtime"
+  ],
+  "proposedStatic": {
+    "reuseStage": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static",
+    "cpus": [
+      0,
+      1
+    ],
+    "workers": 1,
+    "retries": 0,
+    "outerSeconds": 180,
+    "hardBytes": 268435456,
+    "stopBytes": 230686720,
+    "maxLogBytes": 4194304,
+    "commandsSerial": [
+      {
+        "purpose": "Existing13affected overlay-root cases: shared installer/uninstaller and fixture changed, includes3new lifecycle cases; no native ownership/profile rerun",
+        "argv": [
+          "npm",
+          "exec",
+          "--no",
+          "--",
+          "vitest",
+          "run",
+          "packages/app/src/lib/overlay-root.test.tsx",
+          "--config=vitest.config.ts",
+          "--bail=1",
+          "--maxWorkers=1",
+          "--fileParallelism=false",
+          "--retry=0",
+          "--testTimeout=10000"
+        ]
+      },
+      {
+        "purpose": "Changed app source only",
+        "argv": [
+          "npm",
+          "run",
+          "typecheck",
+          "--workspace=@getpaseo/app"
+        ]
+      },
+      {
+        "purpose": "Only changed3 source paths",
+        "argv": [
+          "npm",
+          "run",
+          "lint",
+          "--",
+          "packages/app/src/desktop/browser/native-overlays.electron.ts",
+          "packages/app/src/lib/overlay-presentation.ts",
+          "packages/app/src/lib/overlay-root.test.tsx"
+        ]
+      },
+      {
+        "purpose": "Frozen changed3 formatting check",
+        "argv": [
+          "npm",
+          "run",
+          "format:check:files",
+          "--",
+          "packages/app/src/desktop/browser/native-overlays.electron.ts",
+          "packages/app/src/lib/overlay-presentation.ts",
+          "packages/app/src/lib/overlay-root.test.tsx"
+        ]
+      }
+    ]
+  },
+  "admission": "Before apply, preserve v3 qualified source/output manifests and before3 files; verify input packets/dependencies/base. Apply ONLY distinct3delta to owning stage, verify full13v4 after hashes. Keep all workspace aliases/outputs local. No producer/desktop TC/buildmain required because desktop and all declaration producers unchanged.",
+  "prohibited": [
+    "No heavy execution until review/grant",
+    "No runtime/display/browser/daemon/input",
+    "No root apply/preview/APK mutation/source commit",
+    "No install/download/dependency payload copy/sharedwrite",
+    "No unchanged native/profile/producer checks"
+  ],
+  "v3Immutability": {
+    "source": {
+      "records": 6052,
+      "failures": []
+    },
+    "outputs": {
+      "records": 3087,
+      "failures": []
+    }
+  }
+}

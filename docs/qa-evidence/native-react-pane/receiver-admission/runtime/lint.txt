@@ -1,0 +1,57 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/e2e/native-pane-privacy.electron.mjs packages/desktop/e2e/native-pane.electron.mjs
+
+
+  x eslint(no-shadow): 'probe' is already declared in the upper scope.
+     ,-[packages/desktop/e2e/native-pane-privacy.electron.mjs:233:9]
+ 232 |   const { page, evaluateGuest, capture } = context;
+ 233 |   const probe = await createSelectedHostProbe(page);
+     :         ^^|^^
+     :           `-- shadowed declaration is here
+ 234 |   await evaluateGuest(`(() => {
+ 235 |     const events=[];
+ 236 |     const listener=event=>events.push({type:event.type,key:event.key,code:event.code,trusted:event.isTrusted,target:{tag:event.target?.tagName,id:event.target?.id},clientXY:typeof event.clientX==='number'?[event.clientX,event.clientY]:undefined,recordedAtUtc:new Date().toISOString()});
+ 237 |     const names=['pointerdown','pointerup','mousedown','mouseup','keydown','keyup','focusin','focusout'];
+ 238 |     for(const name of names)window.addEventListener(name,listener,true);
+ 239 |     window.nativeReceiverDiagnostic={events,listener,names};return true;
+ 240 |   })()`);
+ 241 |   try {
+ 242 |     const baseline = await observeReceiverPhase(
+ 243 |       { ...context, probe },
+ 244 |       {
+ 245 |         phase: "baseline",
+ 246 |         character: "a",
+ 247 |         expectedValue: "a",
+ 248 |         operation: async (dispatch) => {
+ 249 |           dispatch();
+ 250 |         },
+ 251 |       },
+ 252 |     );
+ 253 |     const captured = await observeReceiverPhase(
+ 254 |       { ...context, probe },
+ 255 |       {
+ 256 |         phase: "capture",
+ 257 |         character: "b",
+ 258 |         expectedValue: "ab",
+ 259 |         operation: capture,
+ 260 |       },
+ 261 |     );
+ 262 |     return {
+ 263 |       result: captured.result,
+ 264 |       privacy: { baseline: baseline.observation, capture: captured.observation },
+ 265 |     };
+ 266 |   } finally {
+ 267 |     await evaluateGuest(
+ 268 |       `(() => {const probe=window.nativeReceiverDiagnostic;for(const name of probe.names)window.removeEventListener(name,probe.listener,true);delete window.nativeReceiverDiagnostic;return true})()`,
+ 269 |     );
+ 270 |     await page.evaluate(() => {
+ 271 |       const probe = window.nativePrivacyProbe;
+     :             ^^|^^
+     :               `-- 'probe' is declared here
+ 272 |       for (const name of probe.names) window.removeEventListener(name, probe.listener, true);
+     `----
+  help: Consider renaming 'probe' to avoid shadowing the variable from the outer scope.
+
+Found 0 warnings and 1 error.
+Finished in 32ms on 2 files with 177 rules using 2 threads.

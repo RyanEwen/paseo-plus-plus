@@ -1,0 +1,3 @@
+Openbox-Message: Unable to find a valid menu file "menu.xml"
+XIO:  fatal IO error 11 (Resource temporarily unavailable) on X server ":32219"
+      after 4166 requests (4109 known processed) with 0 events remaining.

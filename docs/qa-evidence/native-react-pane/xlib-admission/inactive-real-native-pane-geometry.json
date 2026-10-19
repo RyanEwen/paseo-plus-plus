@@ -1,0 +1,152 @@
+{
+  "requested": {
+    "width": 412,
+    "height": 915
+  },
+  "beforeCapture": {
+    "id": 2,
+    "type": "window",
+    "url": "http://127.0.0.1:40227/next",
+    "title": "Native target /next",
+    "loading": false,
+    "visible": false,
+    "clip": {
+      "x": 320,
+      "y": 120,
+      "width": 880,
+      "height": 680
+    },
+    "clipVisible": true,
+    "bounds": {
+      "x": -520,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "rootVisible": true,
+    "rootBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 800
+    },
+    "rootChildCount": 2,
+    "clipChildCount": 1,
+    "hostContentsId": 1,
+    "actualOwnerContentsId": 1,
+    "hostBounds": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "hostFocused": true,
+    "pageFocused": false,
+    "nativeWindowId": 4194307
+  },
+  "afterCapture": {
+    "id": 2,
+    "type": "window",
+    "url": "http://127.0.0.1:40227/next",
+    "title": "Native target /next",
+    "loading": false,
+    "visible": false,
+    "clip": {
+      "x": 320,
+      "y": 120,
+      "width": 880,
+      "height": 680
+    },
+    "clipVisible": true,
+    "bounds": {
+      "x": -520,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "rootVisible": true,
+    "rootBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 800
+    },
+    "rootChildCount": 2,
+    "clipChildCount": 1,
+    "hostContentsId": 1,
+    "actualOwnerContentsId": 1,
+    "hostBounds": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "hostFocused": true,
+    "pageFocused": false,
+    "nativeWindowId": 4194307
+  },
+  "pixels": {
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "top": [
+      170,
+      51,
+      85
+    ],
+    "bottom": [
+      119,
+      136,
+      153
+    ]
+  },
+  "metrics": {
+    "width": 1920,
+    "height": 1080,
+    "scale": 1,
+    "draft": "unsaveddraft"
+  },
+  "failureHost": {
+    "area": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "presentation": {
+      "runtime": "44.5.1",
+      "arch": "arm64",
+      "visible": true,
+      "minimized": false,
+      "focused": true,
+      "contents": [
+        {
+          "id": 3,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40227/background",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 2,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40227/next",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 1,
+          "type": "window",
+          "throttling": true,
+          "url": "http://localhost:34979/h/srv_2qQlhMK32wYt/workspace/desktop-browser-evict-one",
+          "captured": true,
+          "widgetVisibility": "visible"
+        }
+      ]
+    },
+    "output": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/xlib-admission/inactive-real-native-pane-host-at-failure.png"
+  }
+}

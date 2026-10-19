@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   height: 399,
+-   height: 400,
+    width: 500,
+    x: 250,
+    y: 188
+  }
+
+    at Object.runNativeParentClipFixture (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/native-parent-clip-fixture.js:244:12)
+    at async main (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:4080:9)

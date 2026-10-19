@@ -1,0 +1,57 @@
+{
+  "result": "two-startup-only-failures-no-browser-assertions",
+  "branch": "feat/bundled-chromium-browser",
+  "base": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "platform": "Linux ARM64 Electron44.5.1",
+  "attempts": [
+    {
+      "evidence": "first-qualification.json",
+      "stage": "Electron launch before renderer/browser QA",
+      "error": "Chromium process singleton socket path too long",
+      "correction": "short owner-controlled TMPDIR alias to private durable runtime, no product changes"
+    },
+    {
+      "evidence": "retry/runner.json",
+      "stage": "unchanged 90-second Settings renderer readiness",
+      "error": "locator.waitFor timeout; saved startup splash",
+      "coldMainBundleMs": 92367,
+      "coldMainBundleModules": 5470,
+      "actualPostBundleReadiness": "unproven; teardown followed shortly after bundle completion",
+      "rendererPageErrorArtifactPresent": false,
+      "peakIncrementalBytes": 190897629,
+      "cleanup": "retry/teardown.json"
+    }
+  ],
+  "checksBeforeAttempts": {
+    "targetedNpmLint": "passed3files0warnings0errors",
+    "nodeSyntaxChecks": "passed fixtures and Metro config",
+    "productionTS": "unchanged since qualified parent-reparent gate; no rebuild or unchanged green repeat"
+  },
+  "qualification": {
+    "actualReactPaneCreationPresentation": "not run",
+    "workspaceReturnNavigationTitleLoading": "not run",
+    "actualPaneFixedViewportCapture": "not run",
+    "actualPaneOSKeyboard": "not run",
+    "draftRetentionAndClose": "not run",
+    "backgroundNewTabFocusGuard": "not run",
+    "menus": "held pending approved capture-failure policy",
+    "nativeWindowsMacOSMinimizedExtensionsNonunitZoomDPR": "independently unverified"
+  },
+  "priorIndependentProofs": [
+    "../native-view-primed-hidden/qualification.json",
+    "../native-parent-clip-reparent/qualification.json"
+  ],
+  "futureSourcePreparation": {
+    "fixturePaths": [
+      "packages/desktop/e2e/browser-tabs.e2e.mjs",
+      "packages/desktop/e2e/native-pane.electron.mjs"
+    ],
+    "reuses": "packages/app/e2e/support/metro-warmup.mjs; packages/desktop/e2e/daemon-lifecycle-renderer.electron.mjs convention",
+    "compileGateMs": 125000,
+    "existingUiGateMs": 90000,
+    "namedPostBundleObservation": true,
+    "status": "source only; checks/runtime await coordinator grant",
+    "productionSourceUnexpectedChanges": []
+  },
+  "slot": "released before source-only readiness preparation"
+}

@@ -1,0 +1,102 @@
+{
+  "label": "monitor-refactor-cancel",
+  "startedAtUtc": "2026-10-15T00:02:28.949Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T00:02:29.561Z",
+      "incrementalAllocatedBytes": 24576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 1553
+    },
+    {
+      "atUtc": "2026-10-15T00:02:29.599Z",
+      "incrementalAllocatedBytes": 24576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 1553
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 1368919,
+      "birth": "2827936",
+      "parent": 1368894,
+      "group": 1368919,
+      "session": 1368919,
+      "state": "R"
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 35987,
+      "refused": true
+    }
+  ],
+  "inputsBefore": {
+    "files": 11691,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160354304,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "runtimeRoot": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/.dev/menu-runtime-monitor-refactor-cancel",
+  "shortAlias": "/tmp/pnm-Etv8Ol",
+  "diagnostic": "cancel",
+  "budgetTelemetryValid": true,
+  "phase": "cleanup-complete",
+  "createdPorts": [
+    [
+      "diagnosticPort",
+      35987
+    ]
+  ],
+  "peakIncrementalBytes": 24576,
+  "cancelled": true,
+  "error": "Error: Owned runtime stopped: cancelled",
+  "stop": {
+    "kind": "cancelled",
+    "error": ""
+  },
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 11691,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup"
+    },
+    {
+      "name": "birth-fenced-process-teardown"
+    },
+    {
+      "name": "display-stop"
+    },
+    {
+      "name": "close-diagnostic-listener"
+    },
+    {
+      "name": "named-ports-closed"
+    },
+    {
+      "name": "display-auth-and-socket-gone"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile"
+    },
+    {
+      "name": "close-owned-logs"
+    },
+    {
+      "name": "frozen-inputs-after"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T00:02:30.084Z",
+  "budgetQualification": "observed samples only; finite coverage"
+}

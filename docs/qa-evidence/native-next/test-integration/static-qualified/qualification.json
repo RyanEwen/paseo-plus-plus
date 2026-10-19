@@ -1,0 +1,45 @@
+{
+  "status": "STATIC QUALIFIED ONLY, root unapplied, native/runtime/menu pending",
+  "sourceArchiveSha256": "d8a1437764cfe0a05020878a816f85a3c70a3c0aeee190f94f409d54bee6886b",
+  "port133Sha256": "a5279983762a40d9f29d4f727cce18e6dbc32127326b6e7edc9a9e0bcf13036c",
+  "stage": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-d102-static",
+  "sourceAndInputHashesAfter": "PASS",
+  "root133BeforeHashesAfter": "PASS",
+  "checks": {
+    "freshStagedProducers": "Five serial existing targets PASS",
+    "actualWorkspaceResolution": "61 imports staged,130 local workspace alias links",
+    "newExistingSuiteCase": "1 PASS,27 skipped, no retry",
+    "desktopTypecheck": "PASS",
+    "appTypecheck": "PASS",
+    "targetedLint": "104 changed executable files,0 errors,0 warnings",
+    "desktopMainBuild": "PASS"
+  },
+  "runtime": "UNRUN; no Electron/browser/display/daemon launched",
+  "resources": {
+    "elapsedSeconds": 62.866407085999526,
+    "sampledAllocatedPeakBytes": 161353728,
+    "logBytes": 9256,
+    "cpus": [0, 1],
+    "workers": 1,
+    "testRetries": 0,
+    "dependencyPayloadCopiedBytes": 0
+  },
+  "cleanup": {
+    "birthsRecorded": 51,
+    "postCleanupBirthMatches": [],
+    "remainingCommandGroups": []
+  },
+  "evidence": ".dev/native-browser-d102-static-evidence",
+  "outputHashes": ".dev/native-browser-d102-static-evidence/generated-output-hashes.json",
+  "nativeOwnerDistSha256": "94e2bb587173ff4089b465f4cf77db3f9c047066888d5a7c16627bfe5d17ec0d",
+  "nativeOwnerRelationToAcceptedCa7": "Byte-identical native owner, newer main/renderer assembly independently qualified here only statically",
+  "serialSlot": "RELEASED",
+  "stillPending": [
+    "Canonical menu fresh-frame/blank integration",
+    "Real Electron journey of d102+combined+extension port",
+    "Restore focus causation",
+    "DPR and nonunit guest zoom",
+    "Native Windows/macOS and packaged matrix",
+    "Third-party/updates and remaining workflows"
+  ]
+}

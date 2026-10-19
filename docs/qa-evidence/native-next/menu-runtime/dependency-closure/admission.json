@@ -1,0 +1,123 @@
+{
+  "status": "SOURCE/POLICY REVIEW ONLY; no resolver code changed and no next native runtime permitted",
+  "metadataAudit": {
+    "file": "prepared-leaf-audit-v2.json",
+    "sha256": "3a1493ea7283fe65d3de7fccd060c493376421d2f89517f8f60c599f10fca4e7",
+    "preparedLeafPackages": 2005,
+    "preparedBindings": 2007,
+    "metadataPackagesRead": 2690,
+    "physicalResolutionDivergences": 1025,
+    "versionDivergences": 1013,
+    "scope": "All2005 nonworkspace prepared leaf roots, recursively traversed declared dependency candidates, comparing nearest nested and reused-Metro flattened routes. Includes dev/build/tool leaves and platform optionals; differences are NOT counts of observed app failures. No browser/Metro execution or import evaluation.",
+    "transitivePackagesVisited": 2690,
+    "missingDeclaredMetadataEdges": 0,
+    "priorInventoryPreserved": "prepared-leaf-audit.json",
+    "missingEdgeInterpretation": "Missing declared packages are not automatically app blockers: optional/platform/build-only dependencies and actual entry reachability must be classified before changing inputs. No installation is proposed."
+  },
+  "exactKnownPath": {
+    "importer": "markdown-it10.0.0",
+    "range": "entities~2.0.0",
+    "qualifiedNestedVersion": "2.0.3",
+    "actualNodeResolvedFile": "/home/rewen/development/paseo/node_modules/markdown-it/node_modules/entities/lib/maps/entities.json",
+    "existingLockMatchesAllThreeEntitiesVersions": true,
+    "flatAppVersion": "8.0.0",
+    "flatRootVersion": "4.5.0",
+    "missingPayload": false,
+    "causalSource": "PASEO_METRO_REUSED_DEPENDENCY_ROOTS enables context.disableHierarchicalLookup=true and nodeModulesPaths=[stagedApp,stagedRoot]. That discards the importer-local nested dependency.",
+    "sourceProof": "Actual native500 stack and read-only createRequire resolve audit; lock exact versions/integrities in prepared-leaf-audit.json."
+  },
+  "examplesFromDeclaredMetadata": [
+    {
+      "importer": "dom-serializer",
+      "importerVersion": "2.0.0",
+      "importerRoot": "/home/rewen/development/paseo/node_modules/dom-serializer",
+      "dependency": "domelementtype",
+      "declaredRange": "^2.3.0",
+      "nearestRoot": "/home/rewen/development/paseo/node_modules/domelementtype",
+      "nearestVersion": "2.3.0",
+      "flattenedRoot": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/packages/app/node_modules/domelementtype",
+      "flattenedVersion": "3.0.0",
+      "interpretation": "Potential resolution divergence, not proof this edge is loaded or incompatible. Includes installed dev/build leaves."
+    },
+    {
+      "importer": "dom-serializer",
+      "importerVersion": "2.0.0",
+      "importerRoot": "/home/rewen/development/paseo/node_modules/dom-serializer",
+      "dependency": "domhandler",
+      "declaredRange": "^5.0.2",
+      "nearestRoot": "/home/rewen/development/paseo/node_modules/domhandler",
+      "nearestVersion": "5.0.3",
+      "flattenedRoot": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/packages/app/node_modules/domhandler",
+      "flattenedVersion": "6.0.1",
+      "interpretation": "Potential resolution divergence, not proof this edge is loaded or incompatible. Includes installed dev/build leaves."
+    },
+    {
+      "importer": "dom-serializer",
+      "importerVersion": "2.0.0",
+      "importerRoot": "/home/rewen/development/paseo/node_modules/dom-serializer",
+      "dependency": "entities",
+      "declaredRange": "^4.2.0",
+      "nearestRoot": "/home/rewen/development/paseo/node_modules/entities",
+      "nearestVersion": "4.5.0",
+      "flattenedRoot": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/packages/app/node_modules/entities",
+      "flattenedVersion": "8.0.0",
+      "interpretation": "Potential resolution divergence, not proof this edge is loaded or incompatible. Includes installed dev/build leaves."
+    },
+    {
+      "importer": "markdown-it",
+      "importerVersion": "10.0.0",
+      "importerRoot": "/home/rewen/development/paseo/node_modules/markdown-it",
+      "dependency": "entities",
+      "declaredRange": "~2.0.0",
+      "nearestRoot": "/home/rewen/development/paseo/node_modules/markdown-it/node_modules/entities",
+      "nearestVersion": "2.0.3",
+      "flattenedRoot": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/packages/app/node_modules/entities",
+      "flattenedVersion": "8.0.0",
+      "interpretation": "Potential resolution divergence, not proof this edge is loaded or incompatible. Includes installed dev/build leaves."
+    },
+    {
+      "importer": "parse5",
+      "importerVersion": "7.3.0",
+      "importerRoot": "/home/rewen/development/paseo/node_modules/parse5",
+      "dependency": "entities",
+      "declaredRange": "^6.0.0",
+      "nearestRoot": "/home/rewen/development/paseo/node_modules/parse5/node_modules/entities",
+      "nearestVersion": "6.0.1",
+      "flattenedRoot": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/packages/app/node_modules/entities",
+      "flattenedVersion": "8.0.0",
+      "interpretation": "Potential resolution divergence, not proof this edge is loaded or incompatible. Includes installed dev/build leaves."
+    }
+  ],
+  "workingPreviewComparison": {
+    "source": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/.dev/user-test-delivery/preview/metro.cjs",
+    "sourceSha256": "ce32a1cab960cd2c421c0fd3aa69b7839bc0745e274c7f60e370419349192acf",
+    "verifiedByCoordinator": "Working preview uses explicit watchFolders and React pinning without active PASEO_METRO_REUSED_DEPENDENCY_ROOTS branch; nested hierarchy remains available.",
+    "ownerActions": "Source/read-only receipts only; no preview control, source change, cache reuse or copy."
+  },
+  "smallestRecommendedEnvironmentCorrection": {
+    "approach": "Private isolated Metro override matching working preview convention; retain frozen product config and all dependency versions. No one-off entities alias.",
+    "steps": [
+      "Use same staged app base config and preserve its Electron custom-platform resolver/conditions. Leave PASEO_METRO_REUSED_DEPENDENCY_ROOTS UNSET when base config is evaluated; add exactly the same qualified real dependency watch roots explicitly in the private override.",
+      "Wrap the existing resolver only to force all13 declared workspace package names/subpaths through staged app/root nodeModulesPaths with hierarchical lookup disabled for THOSE workspace requests. Keep bare module name intact so Metro retains package exports and platform semantics; reject unknown workspace-name routing rather than resolving foreign worktree packages.",
+      "Force the4 already-audited React/ReactDOM/JSX requests to the same existing qualified app-local targets, using working preview convention; neither reset nor duplicate React.",
+      "For other third-party requests retain default importer-local nested lookup, with staged fallback roots. Never substitute Node require.resolve as the browser/runtime resolver.",
+      "Freeze override source plus affected immutable nested package metadata/known legacy-file payloads and actual resolved-path receipts. Reaudit130 local workspace links and4 React identities before any bundle. All menu13/product133/dist/fixtures remain unchanged."
+    ],
+    "why": "The problematic branch is an isolated prepared-dependency QA policy enabled by env, not the normal packaged resolution path. An environment-only override tests frozen application source using the working normal nested-dependency convention.",
+    "codeApplied": false,
+    "payloadCopiedBytes": 0,
+    "newPackageVersion": false,
+    "rootConfigTouched": false
+  },
+  "boundedNextGates": {
+    "first": "Review and statically qualify the private override plus monitor source candidate; no Metro/native queue implied.",
+    "second": "Separately grant controlled sampler-throw/cancellation probes in existing wrapper (no display/Electron/app).",
+    "third": "Only after both audits pass, consider ONE isolated METRO-ONLY existing warmup using own dynamic port/fresh cache/override,125s bundle/384MiBhard350stop/2CPU1worker0retry. No Electron/daemon/human display. This exercises real Metro conditional resolution; Node source audit is not a replacement.",
+    "native": "No further native/Electron journey until successful bundle and explicit coordinator runtime grant."
+  },
+  "unknowns": [
+    "Static declared-dependency inventory does not prove all actual runtime deep imports or browser/ReactNative package exports.",
+    "No config override or Metro resolver validation has been implemented/executed under this plan.",
+    "Original uncaught monitor failure lost peak/full-birth telemetry; no budgetPASS from that attempt."
+  ]
+}

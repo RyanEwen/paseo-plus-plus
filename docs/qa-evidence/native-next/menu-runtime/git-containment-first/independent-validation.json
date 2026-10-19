@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "checks": {
+    "exit0": true,
+    "noStopReason": true,
+    "noErrors": true,
+    "inputsUnchanged": true,
+    "actualSeedCommit": true,
+    "actualDeniedHttp": true,
+    "noTransportConnections": true,
+    "preStopConnected": true,
+    "actualExitClose": true,
+    "cleanupUnder5s": true,
+    "physicalRootGone": true,
+    "physicalLayout": true,
+    "noDisplay": true,
+    "physicalRuntime": true,
+    "hostileEnvironmentRemoved": true,
+    "globalSystemConfigurationUnread": true,
+    "localStatusSucceeded": true,
+    "physicalAliasRejected": true,
+    "escapeRejected": true,
+    "alternateRejected": true,
+    "worktreeEscapeRejected": true,
+    "nonGitAndAliasNestedReject": true,
+    "realRepoAndWorktreeOwned": true,
+    "birthGone1739223": true,
+    "ownedGroupsGone": true,
+    "rawRefused43505": true,
+    "wrapperActualRefusal": true,
+    "birthAndPortPersistedBeforeAttempt": true
+  },
+  "births": [
+    {
+      "expected": {
+        "pid": 1739223,
+        "birth": "3502517",
+        "parent": 1739198,
+        "group": 1739223,
+        "session": 1739223,
+        "state": "R"
+      },
+      "actual": null,
+      "gone": true
+    }
+  ],
+  "groupsOrSessions": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 43505,
+      "errno": 111,
+      "errnoName": "ECONNREFUSED",
+      "startedMonotonicNs": "35072987436537",
+      "endedMonotonicNs": "35072987641476"
+    }
+  ],
+  "cleanupMs": 587.898326,
+  "finiteSamples": 2,
+  "observedPeakIncrementalBytes": 274432,
+  "scope": "One Git-only controlled fixture; managed child birth/exit/close and synchronous Git command settlement; no complete short-lived process timeline or native/menu proof"
+}

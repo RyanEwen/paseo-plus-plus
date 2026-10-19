@@ -1,0 +1,242 @@
+PASS Store notifications retain the Electron shim after extension activation
+PASS browser profile extension content scripts execute in both resident browser pages
+PASS browser profile extensions disable and re-enable without restarting Paseo
+PASS extension popup loads real Chrome APIs with shared persistent storage and no app privileges
+(node:615852) ExtensionLoadWarning: Warnings loading extension at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/compatibility-extension:
+  Permission 'webNavigation' is unknown.
+  Permission 'notifications' is unknown.
+  Permission 'contextMenus' is unknown.
+
+(Use `electron --trace-warnings ...` to show where the warning was created)
+Error occurred in handler for 'paseo:extension-compatibility': Error: Optional extension permissions are not supported in Paseo.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:296:19)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: The alarms permission is required.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:332:23)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS document-start content sender receives its main-owned identity without renderer reassignment
+Error occurred in handler for 'paseo:extension-compatibility': Error: The browser tab closed before it became available.
+    at requestTab (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:257:23)
+    at async Session.<anonymous> (node:electron/js2c/browser_init:1:118948)
+(node:615852) electron: Failed to load URL: chrome-extension://fdgoebhadkpeillccmfolhdkhnnfmimc/popup.html with error: ERR_BLOCKED_BY_CLIENT
+PASS dynamic public extension iframes load with native APIs and profile storage; private resources remain blocked by Chromium
+Error occurred in handler for 'paseo:extension-compatibility': Error: Extension windows can only load their own packaged documents.
+    at openBrowserExtensionDocumentWindow (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/document-window.js:9:15)
+    at createWindow (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/windows.js:234:90)
+    at Object.request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/windows.js:304:24)
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:319:28)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: Extension windows can only load their own packaged documents.
+    at openBrowserExtensionDocumentWindow (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/document-window.js:9:15)
+    at createWindow (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/windows.js:234:90)
+    at Object.request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/windows.js:304:24)
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:319:28)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS extension document popouts preserve routes, native tab identity and safe reuse/removal
+PASS generic extension windows work without tab access and preserve metadata permissions
+[615852:1014/155431.149788:ERROR:extensions/browser/extensions_browser_client.cc:93] Extension Error:
+  OTR:     false
+  Level:   2
+  Source:  
+  Message: Extension event listener failed Error: Intentional subscription fixture listener failure
+  ID:      mncndncjdlejmkedibcfecffbkgkpchg
+  Type:    RuntimeError
+  Context: 
+  Stack Trace: 
+    {
+      Line:     24
+      Column:   1
+      URL:      
+      Function: (anonymous function)
+    }
+PASS extension events wake only subscribed workers and isolate throwing listeners
+PASS extension MV3 worker queries the selected guest, exchanges native content messages, and receives navigation events
+Error occurred in handler for 'paseo:extension-compatibility': Error: Optional extension permissions are not supported in Paseo.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:296:19)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: The alarms permission is required.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:332:23)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS sleeping extension worker wakes for navigation and reads the new document identity
+Error occurred in handler for 'paseo:extension-compatibility': Error: Optional extension permissions are not supported in Paseo.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:296:19)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: The alarms permission is required.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:332:23)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS sleeping extension worker wakes for real window creation and receives window removal
+PASS real tab selection wakes a new extension worker; load, creation and owner-close removal events retain exact guest identity
+Error occurred in handler for 'paseo:extension-compatibility': Error: Optional extension permissions are not supported in Paseo.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:296:19)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: The alarms permission is required.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:332:23)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS real browser context menu includes extension actions and wakes an idle worker for onClicked
+[615852:1014/155446.265467:ERROR:extensions/browser/extensions_browser_client.cc:93] Extension Error:
+  OTR:     false
+  Level:   2
+  Source:  
+  Message: WebSocket is already in CLOSING or CLOSED state.
+  ID:      chjnnjaljakopgbpbmlebaooaifojcan
+  Type:    RuntimeError
+  Context: 
+  Stack Trace: 
+    {
+      Line:     30
+      Column:   1
+      URL:      
+      Function: (anonymous function)
+    }
+[615852:1014/155456.265481:ERROR:extensions/browser/extensions_browser_client.cc:93] Extension Error:
+  OTR:     false
+  Level:   2
+  Source:  
+  Message: WebSocket is already in CLOSING or CLOSED state.
+  ID:      chjnnjaljakopgbpbmlebaooaifojcan
+  Type:    RuntimeError
+  Context: 
+  Stack Trace: 
+    {
+      Line:     30
+      Column:   1
+      URL:      
+      Function: (anonymous function)
+    }
+[615852:1014/155506.264718:ERROR:extensions/browser/extensions_browser_client.cc:93] Extension Error:
+  OTR:     false
+  Level:   2
+  Source:  
+  Message: WebSocket is already in CLOSING or CLOSED state.
+  ID:      chjnnjaljakopgbpbmlebaooaifojcan
+  Type:    RuntimeError
+  Context: 
+  Stack Trace: 
+    {
+      Line:     30
+      Column:   1
+      URL:      
+      Function: (anonymous function)
+    }
+PASS real inbound and outbound WebSocket traffic preserves extension workers; inactive workers stop normally
+PASS scheduled extension alarm wakes a naturally sleeping worker without retaining it
+PASS browser profile native identities match their trusted main creator
+PASS browser profile tabs share cookies, localStorage, and one persistent session
+PASS capture harness browser-profile complete output=/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/context-menu/runtime
+[621166:1014/155625.028284:ERROR:gpu/ipc/client/command_buffer_proxy_impl.cc:285] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+PASS Store notifications retain the Electron shim after extension activation
+PASS browser profile extension content scripts execute in both resident browser pages
+PASS browser profile extensions disable and re-enable without restarting Paseo
+PASS extension popup loads real Chrome APIs with shared persistent storage and no app privileges
+(node:621114) ExtensionLoadWarning: Warnings loading extension at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/compatibility-extension:
+  Permission 'webNavigation' is unknown.
+  Permission 'notifications' is unknown.
+  Permission 'contextMenus' is unknown.
+
+(Use `electron --trace-warnings ...` to show where the warning was created)
+Error occurred in handler for 'paseo:extension-compatibility': Error: Optional extension permissions are not supported in Paseo.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:296:19)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: The alarms permission is required.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:332:23)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS document-start content sender receives its main-owned identity without renderer reassignment
+(node:621114) electron: Failed to load URL: chrome-extension://fdgoebhadkpeillccmfolhdkhnnfmimc/popup.html with error: ERR_BLOCKED_BY_CLIENT
+PASS dynamic public extension iframes load with native APIs and profile storage; private resources remain blocked by Chromium
+Error occurred in handler for 'paseo:extension-compatibility': Error: Extension windows can only load their own packaged documents.
+    at openBrowserExtensionDocumentWindow (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/document-window.js:9:15)
+    at createWindow (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/windows.js:234:90)
+    at Object.request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/windows.js:304:24)
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:319:28)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: Extension windows can only load their own packaged documents.
+    at openBrowserExtensionDocumentWindow (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/document-window.js:9:15)
+    at createWindow (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/windows.js:234:90)
+    at Object.request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/windows.js:304:24)
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:319:28)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS extension document popouts preserve routes, native tab identity and safe reuse/removal
+PASS generic extension windows work without tab access and preserve metadata permissions
+[621114:1014/155631.183626:ERROR:extensions/browser/extensions_browser_client.cc:93] Extension Error:
+  OTR:     false
+  Level:   2
+  Source:  
+  Message: Extension event listener failed Error: Intentional subscription fixture listener failure
+  ID:      mncndncjdlejmkedibcfecffbkgkpchg
+  Type:    RuntimeError
+  Context: 
+  Stack Trace: 
+    {
+      Line:     24
+      Column:   1
+      URL:      
+      Function: (anonymous function)
+    }
+PASS extension events wake only subscribed workers and isolate throwing listeners
+PASS extension MV3 worker queries the selected guest, exchanges native content messages, and receives navigation events
+Error occurred in handler for 'paseo:extension-compatibility': Error: Optional extension permissions are not supported in Paseo.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:296:19)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: The alarms permission is required.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:332:23)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS sleeping extension worker wakes for navigation and reads the new document identity
+PASS sleeping extension worker wakes for real window creation and receives window removal
+Error occurred in handler for 'paseo:extension-compatibility': Error: Optional extension permissions are not supported in Paseo.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:296:19)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: The alarms permission is required.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:332:23)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS real tab selection wakes a new extension worker; load, creation and owner-close removal events retain exact guest identity
+Error occurred in handler for 'paseo:extension-compatibility': Error: Optional extension permissions are not supported in Paseo.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:296:19)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: The alarms permission is required.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:332:23)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+PASS real browser context menu includes extension actions and wakes an idle worker for onClicked
+PASS browser profile native identities match their trusted main creator
+PASS browser profile tabs share cookies, localStorage, and one persistent session
+PASS browser profile cookies and localStorage survived an Electron process restart
+PASS capture harness browser-profile complete output=/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/context-menu/runtime

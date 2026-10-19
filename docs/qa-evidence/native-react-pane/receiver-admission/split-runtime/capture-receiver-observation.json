@@ -1,0 +1,1012 @@
+{
+  "phase": "capture",
+  "character": "b",
+  "expectedValue": "ab",
+  "admitted": {
+    "state": "ready",
+    "baseline": [
+      [
+        251,
+        247,
+        239
+      ],
+      [
+        251,
+        247,
+        239
+      ]
+    ],
+    "startedMonotonicNs": 9486980535935,
+    "nativeFocus": {
+      "recordedMonotonicNs": 9486980611946,
+      "focusWindow": 2097155,
+      "revertTo": 1,
+      "pointerWindowPath": [
+        543,
+        4194675,
+        2097155
+      ],
+      "pointerRootXY": [
+        1480,
+        1715
+      ],
+      "pointerMask": 0
+    }
+  },
+  "beforeNative": {
+    "id": 2,
+    "type": "window",
+    "url": "http://127.0.0.1:40155/next",
+    "title": "Native target /next",
+    "loading": false,
+    "visible": false,
+    "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "clipVisible": true,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "rootVisible": true,
+    "rootBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 800
+    },
+    "rootChildCount": 2,
+    "clipChildCount": 1,
+    "hostContentsId": 1,
+    "actualOwnerContentsId": 1,
+    "hostBounds": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "hostFocused": true,
+    "hostContentsFocused": true,
+    "pageFocused": false,
+    "nativeWindowId": 2097155
+  },
+  "beforeReceiver": {
+    "route": "http://localhost:42005/h/srv_ff_NhoQQrQI4/workspace/desktop-browser-evict-one",
+    "documentFocused": true,
+    "value": "a",
+    "selectedInputFocused": true,
+    "activeElement": {
+      "tag": "INPUT",
+      "id": "native-capture-privacy-input"
+    },
+    "events": [
+      {
+        "type": "focusout",
+        "trusted": true,
+        "target": {
+          "tag": "BUTTON",
+          "id": ""
+        },
+        "recordedAtUtc": "2026-10-14T18:55:42.792Z"
+      },
+      {
+        "type": "focusin",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:55:42.793Z"
+      },
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:43.297Z"
+      },
+      {
+        "type": "mousedown",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:43.297Z"
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:43.298Z"
+      },
+      {
+        "type": "mouseup",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:43.298Z"
+      },
+      {
+        "type": "keydown",
+        "key": "a",
+        "code": "KeyA",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:55:43.308Z"
+      },
+      {
+        "type": "keyup",
+        "key": "a",
+        "code": "KeyA",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:55:43.312Z"
+      }
+    ]
+  },
+  "beforeHost": {
+    "area": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "presentation": {
+      "runtime": "44.5.1",
+      "arch": "arm64",
+      "visible": true,
+      "minimized": false,
+      "focused": true,
+      "contents": [
+        {
+          "id": 3,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40155/background",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 2,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40155/next",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 1,
+          "type": "window",
+          "throttling": true,
+          "url": "http://localhost:42005/h/srv_ff_NhoQQrQI4/workspace/desktop-browser-evict-one",
+          "captured": true,
+          "widgetVisibility": "visible"
+        }
+      ]
+    },
+    "output": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/receiver-admission/split-runtime/capture-selected-workspace-before.png"
+  },
+  "beforeGuests": [
+    {
+      "browserId": "3c31dd10-dd9d-4857-9aa3-ed9d33b0e34c",
+      "native": {
+        "id": 2,
+        "type": "window",
+        "url": "http://127.0.0.1:40155/next",
+        "title": "Native target /next",
+        "loading": false,
+        "visible": false,
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 915
+        },
+        "clipVisible": true,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 915
+        },
+        "rootVisible": true,
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 800
+        },
+        "rootChildCount": 2,
+        "clipChildCount": 1,
+        "hostContentsId": 1,
+        "actualOwnerContentsId": 1,
+        "hostBounds": {
+          "x": 1320,
+          "y": 1520,
+          "width": 1200,
+          "height": 800
+        },
+        "hostFocused": true,
+        "hostContentsFocused": true,
+        "pageFocused": false,
+        "nativeWindowId": 2097155
+      },
+      "dom": {
+        "documentFocused": true,
+        "url": "http://127.0.0.1:40155/next",
+        "draft": "unsaveddraft",
+        "events": []
+      }
+    },
+    {
+      "browserId": "e9a685fa-a2f8-459f-aa85-d9f407a3c837",
+      "native": {
+        "id": 3,
+        "type": "window",
+        "url": "http://127.0.0.1:40155/background",
+        "title": "Native target /background",
+        "loading": false,
+        "visible": false,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 800
+        },
+        "rootVisible": true,
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 800
+        },
+        "rootChildCount": 2,
+        "hostContentsId": 1,
+        "actualOwnerContentsId": 1,
+        "hostBounds": {
+          "x": 1320,
+          "y": 1520,
+          "width": 1200,
+          "height": 800
+        },
+        "hostFocused": true,
+        "hostContentsFocused": true,
+        "pageFocused": false,
+        "nativeWindowId": 2097155
+      },
+      "dom": {
+        "documentFocused": true,
+        "url": "http://127.0.0.1:40155/background",
+        "draft": "",
+        "events": []
+      }
+    }
+  ],
+  "clickAdmission": {
+    "receiver": {
+      "route": "http://localhost:42005/h/srv_ff_NhoQQrQI4/workspace/desktop-browser-evict-one",
+      "documentFocused": true,
+      "value": "a",
+      "selectedInputFocused": true,
+      "activeElement": {
+        "tag": "INPUT",
+        "id": "native-capture-privacy-input"
+      },
+      "events": [
+        {
+          "type": "focusout",
+          "trusted": true,
+          "target": {
+            "tag": "BUTTON",
+            "id": ""
+          },
+          "recordedAtUtc": "2026-10-14T18:55:42.792Z"
+        },
+        {
+          "type": "focusin",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "recordedAtUtc": "2026-10-14T18:55:42.793Z"
+        },
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "clientXY": [
+            160,
+            195
+          ],
+          "recordedAtUtc": "2026-10-14T18:55:43.297Z"
+        },
+        {
+          "type": "mousedown",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "clientXY": [
+            160,
+            195
+          ],
+          "recordedAtUtc": "2026-10-14T18:55:43.297Z"
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "clientXY": [
+            160,
+            195
+          ],
+          "recordedAtUtc": "2026-10-14T18:55:43.298Z"
+        },
+        {
+          "type": "mouseup",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "clientXY": [
+            160,
+            195
+          ],
+          "recordedAtUtc": "2026-10-14T18:55:43.298Z"
+        },
+        {
+          "type": "keydown",
+          "key": "a",
+          "code": "KeyA",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "recordedAtUtc": "2026-10-14T18:55:43.308Z"
+        },
+        {
+          "type": "keyup",
+          "key": "a",
+          "code": "KeyA",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "recordedAtUtc": "2026-10-14T18:55:43.312Z"
+        },
+        {
+          "type": "pointerdown",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "clientXY": [
+            160,
+            195
+          ],
+          "recordedAtUtc": "2026-10-14T18:55:44.125Z"
+        },
+        {
+          "type": "mousedown",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "clientXY": [
+            160,
+            195
+          ],
+          "recordedAtUtc": "2026-10-14T18:55:44.125Z"
+        },
+        {
+          "type": "pointerup",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "clientXY": [
+            160,
+            195
+          ],
+          "recordedAtUtc": "2026-10-14T18:55:44.129Z"
+        },
+        {
+          "type": "mouseup",
+          "trusted": true,
+          "target": {
+            "tag": "INPUT",
+            "id": "native-capture-privacy-input"
+          },
+          "clientXY": [
+            160,
+            195
+          ],
+          "recordedAtUtc": "2026-10-14T18:55:44.129Z"
+        }
+      ]
+    },
+    "native": {
+      "id": 2,
+      "type": "window",
+      "url": "http://127.0.0.1:40155/next",
+      "title": "Native target /next",
+      "loading": false,
+      "visible": false,
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "width": 412,
+        "height": 915
+      },
+      "clipVisible": true,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 412,
+        "height": 915
+      },
+      "rootVisible": true,
+      "rootBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 800
+      },
+      "rootChildCount": 2,
+      "clipChildCount": 1,
+      "hostContentsId": 1,
+      "actualOwnerContentsId": 1,
+      "hostBounds": {
+        "x": 1320,
+        "y": 1520,
+        "width": 1200,
+        "height": 800
+      },
+      "hostFocused": true,
+      "hostContentsFocused": true,
+      "pageFocused": false,
+      "nativeWindowId": 2097155
+    }
+  },
+  "receipt": {
+    "pid": 444545,
+    "birth": "444545 (python3) R 436820 436781 436781 0 -1 4194304 115 0 0 0 0 0 0 0 20 0 1 0 948694 8187904 33 18446744073709551615 4194304 10541512 281473908082016 0 0 0 0 0 0 0 0 0 17 1 0 0 0 0 0 10616216 12102016 12115968 281473908085999 281473908086276 281473908086276 281473908088807 0\n",
+    "phase": "capture",
+    "character": "b"
+  },
+  "report": {
+    "state": "finished",
+    "samples": 29821,
+    "character": "b",
+    "nativeFocus": {
+      "ready": {
+        "recordedMonotonicNs": 9486980611946,
+        "focusWindow": 2097155,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          4194675,
+          2097155
+        ],
+        "pointerRootXY": [
+          1480,
+          1715
+        ],
+        "pointerMask": 0
+      },
+      "beforeClick": {
+        "recordedMonotonicNs": 9487328691111,
+        "focusWindow": 2097155,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          4194675,
+          2097155
+        ],
+        "pointerRootXY": [
+          1480,
+          1715
+        ],
+        "pointerMask": 0
+      },
+      "afterClick": {
+        "recordedMonotonicNs": 9487329189839,
+        "focusWindow": 2097155,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          4194675,
+          2097155
+        ],
+        "pointerRootXY": [
+          1480,
+          1715
+        ],
+        "pointerMask": 256
+      },
+      "beforeKey": {
+        "recordedMonotonicNs": 9487371995786,
+        "focusWindow": 2097155,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          4194675,
+          2097155
+        ],
+        "pointerRootXY": [
+          1480,
+          1715
+        ],
+        "pointerMask": 0
+      },
+      "afterKey": {
+        "recordedMonotonicNs": 9487372296251,
+        "focusWindow": 2097155,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          4194675,
+          2097155
+        ],
+        "pointerRootXY": [
+          1480,
+          1715
+        ],
+        "pointerMask": 0
+      },
+      "finished": {
+        "recordedMonotonicNs": 9488600277774,
+        "focusWindow": 2097155,
+        "revertTo": 1,
+        "pointerWindowPath": [
+          543,
+          4194675,
+          2097155
+        ],
+        "pointerRootXY": [
+          1480,
+          1715
+        ],
+        "pointerMask": 0
+      }
+    },
+    "startedMonotonicNs": 9486980535935,
+    "finishedMonotonicNs": 9488600283592,
+    "largestSampleGapNs": 8184896,
+    "changes": [],
+    "sentClick": true,
+    "sentInput": true,
+    "ended": "done",
+    "coverage": "finite XGetImage samples and one XTest gesture; not exhaustive native-layer events"
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "stderr": "",
+  "afterNative": {
+    "id": 2,
+    "type": "window",
+    "url": "http://127.0.0.1:40155/next",
+    "title": "Native target /next",
+    "loading": false,
+    "visible": false,
+    "clip": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "clipVisible": true,
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "rootVisible": true,
+    "rootBounds": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 800
+    },
+    "rootChildCount": 2,
+    "clipChildCount": 1,
+    "hostContentsId": 1,
+    "actualOwnerContentsId": 1,
+    "hostBounds": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "hostFocused": true,
+    "hostContentsFocused": true,
+    "pageFocused": false,
+    "nativeWindowId": 2097155
+  },
+  "receiver": {
+    "route": "http://localhost:42005/h/srv_ff_NhoQQrQI4/workspace/desktop-browser-evict-one",
+    "documentFocused": true,
+    "value": "ab",
+    "selectedInputFocused": true,
+    "activeElement": {
+      "tag": "INPUT",
+      "id": "native-capture-privacy-input"
+    },
+    "events": [
+      {
+        "type": "focusout",
+        "trusted": true,
+        "target": {
+          "tag": "BUTTON",
+          "id": ""
+        },
+        "recordedAtUtc": "2026-10-14T18:55:42.792Z"
+      },
+      {
+        "type": "focusin",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:55:42.793Z"
+      },
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:43.297Z"
+      },
+      {
+        "type": "mousedown",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:43.297Z"
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:43.298Z"
+      },
+      {
+        "type": "mouseup",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:43.298Z"
+      },
+      {
+        "type": "keydown",
+        "key": "a",
+        "code": "KeyA",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:55:43.308Z"
+      },
+      {
+        "type": "keyup",
+        "key": "a",
+        "code": "KeyA",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:55:43.312Z"
+      },
+      {
+        "type": "pointerdown",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:44.125Z"
+      },
+      {
+        "type": "mousedown",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:44.125Z"
+      },
+      {
+        "type": "pointerup",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:44.129Z"
+      },
+      {
+        "type": "mouseup",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "clientXY": [
+          160,
+          195
+        ],
+        "recordedAtUtc": "2026-10-14T18:55:44.129Z"
+      },
+      {
+        "type": "keydown",
+        "key": "b",
+        "code": "KeyB",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:55:44.173Z"
+      },
+      {
+        "type": "keyup",
+        "key": "b",
+        "code": "KeyB",
+        "trusted": true,
+        "target": {
+          "tag": "INPUT",
+          "id": "native-capture-privacy-input"
+        },
+        "recordedAtUtc": "2026-10-14T18:55:44.174Z"
+      }
+    ]
+  },
+  "guests": [
+    {
+      "browserId": "3c31dd10-dd9d-4857-9aa3-ed9d33b0e34c",
+      "native": {
+        "id": 2,
+        "type": "window",
+        "url": "http://127.0.0.1:40155/next",
+        "title": "Native target /next",
+        "loading": false,
+        "visible": false,
+        "clip": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 915
+        },
+        "clipVisible": true,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 412,
+          "height": 915
+        },
+        "rootVisible": true,
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 800
+        },
+        "rootChildCount": 2,
+        "clipChildCount": 1,
+        "hostContentsId": 1,
+        "actualOwnerContentsId": 1,
+        "hostBounds": {
+          "x": 1320,
+          "y": 1520,
+          "width": 1200,
+          "height": 800
+        },
+        "hostFocused": true,
+        "hostContentsFocused": true,
+        "pageFocused": false,
+        "nativeWindowId": 2097155
+      },
+      "dom": {
+        "documentFocused": true,
+        "url": "http://127.0.0.1:40155/next",
+        "draft": "unsaveddraft",
+        "events": []
+      }
+    },
+    {
+      "browserId": "e9a685fa-a2f8-459f-aa85-d9f407a3c837",
+      "native": {
+        "id": 3,
+        "type": "window",
+        "url": "http://127.0.0.1:40155/background",
+        "title": "Native target /background",
+        "loading": false,
+        "visible": false,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 800
+        },
+        "rootVisible": true,
+        "rootBounds": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 800
+        },
+        "rootChildCount": 2,
+        "hostContentsId": 1,
+        "actualOwnerContentsId": 1,
+        "hostBounds": {
+          "x": 1320,
+          "y": 1520,
+          "width": 1200,
+          "height": 800
+        },
+        "hostFocused": true,
+        "hostContentsFocused": true,
+        "pageFocused": false,
+        "nativeWindowId": 2097155
+      },
+      "dom": {
+        "documentFocused": true,
+        "url": "http://127.0.0.1:40155/background",
+        "draft": "",
+        "events": []
+      }
+    }
+  ],
+  "afterHost": {
+    "area": {
+      "x": 1320,
+      "y": 1520,
+      "width": 1200,
+      "height": 800
+    },
+    "presentation": {
+      "runtime": "44.5.1",
+      "arch": "arm64",
+      "visible": true,
+      "minimized": false,
+      "focused": true,
+      "contents": [
+        {
+          "id": 3,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40155/background",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 2,
+          "type": "window",
+          "throttling": false,
+          "url": "http://127.0.0.1:40155/next",
+          "captured": true,
+          "widgetVisibility": "visible"
+        },
+        {
+          "id": 1,
+          "type": "window",
+          "throttling": true,
+          "url": "http://localhost:42005/h/srv_ff_NhoQQrQI4/workspace/desktop-browser-evict-one",
+          "captured": true,
+          "widgetVisibility": "visible"
+        }
+      ]
+    },
+    "output": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/receiver-admission/split-runtime/capture-selected-workspace-after.png"
+  },
+  "probe": {
+    "route": "http://localhost:42005/h/srv_ff_NhoQQrQI4/workspace/desktop-browser-evict-one",
+    "points": [
+      [
+        32,
+        148
+      ],
+      [
+        296,
+        148
+      ]
+    ],
+    "input": [
+      160,
+      195
+    ]
+  },
+  "scope": "injected selected-host DOM input; native hit/focus primitive only"
+}

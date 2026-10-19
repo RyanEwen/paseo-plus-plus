@@ -1,0 +1,214 @@
+{
+  "resourceRetirementVerified": true,
+  "runVerdict": "FAIL before bundle/Electron/menu; cleanup qualification also FAIL for3unadmitted UNKNOWNports",
+  "checks": {
+    "all15OwnedBirthsGone": true,
+    "ownedGroupsGone": true,
+    "actualTrackedExitClose": true,
+    "privatePhysicalRootGone": true,
+    "authorityDirectoryGone": true,
+    "privateXSocketGone": true,
+    "cleanupObservedUnder5s": true,
+    "noNamedPortsCurrentlyListening": true,
+    "onlyTwoActuallyAdmitted": true,
+    "twoAdmittedRawRefusals": true,
+    "threeUnadmittedRemainUnknownNoConnect": true,
+    "noElectronLaunch": true,
+    "noMenuStagesOrPNG": true,
+    "all14507InputsUnchanged": true
+  },
+  "births": [
+    {
+      "expected": {
+        "pid": 2086400,
+        "birth": "4032217",
+        "parent": 2086369,
+        "group": 2086368,
+        "session": 2086367,
+        "state": "R"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086428,
+        "birth": "4032241",
+        "parent": 2086369,
+        "group": 2086428,
+        "session": 2086428,
+        "state": "R"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086441,
+        "birth": "4032259",
+        "parent": 2086369,
+        "group": 2086441,
+        "session": 2086441,
+        "state": "R"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086460,
+        "birth": "4032350",
+        "parent": 2086441,
+        "group": 2086441,
+        "session": 2086441,
+        "state": "D"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086486,
+        "birth": "4032362",
+        "parent": 2086441,
+        "group": 2086486,
+        "session": 2086486,
+        "state": "R"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086498,
+        "birth": "4032373",
+        "parent": 2086486,
+        "group": 2086486,
+        "session": 2086486,
+        "state": "S"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086671,
+        "birth": "4032813",
+        "parent": 2086486,
+        "group": 2086486,
+        "session": 2086486,
+        "state": "S"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086677,
+        "birth": "4032816",
+        "parent": 2086486,
+        "group": 2086486,
+        "session": 2086486,
+        "state": "S"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086686,
+        "birth": "4032838",
+        "parent": 2086486,
+        "group": 2086486,
+        "session": 2086486,
+        "state": "Z"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086693,
+        "birth": "4032849",
+        "parent": 2086486,
+        "group": 2086486,
+        "session": 2086486,
+        "state": "Z"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086696,
+        "birth": "4032857",
+        "parent": 2086486,
+        "group": 2086486,
+        "session": 2086486,
+        "state": "Z"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086697,
+        "birth": "4032860",
+        "parent": 2086441,
+        "group": 2086441,
+        "session": 2086441,
+        "state": "S"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086703,
+        "birth": "4032871",
+        "parent": 2086441,
+        "group": 2086441,
+        "session": 2086441,
+        "state": "S"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086709,
+        "birth": "4032878",
+        "parent": 2086441,
+        "group": 2086709,
+        "session": 2086709,
+        "state": "R"
+      },
+      "actual": null,
+      "gone": true
+    },
+    {
+      "expected": {
+        "pid": 2086722,
+        "birth": "4032899",
+        "parent": 2086486,
+        "group": 2086486,
+        "session": 2086486,
+        "state": "Z"
+      },
+      "actual": null,
+      "gone": true
+    }
+  ],
+  "groupSurvivors": [],
+  "namedListeners": [],
+  "portConnectScope": "Actual wrapper rawECONNREFUSED for daemon/target only. Unadmitted3ports not connected by wrapper or this audit; current kernel absence is finite observation, not ownership/refusal qualification.",
+  "extraSocketProbe": "NOT attempted; no duplicate audit/control or sandboxretry",
+  "inputAfter": {
+    "files": 14507,
+    "changed": []
+  },
+  "cleanupMs": 704.1749819999986,
+  "finiteSamples": 9,
+  "observedPeakDiskBytes": 31793152,
+  "scope": "Owned identities/ports/display only; no historical process authority or arbitrary /proc/fd sweep; no general transient/peak timeline claim"
+}

@@ -1,0 +1,9 @@
+Browser desktop browser E2E failed. Artifacts: /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/native-menu-private-output
+[DOMException [TimeoutError]: The operation was aborted due to timeout]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[DOMException [TimeoutError]: The operation was aborted due to timeout]
+
+Node.js v24.18.0

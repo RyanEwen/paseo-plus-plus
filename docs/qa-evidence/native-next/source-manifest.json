@@ -1,0 +1,30 @@
+{
+  "packages/desktop/capture-harness/main.js": {
+    "sha256": "bab66ea377b345f6af6856dd5b9ac992db3a1f162fca49cd301d6c20ac79285e",
+    "bytes": 151218,
+    "milestoneSha256": "751df53f7c082ebb84113be29ce9cad6f26d1cff3fdeb1e1bf9bebd954f7fd05"
+  },
+  "packages/desktop/capture-harness/native-view-fixture.js": {
+    "sha256": "5e872fc3f1f95855f6172a9b9ce37a7743280a1e53654f6f0e2295d512111492",
+    "bytes": 12917,
+    "milestoneSha256": "7e31d1f7c9f02fbd005ddbb6bc49762fd4c1b2a38b69208b9e1b749a1b5a3ab2"
+  },
+  "packages/desktop/capture-harness/native-parent-clip-fixture.js": {
+    "sha256": "6b661fbf1d2ab094c5c1d6cee25a0b7efdd6f2ffe6d19d18a8eeb4a8038678b6",
+    "bytes": 16878,
+    "milestoneSha256": "e6ba21e05132b1d26d49bccfa7999fb5f8fef8e84b6484201a3b5618c16e90f8"
+  },
+  "packages/desktop/capture-harness/run.sh": {
+    "sha256": "a87a6d5f59cc211ddb5c34beb6147f587972a0e04e39fcbcc6e052b17920aaf4",
+    "bytes": 605,
+    "milestoneSha256": "28d7f56cd6c10440f81c7bfa14dba3d82d71b1dba12e0fd2b9620d79b1dd3aa4"
+  },
+  "docs/qa-evidence/native-next/prepared-runtime.ts": {
+    "sha256": "6f40e1d280552181f966cb29f21daa012379496b773fd54c4b38a1146ed33f90",
+    "bytes": 11114
+  },
+  "docs/qa-evidence/native-next/admission.md": {
+    "sha256": "85ccb6c35ea3efec770a6ef65ae55070eb3189ac2096c9cedd62200a951c1b3f",
+    "bytes": 5439
+  }
+}

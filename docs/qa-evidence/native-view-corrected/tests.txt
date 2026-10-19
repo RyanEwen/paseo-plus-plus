@@ -1,0 +1,9 @@
+
+ RUN  v4.1.7 /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser
+
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  02:06:41
+   Duration  317ms (transform 155ms, setup 0ms, import 200ms, tests 11ms, environment 0ms)
+

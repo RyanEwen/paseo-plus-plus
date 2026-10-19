@@ -1,0 +1,84 @@
+{
+  "passedSavedEvidenceAudit": true,
+  "controlVerdict": "PASS",
+  "additionalLiveSocketAudit": "UNRUN EPERM; no retry",
+  "checks": {
+    "fullOriginalJsonEqual": true,
+    "fullOriginalLegacyEventsEqual": true,
+    "all444InertBirths": true,
+    "all20x445Members": true,
+    "noDuplicateJournalIds": true,
+    "all20SnapshotsExactIncludingOrderErrorsTimestamps": true,
+    "oneOrderedProcessSet": true,
+    "completeLatestReceiptEqual": true,
+    "allLatestEventHistoryEqual": true,
+    "publishedPrefixEqualsFsyncedJournal": true,
+    "overflowRecoveryComplete": true,
+    "pendingEventsNotClaimedFsynced": true,
+    "overflowJournalUnchangedAtBound": true,
+    "journalMeasuredWithin512KiB": true,
+    "latestMeasuredWithin2MiB": true,
+    "runnerSuccessful": true,
+    "allProbeAssertionsReached": true,
+    "realAdmittedFDinode": true,
+    "actualRebindDifferentInode": true,
+    "reboundUnknownZeroFDReads": true,
+    "syntheticEaccesRetained": true,
+    "rawConnectedBefore": true,
+    "wrapperRawRefusalAfter": true,
+    "actualChildExitClose": true,
+    "cleanupNoErrors": true,
+    "cleanupObservedUnder5s": true,
+    "activeRegistryOnlyNewControlledChild": true,
+    "exactBirthGone2035103": true,
+    "exactBirthGone2034975": true,
+    "ownedGroupsGone": true,
+    "independentTableNoRebound": true,
+    "physicalRuntimeGone": true,
+    "noPrivateDisplay": true,
+    "noPng": true,
+    "finiteSamplingQualifiedOnly": true,
+    "all14499InputsUnchanged": true
+  },
+  "details": {
+    "ownedGroupSurvivors": [],
+    "rawSocket": {
+      "port": 46257,
+      "startedMonotonicNs": "39652200060035",
+      "listeners": [],
+      "outcome": "UNRUN-independent-socket-permission",
+      "code": "EPERM",
+      "message": "Original additional audit could not create a socket; no connection dispatched or sandbox retry",
+      "endedMonotonicNs": "39652200063237"
+    },
+    "independentAdditionalSocket": "UNRUN EPERM, not retried; actual wrapper rawECONNREFUSED separately inspected",
+    "inputs": {
+      "files": 14499,
+      "changed": []
+    },
+    "childBirths": [
+      {
+        "pid": 2035103,
+        "birth": "3950926",
+        "parent": 2034975,
+        "group": 2035103,
+        "session": 2035103,
+        "state": "R"
+      }
+    ],
+    "supervisorIdentity": {
+      "pid": 2034975,
+      "birth": "3950831",
+      "parent": 2034974,
+      "group": 2034974,
+      "session": 2034973,
+      "state": "R"
+    },
+    "cleanupMs": 533.091073,
+    "finiteSamples": 3,
+    "observedPeakBytes": 2420736,
+    "journalBytes": 286512,
+    "latestBytes": 559189
+  },
+  "scope": "Saved-file independent JSON reconstruction plus exact NEW controlled identities/loopback port only. No historical PID lookup/signaling, no browser/native/host privacy proof. Finite kernel/socket observations and resource samples, no universal timeline/peak proof."
+}

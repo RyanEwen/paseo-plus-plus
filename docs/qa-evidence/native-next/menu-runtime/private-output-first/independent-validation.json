@@ -1,0 +1,118 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "actual-exit-success-no-stop",
+      "passed": true
+    },
+    {
+      "name": "all15variables17actual-marker-writes",
+      "passed": true
+    },
+    {
+      "name": "exact-rejection-branches",
+      "passed": true
+    },
+    {
+      "name": "actual-root-metadata",
+      "passed": true
+    },
+    {
+      "name": "port-admission-child-birth-and-connected-before-proof",
+      "passed": true
+    },
+    {
+      "name": "baseline-raw-connected",
+      "passed": true
+    },
+    {
+      "name": "one-actual-admitted-listener-FD",
+      "passed": true
+    },
+    {
+      "name": "actual-prestop-listener-inode-owned",
+      "passed": true
+    },
+    {
+      "name": "exact-admitted-and-child-births-gone",
+      "passed": true
+    },
+    {
+      "name": "actual-owned-child-group-gone",
+      "passed": true
+    },
+    {
+      "name": "actual-child-exit-and-close",
+      "passed": true
+    },
+    {
+      "name": "no-current-named-listener",
+      "passed": true
+    },
+    {
+      "name": "independent-raw-ECONNREFUSED",
+      "passed": true
+    },
+    {
+      "name": "wrapper-raw-ECONNREFUSED",
+      "passed": true
+    },
+    {
+      "name": "awaited-cleanup-no-errors-within5seconds",
+      "passed": true
+    },
+    {
+      "name": "physical-root-and-marker-profile-removed",
+      "passed": true
+    },
+    {
+      "name": "no-display-launched",
+      "passed": true
+    },
+    {
+      "name": "journal-latest-within-bounds",
+      "passed": true
+    },
+    {
+      "name": "zero-PNGs-and-valid-finite-samples",
+      "passed": true
+    },
+    {
+      "name": "all14537-frozen-inputs-unchanged",
+      "passed": true
+    }
+  ],
+  "rawSocketObservation": {
+    "outcome": "error",
+    "errno": 111,
+    "message": "[Errno 111] Connection refused",
+    "startedMonotonicNs": "42037743417453",
+    "endedMonotonicNs": "42037743632986"
+  },
+  "namedPort": 38583,
+  "ownedBirths": [
+    {
+      "pid": 2201845,
+      "birth": "4198116",
+      "parent": 2201821,
+      "group": 2201845,
+      "session": 2201845,
+      "state": "R"
+    },
+    {
+      "pid": 2201821,
+      "birth": "4198021",
+      "parent": 2201820,
+      "group": 2201820,
+      "session": 2201819,
+      "state": "R"
+    }
+  ],
+  "currentListenerRows": [],
+  "knownSurvivors": [],
+  "ownedGroupMembers": [],
+  "inputMismatches": [],
+  "samplingScope": "Two saved finite disk samples only; no continuous peak or all short-lived-process coverage. Markers were asserted by the frozen probe before cleanup, not re-read by this post-cleanup audit.",
+  "journalBytes": 12614,
+  "latestBytes": 31635
+}

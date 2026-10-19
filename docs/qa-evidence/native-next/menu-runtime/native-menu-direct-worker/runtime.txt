@@ -1,0 +1,33 @@
+Browser desktop browser E2E failed. Artifacts: /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/native-menu-direct-worker
+Error: Owned runtime stopped: metro-exit
+    at Object.throwIfStopped (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runtime-control.ts:17:23)
+    at admitLoopbackListener (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runtime-metro-admission.ts:27:21)
+    at async startNativeMenuMetro (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/native-pane-metro.electron.mjs:116:5)
+    at async prepareDesktopLaunch (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1363:19)
+    at async main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1662:9)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1824:3 {
+  [cause]: Error: Metro exited: 1, null
+      at ChildProcess.onExit (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/native-pane-metro.electron.mjs:112:39)
+      at Object.onceWrapper (node:events:631:26)
+      at ChildProcess.emit (node:events:509:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: Owned runtime stopped: metro-exit
+    at Object.throwIfStopped (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runtime-control.ts:17:23)
+    at admitLoopbackListener (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runtime-metro-admission.ts:27:21)
+    at async startNativeMenuMetro (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/native-pane-metro.electron.mjs:116:5)
+    at async prepareDesktopLaunch (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1363:19)
+    at async main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1662:9)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1824:3 {
+  [cause]: Error: Metro exited: 1, null
+      at ChildProcess.onExit (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/native-pane-metro.electron.mjs:112:39)
+      at Object.onceWrapper (node:events:631:26)
+      at ChildProcess.emit (node:events:509:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+}
+
+Node.js v24.18.0

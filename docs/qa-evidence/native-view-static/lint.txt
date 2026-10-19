@@ -1,0 +1,73 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/src/features/browser-views packages/desktop/src/features/browser-webviews/index.ts packages/desktop/src/features/browser-webviews/index.test.ts packages/desktop/src/features/browser-automation/ipc.ts packages/desktop/src/features/browser-automation/ipc.test.ts packages/desktop/src/features/browser-profile.ts packages/desktop/src/features/browser-profile.test.ts packages/desktop/src/main.ts packages/desktop/src/preload.ts packages/app/src/desktop/host.ts packages/app/src/desktop/browser/native-session.electron.ts packages/desktop/capture-harness/main.js packages/desktop/capture-harness/native-view-fixture.js
+
+
+  x eslint(no-shadow): 'state' is already declared in the upper scope.
+    ,-[packages/app/src/desktop/browser/native-session.electron.ts:38:11]
+ 37 |     if (detached || !payload || typeof payload !== "object") return;
+ 38 |     const state = payload as DesktopNativeBrowserState;
+    :           ^^|^^
+    :             `-- 'state' is declared here
+ 39 |     if (state.browserId !== input.browserId || state.workspaceId !== input.workspaceId) return;
+ 40 |     if (current === null) {
+ 41 |       // The IPC sender is main; cap buffering while its initial snapshot is pending.
+ 42 |       if (buffered.length === 16) buffered.shift();
+ 43 |       buffered.push(state);
+ 44 |     } else if (state.webContentsId === current.webContentsId) {
+ 45 |       current = state;
+ 46 |       input.onState(state);
+ 47 |     }
+ 48 |   });
+ 49 |   try {
+ 50 |     current = await views.create({
+ 51 |       browserId: input.browserId,
+ 52 |       workspaceId: input.workspaceId,
+ 53 |       url: input.url,
+ 54 |     });
+ 55 |     for (const state of buffered)
+ 56 |       if (state.webContentsId === current.webContentsId) current = state;
+ 57 |     buffered.length = 0;
+ 58 |     input.onState(current);
+ 59 |   } catch (error) {
+ 60 |     unsubscribe();
+ 61 |     throw error;
+ 62 |   }
+ 63 |   function state(): DesktopNativeBrowserState {
+    :            ^^|^^
+    :              `-- shadowed declaration is here
+ 64 |     if (current === null) throw new Error("Native browser initial state is unavailable");
+    `----
+  help: Consider renaming 'state' to avoid shadowing the variable from the outer scope.
+
+  x eslint(no-shadow): 'state' is already declared in the upper scope.
+    ,-[packages/app/src/desktop/browser/native-session.electron.ts:55:16]
+ 54 |     });
+ 55 |     for (const state of buffered)
+    :                ^^|^^
+    :                  `-- 'state' is declared here
+ 56 |       if (state.webContentsId === current.webContentsId) current = state;
+ 57 |     buffered.length = 0;
+ 58 |     input.onState(current);
+ 59 |   } catch (error) {
+ 60 |     unsubscribe();
+ 61 |     throw error;
+ 62 |   }
+ 63 |   function state(): DesktopNativeBrowserState {
+    :            ^^|^^
+    :              `-- shadowed declaration is here
+ 64 |     if (current === null) throw new Error("Native browser initial state is unavailable");
+    `----
+  help: Consider renaming 'state' to avoid shadowing the variable from the outer scope.
+
+  x eslint-plugin-unicorn(no-useless-spread): Using a spread operator here creates a new array unnecessarily.
+    ,-[packages/desktop/src/features/browser-views/owner.ts:45:28]
+ 44 |       this.hosts.delete(id);
+ 45 |       for (const owned of [...this.views.values()]) if (owned.host === host) this.dispose(owned);
+    :                            ^^^
+ 46 |     });
+    `----
+  help: `for…of` can iterate over iterable, it's unnecessary to convert to an array.
+
+Found 0 warnings and 3 errors.
+Finished in 97ms on 17 files with 177 rules using 2 threads.

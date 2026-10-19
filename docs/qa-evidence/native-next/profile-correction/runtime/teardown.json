@@ -1,0 +1,57 @@
+{
+  "sourceAndProductHashUnchanged": true,
+  "checkedOwnedPids": [
+    564176,
+    564180,
+    564187,
+    564191,
+    564196,
+    564211,
+    564245,
+    564248,
+    564293,
+    564330,
+    564338,
+    564418,
+    564428,
+    564481,
+    564609,
+    564933,
+    565021,
+    565029,
+    565038,
+    564169,
+    564161
+  ],
+  "remainingOwnedPids": [],
+  "remainingOwnedTcpListeners": [],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "shortAliasRemoved": true,
+  "runtimeProfileRemoved": true,
+  "writeFailedBeforeRead": true,
+  "serverPortReceipts": [
+    {
+      "stage": "browser-profile:server",
+      "status": "listening",
+      "recordedAtUtc": "2026-10-14T19:35:39.860Z",
+      "phase": "write",
+      "origin": "http://127.0.0.1:46215",
+      "port": 46215
+    },
+    {
+      "stage": "browser-profile:server",
+      "status": "closed",
+      "recordedAtUtc": "2026-10-14T19:36:05.721Z",
+      "phase": "write",
+      "origin": "http://127.0.0.1:46215",
+      "port": 46215
+    }
+  ],
+  "namedServerPortsClosed": true,
+  "logBytes": 12350,
+  "observedPeakIncrementalBytes": 9399779,
+  "retainedEvidenceBytesAtRunnerFinish": 20448,
+  "platform": "Electron44.5.1 Linux ARM64 private X11",
+  "pngCount": 0
+}

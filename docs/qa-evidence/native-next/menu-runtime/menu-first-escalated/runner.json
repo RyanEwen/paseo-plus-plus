@@ -1,0 +1,580 @@
+{
+  "label": "menu-first-escalated",
+  "startedAtUtc": "2026-10-14T23:10:38.377Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-14T23:10:39.387Z",
+      "incrementalAllocatedBytes": 36864,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 61
+    },
+    {
+      "atUtc": "2026-10-14T23:10:40.407Z",
+      "incrementalAllocatedBytes": 499712,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 620
+    },
+    {
+      "atUtc": "2026-10-14T23:10:41.392Z",
+      "incrementalAllocatedBytes": 499712,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 620
+    },
+    {
+      "atUtc": "2026-10-14T23:10:42.397Z",
+      "incrementalAllocatedBytes": 499712,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 620
+    },
+    {
+      "atUtc": "2026-10-14T23:10:43.399Z",
+      "incrementalAllocatedBytes": 499712,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 620
+    },
+    {
+      "atUtc": "2026-10-14T23:10:44.487Z",
+      "incrementalAllocatedBytes": 1077248,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 3106
+    },
+    {
+      "atUtc": "2026-10-14T23:10:45.455Z",
+      "incrementalAllocatedBytes": 1097728,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 4008
+    },
+    {
+      "atUtc": "2026-10-14T23:10:46.446Z",
+      "incrementalAllocatedBytes": 1134592,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 20520
+    },
+    {
+      "atUtc": "2026-10-14T23:10:47.441Z",
+      "incrementalAllocatedBytes": 1138688,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 21473
+    },
+    {
+      "atUtc": "2026-10-14T23:10:48.442Z",
+      "incrementalAllocatedBytes": 1138688,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 21768
+    },
+    {
+      "atUtc": "2026-10-14T23:10:49.458Z",
+      "incrementalAllocatedBytes": 4407296,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 25017
+    },
+    {
+      "atUtc": "2026-10-14T23:10:50.470Z",
+      "incrementalAllocatedBytes": 8941568,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 26368
+    },
+    {
+      "atUtc": "2026-10-14T23:10:51.435Z",
+      "incrementalAllocatedBytes": 9003008,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 26368
+    },
+    {
+      "atUtc": "2026-10-14T23:10:52.456Z",
+      "incrementalAllocatedBytes": 9793536,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27698
+    },
+    {
+      "atUtc": "2026-10-14T23:10:53.410Z",
+      "incrementalAllocatedBytes": 10285056,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27803
+    },
+    {
+      "atUtc": "2026-10-14T23:10:54.408Z",
+      "incrementalAllocatedBytes": 19886080,
+      "pngBytes": 4513,
+      "pngCount": 1,
+      "logBytes": 50352
+    },
+    {
+      "atUtc": "2026-10-14T23:10:55.278Z",
+      "incrementalAllocatedBytes": 163840,
+      "pngBytes": 4513,
+      "pngCount": 1,
+      "logBytes": 55729
+    }
+  ],
+  "inputsBefore": {
+    "files": 11616,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160251904,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "privateDisplay": {
+    "DISPLAY": ":53969",
+    "XAUTHORITY": "/tmp/paseo-browser-display-OjXIvH/authority",
+    "authorityMode": 384,
+    "authorityBytes": 49,
+    "executable": "/usr/bin/Xvfb"
+  },
+  "authenticatedXlibAdmission": "0",
+  "peakIncrementalBytes": 19886080,
+  "exitCode": 1,
+  "ownedBirths": [
+    {
+      "pid": 1225064,
+      "birth": "2511100",
+      "parent": 1225034,
+      "group": 1225034,
+      "session": 1225034,
+      "state": "R"
+    },
+    {
+      "pid": 1225091,
+      "birth": "2511125",
+      "parent": 1225034,
+      "group": 1225091,
+      "session": 1225091,
+      "state": "R"
+    },
+    {
+      "pid": 1225101,
+      "birth": "2511142",
+      "parent": 1225034,
+      "group": 1225101,
+      "session": 1225101,
+      "state": "R"
+    },
+    {
+      "pid": 1225119,
+      "birth": "2511192",
+      "parent": 1225101,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225135,
+      "birth": "2511201",
+      "parent": 1225119,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "S"
+    },
+    {
+      "pid": 1225140,
+      "birth": "2511203",
+      "parent": 1225119,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225152,
+      "birth": "2511213",
+      "parent": 1225140,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225157,
+      "birth": "2511236",
+      "parent": 1225140,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "S"
+    },
+    {
+      "pid": 1225274,
+      "birth": "2511250",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "S"
+    },
+    {
+      "pid": 1225340,
+      "birth": "2511629",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225346,
+      "birth": "2511632",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225363,
+      "birth": "2511657",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225373,
+      "birth": "2511667",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225374,
+      "birth": "2511669",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "Z"
+    },
+    {
+      "pid": 1225375,
+      "birth": "2511676",
+      "parent": 1225101,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1225383,
+      "birth": "2511680",
+      "parent": 1225375,
+      "group": 1225383,
+      "session": 1225383,
+      "state": "R"
+    },
+    {
+      "pid": 1225400,
+      "birth": "2511698",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225416,
+      "birth": "2511719",
+      "parent": 1225383,
+      "group": 1225383,
+      "session": 1225383,
+      "state": "S"
+    },
+    {
+      "pid": 1225417,
+      "birth": "2511719",
+      "parent": 1225416,
+      "group": 1225383,
+      "session": 1225383,
+      "state": "R"
+    },
+    {
+      "pid": 1225418,
+      "birth": "2511719",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225433,
+      "birth": "2511728",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225439,
+      "birth": "2511735",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225471,
+      "birth": "2511747",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225558,
+      "birth": "2511753",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "R"
+    },
+    {
+      "pid": 1225847,
+      "birth": "2511999",
+      "parent": 1225375,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1225907,
+      "birth": "2512008",
+      "parent": 1225847,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "D"
+    },
+    {
+      "pid": 1225908,
+      "birth": "2512008",
+      "parent": 1225847,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1225924,
+      "birth": "2512055",
+      "parent": 1225847,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "S"
+    },
+    {
+      "pid": 1225934,
+      "birth": "2512062",
+      "parent": 1225924,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "S"
+    },
+    {
+      "pid": 1225939,
+      "birth": "2512063",
+      "parent": 1225934,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "S"
+    },
+    {
+      "pid": 1225940,
+      "birth": "2512063",
+      "parent": 1225939,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "S"
+    },
+    {
+      "pid": 1225941,
+      "birth": "2512063",
+      "parent": 1225939,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "S"
+    },
+    {
+      "pid": 1225942,
+      "birth": "2512063",
+      "parent": 1225940,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1225947,
+      "birth": "2512065",
+      "parent": 1225940,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "S"
+    },
+    {
+      "pid": 1225968,
+      "birth": "2512074",
+      "parent": 1225947,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1226008,
+      "birth": "2512081",
+      "parent": 1225924,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "S"
+    },
+    {
+      "pid": 1226017,
+      "birth": "2512084",
+      "parent": 1226008,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1226073,
+      "birth": "2512123",
+      "parent": 1225907,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1226077,
+      "birth": "2512125",
+      "parent": 1225847,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "S"
+    },
+    {
+      "pid": 1226084,
+      "birth": "2512128",
+      "parent": 1225908,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1226123,
+      "birth": "2512200",
+      "parent": 1225908,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1226131,
+      "birth": "2512205",
+      "parent": 1225908,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1226140,
+      "birth": "2512218",
+      "parent": 1225847,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "R"
+    },
+    {
+      "pid": 1226154,
+      "birth": "2512235",
+      "parent": 1226140,
+      "group": 1225375,
+      "session": 1225375,
+      "state": "S"
+    },
+    {
+      "pid": 1226279,
+      "birth": "2512430",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "Z"
+    },
+    {
+      "pid": 1226280,
+      "birth": "2512432",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "Z"
+    },
+    {
+      "pid": 1226281,
+      "birth": "2512434",
+      "parent": 1225157,
+      "group": 1225119,
+      "session": 1225119,
+      "state": "Z"
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "daemonPort",
+      "port": 34989,
+      "refused": true
+    },
+    {
+      "name": "expoPort",
+      "port": 43729,
+      "refused": true
+    },
+    {
+      "name": "cdpPort",
+      "port": 35495,
+      "refused": true
+    },
+    {
+      "name": "inspectorPort",
+      "port": 45123,
+      "refused": true
+    },
+    {
+      "name": "targetPort",
+      "port": 36435,
+      "refused": true
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 11616,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "birth-fenced-process-teardown"
+    },
+    {
+      "name": "display-stop"
+    },
+    {
+      "name": "named-ports-closed"
+    },
+    {
+      "name": "display-auth-and-socket-gone"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile"
+    },
+    {
+      "name": "close-owned-logs"
+    },
+    {
+      "name": "frozen-inputs-after"
+    }
+  ],
+  "finishedAtUtc": "2026-10-14T23:10:55.780Z"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "ENVIRONMENT PRECONDITION FAIL; all menu runtime gates UNRUN",
+  "stage": "allocated staged-source baseline, before output/profile/alias/display/WM/Electron creation",
+  "error": {
+    "message": "spawnSync du EPERM",
+    "errno": -1,
+    "code": "EPERM",
+    "syscall": "spawnSync du",
+    "nestedStatus": 0,
+    "nestedPid": 221,
+    "stdout": "160251904\\t<own qualified stage>\\n"
+  },
+  "exactGrantHashesBefore": "PASS",
+  "frozenInputsBefore": 11616,
+  "frozenInputsAfter": 11616,
+  "changedInputs": [],
+  "runtimeProfileCreated": false,
+  "displayCreated": false,
+  "electronStarted": false,
+  "runtimeInputOrCapture": false,
+  "toolExitCode": 1,
+  "birthPortAuthReceipts": "UNRUN before runtime allocation, not inferred from product behavior",
+  "retryPerformedUnderFirstGrant": false
+}

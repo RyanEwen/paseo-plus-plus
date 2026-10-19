@@ -1,0 +1,90 @@
+{
+  "outcome": "WRITE FAIL at context-menu request timeout; READ NOTRUN",
+  "backend": "actual production NativeBrowserViewOwner, Electron44.5.1 Linux ARM64 private X11",
+  "documentStart": {
+    "outcome": "PASS",
+    "early": {
+      "stage": "document-start:identity-before-selection",
+      "status": "observed",
+      "recordedAtUtc": "2026-10-14T19:35:42.461Z",
+      "actual": {
+        "active": false,
+        "highlighted": false,
+        "id": 8,
+        "incognito": false,
+        "index": 1,
+        "status": "loading",
+        "title": "Shared browser profile",
+        "url": "http://127.0.0.1:46215/",
+        "windowId": 5
+      },
+      "expected": {
+        "tabId": 8,
+        "windowId": 5,
+        "hostContentsId": 7
+      },
+      "profileMatches": true,
+      "selectedBrowserId": null,
+      "registration": {
+        "browserId": "browser-first",
+        "hostWebContentsId": 7
+      }
+    },
+    "freshAfterSelection": {
+      "stage": "document-start:identity-after-selection",
+      "status": "observed",
+      "recordedAtUtc": "2026-10-14T19:35:42.466Z",
+      "actual": {
+        "id": 8,
+        "windowId": 5,
+        "active": true,
+        "highlighted": true,
+        "url": "http://127.0.0.1:46215/",
+        "title": "Shared browser profile",
+        "incognito": false,
+        "status": "complete",
+        "index": 1
+      },
+      "expected": {
+        "tabId": 8,
+        "windowId": 5,
+        "hostContentsId": 7
+      },
+      "profileMatches": true,
+      "selectedBrowserId": "browser-first",
+      "registration": {
+        "browserId": "browser-first",
+        "hostWebContentsId": 7
+      }
+    },
+    "orderingDiagnosis": "Observed native snapshot inactive before explicit selection; fresh query preserves identity and reports active. No product identity bug or focus policy change was needed."
+  },
+  "independentGates": {
+    "nativeCreatorProfileAndRendererClaimRejection": "PASS",
+    "repositoryContentInjectionAndCatalogDisableReenable": "PASS",
+    "sandboxedNativeChromeExtensionPopup": "PASS",
+    "publicExtensionFrameStorageAndPrivateResourceDenial": "PASS",
+    "documentPopoutsRoutesNativeIdentityReuseRemoval": "PASS",
+    "genericWindowStorageOnlyAndMetadataPermissions": "PASS",
+    "subscribedWorkerWakesAndThrowingListenerIsolation": "PASS",
+    "selectedTabNativeContentMessagingNavigationFrameDocumentIDs": "PASS",
+    "requiredOptionalPermissionBoundaries": "PASS through existing assertBrowserExtensionPermissions",
+    "navigationWakeAfterWorkerStop": "PASS with new document identity",
+    "nativeWindowCreateRemoveWake": "PASS",
+    "tabSelectionLoadCreationOwnerCloseEvents": "PASS",
+    "contextMenuRequest": "FAIL: no context-menu event after direct sendInputEvent on hidden retained view within15000ms; no actual focus/visibility receipt at this failure",
+    "contextMenuActionAndWorkerDelivery": "UNRUN",
+    "finalSharedCookiesLocalStorageAssertions": "UNRUN",
+    "workerTraffic75PlusIdle35AndAlarmWake": "UNRUN",
+    "catalogRestoreAndProcessRestartRetention": "UNRUN because write failed",
+    "actualReactExtensionToolbarMenusThirdPartyCorpusNativePlatforms": "UNRUN"
+  },
+  "inputContract": "Electron documents containing-window focus for sendInputEvent; prior fixture did not admit normal visible native input. Timeout alone does not establish unsupported context menus or exact focus cause.",
+  "runtimeAttempt": 1,
+  "retry": false,
+  "sourceUnchangedDuringRun": "frozen-source.json verified before/after in teardown.json",
+  "cleanup": "teardown.json",
+  "actualTcpPort": 46215,
+  "actualPortsClosed": true,
+  "next": "Source-only normal private native presentation + single real XTest right-click proposal, no production policy change"
+}

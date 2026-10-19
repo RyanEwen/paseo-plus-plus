@@ -1,0 +1,65 @@
+{
+  "status": "STATIC QUALIFIED menu+initialization; actual React Electron menu runtime UNRUN",
+  "stage": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static",
+  "full13Patch": ".dev/native-browser-menu-port-v7/source.patch",
+  "full13Sha256": "84864bdec95c5747c4b89f86396503c72470abe46e01ce6a1c57960f2edf2833",
+  "full13Bytes": 69347,
+  "manifest": ".dev/native-browser-menu-port-v7/source-files.json",
+  "sourceArchiveSha256": "d8a1437764cfe0a05020878a816f85a3c70a3c0aeee190f94f409d54bee6886b",
+  "base133Sha256": "a5279983762a40d9f29d4f727cce18e6dbc32127326b6e7edc9a9e0bcf13036c",
+  "staticEvidence": [
+    {
+      "path": ".dev/native-browser-menu-static-evidence",
+      "scope": "Five contained producers,61workspace resolutions,9native menu tests (28old skipped),10affected DOM tests,desktopTC PASS; originaloptional-method TS failure retained"
+    },
+    {
+      "path": ".dev/native-browser-menu-lint-static-evidence",
+      "scope": "Corrected appTC/lint13/formatcheck13/desktopmain PASS; no green suite repeat"
+    },
+    {
+      "path": ".dev/native-browser-menu-initialization-static-evidence",
+      "scope": "13affected DOM cases PASS including3new transactional lifecycle cases; declared direct-disposer union TS failure retained"
+    },
+    {
+      "path": ".dev/native-browser-menu-initialization-correction-static-evidence",
+      "scope": "ONLY new direct-disposer case PASS,13prior skipped; appTC PASS, AggregateError lint failure retained"
+    },
+    {
+      "path": ".dev/native-browser-menu-initialization-cause-static-evidence",
+      "scope": "appTC PASS with ErrorOptions; valid inline AggregateError cause still lint-rejected, retained"
+    },
+    {
+      "path": ".dev/native-browser-menu-initialization-cause-style-static-evidence",
+      "scope": "Same AggregateError named before throw: lint3/formatcheck3 PASS within original180s bound. No type/API/control-flow change, priorTC retained per housekeeping grant"
+    }
+  ],
+  "tests": "9native menu plus14affected DOM cases passed across explicitly admitted exact-source stages; no claim all cases reran on final housekeeping hash",
+  "producerAndDesktopOutputsUnchanged": true,
+  "outputManifest": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-initialization-cause-style-static-evidence/generated-output-hashes.json",
+  "outputFiles": 3087,
+  "nativeOwnerDistSha256": "e72546d32b1b2a3a0d8305a4836b28f9a188a5c47b858e897a28b41a9d17e142",
+  "inputHashesAfter": "PASS",
+  "finalSourceHashesAfter": "PASS",
+  "finalHousekeepingBound": {
+    "elapsedFromOriginalCauseStageSeconds": 100.77345001899812,
+    "limitSeconds": 180,
+    "sampledPeakAllocatedBytes": 175079424,
+    "logsAcrossMenuPhasesBytes": 19454
+  },
+  "cleanup": {
+    "births": 2,
+    "matches": [],
+    "groups": [[], []]
+  },
+  "serialSlot": "RELEASED",
+  "rootApplied": false,
+  "runtimeLaunched": false,
+  "next": "Prepare existing realReact native-pane harness menu gate; no runtime grant inferred",
+  "remaining": [
+    "Actual menu still/blank/backdrop/flyout/nested pixels and trusted input",
+    "Same page/view/profile/draft restore in combined Electron source",
+    "Late capture/navigation/workspace/unmount native presentation lifecycle",
+    "Restore-focus causation,DPR/nonunit page zoom/device frame",
+    "Native Windows x64/ARM64/macOS packaging and third-party/remaining workflows"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "exit-zero-no-stop-error",
+      "passed": true
+    },
+    {
+      "name": "actual-parity-and-source-growth",
+      "passed": true
+    },
+    {
+      "name": "exact-labelled-failure-cases",
+      "passed": true
+    },
+    {
+      "name": "one-success-then-held-cancelled-no-backlog",
+      "passed": true
+    },
+    {
+      "name": "actual-held-exit-and-close-after-cancel",
+      "passed": true
+    },
+    {
+      "name": "all14-owned-collectors-have-actual-exit-close",
+      "passed": true
+    },
+    {
+      "name": "no-main-sample-pending-or-invalid",
+      "passed": true
+    },
+    {
+      "name": "durable-birth-port-connection-before-proof",
+      "passed": true
+    },
+    {
+      "name": "one-explicit-owned-port",
+      "passed": true
+    },
+    {
+      "name": "actual-prestop-loopback-inode-owned",
+      "passed": true
+    },
+    {
+      "name": "raw-connected-baseline",
+      "passed": true
+    },
+    {
+      "name": "raw-ECONNREFUSED-after-close",
+      "passed": true
+    },
+    {
+      "name": "every-known-birth-gone",
+      "passed": true
+    },
+    {
+      "name": "all-owned-session-groups-empty",
+      "passed": true
+    },
+    {
+      "name": "actual-named-listener-table-empty",
+      "passed": true
+    },
+    {
+      "name": "all-tracked-children-exit-close",
+      "passed": true
+    },
+    {
+      "name": "physical-root-marker-profile-gone",
+      "passed": true
+    },
+    {
+      "name": "original-total-cleanup-within5s",
+      "passed": true
+    },
+    {
+      "name": "no-display-or-native-launched",
+      "passed": true
+    },
+    {
+      "name": "journal-latest-fit",
+      "passed": true
+    },
+    {
+      "name": "finite-valid-samples-zero-PNG",
+      "passed": true
+    },
+    {
+      "name": "all-timing-rings-bounded",
+      "passed": true
+    },
+    {
+      "name": "all14555-frozen-inputs-unchanged",
+      "passed": true
+    }
+  ],
+  "knownBirths": 16,
+  "trackedCollectors": 14,
+  "knownSurvivors": [],
+  "ownedGroupMembers": [],
+  "namedPort": 43597,
+  "currentListenerRows": [],
+  "rawRefusal": "Saved wrapper actual ECONNREFUSED; no duplicate socket audit",
+  "cleanupMs": 762.4206159999994,
+  "heldCancellationToCloseMs": 5.570366,
+  "sampleCount": 5,
+  "observedPeakBytes": 1404928,
+  "journalBytes": 26157,
+  "latestBytes": 61623,
+  "inputMismatches": [],
+  "limits": "Finite timings and known births only; probe asserted filesystem parity before removal. Permission output synthetic. No cold compile/pressure/native/menu qualification."
+}

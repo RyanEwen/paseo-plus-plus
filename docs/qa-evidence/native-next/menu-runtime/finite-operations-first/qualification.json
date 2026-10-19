@@ -1,0 +1,143 @@
+{
+  "status": "PASS controlled finite-operation safeguards only; native/menu unqualified",
+  "source": {
+    "patchSha256": "4b395b13d5a69fdde01e07d6cb7d5e09d93618a08ac864beb23bf727dd3e1b69",
+    "manifestSha256": "31a78d2af49449ab1ac96d590e31089fe6adc8a56e16555c19dafebe18752b55",
+    "inputRecords": 14436,
+    "beforeAfterUnchanged": true
+  },
+  "cases": {
+    "lateLocator": {
+      "rejected": true,
+      "elapsedMs": 108.3495469999998,
+      "error": "Error: Fixture operation stopped: 1:controlled-late-locator",
+      "privateDispatchCount": 0,
+      "scope": "counter seam only; no native input claim"
+    },
+    "discoveryStall": {
+      "rejected": true,
+      "elapsedMs": 158.63511499999981,
+      "error": "Error: Fixture operation stopped: 3:owned-inspector-admission"
+    },
+    "socketClose": {
+      "rejected": true,
+      "elapsedMs": 56.11350900000002,
+      "error": "Error: Owned inspector closed before its response"
+    },
+    "responseStall": {
+      "rejected": true,
+      "elapsedMs": 161.07672200000002,
+      "error": "Error: Fixture operation stopped: 6:controlled-response-stall"
+    },
+    "cancelled": {
+      "rejected": true,
+      "elapsedMs": 22.05149899999992,
+      "error": "Error: Fixture operation stopped: 7:controlled-inspector-cancel"
+    },
+    "changedTarget": {
+      "rejected": true,
+      "elapsedMs": 12.530222999999978,
+      "error": "Error: Owned inspector target identity changed"
+    },
+    "wrongHost": {
+      "rejected": true,
+      "elapsedMs": 20.45731099999989,
+      "error": "Error: Inspector reply did not belong to admitted host"
+    },
+    "oldRequestIgnored": {
+      "rejected": true,
+      "elapsedMs": 162.6007770000001,
+      "error": "Error: Fixture operation stopped: 10:controlled-old-reply"
+    },
+    "lateReply": {
+      "rejected": true,
+      "elapsedMs": 156.97395200000005,
+      "error": "Error: Fixture operation stopped: 11:controlled-held-reply",
+      "readyStateAtRelease": 1,
+      "freshIdentityAccepted": true
+    },
+    "stalledCleanup": {
+      "rejected": true,
+      "elapsedMs": 159.9257990000001,
+      "error": "Error: Finite local cleanup needs owned process teardown"
+    }
+  },
+  "independentValidation": {
+    "passed": true,
+    "checks": {
+      "exit0": true,
+      "noStopOrError": true,
+      "noCleanupErrors": true,
+      "all10ExpectedCases": true,
+      "lateLocatorNoDispatch": true,
+      "unknownCloseNoLaterDispatch": true,
+      "heldReplyWasActualOpenSocket": true,
+      "freshIdentityAccepted": true,
+      "actualHeldSocketClosed": true,
+      "unknownCloseOperationFailed": true,
+      "stateAfterNeverDispatched": true,
+      "inputsUnchanged": true,
+      "preControlConnected": true,
+      "actualExitClose": true,
+      "cleanupUnder5s": true,
+      "physicalRootGone": true,
+      "noNativeDisplay": true,
+      "noPng": true,
+      "exactFailure-discoveryStall": true,
+      "exactFailure-socketClose": true,
+      "exactFailure-responseStall": true,
+      "exactFailure-cancelled": true,
+      "exactFailure-changedTarget": true,
+      "exactFailure-wrongHost": true,
+      "exactFailure-oldRequestIgnored": true,
+      "exactFailure-lateReply": true,
+      "exactFailure-stalledCleanup": true,
+      "exactFailure-lateLocator": true,
+      "birthPublishedBeforeControls": true,
+      "portPublishedBeforeControls": true,
+      "birthGone1827687": true,
+      "ownedGroupsGone": true,
+      "rawRefused39405": true,
+      "wrapperRawRefusal": true,
+      "closeBeforeRefusal": true
+    },
+    "births": [
+      {
+        "expected": {
+          "pid": 1827687,
+          "birth": "3641544",
+          "parent": 1827549,
+          "group": 1827687,
+          "session": 1827687,
+          "state": "R"
+        },
+        "actual": null,
+        "gone": true
+      }
+    ],
+    "groupsOrSessions": [],
+    "ports": [
+      {
+        "name": "diagnosticPort",
+        "port": 39405,
+        "errno": 111,
+        "errnoName": "ECONNREFUSED",
+        "startedMonotonicNs": "36468152792226",
+        "endedMonotonicNs": "36468152967843"
+      }
+    ],
+    "cleanupMs": 655.7896620000001,
+    "caseMaxElapsedMs": 162.6007770000001,
+    "finiteSamples": 3,
+    "observedPeakIncrementalBytes": 36864,
+    "journalBytes": 12030,
+    "operationJournalBytes": 11799,
+    "scope": "One controlled run using real owned HTTP/WS transport with synthetic identity envelopes and dispatch counter. No Electron/window/menu/OS-input proof; no full transient process or peak timeline."
+  },
+  "limits": [
+    "Controlled identity envelopes are synthetic; actual native inspector identity remains a future gate",
+    "No runtime claim from type/syntax checks",
+    "Receipt interning and per-port descriptor ownership remain separate unchanged follow-up"
+  ],
+  "remaining": "Receipt interning/per-port ownership correction is separate and not implemented in this phase. No native retry granted."
+}

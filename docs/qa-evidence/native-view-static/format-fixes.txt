@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/desktop/src/features/browser-views/owner.ts packages/desktop/src/features/browser-profile.ts packages/app/src/desktop/browser/native-session.electron.ts
+
+Finished in 15ms on 3 files using 2 threads.

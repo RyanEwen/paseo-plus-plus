@@ -1,0 +1,98 @@
+{
+  "baseline": ".dev/native-browser-profile-handoff/handoff.json",
+  "changedAndPreparedFiles": {
+    "docs/native-browser-feasibility.md": {
+      "sha256": "1618ec28d6359d4d81a403850ac7fabe48b7a1736336bae754cbc82bdc173914",
+      "bytes": 41132
+    },
+    "packages/app/src/desktop/browser/native-page.electron.ts": {
+      "sha256": "cdd03b60cbb476739686acf4d30aad3ca61b614db02e2c55985b6dd8183a94df",
+      "bytes": 5232
+    },
+    "packages/app/src/desktop/browser/native-session.electron.ts": {
+      "sha256": "eb873171e7490aa596eca6333faac20f1f34ac0660f4dbac854784f27ae6637b",
+      "bytes": 4607
+    },
+    "packages/app/src/desktop/browser/pane/element-selector.electron.test.ts": {
+      "sha256": "317a13d692cf6a3ad653c5ea8c1b10b43b88cc02a5ec35254ecad16792cb78f0",
+      "bytes": 8962
+    },
+    "packages/app/src/desktop/browser/pane/index.electron.tsx": {
+      "sha256": "b83b4a66d27ed17e0ecea17e216e717fb92a7ead61a0b64c0c34a81f1b97ac7e",
+      "bytes": 61103
+    },
+    "packages/app/src/desktop/browser/resident-native-pages.electron.ts": {
+      "sha256": "5862c77dc24f90ec5f192d8e03ef33ac9459dce8ca4a3c47fb0d4506cfc4d966",
+      "bytes": 4889
+    },
+    "packages/app/src/desktop/host.ts": {
+      "sha256": "3f2b2663e3cee03b210e52a2f55904061694f5c24aaff161afabcc7930795ac5",
+      "bytes": 9560
+    },
+    "packages/desktop/capture-harness/main.js": {
+      "sha256": "1fe041512bcab0768a00ad8384401746aac4f2419aa62c8f128d357bc877d561",
+      "bytes": 152699
+    },
+    "packages/desktop/capture-harness/native-input-fixture.js": {
+      "sha256": "3e39604192ab493ef17fb652c27b102112cea584c679bac27815e992e4c69f28",
+      "bytes": 10709
+    },
+    "packages/desktop/capture-harness/native-parent-clip-fixture.js": {
+      "sha256": "aa1cf207046811817cb05d97af83a1c4c2aa1343bd4ce1623692507f266c8e13",
+      "bytes": 17280
+    },
+    "packages/desktop/capture-harness/native-view-fixture.js": {
+      "sha256": "030e8e3bb1a7f480800629240ccc6a9eb95c21545254ed75ebfa81e062a22a71",
+      "bytes": 21319
+    },
+    "packages/desktop/src/features/browser-views/contracts.ts": {
+      "sha256": "72e6a6f2a173a8090ae58157ff912839a161a96597659b87a743618af6112945",
+      "bytes": 2026
+    },
+    "packages/desktop/src/features/browser-views/owner.ts": {
+      "sha256": "6825844f46b0ebdfc185b151fbe3f7a52efe512bfd95a5be9f28cd417a5f3cd3",
+      "bytes": 14655
+    },
+    "packages/desktop/src/features/browser-webviews/index.test.ts": {
+      "sha256": "111ea8b7e4d35b0ac51f0e2a36dfea746780fc20ee249e88dac21534a98de475",
+      "bytes": 25665
+    },
+    "packages/desktop/src/preload.ts": {
+      "sha256": "7c2262b2f639b46dda51f44cc7f8fa5623067ade9a291d1485aa064f6b93ffd6",
+      "bytes": 8841
+    },
+    "docs/qa-evidence/native-next/prepared-runtime.ts": {
+      "sha256": "6a55a6f71a010110f61cebf827234495b755edd18b54c31b979e3c70c1379218",
+      "bytes": 12225
+    },
+    "docs/qa-evidence/native-next/minimized-scale/admission.md": {
+      "sha256": "a7c68cca856c135360ca3ecbb6c4806ac5aefb24ad3938bd697edae04510373d",
+      "bytes": 3182
+    },
+    "docs/qa-evidence/native-next/zoom-policy/admission.md": {
+      "sha256": "ecba4386bf1a0c4c14f7347b5fe716673474021c85cf3c3521a89cecd3784e45",
+      "bytes": 5705
+    },
+    "docs/qa-evidence/native-next/menu-overlap/source-plan.md": {
+      "sha256": "0144fb0167772e266454bc76dfb854a3b89f3e28b5919120d1a4c76ae4820a89",
+      "bytes": 4235
+    },
+    "docs/qa-evidence/native-next/third-party/proposal.md": {
+      "sha256": "c2e4c50ddc639912481aaeb6cebdf4ecdc786f0a017ee3a752a041091d8d35ff",
+      "bytes": 3776
+    },
+    "docs/qa-evidence/native-next/third-party/publisher-metadata.json": {
+      "sha256": "c5906117be86049010671f3c17fd6b7db355a291c3402f4e9554645d9ea83452",
+      "bytes": 1373
+    }
+  },
+  "sourceDeltaSha256": "acc162ee5cf75c2874643aac116e14c82caff44b0ae73340f02357475c5ea6a9",
+  "sourceDeltaBytes": 56133,
+  "staticStatus": "PASS: npm format/targeted lint, 14 ownership +5 renderer cases, desktop/app TC, owning build:main",
+  "runtimeStatus": "UNRUN, requires separate grant",
+  "historicalPacketsUnchanged": true,
+  "previousFreeze": "before-fixed-frame-shrink/source-manifest.json",
+  "fixedFrameCorrection": "Only fixed-frame flexShrink:0; responsive style unchanged; no mirroring-style unit test",
+  "menuScopePlanRevision": "Canonical full-window registration/backdrop, one token per registration, shared flyouts, independent nested tokens; no executable change",
+  "lintCorrection": "Focused presentation event/display admission/launch command extractions, no rule suppression"
+}

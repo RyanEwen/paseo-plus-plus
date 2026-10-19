@@ -1,0 +1,23 @@
+Browser desktop browser E2E failed. Artifacts: /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/native-menu-admission-first
+TypeError: Invalid URL
+    at new URL (node:internal/url:840:25)
+    at createCallerAgent (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:378:5)
+    at main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1531:35)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1657:1 {
+  code: 'ERR_INVALID_URL',
+  input: 'http://127.0.0.1:undefined/mcp/agents'
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+TypeError: Invalid URL
+    at new URL (node:internal/url:840:25)
+    at createCallerAgent (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:378:5)
+    at main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1531:35)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs:1657:1 {
+  code: 'ERR_INVALID_URL',
+  input: 'http://127.0.0.1:undefined/mcp/agents'
+}
+
+Node.js v24.18.0

@@ -1,0 +1,59 @@
+{
+  "status": "Manual bounded cleanup after wrapper disk-monitor callback threw; no rerun",
+  "recordedRuntimeLeaders": [
+    {
+      "name": "daemon",
+      "pid": 1241515,
+      "birth": "2541277",
+      "stillMatching": false
+    },
+    {
+      "name": "desktop",
+      "pid": 1241998,
+      "birth": "2541701",
+      "stillMatching": false
+    }
+  ],
+  "ownedDisplayOrArtifactEnvironmentProcessesNow": [],
+  "namedPorts": [
+    {
+      "name": "daemonPort",
+      "port": 43285,
+      "connectCode": 111,
+      "refused": true
+    },
+    {
+      "name": "expoPort",
+      "port": 45129,
+      "connectCode": 111,
+      "refused": true
+    },
+    {
+      "name": "cdpPort",
+      "port": 45353,
+      "connectCode": 111,
+      "refused": true
+    },
+    {
+      "name": "inspectorPort",
+      "port": 33985,
+      "connectCode": 111,
+      "refused": true
+    },
+    {
+      "name": "targetPort",
+      "port": 39983,
+      "connectCode": 111,
+      "refused": true
+    }
+  ],
+  "authorityDirectoriesRemoved": [
+    "/tmp/paseo-browser-display-LPDhik"
+  ],
+  "authorityScope": "Only nonsecret Xauthority display-number prefix read; cookie bytes not read or logged. Exact runtime display plus0700/0600 UID and creation-window matched.",
+  "privateDisplay": ":28758",
+  "displaySocketAbsent": true,
+  "profileRemoved": true,
+  "shortAliasRemoved": true,
+  "fullWrapperBirthTimeline": "UNAVAILABLE: uncaught timer exception prevented runner.json; do not claim47/full process observations for this attempt. Two existing runner leader receipts plus postfailure exact DISPLAY/artifact environment inventory checked."
+}

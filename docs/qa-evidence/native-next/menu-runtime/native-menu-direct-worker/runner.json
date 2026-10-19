@@ -1,0 +1,781 @@
+{
+  "label": "native-menu-direct-worker",
+  "startedAtUtc": "2026-10-15T03:20:59.688Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T03:21:00.747Z",
+      "incrementalAllocatedBytes": 53248,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 3080
+    },
+    {
+      "atUtc": "2026-10-15T03:21:01.746Z",
+      "incrementalAllocatedBytes": 548864,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 3913
+    },
+    {
+      "atUtc": "2026-10-15T03:21:02.760Z",
+      "incrementalAllocatedBytes": 557056,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5708
+    },
+    {
+      "atUtc": "2026-10-15T03:21:03.766Z",
+      "incrementalAllocatedBytes": 557056,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5708
+    },
+    {
+      "atUtc": "2026-10-15T03:21:04.751Z",
+      "incrementalAllocatedBytes": 557056,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5708
+    },
+    {
+      "atUtc": "2026-10-15T03:21:05.760Z",
+      "incrementalAllocatedBytes": 557056,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5708
+    },
+    {
+      "atUtc": "2026-10-15T03:21:06.787Z",
+      "incrementalAllocatedBytes": 1146880,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 9779
+    },
+    {
+      "atUtc": "2026-10-15T03:21:07.830Z",
+      "incrementalAllocatedBytes": 1167360,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 20078
+    },
+    {
+      "atUtc": "2026-10-15T03:21:08.503Z",
+      "incrementalAllocatedBytes": 31793152,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 32012
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 2086400,
+      "birth": "4032217",
+      "parent": 2086369,
+      "group": 2086368,
+      "session": 2086367,
+      "state": "R"
+    },
+    {
+      "pid": 2086428,
+      "birth": "4032241",
+      "parent": 2086369,
+      "group": 2086428,
+      "session": 2086428,
+      "state": "R"
+    },
+    {
+      "pid": 2086441,
+      "birth": "4032259",
+      "parent": 2086369,
+      "group": 2086441,
+      "session": 2086441,
+      "state": "R"
+    },
+    {
+      "pid": 2086460,
+      "birth": "4032350",
+      "parent": 2086441,
+      "group": 2086441,
+      "session": 2086441,
+      "state": "D"
+    },
+    {
+      "pid": 2086486,
+      "birth": "4032362",
+      "parent": 2086441,
+      "group": 2086486,
+      "session": 2086486,
+      "state": "R"
+    },
+    {
+      "pid": 2086498,
+      "birth": "4032373",
+      "parent": 2086486,
+      "group": 2086486,
+      "session": 2086486,
+      "state": "S"
+    },
+    {
+      "pid": 2086671,
+      "birth": "4032813",
+      "parent": 2086486,
+      "group": 2086486,
+      "session": 2086486,
+      "state": "S"
+    },
+    {
+      "pid": 2086677,
+      "birth": "4032816",
+      "parent": 2086486,
+      "group": 2086486,
+      "session": 2086486,
+      "state": "S"
+    },
+    {
+      "pid": 2086686,
+      "birth": "4032838",
+      "parent": 2086486,
+      "group": 2086486,
+      "session": 2086486,
+      "state": "Z"
+    },
+    {
+      "pid": 2086693,
+      "birth": "4032849",
+      "parent": 2086486,
+      "group": 2086486,
+      "session": 2086486,
+      "state": "Z"
+    },
+    {
+      "pid": 2086696,
+      "birth": "4032857",
+      "parent": 2086486,
+      "group": 2086486,
+      "session": 2086486,
+      "state": "Z"
+    },
+    {
+      "pid": 2086697,
+      "birth": "4032860",
+      "parent": 2086441,
+      "group": 2086441,
+      "session": 2086441,
+      "state": "S"
+    },
+    {
+      "pid": 2086703,
+      "birth": "4032871",
+      "parent": 2086441,
+      "group": 2086441,
+      "session": 2086441,
+      "state": "S"
+    },
+    {
+      "pid": 2086709,
+      "birth": "4032878",
+      "parent": 2086441,
+      "group": 2086709,
+      "session": 2086709,
+      "state": "R"
+    },
+    {
+      "pid": 2086722,
+      "birth": "4032899",
+      "parent": 2086486,
+      "group": 2086486,
+      "session": 2086486,
+      "state": "Z"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "private-window-manager",
+      "identity": {
+        "pid": 2086428,
+        "birth": "4032241",
+        "parent": 2086369,
+        "group": 2086428,
+        "session": 2086428,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "40322426561783",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "40330436030877"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "40330441054883"
+      }
+    },
+    {
+      "role": "native-journey",
+      "identity": {
+        "pid": 2086441,
+        "birth": "4032259",
+        "parent": 2086369,
+        "group": 2086441,
+        "session": 2086441,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "40322604278785",
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "atMonotonicNs": "40330346992207"
+      },
+      "close": {
+        "code": 1,
+        "signal": null,
+        "atMonotonicNs": "40330357883110"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "daemonPort",
+      "port": 44805,
+      "refused": true,
+      "listenerBefore": {
+        "port": 44805,
+        "atMonotonicNs": "40330569264800",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:44805",
+        "startedMonotonicNs": "40330569400059",
+        "endedMonotonicNs": "40330570211914"
+      },
+      "listenerAfter": {
+        "port": 44805,
+        "atMonotonicNs": "40330572701741",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "expoPort",
+      "port": 38237,
+      "refused": false,
+      "listenerBefore": {
+        "port": 38237,
+        "atMonotonicNs": "40330570233439",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      },
+      "notAttemptedReason": "Listener present or ownership UNKNOWN; no connection or signal attempted",
+      "listenerAfter": {
+        "port": 38237,
+        "atMonotonicNs": "40330572714255",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "cdpPort",
+      "port": 33649,
+      "refused": false,
+      "listenerBefore": {
+        "port": 33649,
+        "atMonotonicNs": "40330570240948",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      },
+      "notAttemptedReason": "Listener present or ownership UNKNOWN; no connection or signal attempted",
+      "listenerAfter": {
+        "port": 33649,
+        "atMonotonicNs": "40330572718060",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "inspectorPort",
+      "port": 36883,
+      "refused": false,
+      "listenerBefore": {
+        "port": 36883,
+        "atMonotonicNs": "40330570244452",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      },
+      "notAttemptedReason": "Listener present or ownership UNKNOWN; no connection or signal attempted",
+      "listenerAfter": {
+        "port": 36883,
+        "atMonotonicNs": "40330572720663",
+        "listeners": [],
+        "processes": [],
+        "ownership": "unknown",
+        "issues": [
+          {
+            "message": "Published port has no exact owner admission"
+          }
+        ],
+        "descriptorChecks": []
+      }
+    },
+    {
+      "name": "targetPort",
+      "port": 44427,
+      "refused": true,
+      "listenerBefore": {
+        "port": 44427,
+        "atMonotonicNs": "40330570247455",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:44427",
+        "startedMonotonicNs": "40330570256366",
+        "endedMonotonicNs": "40330570739334"
+      },
+      "listenerAfter": {
+        "port": 44427,
+        "atMonotonicNs": "40330572722765",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    }
+  ],
+  "inputsBefore": {
+    "files": 14507,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160559104,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "runtimeRoot": "/tmp/pnm-iyFlk5",
+  "shortAlias": null,
+  "runtimeLayout": "physical-short-directory",
+  "runtimeDirectoryIdentity": {
+    "dev": 2096,
+    "ino": 5450660
+  },
+  "diagnostic": null,
+  "budgetTelemetryValid": true,
+  "mode": "native",
+  "phase": "cleanup-complete",
+  "privateDisplay": {
+    "DISPLAY": ":38253",
+    "XAUTHORITY": "/tmp/paseo-browser-display-nj8Atn/authority",
+    "authorityDirectory": "/tmp/paseo-browser-display-nj8Atn",
+    "authorityMode": 384,
+    "authorityBytes": 49,
+    "executable": "/usr/bin/Xvfb"
+  },
+  "authenticatedXlibAdmission": "0",
+  "peakIncrementalBytes": 31793152,
+  "createdPorts": [
+    [
+      "daemonPort",
+      44805
+    ],
+    [
+      "expoPort",
+      38237
+    ],
+    [
+      "cdpPort",
+      33649
+    ],
+    [
+      "inspectorPort",
+      36883
+    ],
+    [
+      "targetPort",
+      44427
+    ]
+  ],
+  "portOwnerAdmissions": [
+    {
+      "name": "targetPort",
+      "port": 44427,
+      "identity": {
+        "pid": 2086441,
+        "birth": "4032259",
+        "parent": 2086369,
+        "group": 2086441,
+        "session": 2086441,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "28",
+          "inode": "7212979"
+        }
+      ],
+      "admittedMonotonicNs": "40323677608973"
+    },
+    {
+      "name": "daemonPort",
+      "port": 44805,
+      "identity": {
+        "pid": 2086486,
+        "birth": "4032362",
+        "parent": 2086441,
+        "group": 2086486,
+        "session": 2086486,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "36",
+          "inode": "7219436"
+        }
+      ],
+      "admittedMonotonicNs": "40328516675952"
+    }
+  ],
+  "exitCode": 1,
+  "cleanupWindow": {
+    "startedMonotonicNs": "40330413415491",
+    "maxMs": 5000,
+    "endedMonotonicNs": "40331117548998",
+    "elapsedMs": 704.1749819999986,
+    "exceeded": false
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "40330421576185",
+      "ports": [
+        {
+          "port": 44805,
+          "atMonotonicNs": "40330421510107",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 38237,
+          "atMonotonicNs": "40330421550354",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 33649,
+          "atMonotonicNs": "40330421556061",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 36883,
+          "atMonotonicNs": "40330421558464",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 44427,
+          "atMonotonicNs": "40330421561367",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "40330537538404",
+      "ports": [
+        {
+          "port": 44805,
+          "atMonotonicNs": "40330537499258",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 38237,
+          "atMonotonicNs": "40330537509670",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 33649,
+          "atMonotonicNs": "40330537525990",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 36883,
+          "atMonotonicNs": "40330537531997",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 44427,
+          "atMonotonicNs": "40330537534700",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "40330574904630",
+      "ports": [
+        {
+          "port": 44805,
+          "atMonotonicNs": "40330574887810",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        },
+        {
+          "port": 38237,
+          "atMonotonicNs": "40330574893517",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 33649,
+          "atMonotonicNs": "40330574895920",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 36883,
+          "atMonotonicNs": "40330574897221",
+          "listeners": [],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Published port has no exact owner admission"
+            }
+          ],
+          "descriptorChecks": []
+        },
+        {
+          "port": 44427,
+          "atMonotonicNs": "40330574898523",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    }
+  ],
+  "stop": {
+    "kind": "cleanup-error",
+    "error": "Named fixture TCP port remains open or unknown"
+  },
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 14507,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "40330413478766",
+      "endedMonotonicNs": "40330419153336"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "40330419178566",
+      "endedMonotonicNs": "40330426838571"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "40330426842976",
+      "endedMonotonicNs": "40330535703447"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "40330535708153",
+      "endedMonotonicNs": "40330535813076"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "40330535814378",
+      "endedMonotonicNs": "40330535825090"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "40330535826091",
+      "endedMonotonicNs": "40330546804797"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "40330546811405",
+      "endedMonotonicNs": "40330566923148"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "40330566928454",
+      "endedMonotonicNs": "40330566975409"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "40330566976610",
+      "endedMonotonicNs": "40330572755904",
+      "error": "Error: Named fixture TCP port remains open or unknown"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "40330572808766",
+      "endedMonotonicNs": "40330583433957"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "40330583439664",
+      "endedMonotonicNs": "40330583638097"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "40330583639799",
+      "endedMonotonicNs": "40330619086869"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "40330619105391",
+      "endedMonotonicNs": "40330619196898"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "40330619197899",
+      "endedMonotonicNs": "40331106776613"
+    },
+    {
+      "name": "final-ownership-checkpoint",
+      "startedMonotonicNs": "40331106812086",
+      "endedMonotonicNs": "40331117530861"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T03:21:09.201Z",
+  "budgetQualification": "observed samples only; finite coverage"
+}

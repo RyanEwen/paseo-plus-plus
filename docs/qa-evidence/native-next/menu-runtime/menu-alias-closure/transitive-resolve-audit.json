@@ -1,0 +1,28 @@
+{
+  "scope": "Read-only Node resolver source audit, no Metro/runtime execution",
+  "markdown": {
+    "path": "/home/rewen/development/paseo/node_modules/markdown-it/package.json",
+    "version": "10.0.0",
+    "entitiesRange": "~2.0.0"
+  },
+  "requiredModule": "entities/lib/maps/entities.json",
+  "actualQualifiedNestedResolution": "/home/rewen/development/paseo/node_modules/markdown-it/node_modules/entities/lib/maps/entities.json",
+  "nestedEntities": {
+    "packagePath": "/home/rewen/development/paseo/node_modules/markdown-it/node_modules/entities/package.json",
+    "version": "2.0.3"
+  },
+  "stagedEntities": [
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/node_modules/entities",
+      "realPath": "/home/rewen/development/paseo/node_modules/entities",
+      "version": "4.5.0",
+      "legacyMapExists": false
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/entities",
+      "realPath": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/packages/app/node_modules/entities",
+      "version": "8.0.0",
+      "legacyMapExists": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "hashesUnchanged": true,
+  "recordedOwnedPids": [
+    856017,
+    856025,
+    856032,
+    856036
+  ],
+  "remainingRecordedPids": [],
+  "originalDetachedGroup": 856032,
+  "remainingGroupMembers": [],
+  "serverPortReceipts": [
+    {
+      "stage": "server-port",
+      "status": "listening",
+      "recordedAtUtc": "2026-10-14T21:08:42.976Z",
+      "host": "127.0.0.1",
+      "port": 46693
+    },
+    {
+      "stage": "server-port",
+      "status": "closed",
+      "recordedAtUtc": "2026-10-14T21:08:43.295Z",
+      "host": "127.0.0.1",
+      "port": 46693
+    }
+  ],
+  "displaySocketRemoved": true,
+  "authorityRemoved": true,
+  "shortAliasRemoved": true,
+  "runtimeProfileRemoved": true,
+  "sampledPeakIncrementalBytes": 0,
+  "retainedRunnerFinishBytes": 40502,
+  "samplerLimit": "One-second sampling misses startup/between-sample peaks and short-lived descendants; never a full lifetime maximum or exhaustive birth inventory.",
+  "pngFiles": [
+    {
+      "path": "native-0-minimized.png",
+      "bytes": 7529
+    },
+    {
+      "path": "native-0-background.png",
+      "bytes": 7530
+    },
+    {
+      "path": "native-0-restored.png",
+      "bytes": 7529
+    }
+  ],
+  "logBytes": 9324,
+  "namedPortTcpVerification": {
+    "command": "ss -ltnp 'sport = :46693'",
+    "exitCode": 0,
+    "listeners": []
+  },
+  "peakCaveat": "No1s periodic disk sample before subsecond fixture exit; sampled0 is not measured zero peak."
+}

@@ -1,0 +1,110 @@
+{
+  "status": "ONE private-output filesystem/lifecycle control PASS; actual Metro/native menu UNRUN",
+  "sourcePatchSha256": "aeaf7db6e12eea2f6d5faea4ae5d48c2c620a0d1dcaa759c7543697c381ff926",
+  "manifestSha256": "1ece83a1e02c5737d5fe8b9f273cdd8c965403487c1086323fee3811ff098a44",
+  "inputRecords": 14537,
+  "inputsBefore": {
+    "files": 14537,
+    "changed": []
+  },
+  "inputsAfter": {
+    "files": 14537,
+    "changed": []
+  },
+  "markerWrites": 17,
+  "requiredOutputVariables": 15,
+  "exactRejectedBranches": 46,
+  "actualRootIdentity": {
+    "version": 1,
+    "dev": 2096,
+    "ino": 5452645,
+    "uid": 1000,
+    "mode": 448
+  },
+  "rootRemoved": true,
+  "baselineRawConnected": {
+    "outcome": "connected",
+    "startedMonotonicNs": "41981163667657",
+    "endedMonotonicNs": "41981165668415"
+  },
+  "actualPortOwnerAdmission": [
+    {
+      "name": "diagnosticPort",
+      "port": 38583,
+      "identity": {
+        "pid": 2201821,
+        "birth": "4198021",
+        "parent": 2201820,
+        "group": 2201820,
+        "session": 2201819,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "49",
+          "inode": "7605262"
+        }
+      ],
+      "admittedMonotonicNs": "41981159039792"
+    }
+  ],
+  "wrapperAfterClose": {
+    "outcome": "error",
+    "code": "ECONNREFUSED",
+    "errno": -111,
+    "syscall": "connect",
+    "message": "connect ECONNREFUSED 127.0.0.1:38583",
+    "startedMonotonicNs": "41981366812562",
+    "endedMonotonicNs": "41981367442984"
+  },
+  "independentAfterClose": {
+    "outcome": "error",
+    "errno": 111,
+    "message": "[Errno 111] Connection refused",
+    "startedMonotonicNs": "42037743417453",
+    "endedMonotonicNs": "42037743632986"
+  },
+  "childLifecycles": [
+    {
+      "role": "controlled-node",
+      "identity": {
+        "pid": 2201845,
+        "birth": "4198116",
+        "parent": 2201821,
+        "group": 2201845,
+        "session": 2201845,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "41981186841285",
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "41981323555251"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "41981328362268"
+      }
+    }
+  ],
+  "independentChecks": 20,
+  "independentPassed": true,
+  "cleanupElapsedMs": 615.0795559999999,
+  "ownedProcessGroupAndProfileGone": true,
+  "journalBytes": 12614,
+  "latestBytes": 31635,
+  "sampleCount": 2,
+  "observedPeakIncrementalBytes": 180224,
+  "finiteScope": "Two saved finite disk samples only; no continuous peak or all short-lived-process coverage. Markers were asserted by the frozen probe before cleanup, not re-read by this post-cleanup audit.",
+  "PNG": 0,
+  "launchesExcluded": [
+    "Metro/config/ExpoCLI",
+    "daemon",
+    "X11/display/WM",
+    "Electron/browser",
+    "shared services/profiles/Git"
+  ],
+  "localSlotReleased": true,
+  "original14507": "Original native setup FAIL remains immutable; previously never-listened3 roles remain UNKNOWN, not reclassified by this single diagnostic listener control."
+}

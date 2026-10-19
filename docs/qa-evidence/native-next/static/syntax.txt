@@ -1,0 +1,4 @@
+packages/desktop/capture-harness/main.js: 0
+packages/desktop/capture-harness/native-view-fixture.js: 0
+packages/desktop/capture-harness/native-parent-clip-fixture.js: 0
+docs/qa-evidence/native-next/prepared-runtime.ts: 0

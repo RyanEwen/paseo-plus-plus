@@ -1,0 +1,22 @@
+{
+  "checkedAtUtc": "2026-10-14T17:58:20Z",
+  "processes": {
+    "239095": true,
+    "239068": true,
+    "239165": true,
+    "239635": true,
+    "239144": true,
+    "239416": true
+  },
+  "ports": {
+    "36949": true,
+    "44835": true,
+    "32807": true,
+    "43993": true,
+    "33007": true
+  },
+  "displaySocketAbsent": true,
+  "shortAliasAbsent": true,
+  "runtimeDirectoryAbsent": true,
+  "remainingOwnCommandPids": []
+}

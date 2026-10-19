@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "actualConnectedBeforeStop": true,
+    "journalRetainsConnectedBeforeStop": true,
+    "journalWithin512KiB": true,
+    "actualCleanupWithin5s": true,
+    "noCleanupErrors": true,
+    "noLifecycleMetadataErrors": true,
+    "exactReason": true,
+    "inputsUnchanged": true,
+    "profileGone": true,
+    "aliasGone": true,
+    "noNativeDisplay": true,
+    "partialAndFinalExist": true,
+    "birthGone1471814": true,
+    "actualExitClose1471814": true,
+    "actualPostRefusal33343": true,
+    "closeBeforePort33343": true,
+    "independentRefused33343": true,
+    "ownedGroupsGone": true
+  },
+  "passed": true,
+  "births": [
+    {
+      "pid": 1471814,
+      "expectedBirth": "3047285",
+      "actualBirth": null
+    }
+  ],
+  "ports": [
+    {
+      "port": 33343,
+      "connectErrno": 111,
+      "errorName": "ECONNREFUSED"
+    }
+  ],
+  "ownedGroupMembers": [],
+  "measuredCleanupMs": 578.4561389999999,
+  "journalBytes": 17079,
+  "budgetScope": "observed samples only; finite coverage",
+  "sampleCount": 2,
+  "observedPeakBytes": 24576,
+  "peakLimit": "Finite samples only, no zero/fulltimeline inference"
+}

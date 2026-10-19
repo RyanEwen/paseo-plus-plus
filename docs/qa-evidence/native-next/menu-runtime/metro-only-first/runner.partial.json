@@ -1,0 +1,937 @@
+{
+  "label": "metro-only-first",
+  "startedAtUtc": "2026-10-15T00:19:23.070Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T00:19:23.610Z",
+      "incrementalAllocatedBytes": 16384,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 310
+    },
+    {
+      "atUtc": "2026-10-15T00:19:24.626Z",
+      "incrementalAllocatedBytes": 57344,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 1352
+    },
+    {
+      "atUtc": "2026-10-15T00:19:25.627Z",
+      "incrementalAllocatedBytes": 57344,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 1352
+    },
+    {
+      "atUtc": "2026-10-15T00:19:26.642Z",
+      "incrementalAllocatedBytes": 61440,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 2376
+    },
+    {
+      "atUtc": "2026-10-15T00:19:27.639Z",
+      "incrementalAllocatedBytes": 61440,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 2376
+    },
+    {
+      "atUtc": "2026-10-15T00:19:28.638Z",
+      "incrementalAllocatedBytes": 4874240,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 3981
+    },
+    {
+      "atUtc": "2026-10-15T00:19:29.645Z",
+      "incrementalAllocatedBytes": 4972544,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 4415
+    },
+    {
+      "atUtc": "2026-10-15T00:19:30.651Z",
+      "incrementalAllocatedBytes": 5492736,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 4769
+    },
+    {
+      "atUtc": "2026-10-15T00:19:31.643Z",
+      "incrementalAllocatedBytes": 5713920,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5110
+    },
+    {
+      "atUtc": "2026-10-15T00:19:32.659Z",
+      "incrementalAllocatedBytes": 5820416,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5110
+    },
+    {
+      "atUtc": "2026-10-15T00:19:33.705Z",
+      "incrementalAllocatedBytes": 5926912,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5201
+    },
+    {
+      "atUtc": "2026-10-15T00:19:34.671Z",
+      "incrementalAllocatedBytes": 6856704,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5201
+    },
+    {
+      "atUtc": "2026-10-15T00:19:35.638Z",
+      "incrementalAllocatedBytes": 7409664,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5201
+    },
+    {
+      "atUtc": "2026-10-15T00:19:36.659Z",
+      "incrementalAllocatedBytes": 12312576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5201
+    },
+    {
+      "atUtc": "2026-10-15T00:19:37.674Z",
+      "incrementalAllocatedBytes": 12312576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5292
+    },
+    {
+      "atUtc": "2026-10-15T00:19:38.669Z",
+      "incrementalAllocatedBytes": 12312576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 5292
+    },
+    {
+      "atUtc": "2026-10-15T00:19:39.693Z",
+      "incrementalAllocatedBytes": 12316672,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 6464
+    },
+    {
+      "atUtc": "2026-10-15T00:19:40.649Z",
+      "incrementalAllocatedBytes": 12320768,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 8896
+    },
+    {
+      "atUtc": "2026-10-15T00:19:41.696Z",
+      "incrementalAllocatedBytes": 12472320,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10052
+    },
+    {
+      "atUtc": "2026-10-15T00:19:42.677Z",
+      "incrementalAllocatedBytes": 12484608,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10640
+    },
+    {
+      "atUtc": "2026-10-15T00:19:43.730Z",
+      "incrementalAllocatedBytes": 12759040,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10640
+    },
+    {
+      "atUtc": "2026-10-15T00:19:44.673Z",
+      "incrementalAllocatedBytes": 13438976,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10733
+    },
+    {
+      "atUtc": "2026-10-15T00:19:45.691Z",
+      "incrementalAllocatedBytes": 15593472,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10733
+    },
+    {
+      "atUtc": "2026-10-15T00:19:46.683Z",
+      "incrementalAllocatedBytes": 19783680,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10733
+    },
+    {
+      "atUtc": "2026-10-15T00:19:47.689Z",
+      "incrementalAllocatedBytes": 19783680,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10733
+    },
+    {
+      "atUtc": "2026-10-15T00:19:48.694Z",
+      "incrementalAllocatedBytes": 19783680,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10826
+    },
+    {
+      "atUtc": "2026-10-15T00:19:49.694Z",
+      "incrementalAllocatedBytes": 19783680,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10826
+    },
+    {
+      "atUtc": "2026-10-15T00:19:50.689Z",
+      "incrementalAllocatedBytes": 19783680,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10826
+    },
+    {
+      "atUtc": "2026-10-15T00:19:50.980Z",
+      "incrementalAllocatedBytes": 19783680,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 11012
+    },
+    {
+      "atUtc": "2026-10-15T00:19:52.007Z",
+      "incrementalAllocatedBytes": 19783680,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 11012
+    },
+    {
+      "atUtc": "2026-10-15T00:19:53.048Z",
+      "incrementalAllocatedBytes": 19828736,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 11595
+    },
+    {
+      "atUtc": "2026-10-15T00:19:54.010Z",
+      "incrementalAllocatedBytes": 20058112,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 12758
+    },
+    {
+      "atUtc": "2026-10-15T00:19:54.990Z",
+      "incrementalAllocatedBytes": 20488192,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 13969
+    },
+    {
+      "atUtc": "2026-10-15T00:19:56.025Z",
+      "incrementalAllocatedBytes": 20488192,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 13969
+    },
+    {
+      "atUtc": "2026-10-15T00:19:57.002Z",
+      "incrementalAllocatedBytes": 20787200,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 13969
+    },
+    {
+      "atUtc": "2026-10-15T00:19:58.023Z",
+      "incrementalAllocatedBytes": 21225472,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 15802
+    },
+    {
+      "atUtc": "2026-10-15T00:19:59.025Z",
+      "incrementalAllocatedBytes": 21270528,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 15802
+    },
+    {
+      "atUtc": "2026-10-15T00:19:59.992Z",
+      "incrementalAllocatedBytes": 21733376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 16968
+    },
+    {
+      "atUtc": "2026-10-15T00:20:01.023Z",
+      "incrementalAllocatedBytes": 22241280,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 18748
+    },
+    {
+      "atUtc": "2026-10-15T00:20:02.000Z",
+      "incrementalAllocatedBytes": 23003136,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 20565
+    },
+    {
+      "atUtc": "2026-10-15T00:20:03.002Z",
+      "incrementalAllocatedBytes": 23007232,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 20565
+    },
+    {
+      "atUtc": "2026-10-15T00:20:04.033Z",
+      "incrementalAllocatedBytes": 23261184,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 20565
+    },
+    {
+      "atUtc": "2026-10-15T00:20:04.991Z",
+      "incrementalAllocatedBytes": 23846912,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 20565
+    },
+    {
+      "atUtc": "2026-10-15T00:20:06.000Z",
+      "incrementalAllocatedBytes": 24084480,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 20658
+    },
+    {
+      "atUtc": "2026-10-15T00:20:07.028Z",
+      "incrementalAllocatedBytes": 24088576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 20658
+    },
+    {
+      "atUtc": "2026-10-15T00:20:07.999Z",
+      "incrementalAllocatedBytes": 24088576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 21259
+    },
+    {
+      "atUtc": "2026-10-15T00:20:09.001Z",
+      "incrementalAllocatedBytes": 30097408,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 21352
+    },
+    {
+      "atUtc": "2026-10-15T00:20:09.997Z",
+      "incrementalAllocatedBytes": 31006720,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 21352
+    },
+    {
+      "atUtc": "2026-10-15T00:20:11.014Z",
+      "incrementalAllocatedBytes": 44322816,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 23054
+    },
+    {
+      "atUtc": "2026-10-15T00:20:12.008Z",
+      "incrementalAllocatedBytes": 45191168,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 24146
+    },
+    {
+      "atUtc": "2026-10-15T00:20:12.998Z",
+      "incrementalAllocatedBytes": 46632960,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 24239
+    },
+    {
+      "atUtc": "2026-10-15T00:20:14.012Z",
+      "incrementalAllocatedBytes": 47108096,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 24239
+    },
+    {
+      "atUtc": "2026-10-15T00:20:15.003Z",
+      "incrementalAllocatedBytes": 47673344,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 24239
+    },
+    {
+      "atUtc": "2026-10-15T00:20:15.997Z",
+      "incrementalAllocatedBytes": 47673344,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 24332
+    },
+    {
+      "atUtc": "2026-10-15T00:20:17.015Z",
+      "incrementalAllocatedBytes": 50364416,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 25522
+    },
+    {
+      "atUtc": "2026-10-15T00:20:18.138Z",
+      "incrementalAllocatedBytes": 52633600,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 25522
+    },
+    {
+      "atUtc": "2026-10-15T00:20:19.045Z",
+      "incrementalAllocatedBytes": 54075392,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 25522
+    },
+    {
+      "atUtc": "2026-10-15T00:20:20.015Z",
+      "incrementalAllocatedBytes": 56541184,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 26797
+    },
+    {
+      "atUtc": "2026-10-15T00:20:21.007Z",
+      "incrementalAllocatedBytes": 59371520,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 26797
+    },
+    {
+      "atUtc": "2026-10-15T00:20:22.030Z",
+      "incrementalAllocatedBytes": 63676416,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 26797
+    },
+    {
+      "atUtc": "2026-10-15T00:20:22.308Z",
+      "incrementalAllocatedBytes": 69226496,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 26983
+    },
+    {
+      "atUtc": "2026-10-15T00:20:23.309Z",
+      "incrementalAllocatedBytes": 70553600,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 26983
+    },
+    {
+      "atUtc": "2026-10-15T00:20:24.316Z",
+      "incrementalAllocatedBytes": 72785920,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 26983
+    },
+    {
+      "atUtc": "2026-10-15T00:20:25.320Z",
+      "incrementalAllocatedBytes": 75005952,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 26983
+    },
+    {
+      "atUtc": "2026-10-15T00:20:26.324Z",
+      "incrementalAllocatedBytes": 77918208,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27076
+    },
+    {
+      "atUtc": "2026-10-15T00:20:27.308Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:28.319Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:29.364Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:30.343Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:31.305Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:32.362Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:33.313Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:34.311Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:35.309Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:36.326Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:37.351Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:38.327Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:39.328Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:40.354Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:41.449Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:42.440Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:43.340Z",
+      "incrementalAllocatedBytes": 78053376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 27684
+    },
+    {
+      "atUtc": "2026-10-15T00:20:44.350Z",
+      "incrementalAllocatedBytes": 80117760,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 28931
+    },
+    {
+      "atUtc": "2026-10-15T00:20:45.339Z",
+      "incrementalAllocatedBytes": 81473536,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 29512
+    },
+    {
+      "atUtc": "2026-10-15T00:20:46.346Z",
+      "incrementalAllocatedBytes": 83685376,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 29512
+    },
+    {
+      "atUtc": "2026-10-15T00:20:47.349Z",
+      "incrementalAllocatedBytes": 88879104,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 29605
+    },
+    {
+      "atUtc": "2026-10-15T00:20:48.360Z",
+      "incrementalAllocatedBytes": 90599424,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 31307
+    },
+    {
+      "atUtc": "2026-10-15T00:20:49.357Z",
+      "incrementalAllocatedBytes": 91480064,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 31307
+    },
+    {
+      "atUtc": "2026-10-15T00:20:50.353Z",
+      "incrementalAllocatedBytes": 93315072,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 31307
+    },
+    {
+      "atUtc": "2026-10-15T00:20:51.372Z",
+      "incrementalAllocatedBytes": 97669120,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 31400
+    },
+    {
+      "atUtc": "2026-10-15T00:20:52.343Z",
+      "incrementalAllocatedBytes": 98144256,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 31400
+    },
+    {
+      "atUtc": "2026-10-15T00:20:53.349Z",
+      "incrementalAllocatedBytes": 99524608,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 31988
+    },
+    {
+      "atUtc": "2026-10-15T00:20:54.349Z",
+      "incrementalAllocatedBytes": 104341504,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 32081
+    },
+    {
+      "atUtc": "2026-10-15T00:20:55.394Z",
+      "incrementalAllocatedBytes": 110010368,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 32081
+    },
+    {
+      "atUtc": "2026-10-15T00:20:56.374Z",
+      "incrementalAllocatedBytes": 110362624,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 32679
+    },
+    {
+      "atUtc": "2026-10-15T00:20:57.389Z",
+      "incrementalAllocatedBytes": 112066560,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 34452
+    },
+    {
+      "atUtc": "2026-10-15T00:20:58.364Z",
+      "incrementalAllocatedBytes": 117608448,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 34545
+    },
+    {
+      "atUtc": "2026-10-15T00:20:59.429Z",
+      "incrementalAllocatedBytes": 118837248,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 35154
+    },
+    {
+      "atUtc": "2026-10-15T00:21:00.476Z",
+      "incrementalAllocatedBytes": 122077184,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 36491
+    },
+    {
+      "atUtc": "2026-10-15T00:21:01.367Z",
+      "incrementalAllocatedBytes": 124674048,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 36584
+    },
+    {
+      "atUtc": "2026-10-15T00:21:02.388Z",
+      "incrementalAllocatedBytes": 126468096,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 36584
+    },
+    {
+      "atUtc": "2026-10-15T00:21:03.376Z",
+      "incrementalAllocatedBytes": 126468096,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 36584
+    },
+    {
+      "atUtc": "2026-10-15T00:21:04.386Z",
+      "incrementalAllocatedBytes": 128593920,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 37605
+    },
+    {
+      "atUtc": "2026-10-15T00:21:05.386Z",
+      "incrementalAllocatedBytes": 144687104,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 37698
+    },
+    {
+      "atUtc": "2026-10-15T00:21:06.458Z",
+      "incrementalAllocatedBytes": 166723584,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 37755
+    },
+    {
+      "atUtc": "2026-10-15T00:21:07.289Z",
+      "incrementalAllocatedBytes": 189243392,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 37755
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 1418084,
+      "birth": "2931490",
+      "parent": 1418058,
+      "group": 1418084,
+      "session": 1418084,
+      "state": "R"
+    },
+    {
+      "pid": 1418195,
+      "birth": "2931725",
+      "parent": 1418058,
+      "group": 1418195,
+      "session": 1418195,
+      "state": "R"
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "metroPort",
+      "port": 41773,
+      "refused": false
+    }
+  ],
+  "inputsBefore": {
+    "files": 14393,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160382976,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "runtimeRoot": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/.dev/menu-runtime-metro-only-first",
+  "shortAlias": "/tmp/pnm-FHYjl9",
+  "diagnostic": null,
+  "budgetTelemetryValid": true,
+  "mode": "metro-only",
+  "phase": "cleanup-complete",
+  "peakIncrementalBytes": 189243392,
+  "metro": {
+    "status": "warmup-complete",
+    "reusedDependencyEnvironment": "unset",
+    "override": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-qa-override/candidate/metro.cjs",
+    "port": 41773,
+    "resolutionRecords": 59,
+    "observedRoutes": {
+      "react-explicit": [
+        "react/jsx-dev-runtime",
+        "react",
+        "react/jsx-runtime",
+        "react-dom"
+      ],
+      "react-subpath": [
+        "react/compiler-runtime",
+        "react-dom/client"
+      ],
+      "staged-workspace": [
+        "@getpaseo/highlight",
+        "@getpaseo/protocol/messages",
+        "@getpaseo/protocol/agent-attention-notification",
+        "@getpaseo/client/internal/daemon-client",
+        "@getpaseo/protocol/connection-offer",
+        "@getpaseo/protocol/client-capabilities",
+        "@getpaseo/protocol/browser-automation/rpc-schemas",
+        "@getpaseo/protocol/agent-deep-link",
+        "@getpaseo/protocol/agent-labels",
+        "@getpaseo/protocol/terminal-profiles",
+        "@getpaseo/protocol/agent-lifecycle",
+        "@getpaseo/protocol/search/text-match",
+        "@getpaseo/protocol/workspace-labels",
+        "@getpaseo/client",
+        "@getpaseo/protocol/plugin-requirements",
+        "@getpaseo/protocol/daemon-endpoints",
+        "@getpaseo/protocol/host-connection-schema",
+        "@getpaseo/protocol/ssh-transport",
+        "@getpaseo/protocol/validation/ws-outbound",
+        "@getpaseo/protocol/binary-frames/index",
+        "@getpaseo/protocol/provider-manifest",
+        "@getpaseo/client/internal/daemon-client-websocket-transport",
+        "@getpaseo/protocol/timeline-identity",
+        "@getpaseo/plugin/client/host",
+        "@getpaseo/protocol/app-settings-values",
+        "@getpaseo/protocol/app-settings",
+        "@getpaseo/protocol/plugin-source-reference",
+        "@getpaseo/protocol/agent-state-bucket",
+        "@getpaseo/protocol/forge-manifest",
+        "@getpaseo/protocol/git-remote",
+        "@getpaseo/plugin",
+        "@getpaseo/plugin/client",
+        "@getpaseo/protocol/agent-types",
+        "@getpaseo/protocol/provider-snapshot-codec",
+        "@getpaseo/protocol/branch-slug",
+        "@getpaseo/protocol/schedule/cron-expression",
+        "@getpaseo/protocol/browser-automation/capabilities",
+        "@getpaseo/relay/e2ee",
+        "@getpaseo/protocol/provider-icon-names",
+        "@getpaseo/protocol/terminal-activity",
+        "@getpaseo/protocol/check-traits",
+        "@getpaseo/protocol/gitea-status",
+        "@getpaseo/protocol/gitlab-pipeline",
+        "@getpaseo/protocol/terminal-input-mode",
+        "@getpaseo/protocol/paseo-tool-call-detail",
+        "@getpaseo/protocol/terminal-key-input",
+        "@getpaseo/protocol/tool-call-activity",
+        "@getpaseo/protocol/agent-message-display",
+        "@getpaseo/protocol/tool-name-normalization",
+        "@getpaseo/protocol/path-utils",
+        "@getpaseo/protocol/tool-call-display",
+        "@getpaseo/protocol/terminal-snapshot"
+      ],
+      "markdown-nested-entities": [
+        "entities/lib/maps/entities.json"
+      ]
+    },
+    "unobservedReactEntries": [],
+    "unobservedWorkspaceNames": [
+      "@getpaseo/builtin-plugins",
+      "@getpaseo/expo-two-way-audio",
+      "@getpaseo/server",
+      "@getpaseo/app",
+      "@getpaseo/website",
+      "@getpaseo/desktop",
+      "@getpaseo/cli",
+      "@getpaseo/plugin-example-modal-ui"
+    ]
+  },
+  "createdPorts": [
+    [
+      "metroPort",
+      41773
+    ]
+  ],
+  "metroListener": {
+    "port": 41773,
+    "listeners": [
+      {
+        "address": "0100007F",
+        "inode": "4927892"
+      }
+    ],
+    "loopback": true,
+    "owned": true
+  },
+  "exitCode": 0,
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 14393,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup"
+    },
+    {
+      "name": "birth-fenced-process-teardown"
+    },
+    {
+      "name": "display-stop"
+    },
+    {
+      "name": "close-diagnostic-listener"
+    },
+    {
+      "name": "named-ports-closed",
+      "error": "Error: Named fixture TCP port remains open or unknown"
+    },
+    {
+      "name": "display-auth-and-socket-gone"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile"
+    },
+    {
+      "name": "close-owned-logs"
+    },
+    {
+      "name": "frozen-inputs-after"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T00:21:07.974Z",
+  "budgetQualification": "observed samples only; finite coverage",
+  "stop": {
+    "kind": "cleanup-error",
+    "error": "Named fixture TCP port remains open or unknown"
+  }
+}
