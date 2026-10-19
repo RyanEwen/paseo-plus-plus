@@ -350,24 +350,53 @@ export interface SettingsDeps {
   desktop: DesktopSettingsBridge;
 }
 
-export async function saveAppSettings(input: {
+interface SaveAppSettingsInput {
   queryClient: QueryClient;
   updates: AppSettingsUpdate;
   deps: SettingsDeps;
-}): Promise<void> {
+  /** Remote adoption must still own publication after asynchronous storage settles. */
+  isCurrent?: () => boolean;
+}
+
+const pendingSaves = new WeakMap<QueryClient, Promise<void>>();
+
+/** Serialize read-modify-write operations and publish only successfully persisted settings. */
+export async function saveAppSettings(input: SaveAppSettingsInput): Promise<void> {
+  const previous = pendingSaves.get(input.queryClient);
+  let release = () => {};
+  const slot = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  pendingSaves.set(input.queryClient, slot);
+
+  try {
+    await previous;
+    await persistSettingsUpdate(input);
+  } finally {
+    // A failed save releases the queue too; later writes use the last durable settings.
+    release();
+    if (pendingSaves.get(input.queryClient) === slot) pendingSaves.delete(input.queryClient);
+  }
+}
+
+/** Read the latest settings after obtaining the queue slot, then commit one functional patch. */
+async function persistSettingsUpdate(input: SaveAppSettingsInput): Promise<void> {
   const storedCurrent =
     input.queryClient.getQueryData<AppSettings>(APP_SETTINGS_QUERY_KEY) ??
     (await loadAppSettingsFromStorage(input.deps));
   const current = normalizeAppSettings(storedCurrent);
   const updates = typeof input.updates === "function" ? input.updates(current) : input.updates;
   const next = { ...current, ...updates };
-  input.queryClient.setQueryData<AppSettings>(APP_SETTINGS_QUERY_KEY, next);
-  await writeAppSettings(
-    input.deps.storage,
+  const stored =
     (await readSettingsObject(input.deps.storage, APP_SETTINGS_KEY)) ??
-      StoredAppSettingsSchema.parse({}),
-    next,
-  );
+    StoredAppSettingsSchema.parse({});
+  if (input.isCurrent && !input.isCurrent())
+    throw new Error("Settings authority changed before persistence");
+  await writeAppSettings(input.deps.storage, stored, next);
+  if (input.isCurrent && !input.isCurrent())
+    throw new Error("Settings authority changed before publication");
+  // Publish only durable choices so a failed write cannot silently enable a feature.
+  input.queryClient.setQueryData<AppSettings>(APP_SETTINGS_QUERY_KEY, next);
 }
 
 export async function loadAppSettingsFromStorage(deps: SettingsDeps): Promise<AppSettings> {

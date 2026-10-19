@@ -1,3 +1,7 @@
+import {
+  getSettingsEditingBlocked,
+  isDeviceOnlySettingsAuthorityEstablished,
+} from "@/settings-sync/save-handler";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
 import { persist, type StateStorage } from "zustand/middleware";
@@ -45,7 +49,7 @@ function toggleFilterEntry(list: readonly string[], key: string): string[] {
   return list.includes(key) ? list.filter((entry) => entry !== key) : [...list, key];
 }
 
-interface SidebarViewStoreState {
+export interface SidebarViewStoreState {
   groupMode: SidebarGroupMode;
   showBackground: boolean;
   // Empty means "all hosts". A non-empty list pins the sidebar to those hosts.
@@ -62,14 +66,14 @@ interface SidebarViewStoreState {
    */
   projectFilters: string[];
   labelFilter: SidebarLabelFilter;
-  toggleBackground: () => void;
-  setGroupMode: (mode: SidebarGroupMode) => void;
+  toggleBackground: () => Promise<void>;
+  setGroupMode: (mode: SidebarGroupMode) => Promise<void>;
   toggleHostFilter: (serverId: string) => void;
   clearHostFilters: () => void;
   toggleProjectFilter: (viewKey: string) => void;
   clearProjectFilters: () => void;
-  toggleLabelFilter: (name: string) => void;
-  clearLabelFilter: () => void;
+  toggleLabelFilter: (name: string) => Promise<void>;
+  clearLabelFilter: () => Promise<void>;
   reconcileLabelFilter: (labels: readonly string[]) => void;
   reconcileHostFilters: (serverIds: readonly string[]) => void;
 }
@@ -182,6 +186,33 @@ export function createSidebarViewStorage(
   };
 }
 
+export type SyncedSidebarPreferences = Pick<
+  SidebarViewStoreState,
+  "groupMode" | "showBackground" | "labelFilter"
+>;
+export type SidebarPreferenceUpdate =
+  | Partial<SyncedSidebarPreferences>
+  | ((current: SyncedSidebarPreferences) => Partial<SyncedSidebarPreferences>);
+let preferenceCommitter: ((update: SidebarPreferenceUpdate) => Promise<void>) | null = null;
+
+export function installSidebarPreferenceCommitter(
+  next: NonNullable<typeof preferenceCommitter>,
+): () => void {
+  preferenceCommitter = next;
+  return () => {
+    if (preferenceCommitter === next) preferenceCommitter = null;
+  };
+}
+
+async function commitSidebarPreference(update: SidebarPreferenceUpdate): Promise<void> {
+  if (getSettingsEditingBlocked()) throw new Error("Load the settings authority before editing");
+  if (preferenceCommitter) return preferenceCommitter(update);
+  if (!isDeviceOnlySettingsAuthorityEstablished())
+    throw new Error("Settings authority is unresolved");
+  const current = useSidebarViewStore.getState();
+  useSidebarViewStore.setState(typeof update === "function" ? update(current) : update);
+}
+
 export const useSidebarViewStore = create<SidebarViewStoreState>()(
   persist(
     (set) => ({
@@ -190,8 +221,9 @@ export const useSidebarViewStore = create<SidebarViewStoreState>()(
       hostFilters: [],
       projectFilters: [],
       labelFilter: emptyLabelFilter(),
-      toggleBackground: () => set((state) => ({ showBackground: !state.showBackground })),
-      setGroupMode: (mode) => set({ groupMode: mode }),
+      toggleBackground: () =>
+        commitSidebarPreference((state) => ({ showBackground: !state.showBackground })),
+      setGroupMode: (mode) => commitSidebarPreference({ groupMode: mode }),
       toggleHostFilter: (serverId) =>
         set((state) => ({ hostFilters: toggleFilterEntry(state.hostFilters, serverId) })),
       clearHostFilters: () => set({ hostFilters: [] }),
@@ -199,16 +231,17 @@ export const useSidebarViewStore = create<SidebarViewStoreState>()(
         set((state) => ({ projectFilters: toggleFilterEntry(state.projectFilters, viewKey) })),
       clearProjectFilters: () => set({ projectFilters: [] }),
       toggleLabelFilter: (name) =>
-        set((state) => {
+        commitSidebarPreference((state) => {
           const key = workspaceLabelKey(name);
           const labels = state.labelFilter.labels.includes(key)
             ? state.labelFilter.labels.filter((label) => label !== key)
             : [...state.labelFilter.labels, key];
           return { labelFilter: { ...state.labelFilter, labels } };
         }),
-      clearLabelFilter: () => set({ labelFilter: emptyLabelFilter() }),
+      clearLabelFilter: () => commitSidebarPreference({ labelFilter: emptyLabelFilter() }),
       reconcileLabelFilter: (labels) =>
         set((state) => {
+          if (!isDeviceOnlySettingsAuthorityEstablished()) return state;
           const available = new Set(labels.map(workspaceLabelKey));
           const next = state.labelFilter.labels.filter(
             (label) => label === SIDEBAR_UNLABELLED_LABEL_KEY || available.has(label),

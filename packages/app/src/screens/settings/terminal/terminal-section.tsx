@@ -1,3 +1,4 @@
+import { useSettingsSave } from "@/hooks/use-settings-save";
 import { useCallback, useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
@@ -9,7 +10,8 @@ import { settingsStyles } from "@/styles/settings";
 
 export function TerminalSection() {
   const { t } = useTranslation();
-  const { settings, updateSettings } = useAppSettings();
+  const { settings, updateSettings: update, sharedEditingBlocked } = useAppSettings();
+  const updateSettings = useSettingsSave(update);
   const [scrollbackValue, setScrollbackValue] = useState(String(settings.terminalScrollbackLines));
 
   const handleChangeText = useCallback((value: string) => {
@@ -42,6 +44,7 @@ export function TerminalSection() {
             </Text>
           </View>
           <FormTextInput
+            editable={!sharedEditingBlocked}
             size="sm"
             initialValue={scrollbackValue}
             onChangeText={handleChangeText}

@@ -1126,3 +1126,101 @@ describe("font family CSS safety", () => {
     },
   );
 });
+
+describe("selected-host projection publication", () => {
+  it("rejects a stale owner after storage settles without publishing its cache value", async () => {
+    const storage = createInMemoryKeyValueStorage({
+      [APP_SETTINGS_KEY]: JSON.stringify({ theme: "dark" }),
+    });
+    let beginWrite!: () => void;
+    let releaseWrite!: () => void;
+    const started = new Promise<void>((resolve) => {
+      beginWrite = resolve;
+    });
+    const gate = new Promise<void>((resolve) => {
+      releaseWrite = resolve;
+    });
+    const deps = makeDeps({
+      storage: {
+        ...storage,
+        setItem: async (key, value) => {
+          beginWrite();
+          await gate;
+          await storage.setItem(key, value);
+        },
+      },
+    });
+    const client = new QueryClient();
+    const before = { ...DEFAULT_CLIENT_SETTINGS, theme: "dark" as const };
+    client.setQueryData(APP_SETTINGS_QUERY_KEY, before);
+    let current = true;
+    const save = saveAppSettings({
+      queryClient: client,
+      updates: { theme: "light" },
+      deps,
+      isCurrent: () => current,
+    });
+    const rejected = expect(save).rejects.toThrow("authority changed before publication");
+    await started;
+    current = false;
+    releaseWrite();
+    await rejected;
+    expect(client.getQueryData(APP_SETTINGS_QUERY_KEY)).toEqual(before);
+    expect(JSON.parse(storage.entries.get(APP_SETTINGS_KEY)!)).toMatchObject({ theme: "light" });
+    client.clear();
+  });
+
+  it("evaluates a queued functional save after the previous durable value is published", async () => {
+    const storage = createInMemoryKeyValueStorage({
+      [APP_SETTINGS_KEY]: JSON.stringify({ theme: "dark" }),
+    });
+    let beginWrite!: () => void;
+    let releaseWrite!: () => void;
+    const started = new Promise<void>((resolve) => {
+      beginWrite = resolve;
+    });
+    const gate = new Promise<void>((resolve) => {
+      releaseWrite = resolve;
+    });
+    let first = true;
+    const deps = makeDeps({
+      storage: {
+        ...storage,
+        setItem: async (key, value) => {
+          if (first) {
+            first = false;
+            beginWrite();
+            await gate;
+          }
+          await storage.setItem(key, value);
+        },
+      },
+    });
+    const client = new QueryClient();
+    client.setQueryData(APP_SETTINGS_QUERY_KEY, { ...DEFAULT_CLIENT_SETTINGS, theme: "dark" });
+    const initial = saveAppSettings({ queryClient: client, updates: { theme: "light" }, deps });
+    await started;
+    let evaluated = false;
+    const queued = saveAppSettings({
+      queryClient: client,
+      updates: (current) => {
+        evaluated = true;
+        expect(current.theme).toBe("light");
+        return { language: "fr" };
+      },
+      deps,
+    });
+    expect(evaluated).toBe(false);
+    releaseWrite();
+    await Promise.all([initial, queued]);
+    expect(JSON.parse(storage.entries.get(APP_SETTINGS_KEY)!)).toMatchObject({
+      theme: "light",
+      language: "fr",
+    });
+    expect(client.getQueryData(APP_SETTINGS_QUERY_KEY)).toMatchObject({
+      theme: "light",
+      language: "fr",
+    });
+    client.clear();
+  });
+});

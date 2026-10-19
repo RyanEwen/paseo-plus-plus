@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useToast } from "@/contexts/toast-context";
+import { useMemo, useCallback } from "react";
 import { router, type Href } from "expo-router";
 import { useTranslation } from "react-i18next";
 import {
@@ -122,7 +123,16 @@ export function CommandCenterRootActions() {
   // Narrow selector on purpose: a whole-store subscription would re-register every root action
   // each time host filters are reconciled.
   const groupMode = useSidebarViewStore((state) => state.groupMode);
-  const setGroupMode = useSidebarViewStore((state) => state.setGroupMode);
+  const groupModeCommand = useSidebarViewStore((state) => state.setGroupMode);
+  const toast = useToast();
+  const setGroupMode = useCallback(
+    (mode: Parameters<typeof groupModeCommand>[0]) => {
+      void groupModeCommand(mode).catch((error: unknown) =>
+        toast.error(error instanceof Error ? error.message : String(error)),
+      );
+    },
+    [groupModeCommand, toast],
+  );
   const isCompact = useIsCompactFormFactor();
   const toggleMobileAgentList = usePanelStore((state) => state.toggleMobileAgentList);
   const toggleDesktopAgentList = usePanelStore((state) => state.toggleDesktopAgentList);
