@@ -2447,6 +2447,14 @@ function ProjectModeList({
           )}
         </View>
       ) : null}
+      {sidebarFilterEmpty ? <SidebarFilterEmptyState /> : projectBody}
+      {listFooterComponent}
+    </>
+  );
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.fixedHeader}>
       {/* The header carries the display menu, which is the only way back out of a filter, so it
         stays for as long as a filter is what emptied the list. It is absent only when the
         sidebar is genuinely empty, where a section heading would sit over nothing.
@@ -2459,13 +2467,7 @@ function ProjectModeList({
       sidebarFilterEmpty
         ? listHeaderComponent
         : null}
-      {sidebarFilterEmpty ? <SidebarFilterEmptyState /> : projectBody}
-      {listFooterComponent}
-    </>
-  );
-
-  return (
-    <View style={styles.container}>
+      </View>
       {platformIsNative ? (
         <NestableScrollContainer
           {...nativeScrollGestureProps}
@@ -2493,15 +2495,17 @@ function ProjectModeList({
 const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
+    // Keep the optical top inset once, above the anchored heading and scrolling body.
+    paddingTop: 2,
+  },
+  fixedHeader: {
+    paddingHorizontal: theme.spacing[2],
   },
   list: {
     flex: 1,
   },
   listContent: {
     paddingHorizontal: theme.spacing[2],
-    // Optical inset: aligns the visible Pinned/Workspaces glyph edge with the
-    // Schedules icon across the divider; their layout boxes have different insets.
-    paddingTop: 2,
     paddingBottom: theme.spacing[4],
   },
   projectListContainer: {

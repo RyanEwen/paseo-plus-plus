@@ -234,7 +234,6 @@ export function SidebarStatusWorkspaceList({
           )}
         </View>
       ) : null}
-      {listHeaderComponent}
       {sidebarFilterEmpty ? (
         <SidebarFilterEmptyState />
       ) : (
@@ -255,6 +254,9 @@ export function SidebarStatusWorkspaceList({
 
   return (
     <View style={styles.container}>
+      <View style={styles.fixedHeader}>
+      {listHeaderComponent}
+      </View>
       {platformIsNative ? (
         <NestableScrollContainer
           style={styles.list}
@@ -1045,14 +1047,17 @@ function getStatusWorkspaceRowStyle({
 const styles = StyleSheet.create((theme) => ({
   container: {
     flex: 1,
+    // Keep the optical top inset once, above the anchored heading and scrolling body.
+    paddingTop: 2,
+  },
+  fixedHeader: {
+    paddingHorizontal: theme.spacing[2],
   },
   list: {
     flex: 1,
   },
   listContent: {
     paddingHorizontal: theme.spacing[2],
-    // Keep status mode's Pinned/Workspaces boundary identical to project mode.
-    paddingTop: 2,
     paddingBottom: theme.spacing[4],
   },
   pinnedSection: {
