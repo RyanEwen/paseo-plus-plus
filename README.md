@@ -14,7 +14,7 @@ All switches in **Optional features** start enabled. Display preferences have in
 
 ### Keep user prompts in view
 
-Prompts pin as their bubbles reach the top, with one visible copy in a solid bubble over a transparent surrounding container. More… appears beside the pinned preview when text or attachment details are hidden. Click a pinned message to return to it, or use the arrows to move between pinned prompts without moving the controls. Newer messages pass over older pinned messages. Navigation arrows sit beside copy and rewind controls, appearing on hover on desktop and staying visible on touch screens. After arrow navigation, the destination’s controls stay visible until you move the mouse. Jump to latest sits above the composer’s right edge.
+User messages start collapsed to one line and the actual message row sticks when it reaches the top. The user prompt preceding your reading position stays loaded, including when you first open a conversation. More… expands the full message and attachments in place. Expanded messages stay below 60% of the window and 80% of the chat pane; long bodies scroll inside that area while Less… and navigation stay reachable. Click a pinned message to return to its original position, or use the arrows to move between pinned prompts without moving the controls. Newer messages push the preceding pinned row away. Navigation arrows sit beside copy and rewind controls, appearing on hover on desktop and staying visible on touch screens. After arrow navigation, the destination’s controls stay visible until you move the mouse. Jump to latest sits above the composer’s right edge.
 
 ### Readable tool activity
 
@@ -62,7 +62,7 @@ Keep selected workspaces at the top of their project, alongside the existing opt
 
 ### Animate workspace moves
 
-Follow workspaces as status changes or expanding and collapsing projects move them to new positions with quick transitions. Animations respect reduced-motion preferences and preserve collapsed groups and display limits.
+Follow workspaces as status changes or expanding and collapsing projects move them to new positions with quick transitions. Animations respect reduced-motion preferences and preserve collapsed groups and display limits. When expanding one project at a time, the sidebar brings the selected project header to the top of the visible list as groups above it collapse.
 
 ### Automatic Android update checks
 
@@ -80,7 +80,7 @@ New preferences start in **Summary**. Choose **Full detail** in **Settings → C
 
 ### Workspace tab widths
 
-Desktop tabs have a 96 px minimum width, so short names such as Dev stay comfortable to select. The strip scrolls when the available space cannot fit that minimum. Compact tabs retain their existing larger touch layout.
+Main-pane desktop tabs have a 96 px minimum width, so short names such as Dev stay comfortable to select. The strip scrolls when the available space cannot fit that minimum. Compact workspace tabs retain their larger touch targets; long-press a tab for its actions, without a separate three-dot button. Explorer sidebar tabs use a smaller minimum; enable icon-only tabs from an Explorer tab or the strip’s context menu to use compact square tabs.
 
 ### Split layout controls
 
@@ -88,15 +88,17 @@ Use the split icon beside a creation item in the workspace **+** menu, then clic
 
 Right-click a tab and choose **Move tab** to move that same tab to an existing pane or a region in a split diagram. Compact diagrams use larger touch regions and wrap within the scrolling menu. Keyboard users can move through the region choices with Up/Down, Home/End, then Enter or Space.
 
-Hover a workspace divider to choose 50/50, 60/40, 40/60, 70/30, or 30/70 proportions for its existing adjacent panes. Divider choices resize panes; they do not create or move a tab. Turn **Split layout controls** off in Paseo++ settings to hide these controls without changing your layout.
+Hover a workspace divider to choose 70/30, 60/40, 50/50, 40/60, or 30/70 proportions for its existing adjacent panes. The picker opens beside the pointer and stays open while moving between the divider and its choices. Divider choices resize panes; they do not create or move a tab. Turn **Split layout controls** off in Paseo++ settings to hide these controls without changing your layout.
 
 ### Mobile workspace tabs
 
-Switch between workspace tabs directly on your phone with the tab strip enabled by default. Scroll it horizontally, use each tab's actions for renaming or closing, and open another tab from **+**. Turn **Mobile workspace tabs** off in Paseo++ settings to restore the earlier chooser while preserving your selected tab and drafts.
+Switch between workspace tabs directly on your phone with the bottom tab strip enabled by default. Scroll it horizontally, use each tab's actions for renaming or closing, and open another tab from **+**. Turn **Mobile workspace tabs** off in Paseo++ settings to restore the earlier chooser while preserving your selected tab and drafts.
+
+Enable **Wider workspace tabs** in Paseo++ settings to give long tab titles up to 50% more width. Short tabs respect the minimum width, and turning it off restores the earlier maximum.
 
 ### Accent colors
 
-Choose an accent color in Appearance for primary controls and your messages, including pinned prompts. Colors adapt to light and dark themes; Default restores your theme’s original appearance. If you sync settings, update the selected settings host to enable this preference.
+Choose a muted accent color in **Paseo++** settings for primary controls and your messages, including pinned prompts. Every choice shows its message-bubble colors before you select it. Colors adapt to light and dark themes; Default restores your theme’s original appearance. If you sync settings, update the selected settings host to enable this preference.
 
 ### Sidebar display options
 
@@ -118,9 +120,21 @@ In **Display → Workspace limits**, open **Count limit** or **Updated within** 
 
 ### Explorer and Changes
 
-Choose whether Explorer starts open in new desktop workspaces and whether opening a changed file shows its own diff or all changed files. Set a default comparison, or automatically switch between Uncommitted when dirty and Committed when clean. Changes remembers each workspace's comparison across reloads. Find these preferences in **Settings → Paseo++**.
+Choose whether Explorer starts open in new desktop workspaces and whether opening a changed file shows its own diff or all changed files. Single-file diffs use the selected file's budget independently of unrelated changes; update the workspace host to enable scoped acquisition. Set a default comparison, or automatically switch between Uncommitted when dirty and Committed when clean. Changes remembers each workspace's comparison across reloads. Hover over a truncated filename in Changes to see its full path. Find these preferences in **Settings → Paseo++**.
 
 ## Other additions
+
+### Native desktop browser and extensions
+
+Desktop browser tabs use Electron's native WebContentsView with the existing shared
+browser profile. Pages stay resident across workspace changes; device presets keep
+page zoom independent of the Paseo UI. Overlapping app menus temporarily freeze the
+browser area, or leave it blank if capture fails, then restore the same page.
+
+Manage Chrome extensions in **Settings → Browser → Extensions**, and open their
+popups from the browser toolbar. Compatibility depends on Electron's APIs; installation
+does not guarantee every extension works. Extensions are not updated automatically.
+See [Browser](public-docs/browser.md) for supported actions and limitations.
 
 ### Sync app settings
 
@@ -150,13 +164,15 @@ Open the fork repository and published release notes from the app. Upstream issu
 
 ### Workspace browser links
 
-On desktop, HTTP and HTTPS links from workspace chat open in a Paseo browser tab by default. Turn **Open chat links in Paseo** off in Paseo++ settings to open primary clicks externally; **Open in Paseo browser** remains available in the link menu. When enabled, right-click a link to choose your external browser. Workspace repository, pull request, check, and Markdown links also offer **Open in Paseo browser**, while their usual action stays the same.
-
-Mobile and browser clients, and links outside a workspace, continue opening links externally.
+On desktop, HTTP and HTTPS links in a workspace open in a new Paseo browser tab in that workspace, including terminal, chat, repository, pull request, check, and service links. Turn **Workspace links** off in Paseo++ settings to open primary clicks externally. Existing link menus offer explicit browser destinations. Native apps, plain web, links outside a workspace, and explicit external actions keep opening externally.
 
 ### Background browser automation
 
 Desktop agents can interact with browser tabs while the pane is hidden, the app is unfocused, or its window is minimized.
+
+### Screenshot originals and capture guards
+
+Paseo-owned browser screenshots save admitted originals on the execution host and return a reference alongside the inline image. Client APIs list references and retrieve original bytes; direct and relay transfers require acknowledged delivery, while plugin IPC supports metadata only. Capture-size checks are best-effort Electron/CDP guards, not native allocation ceilings. Encoded-input, queue, storage and transfer limits remain enforced. They do not cap provider context or UI image memory. See [protected boundaries](docs/architecture.md#screenshot-capture-guards) and [storage limits and crash availability](docs/data-model.md#attachment-originals).
 
 ### Codex async questions
 
@@ -188,7 +204,7 @@ Download desktop and Android builds from [Paseo++ releases](https://github.com/R
 
 The planned transition to normal releases needs one final prerelease updater bridge for older Android apps and standalone hosts. That bridge has not been published by this change. The [release transition](docs/release.md#final-prerelease-bridge-and-normal-latest-releases) owns qualification, publication and bridge retention requirements.
 
-Paseo++ desktop and Android apps keep their own settings and identities, separate from upstream Paseo. Set up your hosts and preferences independently in each app. The desktop app also keeps its bundled daemon in `~/.paseo-plus-plus-desktop` on port 6790, separate from the standalone daemon. Desktop and Android previews use fresh Paseo++ installations and settings; set up connections again when moving from the former Debug builds.
+Paseo++ desktop and Android apps keep their own settings and identities, separate from upstream Paseo. Set up your hosts and preferences independently in each app. The desktop app also keeps its bundled daemon in `~/.paseo-plus-plus-desktop` on port 6790, separate from the standalone daemon. Existing desktop profiles that saved port 6767 retain that setting; changing the packaged default does not rewrite saved addresses. Desktop and Android previews use fresh Paseo++ installations and settings; set up connections again when moving from the former Debug builds.
 
 ### Standalone daemon (Linux and WSL)
 
