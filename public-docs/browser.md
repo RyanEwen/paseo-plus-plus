@@ -46,6 +46,11 @@ The tools are part of the [Paseo MCP toolset](/docs/mcp), so **Enable Paseo tool
 
 Browser tabs are hosted by the Paseo desktop app. The daemon itself doesn't run a browser — it routes tool calls to a connected desktop app, and returns an error when none is connected. The wire contract is host-neutral, so other hosts can carry the same tools later.
 
+Desktop tabs stay attached when their pane is hidden, so closing a pane does not
+reload its page. Explicitly closing the browser tab disposes it. Background keyboard
+input and live browser rendering beneath menus still need Windows verification on
+the restored Electron webview implementation.
+
 ## Chrome extensions
 
 Open **Settings → Browser → Extensions → Open Web Store** to browse the Chrome
@@ -60,6 +65,14 @@ containing `manifest.json`; removing it from Paseo keeps the source folder.
 Open the **Extensions** menu in a browser tab's toolbar to open an enabled
 extension's popup, visit the Web Store, or manage extensions. Extensions without
 a declared popup are listed but cannot be opened from this menu.
+
+Use the pin button beside an extension in this menu to keep its icon in the tab
+toolbar. Pins are shared by this desktop profile's panes and windows and survive
+restarts. Disabling an extension hides its icon until you enable it again;
+removing the extension forgets its pin. Pins do not sync to other hosts or mobile.
+Toolbar icons and titles come from the installed manifest; dynamic badges are
+not exposed by the current host. A pinned extension without a popup remains
+unavailable as a toolbar action.
 
 Paseo supports Electron's Chrome extension APIs. Some extensions require APIs
 Electron does not provide, so installation does not guarantee every feature works.

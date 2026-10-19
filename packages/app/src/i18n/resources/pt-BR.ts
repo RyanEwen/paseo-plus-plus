@@ -844,6 +844,9 @@ export const ptBR: TranslationResources = {
         loading: "Carregando extensões...",
         manage: "Gerenciar extensões",
         openFailed: "Não foi possível abrir a extensão",
+        pin: "Fixar {{name}}",
+        unpin: "Desafixar {{name}}",
+        pinFailed: "Não foi possível salvar a extensão fixada",
       },
       devices: {
         label: "Tamanho do dispositivo",

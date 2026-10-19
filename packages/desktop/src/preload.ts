@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer, webUtils } from "electron";
+import { contextBridge, ipcRenderer, webFrame, webUtils } from "electron";
 import type { NativeBrowserOverlayTarget } from "./features/browser-views/contracts.js";
 import type { BrowserKeyboardPolicy } from "./features/browser-keyboard/index.js";
 import type { DesktopWindowChromeMode } from "./window/chrome.js";
@@ -59,6 +59,7 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
     openNew: (options?: { pendingOpenProjectPath?: string | null }) =>
       ipcRenderer.invoke("paseo:window:openNew", options),
     getCurrentWindow: () => ({
+      getZoomFactor: () => webFrame.getZoomFactor(),
       minimize: () => ipcRenderer.invoke("paseo:window:minimize"),
       close: () => ipcRenderer.invoke("paseo:window:close"),
       toggleMaximize: () => ipcRenderer.invoke("paseo:window:toggleMaximize"),
@@ -159,6 +160,13 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
     extensions: {
       list: () => ipcRenderer.invoke("paseo:browser:extensions:list"),
       actions: () => ipcRenderer.invoke("paseo:browser:extensions:actions"),
+      setPinned: (id: string, pinned: boolean) =>
+        ipcRenderer.invoke("paseo:browser:extensions:set-pinned", { id, pinned }),
+      onChanged: (handler: () => void): (() => void) => {
+        const listener = () => handler();
+        ipcRenderer.on("paseo:browser:extensions:changed", listener);
+        return () => ipcRenderer.removeListener("paseo:browser:extensions:changed", listener);
+      },
       openPopup: (id: string, browserId: string) =>
         ipcRenderer.invoke("paseo:browser:extensions:open-popup", { id, browserId }),
       setEnabled: (id: string, enabled: boolean) =>

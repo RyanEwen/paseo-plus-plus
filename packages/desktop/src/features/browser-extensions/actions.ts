@@ -1,7 +1,12 @@
-import { BrowserWindow, ipcMain, type Session, type WebContents } from "electron";
+import { BrowserWindow, ipcMain, nativeImage, type Session, type WebContents } from "electron";
 import { z } from "zod";
 import { getPaseoBrowserWebContentsForHostWindow } from "../browser-webviews/index.js";
-import { getExtensionPopupUrl } from "./manifest.js";
+import type { BrowserExtensionCatalog } from "./catalog.js";
+import {
+  getExtensionPopupUrl,
+  getExtensionToolbarMetadata,
+  readExtensionToolbarIcon,
+} from "./manifest.js";
 import { openBrowserExtensionDocumentWindow } from "./document-window.js";
 
 const PopupInputSchema = z.object({
@@ -11,6 +16,7 @@ const PopupInputSchema = z.object({
 
 interface ExtensionActionsOptions {
   profile: Session;
+  catalog: BrowserExtensionCatalog;
   assertAppSender(event: Electron.IpcMainInvokeEvent): BrowserWindow;
   onPopupCreated?(guest: WebContents, popup: WebContents): void;
 }
@@ -29,13 +35,25 @@ export function registerBrowserExtensionActions(options: ExtensionActionsOptions
     }
   });
 
-  ipcMain.handle("paseo:browser:extensions:actions", (event) => {
+  ipcMain.handle("paseo:browser:extensions:actions", async (event) => {
     assertAppSender(event);
-    return profile.extensions.getAllExtensions().map((extension) => ({
-      id: extension.id,
-      name: extension.name,
-      hasPopup: getExtensionPopupUrl(extension.id, extension.manifest) !== null,
-    }));
+    const entries = await options.catalog.list();
+    return Promise.all(
+      profile.extensions.getAllExtensions().map(async (extension) => {
+        const metadata = getExtensionToolbarMetadata(extension.manifest, extension.name);
+        const bytes = await readExtensionToolbarIcon(extension.path, metadata.iconPath);
+        const image = bytes ? nativeImage.createFromBuffer(bytes) : null;
+        return {
+          id: extension.id,
+          name: extension.name,
+          title: metadata.title,
+          iconDataUrl:
+            image && !image.isEmpty() ? image.resize({ width: 32, height: 32 }).toDataURL() : null,
+          pinned: entries.find((entry) => entry.id === extension.id)?.pinned === true,
+          hasPopup: getExtensionPopupUrl(extension.id, extension.manifest) !== null,
+        };
+      }),
+    );
   });
 
   ipcMain.handle("paseo:browser:extensions:open-popup", async (event, input: unknown) => {

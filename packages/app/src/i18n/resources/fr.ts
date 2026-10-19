@@ -843,6 +843,9 @@ export const fr: TranslationResources = {
         loading: "Chargement des extensions...",
         manage: "Gérer les extensions",
         openFailed: "Impossible d’ouvrir l’extension",
+        pin: "Épingler {{name}}",
+        unpin: "Désépingler {{name}}",
+        pinFailed: "Impossible d’enregistrer l’épingle de l’extension",
       },
       devices: {
         label: "Taille de l’appareil",

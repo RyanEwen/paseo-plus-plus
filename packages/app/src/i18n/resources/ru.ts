@@ -844,6 +844,9 @@ export const ru: TranslationResources = {
         loading: "Загрузка расширений...",
         manage: "Управление расширениями",
         openFailed: "Не удалось открыть расширение",
+        pin: "Закрепить {{name}}",
+        unpin: "Открепить {{name}}",
+        pinFailed: "Не удалось сохранить закрепление расширения",
       },
       devices: {
         label: "Размер экрана устройства",

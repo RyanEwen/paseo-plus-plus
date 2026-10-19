@@ -828,6 +828,9 @@ export const zhCN: TranslationResources = {
         loading: "正在加载扩展程序...",
         manage: "管理扩展程序",
         openFailed: "无法打开扩展程序",
+        pin: "固定 {{name}}",
+        unpin: "取消固定 {{name}}",
+        pinFailed: "无法保存扩展程序固定状态",
       },
       devices: {
         label: "设备尺寸",
