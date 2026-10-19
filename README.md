@@ -120,20 +120,25 @@ In **Display → Workspace limits**, open **Count limit** or **Updated within** 
 
 ### Explorer and Changes
 
-Choose whether Explorer starts open in new desktop workspaces and whether opening a changed file shows its own diff or all changed files. Single-file diffs use the selected file's budget independently of unrelated changes; update the workspace host to enable scoped acquisition. Set a default comparison, or automatically switch between Uncommitted when dirty and Committed when clean. Changes remembers each workspace's comparison across reloads. Find these preferences in **Settings → Paseo++**.
+Choose whether Explorer starts open in new desktop workspaces and whether opening a changed file shows its own diff or all changed files. Single-file diffs use the selected file's budget independently of unrelated changes; update the workspace host to enable scoped acquisition. Set a default comparison, or automatically switch between Uncommitted when dirty and Committed when clean. Changes remembers each workspace's comparison across reloads. Hover over a truncated filename in Changes to see its full path. Find these preferences in **Settings → Paseo++**.
 
 ## Other additions
 
-### Native desktop browser and extensions
+### Desktop browser and extensions
 
-Desktop browser tabs use Electron's native WebContentsView with the existing shared
-browser profile. Pages stay resident across workspace changes; device presets keep
-page zoom independent of the Paseo UI. Overlapping app menus temporarily freeze the
-browser area, or leave it blank if capture fails, then restore the same page.
+Desktop browser tabs use resident DOM Electron webviews with the shared persistent
+browser profile. Pages stay attached across workspace changes. Menus use the normal
+DOM overlay plane; opening one no longer takes a still frame or hides the page.
+Device presets preserve page-CSS dimensions across independent page and app zoom.
+Windows live-menu, video and clipping acceptance remains pending.
 
 Manage Chrome extensions in **Settings → Browser → Extensions**, and open their
 popups from the browser toolbar. Compatibility depends on Electron's APIs; installation
 does not guarantee every extension works. Extensions are not updated automatically.
+Pin extensions from the Extensions menu to keep their icons in the browser toolbar.
+Pins are local to the desktop browser profile and shared across panes and windows.
+Disabling an extension hides its icon without forgetting the pin; uninstalling removes it.
+Toolbar buttons use the existing supported popup actions.
 See [Browser](public-docs/browser.md) for supported actions and limitations.
 
 ### Sync app settings
@@ -168,7 +173,7 @@ On desktop, HTTP and HTTPS links in a workspace open in a new Paseo browser tab 
 
 ### Background browser automation
 
-Desktop agents can interact with browser tabs while the pane is hidden, the app is unfocused, or its window is minimized.
+Resident browser tabs keep their page identity while hidden. Reliable keyboard input without focusing the app, including minimized Windows operation, remains unverified on the restored webview path.
 
 ### Screenshot originals and capture guards
 

@@ -10,6 +10,7 @@ const EntrySchema = z.object({
   path: z.string(),
   source: z.enum(["store", "unpacked"]),
   enabled: z.boolean(),
+  pinned: z.boolean().optional(),
 });
 
 export type BrowserExtensionEntry = z.infer<typeof EntrySchema>;
@@ -47,6 +48,7 @@ export class BrowserExtensionCatalog {
     private readonly filePath: string,
     private readonly storePath: string,
     private readonly runtime: BrowserExtensionRuntime,
+    private readonly onChanged: () => void = () => {},
   ) {}
 
   /** Restore each enabled extension independently so one broken folder cannot block the browser. */
@@ -115,8 +117,14 @@ export class BrowserExtensionCatalog {
   public remember(extension: LoadedBrowserExtension): Promise<void> {
     return this.serialize(async () => {
       const source = getBrowserExtensionSource(this.storePath, extension.path);
+      const previous = this.entries.find((entry) => entry.id === extension.id);
       const next = this.entries.filter((entry) => entry.id !== extension.id);
-      next.push({ ...extension, source, enabled: true });
+      next.push({
+        ...extension,
+        source,
+        enabled: true,
+        ...(previous?.pinned === undefined ? {} : { pinned: previous.pinned }),
+      });
       await this.save(next);
       this.errors.delete(extension.id);
     });
@@ -155,6 +163,16 @@ export class BrowserExtensionCatalog {
     });
   }
 
+  /** Pins belong to this local browser profile; disabling retains the preference, removal forgets it. */
+  public setPinned(id: string, pinned: boolean): Promise<void> {
+    return this.serialize(async () => {
+      this.requireEntry(id);
+      await this.save(
+        this.entries.map((entry) => (entry.id === id ? { ...entry, pinned } : entry)),
+      );
+    });
+  }
+
   /** Remove managed Store files; unpacked source folders always remain owned by the user. */
   public remove(id: string): Promise<void> {
     return this.serialize(async () => {
@@ -187,5 +205,6 @@ export class BrowserExtensionCatalog {
   private async save(entries: BrowserExtensionEntry[]): Promise<void> {
     await writeAtomicJson(this.filePath, entries);
     this.entries = entries;
+    this.onChanged();
   }
 }

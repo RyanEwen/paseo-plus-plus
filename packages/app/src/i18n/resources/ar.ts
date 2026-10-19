@@ -857,6 +857,9 @@ export const ar: TranslationResources = {
         loading: "جارٍ تحميل الإضافات...",
         manage: "إدارة الإضافات",
         openFailed: "تعذر فتح الإضافة",
+        pin: "تثبيت {{name}} في شريط الأدوات",
+        unpin: "إلغاء تثبيت {{name}} من شريط الأدوات",
+        pinFailed: "تعذر حفظ تثبيت الإضافة",
       },
       devices: {
         label: "حجم الجهاز",

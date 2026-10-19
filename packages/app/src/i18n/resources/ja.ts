@@ -867,6 +867,9 @@ export const ja: TranslationResources = {
         loading: "拡張機能を読み込み中...",
         manage: "拡張機能を管理",
         openFailed: "拡張機能を開けませんでした",
+        pin: "{{name}} を固定",
+        unpin: "{{name}} の固定を解除",
+        pinFailed: "拡張機能の固定を保存できませんでした",
       },
       devices: {
         label: "デバイスサイズ",

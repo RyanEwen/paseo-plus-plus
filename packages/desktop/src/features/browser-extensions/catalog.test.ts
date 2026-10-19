@@ -48,7 +48,8 @@ async function fixture() {
     },
   };
   const filePath = path.join(directory, "catalog.json");
-  const create = () => new BrowserExtensionCatalog(filePath, storePath, runtime);
+  const create = (onChanged?: () => void) =>
+    new BrowserExtensionCatalog(filePath, storePath, runtime, onChanged);
   return {
     directory,
     filePath,
@@ -171,5 +172,51 @@ describe("browser extension catalog", () => {
     await writeFile(f.filePath, "broken JSON");
     await expect(f.create().restore()).rejects.toThrow();
     expect(await readFile(f.filePath, "utf8")).toBe("broken JSON");
+  });
+});
+
+describe("profile-owned extension pins", () => {
+  test("pins survive restart, disable/re-enable and updates; uninstall forgets the pin", async () => {
+    const f = await fixture();
+    const first = f.create();
+    await first.remember(f.extension);
+    await first.setPinned(f.extension.id, true);
+    expect(JSON.parse(await readFile(f.filePath, "utf8"))[0].pinned).toBe(true);
+    const restarted = f.create();
+    await restarted.restore();
+    expect((await restarted.list())[0].pinned).toBe(true);
+    await restarted.setEnabled(f.extension.id, false);
+    expect((await restarted.list())[0]).toMatchObject({ enabled: false, pinned: true });
+    await restarted.setEnabled(f.extension.id, true);
+    await restarted.remember({ ...f.extension, version: "2.0" });
+    expect((await restarted.list())[0]).toMatchObject({ version: "2.0", pinned: true });
+    await restarted.setPinned(f.extension.id, false);
+    expect((await restarted.list())[0].pinned).toBe(false);
+    await restarted.setPinned(f.extension.id, true);
+    await restarted.remove(f.extension.id);
+    expect(await restarted.list()).toEqual([]);
+    f.loadExternally();
+    await restarted.remember(f.extension);
+    expect((await restarted.list())[0].pinned).toBeUndefined();
+  });
+
+  test("failed pin writes preserve the committed preference and never publish a change", async () => {
+    const f = await fixture();
+    let changes = 0;
+    const catalog = f.create(() => {
+      changes += 1;
+    });
+    await catalog.remember(f.extension);
+    expect(changes).toBe(1);
+    await rm(f.filePath);
+    await mkdir(f.filePath);
+    await expect(catalog.setPinned(f.extension.id, true)).rejects.toThrow();
+    expect((await catalog.list())[0].pinned).toBeUndefined();
+    expect(changes).toBe(1);
+    await expect(catalog.setPinned("b".repeat(32), true)).rejects.toThrow("no longer installed");
+    await rm(f.filePath, { recursive: true });
+    await catalog.setPinned(f.extension.id, true);
+    expect(changes).toBe(2);
+    expect((await catalog.list())[0].pinned).toBe(true);
   });
 });

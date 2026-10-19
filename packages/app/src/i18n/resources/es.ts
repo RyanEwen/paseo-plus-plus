@@ -869,6 +869,9 @@ export const es: TranslationResources = {
         loading: "Cargando extensiones...",
         manage: "Administrar extensiones",
         openFailed: "No se pudo abrir la extensión",
+        pin: "Fijar {{name}}",
+        unpin: "Desfijar {{name}}",
+        pinFailed: "No se pudo guardar la extensión fijada",
       },
       devices: {
         label: "Tamaño del dispositivo",

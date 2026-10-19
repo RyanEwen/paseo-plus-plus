@@ -10,6 +10,7 @@ import { registerBrowserExtensionActions } from "./actions.js";
 import { registerBrowserExtensionCompatibility } from "./compatibility.js";
 
 const ExtensionIdSchema = z.string().regex(/^[a-p]{32}$/);
+const PinInputSchema = z.object({ id: ExtensionIdSchema, pinned: z.boolean() });
 const EnableInputSchema = z.object({ id: ExtensionIdSchema, enabled: z.boolean() });
 const STORE_URL = "https://chromewebstore.google.com/";
 
@@ -21,6 +22,18 @@ export async function registerBrowserExtensions(): Promise<void> {
   const extensionsPath = path.join(app.getPath("userData"), "browser-extensions");
   const managedLoads = new Set<string>();
   let storeWindow: BrowserWindow | null = null;
+
+  const notifyChanged = () => {
+    for (const window of BrowserWindow.getAllWindows()) {
+      if (
+        !window.isDestroyed() &&
+        !window.webContents.isDestroyed() &&
+        window.webContents.session === session.defaultSession
+      ) {
+        window.webContents.send("paseo:browser:extensions:changed");
+      }
+    }
+  };
 
   const catalog = new BrowserExtensionCatalog(
     path.join(app.getPath("userData"), "browser-extensions.json"),
@@ -38,7 +51,10 @@ export async function registerBrowserExtensions(): Promise<void> {
       unload: (id) => profile.extensions.removeExtension(id),
       uninstall: (id) => uninstallExtension(id, { session: profile, extensionsPath }),
     },
+    notifyChanged,
   );
+  profile.extensions.on("extension-loaded", notifyChanged);
+  profile.extensions.on("extension-unloaded", notifyChanged);
   let startupError: unknown;
   try {
     await catalog.restore();
@@ -118,6 +134,7 @@ export async function registerBrowserExtensions(): Promise<void> {
 
   registerBrowserExtensionActions({
     profile,
+    catalog,
     assertAppSender,
     onPopupCreated: (guest, popup) => compatibility.registerPopup(popup, guest),
   });
@@ -125,6 +142,11 @@ export async function registerBrowserExtensions(): Promise<void> {
   ipcMain.handle("paseo:browser:extensions:list", (event) => {
     assertAppSender(event);
     return catalog.list();
+  });
+  ipcMain.handle("paseo:browser:extensions:set-pinned", (event, input: unknown) => {
+    assertAppSender(event);
+    const { id, pinned } = PinInputSchema.parse(input);
+    return catalog.setPinned(id, pinned);
   });
   ipcMain.handle("paseo:browser:extensions:set-enabled", (event, input: unknown) => {
     assertAppSender(event);

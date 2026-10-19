@@ -856,6 +856,9 @@ export const en = {
         loading: "Loading extensions...",
         manage: "Manage extensions",
         openFailed: "Couldn't open extension",
+        pin: "Pin {{name}}",
+        unpin: "Unpin {{name}}",
+        pinFailed: "Couldn't save extension pin",
       },
       devices: {
         label: "Device size",

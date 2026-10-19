@@ -116,6 +116,8 @@ export interface DesktopWindowChromeUpdate {
 }
 
 export interface DesktopWindowBridge {
+  /** Native host zoom, independent of monitor scale and guest page zoom. */
+  getZoomFactor?: () => number;
   label?: string;
   minimize?: () => Promise<void>;
   close?: () => Promise<void>;
@@ -226,6 +228,8 @@ export interface DesktopBrowserBridge {
   extensions?: {
     list(): Promise<DesktopBrowserExtension[]>;
     actions(): Promise<DesktopBrowserExtensionAction[]>;
+    setPinned(id: string, pinned: boolean): Promise<void>;
+    onChanged(handler: () => void): () => void;
     openPopup(id: string, browserId: string): Promise<void>;
     setEnabled(id: string, enabled: boolean): Promise<void>;
     remove(id: string): Promise<void>;
@@ -265,6 +269,9 @@ export interface DesktopBrowserExtension {
 }
 
 export interface DesktopBrowserExtensionAction {
+  pinned: boolean;
+  title: string;
+  iconDataUrl: string | null;
   id: string;
   name: string;
   hasPopup: boolean;
