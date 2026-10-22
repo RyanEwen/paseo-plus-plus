@@ -55,10 +55,9 @@ the sheet's tab into a pane, and edits the autosave has not started writing are 
 
 ## Explorer sidebar
 
-`packages/app/src/workspace-tabs/explorer-sidebar.ts` owns show, hide, toggle, and view selection.
-On desktop, the shell is rendered outside the workspace split canvas so it divides the full
-workspace, including the header. It has its own persisted width and resize handle. Main-pane splits
-never read or modify that width.
+`packages/app/src/workspace-tabs/explorer-sidebar.ts` owns show, hide, toggle, and view selection. On desktop, the shell is rendered outside the workspace split canvas so it divides the full workspace, including the header. It has its own persisted width and resize handle. Main-pane splits never read or modify that width.
+
+The dock divider shares the workspace split preset controls. A preset must fit both the dock’s 240 px minimum and the main area’s 400 px minimum. Disable choices that cannot produce their labeled ratio; do not offer a ratio and then clamp it to a different width.
 
 `packages/app/src/workspace-tabs/open-supporting-view.ts` owns semantic Changes and pull-request
 opens. Compact and wide native layouts select the matching Explorer tab. Desktop Changes opens
@@ -74,7 +73,7 @@ The persisted layout still contains the Explorer pane so tabs survive reloads. T
 that pane from the workspace split tree and docks it separately. Persisted identifiers retain the
 literal `"explorer"` pane id and `explorerPaneIdByWorkspace` key for compatibility.
 
-Explorer uses the shared workspace tab row and ordinary tab context menus. Files and Changes
+Explorer uses the shared workspace tab row and ordinary tab context menus. Its tabs are exempt from the main workspace strip’s 96 px minimum. Right-click an Explorer tab or the empty strip and choose **Icon-only tabs** to hide labels while retaining tooltips, accessible names and tab actions. Settings mentions the feature and directs you to these menus. Icon-only tabs match the adjacent + control’s size; close them from their context menu. Files and Changes
 hide their close buttons through the panel manifest; close them from the tab context menu.
 Other tabs reveal the close control on hover. The + menu opens compatible panels in the dock and
 omits Agent and terminal profiles. Agents and terminals can still be dragged into Explorer.
@@ -122,8 +121,13 @@ It defaults to closed. Saved workspace visibility stays as you left it when this
 
 The same section controls whether clicking a file in Changes shows all changed files or only the
 selected file. All changed files is the default. Single-file diffs keep their scope when restored;
-opening workspace Changes directly still shows the full diff. Inline Changes keeps the full file
-tree available when its document shows only the selected file.
+opening workspace Changes directly still shows the full diff. Compact **Jump to file** selections
+honor the same scope preference and keep every changed file available in the picker. Inline Changes
+keeps the full file tree available when its document shows only the selected file.
+
+Single-file acquisition requires the workspace host's `checkoutFileDiff` capability. It applies
+the file's existing size limit before unrelated changes can consume the checkout budget. Older
+hosts show an update instruction. The full overview remains a separate comparison on the same base.
 
 Changes defaults to Uncommitted and remembers the comparison you select per workspace, including
 across reloads and dirty-state changes. **Default comparison** applies where no selection is saved.
