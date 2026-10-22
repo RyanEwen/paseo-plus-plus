@@ -1,7 +1,7 @@
 export const en = {
   settingsSync: {
     title: "Settings sync",
-    hint: "Sync app preferences and sidebar item visibility through one chosen host. Host/project filters, workspace order and collapsed groups stay local. Switching loads saved settings before editing.",
+    hint: "Sync shared preferences and sidebar item visibility through one chosen host. Fonts, text sizes, display width, device behavior and platform layout stay local, along with host/project filters, workspace order and collapsed groups. Switching loads saved settings before editing.",
     host: "Settings host",
     deviceOnly: "This device only",
     unavailableHost: "Selected host unavailable",
@@ -14,7 +14,8 @@ export const en = {
     keepDeviceHint:
       "Explicitly overwrite conflicting preferences on {{host}} with your pending changes. Other preferences are preserved.",
     restore: "Restore device settings",
-    restoreHint: "Stop syncing and restore the preferences saved before adopting this host.",
+    restoreHint:
+      "Stop syncing and restore your saved shared preferences. Device-specific choices stay unchanged.",
     conflictHint:
       "These preferences changed on another client. Use {{host}} settings to discard only its pending edits.",
     retryHint: "Reconnect and read settings again. Pending edits stay with their original host.",

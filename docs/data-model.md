@@ -47,6 +47,12 @@ only the previously active mode, after both local stores have loaded; the other 
 explicit defaults. Existing profiles take precedence over legacy flat fields. Selecting a settings
 host adopts only that host's document and keeps both local filter sets.
 
+Fonts and text sizes, content width, terminal scrollback/renderer choices, keyboard mode,
+link and pane placement, and platform-specific tab/layout/update toggles stay on each device.
+Shared theme, accent, language, content preferences and sidebar display profiles still synchronize.
+Remote documents and old queued edits cannot overwrite device-only choices; their historical
+host fields remain stored for older clients. Changing a local choice never creates a host edit.
+
 Connection credentials, desktop daemon controls, the Usage report host selection, custom order,
 collapsed groups, workspace layouts, navigation and drafts stay local. Project and workspace pins
 retain their existing daemon registry authority.

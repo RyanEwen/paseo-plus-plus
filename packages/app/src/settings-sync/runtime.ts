@@ -1,4 +1,9 @@
 import { normalizeRemoteSidebarModes } from "./sidebar-values";
+import {
+  preserveDeviceAppSettings,
+  applyDeviceAppSettingsUpdate,
+  type DeviceAppSettingsUpdate,
+} from "./device-settings";
 import { createSyncedSidebarSettingsSave } from "./sidebar-edits";
 import type { QueryClient } from "@tanstack/react-query";
 import { SYNC_APP_SETTING_KEYS, SYNC_SIDEBAR_SETTING_KEYS } from "@getpaseo/protocol/app-settings";
@@ -113,7 +118,7 @@ async function applyValues(values: Record<string, unknown>): Promise<void> {
   // Historical hosts may still store serverId. It remains untouched on the host and device.
   await saveAppSettings({
     queryClient,
-    updates: (current) => ({ ...app, usage: { ...app.usage, serverId: current.usage.serverId } }),
+    updates: (current) => preserveDeviceAppSettings(app, current),
     deps,
   });
   const sidebar = normalizeRemoteSidebarModes(values.sidebar, app);
@@ -158,6 +163,18 @@ export async function saveLocalUsageHost(
   await saveAppSettings({
     queryClient: client,
     updates: (current) => ({ usage: { ...current.usage, serverId } }),
+    deps,
+  });
+}
+
+/** Bypass the host outbox for preferences tied to this display, hardware and app instance. */
+export async function saveLocalDeviceSettings(
+  client: QueryClient,
+  updates: DeviceAppSettingsUpdate,
+): Promise<void> {
+  await saveAppSettings({
+    queryClient: client,
+    updates: (current) => applyDeviceAppSettingsUpdate(updates, current),
     deps,
   });
 }
