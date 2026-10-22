@@ -1511,6 +1511,13 @@ export const zhCN: TranslationResources = {
       openProjectSettings: "打开 project 设置",
     },
     project: {
+      restore: {
+        title: "恢复已归档工作区",
+        search: "搜索已归档工作区",
+        empty: "此项目中没有已归档的工作区",
+        updateRequired: "更新主机以浏览已归档工作区",
+        loadFailed: "无法加载已归档工作区",
+      },
       actions: {
         menu: "Project 操作",
         openSettings: "打开 project 设置",

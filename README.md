@@ -130,6 +130,10 @@ Choose a settings host in Paseo++ on Android or desktop to share preferences acr
 
 Connect directly to a remote daemon using an imported private key and optional passphrase, without requiring the Paseo relay. Verify the server fingerprint before connecting; saved credentials are encrypted on your phone. Setup can be dismissed safely during imports and checks.
 
+### Restore archived workspaces
+
+Choose **Restore archived workspace** from a project's menu to browse that project's archive on its host. Select a workspace to review and confirm recovery. Restoring the workspace leaves archived agents archived. Removed worktrees recover from Git; uncommitted changes and untracked files are not recovered.
+
 ### Branch and worktree choices
 
 Create a workspace from an existing branch or a new one, with shared or separate branch and folder names. Adopt an existing checkout without creating another worktree, preserving its working subdirectory. Retry failed setup without losing the checkout already created for it.

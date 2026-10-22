@@ -1533,6 +1533,13 @@ export const ko: TranslationResources = {
       openProjectSettings: "프로젝트 설정 열기",
     },
     project: {
+      restore: {
+        title: "보관된 작업 공간 복원",
+        search: "보관된 작업 공간 검색",
+        empty: "이 프로젝트에 보관된 작업 공간이 없습니다",
+        updateRequired: "보관된 작업 공간을 보려면 호스트를 업데이트하세요",
+        loadFailed: "보관된 작업 공간을 불러오지 못했습니다",
+      },
       actions: {
         menu: "프로젝트 작업",
         openSettings: "프로젝트 설정 열기",

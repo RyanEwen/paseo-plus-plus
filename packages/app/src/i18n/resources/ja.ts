@@ -1542,6 +1542,13 @@ export const ja: TranslationResources = {
       openProjectSettings: "プロジェクト設定を開く",
     },
     project: {
+      restore: {
+        title: "アーカイブ済みワークスペースを復元",
+        search: "アーカイブ済みワークスペースを検索",
+        empty: "このプロジェクトにアーカイブ済みワークスペースはありません",
+        updateRequired: "アーカイブ済みワークスペースを表示するにはホストを更新してください",
+        loadFailed: "アーカイブ済みワークスペースを読み込めませんでした",
+      },
       actions: {
         menu: "プロジェクトアクション",
         openSettings: "プロジェクト設定を開く",

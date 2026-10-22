@@ -1534,6 +1534,13 @@ export const en = {
       openProjectSettings: "Open project settings",
     },
     project: {
+      restore: {
+        title: "Restore archived workspace",
+        search: "Search archived workspaces",
+        empty: "No archived workspaces in this project",
+        updateRequired: "Update your host to browse archived workspaces",
+        loadFailed: "Couldn't load archived workspaces",
+      },
       actions: {
         menu: "Project actions",
         openSettings: "Open project settings",

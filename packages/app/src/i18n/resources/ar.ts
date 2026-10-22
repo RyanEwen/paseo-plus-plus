@@ -1524,6 +1524,13 @@ export const ar: TranslationResources = {
       openProjectSettings: "افتح إعدادات المشروع",
     },
     project: {
+      restore: {
+        title: "استعادة مساحة عمل مؤرشفة",
+        search: "البحث في مساحات العمل المؤرشفة",
+        empty: "لا توجد مساحات عمل مؤرشفة في هذا المشروع",
+        updateRequired: "حدّث المضيف لاستعراض مساحات العمل المؤرشفة",
+        loadFailed: "تعذّر تحميل مساحات العمل المؤرشفة",
+      },
       actions: {
         menu: "إجراءات المشروع",
         openSettings: "افتح إعدادات المشروع",

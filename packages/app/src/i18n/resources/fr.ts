@@ -1558,6 +1558,13 @@ export const fr: TranslationResources = {
       openProjectSettings: "Ouvrir les paramètres du projet",
     },
     project: {
+      restore: {
+        title: "Restaurer un espace de travail archivé",
+        search: "Rechercher des espaces de travail archivés",
+        empty: "Aucun espace de travail archivé dans ce projet",
+        updateRequired: "Mettez à jour votre hôte pour parcourir les espaces de travail archivés",
+        loadFailed: "Impossible de charger les espaces de travail archivés",
+      },
       actions: {
         menu: "Actions du projet",
         openSettings: "Ouvrir les paramètres du projet",

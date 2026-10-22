@@ -1566,6 +1566,13 @@ export const es: TranslationResources = {
       openProjectSettings: "Abrir la configuración del proyecto",
     },
     project: {
+      restore: {
+        title: "Restaurar espacio de trabajo archivado",
+        search: "Buscar espacios de trabajo archivados",
+        empty: "No hay espacios de trabajo archivados en este proyecto",
+        updateRequired: "Actualiza el host para ver los espacios de trabajo archivados",
+        loadFailed: "No se pudieron cargar los espacios de trabajo archivados",
+      },
       actions: {
         menu: "Acciones del proyecto",
         openSettings: "Abrir la configuración del proyecto",
