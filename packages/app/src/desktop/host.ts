@@ -61,7 +61,9 @@ export interface DesktopNotificationBridge {
   }) => Promise<void>;
   isSupported?: () => Promise<boolean>;
   sendNotification?: (
-    payload: string | { title: string; body?: string; data?: Record<string, unknown> },
+    payload:
+      | string
+      | { title: string; body?: string; data?: Record<string, unknown>; icon?: string },
   ) => Promise<boolean>;
 }
 

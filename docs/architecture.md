@@ -229,6 +229,25 @@ Agent browser_keypress -> guest sendInputEvent(skipIfUnhandled)
 
 TanStack Router + Cloudflare Workers. Serves paseo.sh.
 
+## Workspace notifications
+
+Resolve notification labels through the agent or terminal's workspace registry record and its
+project relation. Working directories do not establish project ownership. The daemon creates the
+same text for push and connected clients, so renamed labels do not depend on a client's directory
+cache being loaded.
+
+Desktop and browser clients acquire icons through the existing project-icon cache. Rasterize
+images in a browser image element before passing PNG bytes to the OS adapter; this handles SVG
+without allowing repository markup to execute or load external resources. Client icon lookup has a
+500 ms budget and cannot prevent alert delivery. Windows requires a local image file: retain small,
+content-addressed PNGs under desktop user data so Notification Center can still reference them
+after a restart. This cache has per-image limits; it does not have a total-size bound or expire
+files that notification history may still reference.
+
+Native push keeps the Paseo icon and receives the same workspace text. Project images on mobile
+are deferred: Expo requires a retrievable image URL, and iOS additionally requires a notification
+service extension. Keep project image bytes out of the size-limited push payload.
+
 ## WebSocket protocol
 
 All clients speak the same WebSocket protocol over a single connection that mixes JSON text frames and a small binary framing for terminal streams. Schemas live in `packages/protocol/src/messages.ts`.

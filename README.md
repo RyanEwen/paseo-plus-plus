@@ -162,7 +162,9 @@ Desktop agents can interact with browser tabs while the pane is hidden, the app 
 
 Unanswered questions stay available when a Codex turn is stopped or interrupted. You can answer or dismiss them later, including after reopening the conversation.
 
-### Notification targets
+### Workspace notifications
+
+Agent and terminal notifications name their workspace, with the project name included when it fits. Desktop and browser alerts use the project's icon. Mobile alerts keep the Paseo icon alongside the workspace text. Status and message previews remain visible below the workspace name.
 
 Chat notifications open their owning workspace, including older notifications without a workspace link. Windows banners and Notification Center entries retain their chat targets across app restarts.
 

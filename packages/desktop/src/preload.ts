@@ -90,8 +90,12 @@ contextBridge.exposeInMainWorld("paseoDesktop", {
     setViewedAgent: (input: unknown) =>
       ipcRenderer.invoke("paseo:notification:setViewedAgent", input),
     isSupported: () => ipcRenderer.invoke("paseo:notification:isSupported"),
-    sendNotification: (payload: { title: string; body?: string; data?: Record<string, unknown> }) =>
-      ipcRenderer.invoke("paseo:notification:send", payload),
+    sendNotification: (payload: {
+      title: string;
+      body?: string;
+      data?: Record<string, unknown>;
+      icon?: string;
+    }) => ipcRenderer.invoke("paseo:notification:send", payload),
   },
   opener: {
     openUrl: (url: string) => ipcRenderer.invoke("paseo:opener:openUrl", url),
