@@ -38,7 +38,7 @@ The workspace heading, project selector, and display controls stay visible while
 
 ### Project activity chips
 
-See whether a project's workspaces are working, need input, or have finished. When several workspaces are working, the chip shows their count. Project choices in the dropdown show the same badges, including when another project is selected.
+See whether a project's workspaces are working, need input, or have finished. Ready-to-review work takes priority over working workspaces, so a collapsed project keeps actionable work visible. When several workspaces are working, the chip shows their count. Project choices in the dropdown show the same badges, including when another project is selected.
 
 [View example](packages/app/assets/settings-examples/annotated/sidebarActivityChips-project-header.svg)
 
@@ -63,6 +63,10 @@ Keep selected workspaces at the top of their project, alongside the existing opt
 ### Animate workspace moves
 
 Follow workspaces as status changes or expanding and collapsing projects move them to new positions with quick transitions. Animations respect reduced-motion preferences and preserve collapsed groups and display limits.
+
+### Status group counts
+
+See how many workspaces are in each Status group beside its heading. Counts follow sidebar filters and remain visible when groups are collapsed or rows are hidden by the display limit. Workspaces pinned at the top of the sidebar stay in their separate section.
 
 ### Automatic Android update checks
 
