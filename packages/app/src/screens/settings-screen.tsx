@@ -1,3 +1,5 @@
+import { useSettingsSave } from "@/hooks/use-settings-save";
+import { SettingsSyncSection } from "@/screens/settings/settings-sync-section";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 import {
@@ -308,6 +310,7 @@ function getActiveLocale(language: string | undefined): SupportedLocale {
 // ---------------------------------------------------------------------------
 
 interface GeneralSectionProps {
+  sharedEditingBlocked: boolean;
   settings: AppSettings;
   handleLanguageChange: (language: AppLanguage) => void;
 }
@@ -336,7 +339,11 @@ function LanguageMenuItem({ value, activeLocale, selected, onChange }: LanguageM
   );
 }
 
-function GeneralSection({ settings, handleLanguageChange }: GeneralSectionProps) {
+function GeneralSection({
+  settings,
+  handleLanguageChange,
+  sharedEditingBlocked,
+}: GeneralSectionProps) {
   const { t, i18n } = useTranslation();
   const activeLocale = getActiveLocale(i18n.language);
   const selectedLanguageOption = LANGUAGE_OPTIONS.find(
@@ -358,7 +365,11 @@ function GeneralSection({ settings, handleLanguageChange }: GeneralSectionProps)
             <Text style={settingsStyles.rowHint}>{t("settings.general.language.description")}</Text>
           </View>
           <DropdownMenu>
-            <DropdownTrigger accessibilityRole="button" accessibilityLabel={selectedLanguageLabel}>
+            <DropdownTrigger
+              disabled={sharedEditingBlocked}
+              accessibilityRole="button"
+              accessibilityLabel={selectedLanguageLabel}
+            >
               {selectedLanguageLabel}
             </DropdownTrigger>
             <DropdownMenuContent side="bottom" align="end" width={300}>
@@ -380,6 +391,7 @@ function GeneralSection({ settings, handleLanguageChange }: GeneralSectionProps)
 }
 
 interface DiagnosticsSectionProps {
+  sharedEditingBlocked: boolean;
   useLegacyTerminalRenderer: boolean;
   onUseLegacyTerminalRendererChange: (value: boolean) => void;
   voiceAudioEngine: ReturnType<typeof useVoiceAudioEngineOptional>;
@@ -389,6 +401,7 @@ interface DiagnosticsSectionProps {
 }
 
 function DiagnosticsSection({
+  sharedEditingBlocked,
   useLegacyTerminalRenderer,
   onUseLegacyTerminalRendererChange,
   voiceAudioEngine,
@@ -415,6 +428,7 @@ function DiagnosticsSection({
               </Text>
             </View>
             <Switch
+              disabled={sharedEditingBlocked}
               value={useLegacyTerminalRenderer}
               onValueChange={onUseLegacyTerminalRendererChange}
               accessibilityLabel={t(
@@ -1103,7 +1117,13 @@ export default function SettingsScreen({ view, openAddHostIntent = null }: Setti
   const router = useRouter();
   const { t } = useTranslation();
   const voiceAudioEngine = useVoiceAudioEngineOptional();
-  const { settings, isLoading: settingsLoading, updateSettings } = useAppSettings();
+  const {
+    settings,
+    isLoading: settingsLoading,
+    updateSettings: update,
+    sharedEditingBlocked,
+  } = useAppSettings();
+  const updateSettings = useSettingsSave(update);
   const [isAddHostMethodVisible, setIsAddHostMethodVisible] = useState(false);
   const [isDirectHostVisible, setIsDirectHostVisible] = useState(false);
   const [isRemoteSshVisible, setIsRemoteSshVisible] = useState(false);
@@ -1378,7 +1398,12 @@ export default function SettingsScreen({ view, openAddHostIntent = null }: Setti
         case "general":
           return (
             <>
-              <GeneralSection settings={settings} handleLanguageChange={handleLanguageChange} />
+              <GeneralSection
+                sharedEditingBlocked={sharedEditingBlocked}
+                settings={settings}
+                handleLanguageChange={handleLanguageChange}
+              />
+              <SettingsSyncSection />
               <SendingSection />
               {isDesktopApp ? <OpenLocationSection /> : null}
             </>
@@ -1386,6 +1411,7 @@ export default function SettingsScreen({ view, openAddHostIntent = null }: Setti
         case "diagnostics":
           return (
             <DiagnosticsSection
+              sharedEditingBlocked={sharedEditingBlocked}
               useLegacyTerminalRenderer={settings.useLegacyTerminalRenderer}
               onUseLegacyTerminalRendererChange={handleUseLegacyTerminalRendererChange}
               voiceAudioEngine={voiceAudioEngine}

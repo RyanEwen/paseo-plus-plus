@@ -1,4 +1,9 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import {
+  setSettingsAuthorityResolved,
+  setSettingsHostSelected,
+  setSettingsEditingBlocked,
+} from "@/settings-sync/save-handler";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { StateStorage } from "zustand/middleware";
 import {
   createSidebarViewStorage,
@@ -30,7 +35,31 @@ function createMemoryStorage(entries: Record<string, string | null>): MemoryStor
 }
 
 describe("sidebar view store", () => {
+  afterEach(() => {
+    setSettingsAuthorityResolved(false);
+    setSettingsEditingBlocked(true);
+  });
+
+  it("blocks shared commands and label reconciliation until device-only authority is established", async () => {
+    useSidebarViewStore.setState({ labelFilter: { labels: ["retained"] } });
+    setSettingsAuthorityResolved(false);
+    setSettingsEditingBlocked(true);
+    await expect(useSidebarViewStore.getState().toggleBackground()).rejects.toThrow(
+      "Load the settings authority",
+    );
+    await expect(useSidebarViewStore.getState().clearLabelFilter()).rejects.toThrow(
+      "Load the settings authority",
+    );
+    useSidebarViewStore.getState().reconcileLabelFilter([]);
+    expect(useSidebarViewStore.getState().labelFilter.labels).toEqual(["retained"]);
+    useSidebarViewStore.getState().toggleHostFilter("local-host");
+    expect(useSidebarViewStore.getState().hostFilters).toEqual(["local-host"]);
+  });
+
   beforeEach(() => {
+    setSettingsAuthorityResolved(true);
+    setSettingsHostSelected(false);
+    setSettingsEditingBlocked(false);
     useSidebarViewStore.setState({
       showBackground: false,
       groupMode: "project",

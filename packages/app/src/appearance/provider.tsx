@@ -26,7 +26,7 @@ import { AppearanceSystemBars } from "./system-bars";
 interface ContributedThemes {
   options: PluginThemeOption[];
   selected: PluginThemeOption | null;
-  select: (option: PluginThemeOption) => void;
+  select: (option: PluginThemeOption) => Promise<void>;
 }
 
 interface ApplyThemeInput {
@@ -92,12 +92,12 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
   ]);
 
   const select = useCallback(
-    (option: PluginThemeOption) => {
-      rememberPluginThemeHost(option);
-      void updateSettings({
+    async (option: PluginThemeOption) => {
+      await updateSettings({
         theme: PLUGIN_THEME_PREFERENCE,
         pluginThemeId: option.id,
       });
+      rememberPluginThemeHost(option);
     },
     [updateSettings],
   );

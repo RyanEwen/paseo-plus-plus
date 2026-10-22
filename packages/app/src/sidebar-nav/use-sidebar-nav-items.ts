@@ -1,3 +1,4 @@
+import { useSettingsSave } from "@/hooks/use-settings-save";
 import { useCallback, useMemo } from "react";
 import { useAppSettings } from "@/hooks/use-settings";
 import type { AppSettings } from "@/hooks/use-settings/storage";
@@ -27,7 +28,8 @@ export function useSidebarNavItems<Section extends SidebarSection>(
   section: Section,
 ): UseSidebarNavItemsReturn<Section> {
   const plugins = useInstalledPlugins();
-  const { settings, updateSettings } = useAppSettings();
+  const { settings, updateSettings: update } = useAppSettings();
+  const updateSettings = useSettingsSave(update);
   const field = PREFERENCE_FIELDS[section];
   const preferences = settings[field];
   const pluginGroups = useMemo(() => groupPluginSidebarItems(plugins, section), [plugins, section]);

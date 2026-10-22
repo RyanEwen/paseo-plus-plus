@@ -1,4 +1,9 @@
-import { useCallback, useMemo } from "react";
+import {
+  getSettingsEditingBlocked,
+  subscribeSettingsEditingBlocked,
+  getSettingsSyncSaveHandler,
+} from "@/settings-sync/save-handler";
+import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { queryClient as appQueryClient } from "@/data/query-client";
@@ -128,6 +133,8 @@ export interface UseAppSettingsReturn {
   settings: AppSettings;
   isLoading: boolean;
   error: unknown;
+  mutationError: unknown;
+  sharedEditingBlocked: boolean;
   updateSettings: (updates: AppSettingsUpdate) => Promise<void>;
   resetSettings: () => Promise<void>;
 }
@@ -136,6 +143,8 @@ export interface UseSettingsReturn {
   settings: Settings;
   isLoading: boolean;
   error: unknown;
+  mutationError: unknown;
+  sharedEditingBlocked: boolean;
   updateSettings: (updates: Partial<Settings>) => Promise<void>;
   resetSettings: () => Promise<void>;
 }
@@ -144,19 +153,28 @@ type SettingsSelector<TSelected> = (settings: Settings) => TSelected;
 
 export function useAppSettings(): UseAppSettingsReturn {
   const queryClient = useQueryClient();
+  const [mutationError, setMutationError] = useState<unknown>(null);
+  const sharedEditingBlocked = useSyncExternalStore(
+    subscribeSettingsEditingBlocked,
+    getSettingsEditingBlocked,
+    getSettingsEditingBlocked,
+  );
   const { data, isPending, error } = useQuery({
     queryKey: APP_SETTINGS_QUERY_KEY,
     queryFn: () => loadAppSettingsFromStorage(),
     staleTime: Infinity,
     gcTime: Infinity,
+    // Recovery remains explicit instead of remounting past a failed hydration gate.
+    retryOnMount: false,
   });
 
   const updateSettings = useCallback(
     async (updates: AppSettingsUpdate) => {
       try {
+        setMutationError(null);
         await saveAppSettings({ queryClient, updates });
       } catch (err) {
-        console.error("[AppSettings] Failed to save settings:", err);
+        setMutationError(err);
         throw err;
       }
     },
@@ -165,11 +183,10 @@ export function useAppSettings(): UseAppSettingsReturn {
 
   const resetSettings = useCallback(async () => {
     try {
-      const next = { ...DEFAULT_CLIENT_SETTINGS };
-      queryClient.setQueryData<AppSettings>(APP_SETTINGS_QUERY_KEY, next);
-      await AsyncStorage.setItem(APP_SETTINGS_KEY, JSON.stringify(next));
+      setMutationError(null);
+      await saveAppSettings({ queryClient, updates: DEFAULT_CLIENT_SETTINGS });
     } catch (err) {
-      console.error("[AppSettings] Failed to reset settings:", err);
+      setMutationError(err);
       throw err;
     }
   }, [queryClient]);
@@ -179,6 +196,8 @@ export function useAppSettings(): UseAppSettingsReturn {
     settings,
     isLoading: isPending,
     error: error ?? null,
+    mutationError,
+    sharedEditingBlocked,
     updateSettings,
     resetSettings,
   };
@@ -243,6 +262,8 @@ export function useSettings<TSelected>(
     settings,
     isLoading: appSettings.isLoading || desktopSettings.isLoading,
     error: appSettings.error ?? desktopSettings.error,
+    mutationError: appSettings.mutationError,
+    sharedEditingBlocked: appSettings.sharedEditingBlocked,
     updateSettings,
     resetSettings,
   };
@@ -257,6 +278,8 @@ export async function saveAppSettings(input: {
   updates: AppSettingsUpdate;
   deps?: SettingsDeps;
 }): Promise<void> {
+  const syncHandler = getSettingsSyncSaveHandler();
+  if (syncHandler && (await syncHandler(input.queryClient, input.updates))) return;
   await saveAppSettingsPure({
     queryClient: input.queryClient,
     updates: input.updates,

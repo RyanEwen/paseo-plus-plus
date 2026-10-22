@@ -1,3 +1,4 @@
+import { useSettingsSave } from "@/hooks/use-settings-save";
 import { useCallback, useMemo } from "react";
 import { useAppSettings } from "@/hooks/use-settings";
 import {
@@ -43,7 +44,8 @@ export function useUsageHostSelection(): {
   connectedHosts: UsageHost[];
   select: (serverId: string) => void;
 } {
-  const { updateSettings } = useAppSettings();
+  const { updateSettings: update } = useAppSettings();
+  const updateSettings = useSettingsSave(update);
   const choice = useUsageHostChoice();
   const connectedHosts = useMemo(
     () => choice.hosts.filter((host) => host.isConnected),

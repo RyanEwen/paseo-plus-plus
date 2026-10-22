@@ -1,3 +1,4 @@
+import { useSettingsSave } from "@/hooks/use-settings-save";
 import { useCallback, useMemo } from "react";
 import { useAppSettings } from "@/hooks/use-settings";
 import { useUsageHostId } from "./hosts";
@@ -14,6 +15,7 @@ import type { UsageReportEntry } from "./types";
 
 /** What usage views need from the preferences: how to read percents, and the pins. */
 export interface UsageDisplay {
+  sharedEditingBlocked: boolean;
   displayAs: UsageDisplayAs;
   setDisplayAs: (displayAs: UsageDisplayAs) => void;
   isPinned: (pin: UsagePin) => boolean;
@@ -33,7 +35,8 @@ export function useUsagePreferences(serverId?: string): UsagePreferencesState {
 
 /** The device's usage preferences, with pins resolved against the given reports. */
 export function useUsageDisplay(reports: readonly UsageReportEntry[]): UsagePreferencesState {
-  const { settings, updateSettings } = useAppSettings();
+  const { settings, updateSettings: update, sharedEditingBlocked } = useAppSettings();
+  const updateSettings = useSettingsSave(update);
   const preferences = settings.usage;
   const setDisplayAs = useCallback(
     (displayAs: UsageDisplayAs) => {
@@ -51,12 +54,13 @@ export function useUsageDisplay(reports: readonly UsageReportEntry[]): UsagePref
   );
   const display = useMemo<UsageDisplay>(
     () => ({
+      sharedEditingBlocked,
       displayAs: preferences.displayAs,
       setDisplayAs,
       isPinned: (pin) => isUsagePinned(preferences, pin, reports),
       togglePin,
     }),
-    [preferences, reports, setDisplayAs, togglePin],
+    [preferences, reports, setDisplayAs, togglePin, sharedEditingBlocked],
   );
   return { preferences, display };
 }

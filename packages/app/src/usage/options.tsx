@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { View } from "react-native";
 import { Settings } from "lucide-react-native";
 import { withUnistyles } from "react-native-unistyles";
@@ -24,6 +25,13 @@ const ThemedSettings = withUnistyles(Settings);
 export function UsageOptions() {
   const compact = useIsCompactFormFactor();
   const { display } = useUsagePreferences();
+  const displayOptions = useMemo(
+    () =>
+      DISPLAY_AS_OPTIONS.map((option) =>
+        Object.assign({}, option, { disabled: display.sharedEditingBlocked }),
+      ),
+    [display.sharedEditingBlocked],
+  );
   const { inSidebar, setInSidebar } = useUsageInSidebar();
   return (
     <DropdownMenu compactMode="sheet">
@@ -46,6 +54,7 @@ export function UsageOptions() {
       >
         <View testID="usage-options-fields">
           <SettingsSwitch
+            disabled={display.sharedEditingBlocked}
             label={usageCopy.showInSidebar}
             hint={usageCopy.showInSidebarHint}
             value={inSidebar}
@@ -55,7 +64,7 @@ export function UsageOptions() {
           <View style={settingsStyles.rowBorder}>
             <SettingsRow label={usageCopy.displayAs}>
               <SegmentedControl
-                options={DISPLAY_AS_OPTIONS}
+                options={displayOptions}
                 value={display.displayAs}
                 onValueChange={display.setDisplayAs}
                 size="sm"

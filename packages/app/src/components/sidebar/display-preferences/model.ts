@@ -1,4 +1,9 @@
-import { useCallback, useMemo } from "react";
+import { useToast } from "@/contexts/toast-context";
+import {
+  getSettingsEditingBlocked,
+  subscribeSettingsEditingBlocked,
+} from "@/settings-sync/save-handler";
+import { useCallback, useMemo, useSyncExternalStore } from "react";
 import {
   useAppSettings,
   type SidebarWorkspaceTrailing,
@@ -16,6 +21,7 @@ import { DEFAULT_SIDEBAR_ROW_ITEMS, type SidebarRowItem, type SidebarRowItems } 
 export type SidebarTrailingChoice = Exclude<SidebarWorkspaceTrailing, "none">;
 
 export interface SidebarDisplayPreferences {
+  sharedDisabled: boolean;
   showBackground: boolean;
   toggleBackground: () => void;
   grouping: SidebarGroupMode;
@@ -50,10 +56,20 @@ export interface SidebarDisplayPreferences {
  * this for a value and set it; where it lands is this module's problem.
  */
 export function useSidebarDisplayPreferences(): SidebarDisplayPreferences {
+  const toast = useToast();
+  const sharedDisabled = useSyncExternalStore(
+    subscribeSettingsEditingBlocked,
+    getSettingsEditingBlocked,
+    getSettingsEditingBlocked,
+  );
+  const reportError = useCallback(
+    (error: unknown) => toast.error(error instanceof Error ? error.message : String(error)),
+    [toast],
+  );
   const showBackground = useSidebarViewStore((state) => state.showBackground);
-  const toggleBackground = useSidebarViewStore((state) => state.toggleBackground);
+  const toggleBackgroundCommand = useSidebarViewStore((state) => state.toggleBackground);
   const grouping = useSidebarViewStore((state) => state.groupMode);
-  const setGrouping = useSidebarViewStore((state) => state.setGroupMode);
+  const setGroupingCommand = useSidebarViewStore((state) => state.setGroupMode);
   const hostFilters = useSidebarViewStore((state) => state.hostFilters);
   const toggleHostFilter = useSidebarViewStore((state) => state.toggleHostFilter);
   const clearHostFilters = useSidebarViewStore((state) => state.clearHostFilters);
@@ -61,8 +77,8 @@ export function useSidebarDisplayPreferences(): SidebarDisplayPreferences {
   const toggleProjectFilter = useSidebarViewStore((state) => state.toggleProjectFilter);
   const clearProjectFilters = useSidebarViewStore((state) => state.clearProjectFilters);
   const labelFilter = useSidebarViewStore((state) => state.labelFilter);
-  const toggleLabelFilter = useSidebarViewStore((state) => state.toggleLabelFilter);
-  const clearLabelFilter = useSidebarViewStore((state) => state.clearLabelFilter);
+  const toggleLabelFilterCommand = useSidebarViewStore((state) => state.toggleLabelFilter);
+  const clearLabelFilterCommand = useSidebarViewStore((state) => state.clearLabelFilter);
 
   const {
     settings: {
@@ -74,40 +90,60 @@ export function useSidebarDisplayPreferences(): SidebarDisplayPreferences {
     updateSettings,
   } = useAppSettings();
 
+  const toggleBackground = useCallback(() => {
+    void toggleBackgroundCommand().catch(reportError);
+  }, [toggleBackgroundCommand, reportError]);
+  const setGrouping = useCallback(
+    (mode: SidebarGroupMode) => {
+      void setGroupingCommand(mode).catch(reportError);
+    },
+    [setGroupingCommand, reportError],
+  );
+  const toggleLabelFilter = useCallback(
+    (name: string) => {
+      void toggleLabelFilterCommand(name).catch(reportError);
+    },
+    [toggleLabelFilterCommand, reportError],
+  );
+  const clearLabelFilter = useCallback(() => {
+    void clearLabelFilterCommand().catch(reportError);
+  }, [clearLabelFilterCommand, reportError]);
+
   const setTitleSource = useCallback(
     (source: WorkspaceTitleSource) => {
-      void updateSettings({ workspaceTitleSource: source });
+      void updateSettings({ workspaceTitleSource: source }).catch(reportError);
     },
-    [updateSettings],
+    [updateSettings, reportError],
   );
 
   const toggleRowItem = useCallback(
     (item: SidebarRowItem) => {
-      void updateSettings({
-        sidebarRowItems: { ...sidebarRowItems, [item]: !sidebarRowItems[item] },
-      });
+      void updateSettings((current) => ({
+        sidebarRowItems: { ...current.sidebarRowItems, [item]: !current.sidebarRowItems[item] },
+      })).catch(reportError);
     },
-    [updateSettings, sidebarRowItems],
+    [updateSettings, reportError],
   );
 
   const setChecksDisplay = useCallback(
     (display: SidebarChecksDisplay) => {
-      void updateSettings({ sidebarChecksDisplay: display });
+      void updateSettings({ sidebarChecksDisplay: display }).catch(reportError);
     },
-    [updateSettings],
+    [updateSettings, reportError],
   );
 
   const toggleTrailing = useCallback(
     (choice: SidebarTrailingChoice) => {
-      void updateSettings({
-        sidebarWorkspaceTrailing: sidebarWorkspaceTrailing === choice ? "none" : choice,
-      });
+      void updateSettings((current) => ({
+        sidebarWorkspaceTrailing: current.sidebarWorkspaceTrailing === choice ? "none" : choice,
+      })).catch(reportError);
     },
-    [updateSettings, sidebarWorkspaceTrailing],
+    [updateSettings, reportError],
   );
 
   return useMemo(
     () => ({
+      sharedDisabled,
       showBackground,
       toggleBackground,
       grouping,
@@ -131,6 +167,7 @@ export function useSidebarDisplayPreferences(): SidebarDisplayPreferences {
       clearLabelFilter,
     }),
     [
+      sharedDisabled,
       showBackground,
       toggleBackground,
       grouping,

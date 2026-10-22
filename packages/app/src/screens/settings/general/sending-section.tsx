@@ -1,3 +1,4 @@
+import { useSettingsSave } from "@/hooks/use-settings-save";
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { SettingsCard, SettingsSection, SettingsSelect } from "@/components/settings";
@@ -7,7 +8,8 @@ const SEND_BEHAVIORS: readonly SendBehavior[] = ["interrupt", "steer", "queue"];
 
 export function SendingSection() {
   const { t } = useTranslation();
-  const { settings, updateSettings } = useAppSettings();
+  const { settings, updateSettings: update, sharedEditingBlocked } = useAppSettings();
+  const updateSettings = useSettingsSave(update);
   const options = useMemo(
     () =>
       SEND_BEHAVIORS.map((value) => ({
@@ -24,6 +26,7 @@ export function SendingSection() {
     <SettingsSection title={t("settings.general.sending")}>
       <SettingsCard>
         <SettingsSelect
+          disabled={sharedEditingBlocked}
           label={t("settings.general.defaultSend.label")}
           hint={t(`settings.general.defaultSend.descriptions.${settings.sendBehavior}`)}
           value={settings.sendBehavior}
