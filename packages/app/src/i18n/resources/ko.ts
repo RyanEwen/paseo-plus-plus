@@ -811,6 +811,8 @@ export const ko: TranslationResources = {
       },
       session: "브라우저 세션 {{browserId}}",
       controls: {
+        pageZoom: "페이지 확대/축소",
+        zoomFailed: "페이지 확대/축소를 변경하지 못했습니다",
         back: "뒤로",
         forward: "앞으로",
         stopLoading: "로딩 중지",
@@ -840,6 +842,9 @@ export const ko: TranslationResources = {
         loading: "확장 프로그램 불러오는 중...",
         manage: "확장 프로그램 관리",
         openFailed: "확장 프로그램을 열 수 없습니다",
+        pin: "{{name}} 고정",
+        unpin: "{{name}} 고정 해제",
+        pinFailed: "확장 프로그램 고정을 저장하지 못했습니다",
       },
       devices: {
         label: "장치 크기",

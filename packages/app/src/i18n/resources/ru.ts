@@ -820,6 +820,8 @@ export const ru: TranslationResources = {
       },
       session: "Сеанс браузера {{browserId}}",
       controls: {
+        pageZoom: "Масштаб страницы",
+        zoomFailed: "Не удалось изменить масштаб страницы",
         back: "Назад",
         forward: "Вперед",
         stopLoading: "Остановить загрузку",
@@ -849,6 +851,9 @@ export const ru: TranslationResources = {
         loading: "Загрузка расширений...",
         manage: "Управление расширениями",
         openFailed: "Не удалось открыть расширение",
+        pin: "Закрепить {{name}}",
+        unpin: "Открепить {{name}}",
+        pinFailed: "Не удалось сохранить закрепление расширения",
       },
       devices: {
         label: "Размер экрана устройства",

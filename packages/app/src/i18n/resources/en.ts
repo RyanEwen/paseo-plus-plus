@@ -807,6 +807,8 @@ export const en = {
       },
       session: "Browser session {{browserId}}",
       controls: {
+        pageZoom: "Page zoom",
+        zoomFailed: "Couldn't change page zoom",
         back: "Back",
         forward: "Forward",
         stopLoading: "Stop loading",
@@ -836,6 +838,9 @@ export const en = {
         loading: "Loading extensions...",
         manage: "Manage extensions",
         openFailed: "Couldn't open extension",
+        pin: "Pin {{name}}",
+        unpin: "Unpin {{name}}",
+        pinFailed: "Couldn't save extension pin",
       },
       devices: {
         label: "Device size",

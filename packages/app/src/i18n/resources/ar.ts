@@ -808,6 +808,8 @@ export const ar: TranslationResources = {
       },
       session: "جلسة المتصفح{{browserId}}",
       controls: {
+        pageZoom: "تكبير الصفحة",
+        zoomFailed: "تعذر تغيير تكبير الصفحة",
         back: "خلف",
         forward: "إلى الأمام",
         stopLoading: "توقف عن التحميل",
@@ -837,6 +839,9 @@ export const ar: TranslationResources = {
         loading: "جارٍ تحميل الإضافات...",
         manage: "إدارة الإضافات",
         openFailed: "تعذر فتح الإضافة",
+        pin: "تثبيت {{name}} في شريط الأدوات",
+        unpin: "إلغاء تثبيت {{name}} من شريط الأدوات",
+        pinFailed: "تعذر حفظ تثبيت الإضافة",
       },
       devices: {
         label: "حجم الجهاز",

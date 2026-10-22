@@ -820,6 +820,8 @@ export const ptBR: TranslationResources = {
       },
       session: "Sessão do navegador {{browserId}}",
       controls: {
+        pageZoom: "Zoom da página",
+        zoomFailed: "Não foi possível alterar o zoom da página",
         back: "Voltar",
         forward: "Avançar",
         stopLoading: "Parar carregamento",
@@ -849,6 +851,9 @@ export const ptBR: TranslationResources = {
         loading: "Carregando extensões...",
         manage: "Gerenciar extensões",
         openFailed: "Não foi possível abrir a extensão",
+        pin: "Fixar {{name}}",
+        unpin: "Desafixar {{name}}",
+        pinFailed: "Não foi possível salvar a extensão fixada",
       },
       devices: {
         label: "Tamanho do dispositivo",

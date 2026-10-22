@@ -129,9 +129,7 @@ browser profile. Pages stay resident across workspace changes; device presets ke
 page zoom independent of the Paseo UI. Overlapping app menus temporarily freeze the
 browser area, or leave it blank if capture fails, then restore the same page.
 
-Manage Chrome extensions in **Settings → Browser → Extensions**, and open their
-popups from the browser toolbar. Compatibility depends on Electron's APIs; installation
-does not guarantee every extension works. Extensions are not updated automatically.
+Manage Chrome extensions in **Settings → Browser → Extensions**, and open their popups from the browser toolbar. Pinned icons and the Extensions menu show the extension's own badge text and colors for the current page. Compatibility depends on Electron's APIs; installation does not guarantee every extension works. Background storage notifications use a private listener so extension state can follow popup and page changes. Confirmed extension-host crashes trigger a limited automatic restart; repeated failures keep **Retry** available in Settings. A restart can lock a password manager or require retrying autofill; Windows inline UI can still crash. See [Browser](public-docs/browser.md#chrome-extensions) for recovery limits. Extensions are not updated automatically.
 See [Browser](public-docs/browser.md) for supported actions and limitations.
 
 ### Sync app settings

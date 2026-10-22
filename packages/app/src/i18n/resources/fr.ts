@@ -819,6 +819,8 @@ export const fr: TranslationResources = {
       },
       session: "Session de navigateur {{browserId}}",
       controls: {
+        pageZoom: "Zoom de la page",
+        zoomFailed: "Impossible de modifier le zoom de la page",
         back: "Retour",
         forward: "Suivant",
         stopLoading: "Arrêter le chargement",
@@ -848,6 +850,9 @@ export const fr: TranslationResources = {
         loading: "Chargement des extensions...",
         manage: "Gérer les extensions",
         openFailed: "Impossible d’ouvrir l’extension",
+        pin: "Épingler {{name}}",
+        unpin: "Désépingler {{name}}",
+        pinFailed: "Impossible d’enregistrer l’épingle de l’extension",
       },
       devices: {
         label: "Taille de l’appareil",
