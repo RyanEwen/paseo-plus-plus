@@ -1,3 +1,4 @@
+import { useSettingsSave } from "@/hooks/use-settings-save";
 import { useCallback, useMemo } from "react";
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
@@ -17,7 +18,8 @@ const TOOL_CALL_DETAIL_LEVELS: readonly AppSettings["toolCallDetailLevel"][] = [
 
 export function ChatSection() {
   const { t } = useTranslation();
-  const { settings, updateSettings } = useAppSettings();
+  const { settings, updateSettings: update, sharedEditingBlocked } = useAppSettings();
+  const updateSettings = useSettingsSave(update);
 
   const toolCallDetailOptions = useMemo(
     () =>
@@ -47,12 +49,14 @@ export function ChatSection() {
       <SettingsSection title={t("settings.appearance.detailLevel.title")}>
         <SettingsCard>
           <SettingsSwitch
+            disabled={sharedEditingBlocked}
             label={t("settings.general.autoExpandReasoning.label")}
             hint={t("settings.general.autoExpandReasoning.description")}
             value={settings.autoExpandReasoning}
             onValueChange={changeAutoExpandReasoning}
           />
           <SettingsSelect
+            disabled={sharedEditingBlocked}
             label={t("settings.general.toolCallDetail.label")}
             hint={t("settings.general.toolCallDetail.description")}
             value={settings.toolCallDetailLevel}
@@ -61,6 +65,7 @@ export function ChatSection() {
           />
           {isNative ? null : (
             <SettingsSwitch
+              disabled={sharedEditingBlocked}
               label={t("settings.appearance.chatOutline.title")}
               hint={t("settings.appearance.chatOutline.description")}
               value={settings.chatOutlineEnabled}

@@ -196,6 +196,7 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
         title: t("sidebar.display.grouping.label"),
         content: (
           <OptionList
+            disabled={preferences.sharedDisabled}
             values={GROUPING_MODES}
             icons={GROUPING_ICONS}
             labelKeys={GROUPING_LABEL_KEYS}
@@ -210,6 +211,7 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
         title: t("sidebar.display.titleSource.label"),
         content: (
           <OptionList
+            disabled={preferences.sharedDisabled}
             values={TITLE_SOURCES}
             icons={TITLE_SOURCE_ICONS}
             labelKeys={TITLE_SOURCE_LABEL_KEYS}
@@ -229,6 +231,7 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
         title: t("sidebar.display.show.checks"),
         content: (
           <OptionList
+            disabled={preferences.sharedDisabled}
             values={SIDEBAR_CHECKS_DISPLAYS}
             icons={CHECKS_DISPLAY_ICONS}
             labelKeys={CHECKS_DISPLAY_LABEL_KEYS}
@@ -302,6 +305,7 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
           testID="sidebar-display-preferences-content"
         >
           <MenuSubTrigger
+            disabled={preferences.sharedDisabled}
             id="grouping"
             value={t(GROUPING_LABEL_KEYS[preferences.grouping])}
             testID="sidebar-display-grouping"
@@ -309,13 +313,18 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
             {t("sidebar.display.grouping.label")}
           </MenuSubTrigger>
           <MenuSubTrigger
+            disabled={preferences.sharedDisabled}
             id="titleSource"
             value={t(TITLE_SOURCE_LABEL_KEYS[preferences.titleSource])}
             testID="sidebar-display-title-source"
           >
             {t("sidebar.display.titleSource.label")}
           </MenuSubTrigger>
-          <MenuSubTrigger id="show" testID="sidebar-display-show">
+          <MenuSubTrigger
+            id="show"
+            disabled={preferences.sharedDisabled}
+            testID="sidebar-display-show"
+          >
             {t("sidebar.display.show.label")}
           </MenuSubTrigger>
           {showHostFilter ? (
@@ -351,6 +360,7 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
             <>
               <MenuSeparator />
               <MenuSubTrigger
+                disabled={preferences.sharedDisabled}
                 id="labelFilter"
                 indicator={hasActiveSidebarLabelFilter(preferences.labelFilter)}
                 testID="sidebar-display-label-filter"
@@ -363,6 +373,7 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
           <MenuItem
             selected={preferences.showBackground}
             closeOnSelect={false}
+            disabled={preferences.sharedDisabled}
             onSelect={preferences.toggleBackground}
           >
             {t("sidebar.display.showBackground")}
@@ -403,6 +414,7 @@ function LabelFilterPage({
           label={label.name}
           color={label.color}
           selected={selected.includes(workspaceLabelKey(label.name))}
+          disabled={preferences.sharedDisabled}
           onToggle={preferences.toggleLabelFilter}
           testID={`sidebar-label-filter-option-${label.name}`}
         />
@@ -412,6 +424,7 @@ function LabelFilterPage({
         label={t("workspaceLabels.unlabelled")}
         color={null}
         selected={selected.includes(SIDEBAR_UNLABELLED_LABEL_KEY)}
+        disabled={preferences.sharedDisabled}
         onToggle={preferences.toggleLabelFilter}
         testID="sidebar-label-filter-option-unlabelled"
       />
@@ -420,6 +433,7 @@ function LabelFilterPage({
           <MenuSeparator />
           <MenuItem
             closeOnSelect={false}
+            disabled={preferences.sharedDisabled}
             onSelect={preferences.clearLabelFilter}
             testID="sidebar-label-filter-clear"
           >
@@ -450,6 +464,7 @@ function LabelFilterItem({
   selected,
   onToggle,
   testID,
+  disabled = false,
 }: {
   /** The filter key this row acts on. Empty for Unlabelled — see `SIDEBAR_UNLABELLED_LABEL_KEY`. */
   name: string;
@@ -459,6 +474,7 @@ function LabelFilterItem({
   selected: boolean;
   onToggle: (name: string) => void;
   testID: string;
+  disabled?: boolean;
 }): ReactElement {
   const handleSelect = useCallback(() => onToggle(name), [name, onToggle]);
   const leading = useMemo(
@@ -468,6 +484,7 @@ function LabelFilterItem({
 
   return (
     <MenuItem
+      disabled={disabled}
       selected={selected}
       leading={leading}
       closeOnSelect={false}
@@ -490,6 +507,7 @@ function OptionItem<Value extends string>({
   closeOnSelect = true,
   onSelect,
   testID,
+  disabled = false,
 }: {
   value: Value;
   icon: OptionIcon;
@@ -498,6 +516,7 @@ function OptionItem<Value extends string>({
   closeOnSelect?: boolean;
   onSelect: (value: Value) => void;
   testID: string;
+  disabled?: boolean;
 }): ReactElement {
   const handleSelect = useCallback(() => onSelect(value), [onSelect, value]);
   const leading = useMemo(
@@ -506,6 +525,7 @@ function OptionItem<Value extends string>({
   );
   return (
     <MenuItem
+      disabled={disabled}
       selected={selected}
       leading={leading}
       closeOnSelect={closeOnSelect}
@@ -525,6 +545,7 @@ function OptionList<Value extends string>({
   selectedValue,
   onSelect,
   testIDPrefix,
+  disabled = false,
 }: {
   values: readonly Value[];
   icons: Record<Value, OptionIcon>;
@@ -532,11 +553,13 @@ function OptionList<Value extends string>({
   selectedValue: Value;
   onSelect: (value: Value) => void;
   testIDPrefix: string;
+  disabled?: boolean;
 }): ReactNode {
   const { t } = useTranslation();
   return values.map((value) => (
     <OptionItem
       key={value}
+      disabled={disabled}
       value={value}
       icon={icons[value]}
       label={t(labelKeys[value])}
@@ -568,11 +591,12 @@ function ShowPage({ preferences }: { preferences: Preferences }): ReactElement {
           label={t(ROW_ITEM_LABEL_KEYS[item])}
           selected={preferences.rowItems[item]}
           closeOnSelect={false}
+          disabled={preferences.sharedDisabled}
           onSelect={preferences.toggleRowItem}
           testID={`sidebar-row-item-${item}`}
         />
       ))}
-      <ChecksSubTrigger />
+      <ChecksSubTrigger disabled={preferences.sharedDisabled} />
       <MenuSeparator />
       {TRAILING_CHOICES.map((choice) => (
         <OptionItem
@@ -582,6 +606,7 @@ function ShowPage({ preferences }: { preferences: Preferences }): ReactElement {
           label={t(TRAILING_LABEL_KEYS[choice])}
           selected={preferences.trailing === choice}
           closeOnSelect={false}
+          disabled={preferences.sharedDisabled}
           onSelect={preferences.toggleTrailing}
           testID={`sidebar-workspace-trailing-${choice}`}
         />
@@ -595,14 +620,19 @@ function ShowPage({ preferences }: { preferences: Preferences }): ReactElement {
  * fills the row and stops reading as an answer sitting at the right edge — it turns into a second
  * line of label. The chevron alone says there is a decision in here, and the page says what it is.
  */
-function ChecksSubTrigger(): ReactElement {
+function ChecksSubTrigger({ disabled }: { disabled: boolean }): ReactElement {
   const { t } = useTranslation();
   const leading = useMemo(
     () => <ThemedCircleCheck size={OPTION_ICON_SIZE} uniProps={mutedIconMapping} />,
     [],
   );
   return (
-    <MenuSubTrigger id="checks" leading={leading} testID="sidebar-display-checks">
+    <MenuSubTrigger
+      id="checks"
+      disabled={disabled}
+      leading={leading}
+      testID="sidebar-display-checks"
+    >
       {t("sidebar.display.show.checks")}
     </MenuSubTrigger>
   );

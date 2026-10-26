@@ -33,6 +33,7 @@ export function UsageWindowBar({
   pinLabel,
   pinTestID,
   retained = false,
+  disabled = false,
 }: {
   retained?: boolean;
   window: UsageWindow;
@@ -44,6 +45,7 @@ export function UsageWindowBar({
   /** What the row pins, naming the source and window: "Pin Claude Session". */
   pinLabel: string;
   pinTestID: string;
+  disabled?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const shownPct = displayPercent(window, displayAs);
@@ -60,7 +62,7 @@ export function UsageWindowBar({
 
   const value =
     shownPct != null ? formatDisplayPct(shownPct, displayAs, i18n.resolvedLanguage, t) : "—";
-  const accessibilityState = useMemo(() => ({ checked: pinned }), [pinned]);
+  const accessibilityState = useMemo(() => ({ checked: pinned, disabled }), [pinned, disabled]);
   const content = {
     label: formatProviderUsageLabel(window.id, window.label, t),
     value,
@@ -84,6 +86,7 @@ export function UsageWindowBar({
   // padding so toggling only changes the background.
   return (
     <Pressable
+      disabled={disabled}
       onPress={onTogglePin}
       accessibilityRole="checkbox"
       accessibilityLabel={usageWindowRowLabel({ pinLabel, value, trailing })}

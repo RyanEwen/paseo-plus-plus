@@ -1,3 +1,4 @@
+import { useSettingsSave } from "@/hooks/use-settings-save";
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
@@ -8,7 +9,8 @@ import { SettingsSection } from "@/components/settings/headings/settings-section
 
 export function EditorSection() {
   const { t } = useTranslation();
-  const { settings, updateSettings } = useAppSettings();
+  const { settings, updateSettings: update, sharedEditingBlocked } = useAppSettings();
+  const updateSettings = useSettingsSave(update);
   const handleChange = useCallback(
     (vimKeybindings: boolean) => void updateSettings({ vimKeybindings }),
     [updateSettings],
@@ -22,6 +24,7 @@ export function EditorSection() {
             <Text style={settingsStyles.rowHint}>{t("settings.editor.vimHint")}</Text>
           </View>
           <Switch
+            disabled={sharedEditingBlocked}
             value={settings.vimKeybindings}
             onValueChange={handleChange}
             accessibilityLabel={t("settings.editor.vimKeybindings")}

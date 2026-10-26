@@ -1,3 +1,5 @@
+import { useToast } from "@/contexts/toast-context";
+import { useSettingsSave } from "@/hooks/use-settings-save";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -154,6 +156,7 @@ function PluginThemeMenuItem({ option, selected, onSelect }: PluginThemeMenuItem
 }
 
 interface ThemeRowProps {
+  disabled: boolean;
   value: AppSettings["theme"];
   pluginThemes: PluginThemeOption[];
   selectedPluginTheme: PluginThemeOption | null;
@@ -162,6 +165,7 @@ interface ThemeRowProps {
 }
 
 function ThemeRow({
+  disabled,
   value,
   pluginThemes,
   selectedPluginTheme,
@@ -190,6 +194,7 @@ function ThemeRow({
       </View>
       <DropdownMenu>
         <DropdownTrigger
+          disabled={disabled}
           accessibilityLabel={t("settings.appearance.theme.accessibilityLabel", {
             value: selectedLabel,
           })}
@@ -233,6 +238,7 @@ function ThemeRow({
 // ---------------------------------------------------------------------------
 
 interface FontFamilyRowProps {
+  disabled: boolean;
   title: string;
   hint: string;
   accessibilityLabel: string;
@@ -245,6 +251,7 @@ interface FontFamilyRowProps {
 }
 
 function FontFamilyRow({
+  disabled,
   title,
   hint,
   accessibilityLabel,
@@ -276,6 +283,7 @@ function FontFamilyRow({
         <Text style={settingsStyles.rowHint}>{hint}</Text>
       </View>
       <TextInput
+        editable={!disabled}
         ref={inputRef}
         initialValue={draft}
         onChangeText={onChangeDraft}
@@ -294,6 +302,7 @@ function FontFamilyRow({
 }
 
 interface FontSizeRowProps {
+  disabled: boolean;
   title: string;
   hint: string;
   accessibilityLabel: string;
@@ -304,6 +313,7 @@ interface FontSizeRowProps {
 }
 
 function FontSizeRow({
+  disabled,
   title,
   hint,
   accessibilityLabel,
@@ -320,6 +330,7 @@ function FontSizeRow({
       </View>
       <View style={styles.sizeField}>
         <TextInput
+          editable={!disabled}
           initialValue={draft}
           onChangeText={onChangeDraft}
           onBlur={onCommit}
@@ -341,11 +352,12 @@ function FontSizeRow({
 // ---------------------------------------------------------------------------
 
 interface ContentWidthRowProps {
+  disabled: boolean;
   value: AppSettings["contentMaxWidth"];
   onChange: (value: AppSettings["contentMaxWidth"]) => void;
 }
 
-function ContentWidthRow({ value, onChange }: ContentWidthRowProps) {
+function ContentWidthRow({ value, onChange, disabled }: ContentWidthRowProps) {
   const { t } = useTranslation();
   const width = resolveContentMaxWidth({ contentMaxWidth: value });
   // The field is uncontrolled, so a saved or reset width is written into it directly.
@@ -381,6 +393,7 @@ function ContentWidthRow({ value, onChange }: ContentWidthRowProps) {
           <Button
             variant="ghost"
             size="sm"
+            disabled={disabled}
             onPress={reset}
             accessibilityLabel={t("settings.appearance.layout.resetAccessibility")}
           >
@@ -388,6 +401,7 @@ function ContentWidthRow({ value, onChange }: ContentWidthRowProps) {
           </Button>
         )}
         <TextInput
+          editable={!disabled}
           ref={input}
           initialValue={String(width)}
           onBlur={commit}
@@ -431,11 +445,12 @@ function SyntaxMenuItem({ option, selected, onChange }: SyntaxMenuItemProps) {
 }
 
 interface SyntaxRowProps {
+  disabled: boolean;
   value: SyntaxThemeId;
   onChange: (id: SyntaxThemeId) => void;
 }
 
-function SyntaxRow({ value, onChange }: SyntaxRowProps) {
+function SyntaxRow({ value, onChange, disabled }: SyntaxRowProps) {
   const { t } = useTranslation();
   const selectedLabel = syntaxLabelForId(value);
   return (
@@ -450,6 +465,7 @@ function SyntaxRow({ value, onChange }: SyntaxRowProps) {
       </View>
       <DropdownMenu>
         <DropdownTrigger
+          disabled={disabled}
           accessibilityLabel={t("settings.appearance.syntax.highlightThemeAccessibility", {
             value: selectedLabel,
           })}
@@ -476,8 +492,10 @@ function SyntaxRow({ value, onChange }: SyntaxRowProps) {
 // ---------------------------------------------------------------------------
 
 export function AppearanceSection() {
+  const toast = useToast();
   const { t } = useTranslation();
-  const { settings, updateSettings } = useAppSettings();
+  const { settings, updateSettings: update, sharedEditingBlocked } = useAppSettings();
+  const updateSettings = useSettingsSave(update);
   const {
     options: pluginThemes,
     selected: selectedPluginTheme,
@@ -513,9 +531,11 @@ export function AppearanceSection() {
 
   const handlePluginThemeChange = useCallback(
     (option: PluginThemeOption) => {
-      selectPluginTheme(option);
+      void selectPluginTheme(option).catch((error: unknown) =>
+        toast.error(error instanceof Error ? error.message : String(error)),
+      );
     },
-    [selectPluginTheme],
+    [selectPluginTheme, toast],
   );
 
   const handleContentMaxWidthChange = useCallback(
@@ -629,6 +649,7 @@ export function AppearanceSection() {
       <SettingsSection title={t("settings.appearance.theme.title")}>
         <View style={settingsStyles.card}>
           <ThemeRow
+            disabled={sharedEditingBlocked}
             value={settings.theme}
             pluginThemes={pluginThemes}
             selectedPluginTheme={selectedPluginTheme}
@@ -641,6 +662,7 @@ export function AppearanceSection() {
         <View style={settingsStyles.card}>
           {showInterfaceFontFamilyRow ? (
             <FontFamilyRow
+              disabled={sharedEditingBlocked}
               title={t("settings.appearance.fonts.interfaceFont")}
               hint={t("settings.appearance.fonts.interfaceFontHint")}
               accessibilityLabel={t("settings.appearance.fonts.interfaceFontAccessibility")}
@@ -653,6 +675,7 @@ export function AppearanceSection() {
             />
           ) : null}
           <FontSizeRow
+            disabled={sharedEditingBlocked}
             title={t("settings.appearance.fonts.interfaceSize")}
             hint={t("settings.appearance.fonts.interfaceSizeHint")}
             accessibilityLabel={t("settings.appearance.fonts.interfaceSizeAccessibility")}
@@ -662,6 +685,7 @@ export function AppearanceSection() {
             onCommit={commitUiBaseSize}
           />
           <FontSizeRow
+            disabled={sharedEditingBlocked}
             title={t("settings.appearance.fonts.contentSize")}
             hint={t("settings.appearance.fonts.contentSizeHint")}
             accessibilityLabel={t("settings.appearance.fonts.contentSizeAccessibility")}
@@ -670,6 +694,7 @@ export function AppearanceSection() {
             onCommit={commitContentSize}
           />
           <FontFamilyRow
+            disabled={sharedEditingBlocked}
             title={t("settings.appearance.fonts.codeFont")}
             hint={t("settings.appearance.fonts.codeFontHint")}
             accessibilityLabel={t("settings.appearance.fonts.codeFontAccessibility")}
@@ -681,6 +706,7 @@ export function AppearanceSection() {
             onCommit={commitMonoFontFamily}
           />
           <FontSizeRow
+            disabled={sharedEditingBlocked}
             title={t("settings.appearance.fonts.codeSize")}
             hint={t("settings.appearance.fonts.codeSizeHint")}
             accessibilityLabel={t("settings.appearance.fonts.codeSizeAccessibility")}
@@ -693,6 +719,7 @@ export function AppearanceSection() {
       <SettingsSection title={t("settings.appearance.layout.title")}>
         <View style={settingsStyles.card}>
           <ContentWidthRow
+            disabled={sharedEditingBlocked}
             value={settings.contentMaxWidth}
             onChange={handleContentMaxWidthChange}
           />
@@ -700,7 +727,11 @@ export function AppearanceSection() {
       </SettingsSection>
       <SettingsSection title={t("settings.appearance.syntax.title")}>
         <View style={settingsStyles.card}>
-          <SyntaxRow value={settings.syntaxTheme} onChange={handleSyntaxThemeChange} />
+          <SyntaxRow
+            disabled={sharedEditingBlocked}
+            value={settings.syntaxTheme}
+            onChange={handleSyntaxThemeChange}
+          />
         </View>
         <View style={styles.preview}>
           <AppearancePreview overrides={previewOverrides} />
