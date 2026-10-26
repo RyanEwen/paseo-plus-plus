@@ -1,3 +1,4 @@
+import { useToast } from "@/contexts/toast-context";
 import { type ReactNode, useCallback } from "react";
 import { Import, Plus } from "lucide-react-native";
 import { useTranslation } from "react-i18next";
@@ -38,15 +39,18 @@ function SidebarEmptyStateCard({
  */
 export function SidebarFilterEmptyState() {
   const { t } = useTranslation();
+  const toast = useToast();
   const clearLabelFilter = useSidebarViewStore((state) => state.clearLabelFilter);
   const clearProjectFilters = useSidebarViewStore((state) => state.clearProjectFilters);
   // Clears every filter that can empty the list, not just the one that did. The card names no
   // filter, so a Clear that undid only one of two active filters would leave it on screen looking
   // like it had failed.
   const clearFilters = useCallback(() => {
-    clearLabelFilter();
     clearProjectFilters();
-  }, [clearLabelFilter, clearProjectFilters]);
+    void clearLabelFilter().catch((error: unknown) =>
+      toast.error(error instanceof Error ? error.message : String(error)),
+    );
+  }, [clearLabelFilter, clearProjectFilters, toast]);
 
   return (
     <SidebarEmptyStateCard

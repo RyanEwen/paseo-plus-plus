@@ -194,6 +194,7 @@ function CardWindowBar({
       retained={retained}
       displayAs={display.displayAs}
       pinnable={pinnable}
+      disabled={display.sharedEditingBlocked}
       pinned={display.isPinned(pin)}
       onTogglePin={toggle}
       pinLabel={`${t("providerUsage.pin")} ${entry.sourceLabel} ${formatProviderUsageLabel(window.id, window.label, t)}`}

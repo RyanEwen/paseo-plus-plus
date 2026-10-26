@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { useMemo } from "react";
 import { View } from "react-native";
 import { Settings } from "lucide-react-native";
 import { withUnistyles } from "react-native-unistyles";
@@ -18,16 +19,25 @@ const ThemedSettings = withUnistyles(Settings);
 /** The shared usage preferences, opened from a cog as a popover or compact sheet. */
 export function UsageOptions() {
   const { t } = useTranslation();
-  const displayAsOptions: SegmentedControlOption<UsageDisplayAs>[] = [
-    { value: "used", label: t("providerUsage.displayUsed"), testID: "usage-display-used" },
-    {
-      value: "remaining",
-      label: t("providerUsage.displayRemaining"),
-      testID: "usage-display-remaining",
-    },
-  ];
   const compact = useIsCompactFormFactor();
   const { display } = useUsagePreferences();
+  const displayAsOptions = useMemo<SegmentedControlOption<UsageDisplayAs>[]>(
+    () => [
+      {
+        value: "used",
+        label: t("providerUsage.displayUsed"),
+        testID: "usage-display-used",
+        disabled: display.sharedEditingBlocked,
+      },
+      {
+        value: "remaining",
+        label: t("providerUsage.displayRemaining"),
+        testID: "usage-display-remaining",
+        disabled: display.sharedEditingBlocked,
+      },
+    ],
+    [display.sharedEditingBlocked, t],
+  );
   const { inSidebar, setInSidebar } = useUsageInSidebar();
   return (
     <DropdownMenu compactMode="sheet">
@@ -50,6 +60,7 @@ export function UsageOptions() {
       >
         <View testID="usage-options-fields">
           <SettingsSwitch
+            disabled={display.sharedEditingBlocked}
             label={t("providerUsage.showInSidebar")}
             hint={t("providerUsage.showInSidebarHint")}
             value={inSidebar}

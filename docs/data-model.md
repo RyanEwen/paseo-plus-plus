@@ -45,6 +45,7 @@ Store APIs own persistence atomicity and should not make services coordinate raw
 ```
 $PASEO_HOME/
 ├── config.json                          # Daemon configuration
+├── app-settings.json                    # Explicitly initialized shared app preferences
 ├── server-id                            # Stable daemon identifier (plain text, "srv_<base64url>")
 ├── daemon-keypair.json                  # E2EE keypair for relay (mode 0600)
 ├── paseo.pid                            # Daemon PID lock file
@@ -550,6 +551,17 @@ than treating it as valid.
 Simple set of Expo push notification tokens. Loaded with permissive parsing (filters non-string entries). Persisted with atomic temp-file rename.
 
 ---
+
+## Shared app preferences
+
+Select a settings host independently of the active workspace host. A successful read must precede
+adoption or publication; a failed read never means an empty host. Preserve unknown stored fields
+and their revisions so an older client cannot erase choices made by a newer one.
+
+The device keeps a host-keyed outbox and its pre-adoption backup in `app-settings-sync` storage.
+Offline changes retain their original host, including after host selection changes. Restoring the
+device backup does not discard another host’s pending edits. Host/project filters and the Usage
+report host stay local; grouping, background visibility and label filters can synchronize.
 
 ## 7. Daemon meta files
 
