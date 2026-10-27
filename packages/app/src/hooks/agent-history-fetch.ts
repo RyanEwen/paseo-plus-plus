@@ -74,7 +74,7 @@ export async function fetchAgentHistoryPage(input: {
   workspaceId?: string;
 }): Promise<AgentHistoryPage> {
   const payload = await input.client.fetchAgentHistory({
-    ...(input.workspaceId
+    ...(input.workspaceId !== undefined
       ? {
           workspaceId: input.workspaceId,
           filter: { includeArchived: true, includeBackground: true },
@@ -179,7 +179,7 @@ export async function fetchAgentHistoryBatch(input: {
         client: host.client,
         serverId: host.serverId,
         cursor: cursorByServerId[host.serverId] ?? null,
-        ...(input.workspaceId ? { workspaceId: input.workspaceId } : {}),
+        ...(input.workspaceId !== undefined ? { workspaceId: input.workspaceId } : {}),
         ...(input.search ? { search: input.search } : {}),
       });
       return { host, page };
