@@ -1,0 +1,6 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/e2e/browser-tabs.e2e.mjs packages/desktop/e2e/native-pane.electron.mjs packages/app/metro.config.cjs
+
+Found 0 warnings and 0 errors.
+Finished in 42ms on 3 files with 177 rules using 2 threads.

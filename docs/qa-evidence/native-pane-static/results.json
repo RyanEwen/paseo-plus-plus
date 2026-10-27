@@ -1,0 +1,50 @@
+{
+  "recordedAtUtc": "2026-10-14T17:19:50.479808+00:00",
+  "branch": "feat/bundled-chromium-browser",
+  "base": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "cpuAffinity": "0,1",
+  "sources": {
+    "packages/app/src/desktop/browser/automation/handler.test.ts": "175ab0e78684fda97709c1f6c04410d350e85723d433ea76c1e66c02a7e539eb",
+    "packages/app/src/desktop/browser/automation/handler.ts": "7409876bb2d82b24ce3829dffe20556096b8e5bc7a7899b53ec961068c62424f",
+    "packages/app/src/desktop/browser/native-page.electron.ts": "7b5f6c2a581b4125048a46d37a3513031d9c5ffd5d6f86fff3d8ae0420fa131b",
+    "packages/app/src/desktop/browser/native-session.electron.ts": "00264679c3f0bb4d88331651e6f36a8b946e04c0c32cbc305ae16d8452f5901d",
+    "packages/app/src/desktop/browser/pane/element-selector.electron.test.ts": "9f7157973703cab79618efb99497f61214cda2cb8479cc2f54a86b6cd875b1ee",
+    "packages/app/src/desktop/browser/pane/element-selector.electron.ts": "be2c379d8c36f1fdb2ab68ef7913a1fc3610cb5e5621d6f4c0ca9bcaccda51e7",
+    "packages/app/src/desktop/browser/pane/index.electron.tsx": "863e61a02849bc0eb3bb20dce9e5cb5ce56cd23b7cf0580bb921c2307dffcd45",
+    "packages/app/src/desktop/browser/resident-native-pages.electron.ts": "5158123e7bf05134c02719159132f977b9e4bd6879f9a27b4ceb9e8e41d6302d",
+    "packages/app/src/desktop/host.ts": "5e3ac5c1eb9d7a4cfdf3270f54d505e69052acae1978ad1050a987edc674b6af",
+    "packages/app/src/screens/workspace/workspace-screen.tsx": "7416e1c34e65c31b03ae19e4df2646b1a437c6ede3b709510ea63b2fb6b0cfe6",
+    "packages/desktop/src/features/browser-views/MICROSOFT-LICENSE.txt": "a86220b08695d45b4016390dec8090d8ba02ea95bf1406c395698bed9d1d30cf",
+    "packages/desktop/src/features/browser-views/capture.ts": "998b2ac6aa047aeaec683007f0d356dc24be7a047d9356f9c744778849bcb6db",
+    "packages/desktop/src/features/browser-views/contracts.ts": "301840ea922551ec80aefbe4fcf3349e335d8b5da91d373add6994735d7618e1",
+    "packages/desktop/src/features/browser-views/ipc.ts": "22252c11cfa7de1bf39f7894dae5af57f2b59fb5ccbbdac819a09824ff7b9d5f",
+    "packages/desktop/src/features/browser-views/owner.ts": "b7ba566eef32480462bc76fa13d570cf6e83337b44e47d2f7456532ac2eb5356",
+    "packages/desktop/src/features/browser-views/surfaces.ts": "6d0c1580c6b9ec5e0460215ca0e86b0a325f899139c84b16ecaaf000074752de",
+    "packages/desktop/src/features/browser-webviews/index.test.ts": "e3acf1037c4ffb6f6274146c303a097c8ab9ef195cecc6cf6df49e6e5b97e7c5",
+    "packages/desktop/src/main.ts": "06a3ef463595585d9948542732121176f5f8798ed465b0769070e6303ef92091",
+    "packages/desktop/src/preload.ts": "03aed3fb383c638dbd2319d5a4177280a683105c2b7810661e71ce6d3c8ddf41"
+  },
+  "checks": {
+    "desktopOwnershipTests": 21,
+    "appSelectorAndBrokerTests": 18,
+    "targetedLint": "0 warnings/errors in18files",
+    "desktopTypecheck": "pass",
+    "appTypecheck": "pass after approved existing qualified FlatList link; old package preserved",
+    "format": "pass",
+    "diffCheck": "pass"
+  },
+  "runtimeQualifiedForThisSlice": false,
+  "incomplete": [
+    "brief menu still-frame not implemented; capture failure policy pending",
+    "native parent clipping/paint/hit test unqualified",
+    "non-unit host zoom and page zoom interaction unresolved",
+    "minimized and native platform/DPR/input/extensions/restart acceptance pending"
+  ],
+  "nextRuntimePlan": {
+    "ownDesktopBuildRequired": "production native owner/capture changed since previous baseline",
+    "dependencies": "existing qualified Electron/private display/Openbox, no installs/download/copies",
+    "budgetBytes": 268435456,
+    "initialGate": "fresh isolated renderer anchor + exact native parent clipping, full viewport capture and hit containment at zoom1; no live app/UI/profile control",
+    "futureGates": "host zoom/DPR, real pane lifecycle, private WM minimize, isolated trusted input, extensions/profile restart"
+  }
+}

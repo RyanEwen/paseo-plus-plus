@@ -1,0 +1,995 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/src/features/browser-views packages/desktop/src/features/browser-webviews/index.test.ts packages/desktop/src/main.ts packages/desktop/src/preload.ts packages/app/src/desktop/host.ts packages/app/src/desktop/browser/native-session.electron.ts packages/app/src/desktop/browser/native-page.electron.ts packages/app/src/desktop/browser/resident-native-pages.electron.ts packages/app/src/desktop/browser/pane/index.electron.tsx packages/app/src/desktop/browser/pane/element-selector.electron.ts packages/app/src/desktop/browser/pane/element-selector.electron.test.ts packages/app/src/desktop/browser/automation/handler.ts packages/app/src/desktop/browser/automation/handler.test.ts packages/app/src/screens/workspace/workspace-screen.tsx
+
+
+  x eslint-plugin-promise(no-callback-in-promise): Avoid calling back inside of a promise
+     ,-[packages/app/src/desktop/browser/native-page.electron.ts:113:64]
+ 112 |       };
+ 113 |       presentationTail = presentationTail.catch(() => {}).then(next);
+     :                                                                ^^^^
+ 114 |       return presentationTail;
+     `----
+  help: Use `then` and `catch` directly
+
+  x eslint(complexity): function `BrowserPane` has a complexity of 27. Maximum allowed is 20.
+      ,-[packages/app/src/desktop/browser/pane/index.electron.tsx:561:8]
+  560 |     
+  561 | ,-> export function BrowserPane({
+  562 | |     browserId,
+  563 | |     serverId,
+  564 | |     workspaceId,
+  565 | |     cwd,
+  566 | |     isInteractive,
+  567 | |     onFocusPane,
+  568 | |   }: {
+  569 | |     browserId: string;
+  570 | |     serverId: string;
+  571 | |     workspaceId: string;
+  572 | |     cwd: string | null;
+  573 | |     isInteractive?: boolean;
+  574 | |     onFocusPane?: () => void;
+  575 | |   }) {
+  576 | |     const { theme } = useUnistyles();
+  577 | |     const { t } = useTranslation();
+  578 | |     const browser = useBrowserStore((state) => state.browsersById[browserId] ?? null);
+  579 | |     const updateBrowser = useBrowserStore((state) => state.updateBrowser);
+  580 | |     const setBrowserViewport = useBrowserStore((state) => state.setBrowserViewport);
+  581 | |     const browserViewport = browser?.viewport ?? RESPONSIVE_BROWSER_VIEWPORT;
+  582 | |     const browserViewportRef = useRef(browserViewport);
+  583 | |     browserViewportRef.current = browserViewport;
+  584 | |     const isPresented = useRetainedPanelActive();
+  585 | |     const isPresentedRef = useRef(isPresented);
+  586 | |     isPresentedRef.current = isPresented;
+  587 | |     const webviewRef = useRef<ElectronWebview | null>(null);
+  588 | |     const webviewHostRef = useRef<HTMLDivElement | null>(null);
+  589 | |     const webviewClipRef = useRef<HTMLElement | null>(null);
+  590 | |     const urlInputRef = useRef<EditingTextInputHandle | null>(null);
+  591 | |     const initialUrlRef = useRef(browser?.url ?? "https://example.com");
+  592 | |     const browserIdRef = useRef(browserId);
+  593 | |     browserIdRef.current = browserId;
+  594 | |     const browserRef = useRef(browser);
+  595 | |     browserRef.current = browser;
+  596 | |     const pendingNavigationUrlRef = useRef<string | null>(null);
+  597 | |     const annotationMarkersRef = useRef<BrowserAnnotationMarker[]>([]);
+  598 | |     const [selectorMode, setSelectorMode] = useState<"annotate" | "screenshot" | null>(null);
+  599 | |     const selectorControllerRef = useRef<ReturnType<typeof createElementSelectorController> | null>(
+  600 | |       null,
+  601 | |     );
+  602 | |     if (!selectorControllerRef.current) {
+  603 | |       selectorControllerRef.current = createElementSelectorController();
+  604 | |     }
+  605 | |     const selectorActive = selectorMode !== null;
+  606 | |     const toast = useToast();
+  607 | |     const toastRef = useRef(toast);
+  608 | |     toastRef.current = toast;
+  609 | |     const [pendingSelection, setPendingSelection] = useState<BrowserElementSelection | null>(null);
+  610 | |     // Screenshot is captured at selection time (overlay already torn down, no
+  611 | |     // scroll drift) and reused when the annotation card is submitted.
+  612 | |     const pendingScreenshotRef = useRef<AttachmentMetadata | undefined>(undefined);
+  613 | |     const [draftUrl, setDraftUrl] = useState(browser?.url ?? "https://example.com");
+  614 | |     const workspaceAttachmentScopeKey = useMemo(
+  615 | |       () => buildBrowserAttachmentScopeKey({ cwd, serverId, workspaceId }),
+  616 | |       [cwd, serverId, workspaceId],
+  617 | |     );
+  618 | |     const workspaceAttachments = useWorkspaceAttachments(workspaceAttachmentScopeKey ?? "");
+  619 | |     const setWorkspaceAttachments = useWorkspaceAttachmentsStore(
+  620 | |       (state) => state.setWorkspaceAttachments,
+  621 | |     );
+  622 | |     const titleStyle = useMemo(
+  623 | |       () => [styles.unavailableTitle, { color: theme.colors.foreground }],
+  624 | |       [theme.colors.foreground],
+  625 | |     );
+  626 | |     const subtitleStyle = useMemo(
+  627 | |       () => [styles.unavailableSubtitle, { color: theme.colors.foregroundMuted }],
+  628 | |       [theme.colors.foregroundMuted],
+  629 | |     );
+  630 | |     const urlInputStyle = useMemo(
+  631 | |       () => [
+  632 | |         styles.urlInput,
+  633 | |         {
+  634 | |           color: theme.colors.foreground,
+  635 | |           outlineStyle: "none",
+  636 | |         } as object,
+  637 | |       ],
+  638 | |       [theme.colors.foreground],
+  639 | |     );
+  640 | |     const errorTextStyle = useMemo(
+  641 | |       () => [styles.metaError, { color: theme.colors.palette.red[500] }],
+  642 | |       [theme.colors.palette.red],
+  643 | |     );
+  644 | |     const browserErrorLabels = useMemo(
+  645 | |       () => ({
+  646 | |         failedToLoad: t("workspace.browser.errors.failedToLoad"),
+  647 | |         invalidUrl: t("workspace.browser.errors.invalidUrl"),
+  648 | |         unsupportedProtocol: (protocol: string) =>
+  649 | |           t("workspace.browser.errors.unsupportedProtocol", { protocol }),
+  650 | |       }),
+  651 | |       [t],
+  652 | |     );
+  653 | |     const browserErrorLabelsRef = useRef(browserErrorLabels);
+  654 | |     browserErrorLabelsRef.current = browserErrorLabels;
+  655 | |   
+  656 | |     useEffect(() => {
+  657 | |       const nextUrl = browser?.url ?? "https://example.com";
+  658 | |       urlInputRef.current?.replaceText(nextUrl);
+  659 | |       setDraftUrl((current) => (current === nextUrl ? current : nextUrl));
+  660 | |     }, [browser?.url]);
+  661 | |   
+  662 | |     const updateBrowserRef = useRef(updateBrowser);
+  663 | |     updateBrowserRef.current = updateBrowser;
+  664 | |   
+  665 | |     const selectUrlBar = useCallback(() => {
+  666 | |       window.setTimeout(() => {
+  667 | |         getTextInputNativeElement(urlInputRef.current)?.select();
+  668 | |       }, 0);
+  669 | |     }, []);
+  670 | |   
+  671 | |     const handleUrlBarFocus = useCallback(() => {
+  672 | |       selectUrlBar();
+  673 | |     }, [selectUrlBar]);
+  674 | |   
+  675 | |     const focusUrlBar = useCallback(() => {
+  676 | |       urlInputRef.current?.focus();
+  677 | |       selectUrlBar();
+  678 | |     }, [selectUrlBar]);
+  679 | |   
+  680 | |     const syncNavigationState = useCallback((input?: { syncUrl?: boolean }) => {
+  681 | |       const webview = webviewRef.current;
+  682 | |       if (!webview) {
+  683 | |         return;
+  684 | |       }
+  685 | |   
+  686 | |       try {
+  687 | |         const currentUrl = webview.getURL?.() ?? "";
+  688 | |         const patch = {
+  689 | |           canGoBack: webview.canGoBack?.() ?? false,
+  690 | |           canGoForward: webview.canGoForward?.() ?? false,
+  691 | |           ...(input?.syncUrl === false
+  692 | |             ? {}
+  693 | |             : { url: normalizeWorkspaceBrowserUrl(pendingNavigationUrlRef.current ?? currentUrl) }),
+  694 | |         };
+  695 | |         updateBrowserRef.current(browserIdRef.current, patch);
+  696 | |       } catch {
+  697 | |         // webview not yet attached
+  698 | |       }
+  699 | |     }, []);
+  700 | |   
+  701 | |     useEffect(() => {
+  702 | |       if (!isElectronRuntime()) {
+  703 | |         return;
+  704 | |       }
+  705 | |   
+  706 | |       const host = webviewHostRef.current;
+  707 | |       const clip = webviewClipRef.current;
+  708 | |       if (!host || !clip) {
+  709 | |         return;
+  710 | |       }
+  711 | |   
+  712 | |       host.replaceChildren();
+  713 | |   
+  714 | |       const initialUnsafeNavigationMessage = getUnsafeNavigationMessage(
+  715 | |         initialUrlRef.current,
+  716 | |         browserErrorLabelsRef.current,
+  717 | |       );
+  718 | |       const webview = ensureResidentNativeBrowser({
+  719 | |         browserId,
+  720 | |         workspaceId,
+  721 | |         url: initialUnsafeNavigationMessage ? "about:blank" : initialUrlRef.current,
+  722 | |       });
+  723 | |       webviewRef.current = webview;
+  724 | |       const updatePresentation = () => {
+  725 | |         const operation = isPresentedRef.current
+  726 | |           ? presentResidentNativeBrowser(browserId, host, clip, browserViewportRef.current)
+  727 | |           : hideResidentNativeBrowser(browserId, browserViewportRef.current);
+  728 | |         void operation.catch((error) =>
+  729 | |           updateBrowserRef.current(browserId, { lastError: String(error) }),
+  730 | |         );
+  731 | |       };
+  732 | |       updatePresentation();
+  733 | |       const sizeObserver =
+  734 | |         typeof ResizeObserver === "undefined" ? null : new ResizeObserver(updatePresentation);
+  735 | |       window.addEventListener("resize", updatePresentation);
+  736 | |       document.addEventListener("scroll", updatePresentation, true);
+  737 | |   
+  738 | |       const handleStartLoading = () => {
+  739 | |         selectorControllerRef.current?.stopForWebview(webview);
+  740 | |         updateBrowser(browserId, { isLoading: true, lastError: null });
+  741 | |         syncNavigationState({ syncUrl: false });
+  742 | |       };
+  743 | |       const handleStopLoading = () => {
+  744 | |         updateBrowser(browserId, { isLoading: false });
+  745 | |         syncNavigationState();
+  746 | |       };
+  747 | |       const handleNavigate = (event: Event) => {
+  748 | |         const nextUrl =
+  749 | |           typeof (event as Event & { url?: unknown }).url === "string"
+  750 | |             ? ((event as Event & { url?: string }).url ?? "")
+  751 | |             : (webview.getURL?.() ?? "");
+  752 | |         const normalized = normalizeWorkspaceBrowserUrl(nextUrl);
+  753 | |         const previousUrl = browserRef.current?.url ?? initialUrlRef.current;
+  754 | |         pendingNavigationUrlRef.current = null;
+  755 | |         updateBrowser(browserIdRef.current, {
+  756 | |           url: normalized,
+  757 | |           ...(normalized !== previousUrl ? { faviconUrl: null } : {}),
+  758 | |           lastError: null,
+  759 | |         });
+  760 | |         setDraftUrl((current) => {
+  761 | |           return current === normalized ? current : normalized;
+  762 | |         });
+  763 | |         syncNavigationState();
+  764 | |       };
+  765 | |       const handleWillNavigate = (event: Event) => {
+  766 | |         const nextUrl =
+  767 | |           typeof (event as Event & { url?: unknown }).url === "string"
+  768 | |             ? ((event as Event & { url?: string }).url ?? "")
+  769 | |             : "";
+  770 | |         if (!nextUrl) {
+  771 | |           return;
+  772 | |         }
+  773 | |         const normalized = normalizeWorkspaceBrowserUrl(nextUrl);
+  774 | |         pendingNavigationUrlRef.current = normalized;
+  775 | |         updateBrowserRef.current(browserIdRef.current, {
+  776 | |           url: normalized,
+  777 | |           ...(normalized !== browserRef.current?.url ? { faviconUrl: null } : {}),
+  778 | |           lastError: null,
+  779 | |         });
+  780 | |         setDraftUrl((current) => (current === normalized ? current : normalized));
+  781 | |       };
+  782 | |       const handleTitleUpdated = (event: Event) => {
+  783 | |         const title =
+  784 | |           typeof (event as Event & { title?: unknown }).title === "string"
+  785 | |             ? ((event as Event & { title?: string }).title ?? "")
+  786 | |             : "";
+  787 | |         updateBrowserRef.current(browserIdRef.current, { title });
+  788 | |       };
+  789 | |       const handleFaviconUpdated = (event: Event) => {
+  790 | |         const favicons = Array.isArray((event as Event & { favicons?: unknown[] }).favicons)
+  791 | |           ? ((event as Event & { favicons?: string[] }).favicons ?? [])
+  792 | |           : [];
+  793 | |         updateBrowserRef.current(browserIdRef.current, { faviconUrl: favicons[0] ?? null });
+  794 | |       };
+  795 | |       const handleLoadFailed = (event: Event) => {
+  796 | |         const message = getWebviewLoadErrorMessage(event, browserErrorLabelsRef.current.failedToLoad);
+  797 | |         if (!message) {
+  798 | |           return;
+  799 | |         }
+  800 | |         updateBrowserRef.current(browserIdRef.current, {
+  801 | |           isLoading: false,
+  802 | |           lastError: message,
+  803 | |         });
+  804 | |       };
+  805 | |       const handleDomReady = () => {
+  806 | |         syncNavigationState();
+  807 | |         // The previous page's overlay is gone after a load; re-apply markers for
+  808 | |         // the freshly loaded document.
+  809 | |         const markers = annotationMarkersRef.current;
+  810 | |         if (markers.length > 0) {
+  811 | |           applyAnnotationMarkers(webview, markers);
+  812 | |         }
+  813 | |       };
+  814 | |       const handleWebviewFocus = () => {
+  815 | |         // Trusted background input must not promote a parked guest into the
+  816 | |         // user's pane focus or activate its native host window.
+  817 | |         if (!isPresentedRef.current) {
+  818 | |           return;
+  819 | |         }
+  820 | |         onFocusPane?.();
+  821 | |         webview.focus?.();
+  822 | |         const focusBrowser = getDesktopHost()?.browser?.focus;
+  823 | |         if (typeof focusBrowser === "function") {
+  824 | |           void focusBrowser(browserIdRef.current).catch((error) => {
+  825 | |             console.error("[browser-webview] focus failed", error);
+  826 | |           });
+  827 | |         }
+  828 | |       };
+  829 | |   
+  830 | |       webview.addEventListener("did-start-loading", handleStartLoading);
+  831 | |       webview.addEventListener("did-stop-loading", handleStopLoading);
+  832 | |       webview.addEventListener("will-navigate", handleWillNavigate);
+  833 | |       webview.addEventListener("did-navigate", handleNavigate);
+  834 | |       webview.addEventListener("did-navigate-in-page", handleNavigate);
+  835 | |       webview.addEventListener("page-title-updated", handleTitleUpdated);
+  836 | |       webview.addEventListener("page-favicon-updated", handleFaviconUpdated);
+  837 | |       webview.addEventListener("did-fail-load", handleLoadFailed);
+  838 | |       webview.addEventListener("dom-ready", handleDomReady);
+  839 | |       webview.addEventListener("focus", handleWebviewFocus);
+  840 | |       webview.addEventListener("mousedown", handleWebviewFocus);
+  841 | |   
+  842 | |       sizeObserver?.observe(host);
+  843 | |       sizeObserver?.observe(clip);
+  844 | |       if (initialUnsafeNavigationMessage) {
+  845 | |         updateBrowserRef.current(browserIdRef.current, {
+  846 | |           isLoading: false,
+  847 | |           lastError: initialUnsafeNavigationMessage,
+  848 | |         });
+  849 | |       }
+  850 | |   
+  851 | |       return () => {
+  852 | |         sizeObserver?.disconnect();
+  853 | |         window.removeEventListener("resize", updatePresentation);
+  854 | |         document.removeEventListener("scroll", updatePresentation, true);
+  855 | |         webview.removeEventListener("did-start-loading", handleStartLoading);
+  856 | |         webview.removeEventListener("did-stop-loading", handleStopLoading);
+  857 | |         webview.removeEventListener("will-navigate", handleWillNavigate);
+  858 | |         webview.removeEventListener("did-navigate", handleNavigate);
+  859 | |         webview.removeEventListener("did-navigate-in-page", handleNavigate);
+  860 | |         webview.removeEventListener("page-title-updated", handleTitleUpdated);
+  861 | |         webview.removeEventListener("page-favicon-updated", handleFaviconUpdated);
+  862 | |         webview.removeEventListener("did-fail-load", handleLoadFailed);
+  863 | |         webview.removeEventListener("dom-ready", handleDomReady);
+  864 | |         webview.removeEventListener("focus", handleWebviewFocus);
+  865 | |         webview.removeEventListener("mousedown", handleWebviewFocus);
+  866 | |         const browserStillExists = Boolean(
+  867 | |           useBrowserStore.getState().browsersById[browserIdRef.current],
+  868 | |         );
+  869 | |         if (browserStillExists) {
+  870 | |           void hideResidentNativeBrowser(browserId).catch(console.error);
+  871 | |         } else {
+  872 | |           void removeResidentNativeBrowser(browserId).catch(console.error);
+  873 | |         }
+  874 | |         selectorControllerRef.current?.stopForWebview(webview);
+  875 | |         if (webviewRef.current === webview) {
+  876 | |           webviewRef.current = null;
+  877 | |         }
+  878 | |       };
+  879 | |       // eslint-disable-next-line react-hooks/exhaustive-deps
+  880 | |     }, [browserId, onFocusPane]);
+  881 | |   
+  882 | |     useEffect(() => {
+  883 | |       const webview = webviewRef.current;
+  884 | |       if (!webview) {
+  885 | |         return;
+  886 | |       }
+  887 | |       if (!isPresented) {
+  888 | |         void hideResidentNativeBrowser(browserId, browserViewport).catch(console.error);
+  889 | |         return;
+  890 | |       }
+  891 | |       const host = webviewHostRef.current;
+  892 | |       const clip = webviewClipRef.current;
+  893 | |       if (host && clip) {
+  894 | |         void presentResidentNativeBrowser(browserId, host, clip, browserViewport).catch(
+  895 | |           console.error,
+  896 | |         );
+  897 | |       }
+  898 | |     }, [browserId, browserViewport, isPresented]);
+  899 | |   
+  900 | |     const navigate = useCallback(
+  901 | |       (nextUrl: string) => {
+  902 | |         const normalizedUrl = normalizeWorkspaceBrowserUrl(nextUrl);
+  903 | |         const webview = webviewRef.current;
+  904 | |         const unsafeNavigationMessage = getUnsafeNavigationMessage(normalizedUrl, browserErrorLabels);
+  905 | |         const previousUrl = browserRef.current?.url ?? initialUrlRef.current;
+  906 | |         pendingNavigationUrlRef.current = unsafeNavigationMessage ? null : normalizedUrl;
+  907 | |         updateBrowserRef.current(browserIdRef.current, {
+  908 | |           url: normalizedUrl,
+  909 | |           isLoading: unsafeNavigationMessage === null,
+  910 | |           ...(normalizedUrl !== previousUrl ? { faviconUrl: null } : {}),
+  911 | |           lastError: null,
+  912 | |         });
+  913 | |         setDraftUrl((current) => (current === normalizedUrl ? current : normalizedUrl));
+  914 | |         if (unsafeNavigationMessage) {
+  915 | |           updateBrowserRef.current(browserIdRef.current, {
+  916 | |             isLoading: false,
+  917 | |             lastError: unsafeNavigationMessage,
+  918 | |           });
+  919 | |           return;
+  920 | |         }
+  921 | |         if (webview?.loadURL) {
+  922 | |           void webview.loadURL(normalizedUrl).catch((error: unknown) => {
+  923 | |             const message = getLoadUrlRejectionMessage(error, browserErrorLabels.failedToLoad);
+  924 | |             if (!message) {
+  925 | |               return;
+  926 | |             }
+  927 | |             updateBrowserRef.current(browserIdRef.current, {
+  928 | |               isLoading: false,
+  929 | |               lastError: message,
+  930 | |             });
+  931 | |           });
+  932 | |           return;
+  933 | |         }
+  934 | |       },
+  935 | |       [browserErrorLabels],
+  936 | |     );
+  937 | |   
+  938 | |     const handleBack = useCallback(() => {
+  939 | |       webviewRef.current?.goBack?.();
+  940 | |       syncNavigationState();
+  941 | |     }, [syncNavigationState]);
+  942 | |   
+  943 | |     const handleForward = useCallback(() => {
+  944 | |       webviewRef.current?.goForward?.();
+  945 | |       syncNavigationState();
+  946 | |     }, [syncNavigationState]);
+  947 | |   
+  948 | |     const handleRefresh = useCallback(() => {
+  949 | |       if (browser?.isLoading) {
+  950 | |         webviewRef.current?.stop?.();
+  951 | |         updateBrowser(browserId, { isLoading: false });
+  952 | |         return;
+  953 | |       }
+  954 | |       webviewRef.current?.reload?.();
+  955 | |     }, [browser?.isLoading, browserId, updateBrowser]);
+  956 | |   
+  957 | |     useEffect(() => {
+  958 | |       if (!isElectronRuntime() || !isInteractive) {
+  959 | |         return;
+  960 | |       }
+  961 | |   
+  962 | |       const handleKeyDown = (event: KeyboardEvent) => {
+  963 | |         if (isBrowserShortcutKey(event, "l")) {
+  964 | |           event.preventDefault();
+  965 | |           event.stopPropagation();
+  966 | |           event.stopImmediatePropagation();
+  967 | |           focusUrlBar();
+  968 | |           return;
+  969 | |         }
+  970 | |         if (isBrowserShortcutKey(event, "r")) {
+  971 | |           event.preventDefault();
+  972 | |           event.stopPropagation();
+  973 | |           event.stopImmediatePropagation();
+  974 | |           handleRefresh();
+  975 | |         }
+  976 | |       };
+  977 | |   
+  978 | |       window.addEventListener("keydown", handleKeyDown, true);
+  979 | |       return () => {
+  980 | |         window.removeEventListener("keydown", handleKeyDown, true);
+  981 | |       };
+  982 | |     }, [focusUrlBar, handleRefresh, isInteractive]);
+  983 | |   
+  984 | |     useEffect(() => {
+  985 | |       if (!isElectronRuntime()) {
+  986 | |         return;
+  987 | |       }
+  988 | |       const unsubscribe = getDesktopHost()?.events?.on?.("browser-shortcut", (payload) => {
+  989 | |         if (!isDesktopBrowserShortcutEvent(payload)) {
+  990 | |           return;
+  991 | |         }
+  992 | |         if (payload.browserId) {
+  993 | |           if (payload.browserId !== browserIdRef.current) {
+  994 | |             return;
+  995 | |           }
+  996 | |           focusUrlBar();
+  997 | |           return;
+  998 | |         }
+  999 | |         if (!isInteractive) {
+ 1000 | |           return;
+ 1001 | |         }
+ 1002 | |         focusUrlBar();
+ 1003 | |       });
+ 1004 | |   
+ 1005 | |       if (typeof unsubscribe === "function") {
+ 1006 | |         return unsubscribe;
+ 1007 | |       }
+ 1008 | |       return () => {
+ 1009 | |         void unsubscribe?.then((dispose) => dispose());
+ 1010 | |       };
+ 1011 | |     }, [focusUrlBar, isInteractive]);
+ 1012 | |   
+ 1013 | |     const handleNavigateDraftUrl = useCallback(() => {
+ 1014 | |       navigate(draftUrl);
+ 1015 | |     }, [draftUrl, navigate]);
+ 1016 | |   
+ 1017 | |     const addElementAttachment = useCallback(
+ 1018 | |       (
+ 1019 | |         selection: BrowserElementSelection,
+ 1020 | |         annotation: BrowserElementAnnotation,
+ 1021 | |         screenshot?: AttachmentMetadata,
+ 1022 | |       ) => {
+ 1023 | |         if (!workspaceAttachmentScopeKey) {
+ 1024 | |           return;
+ 1025 | |         }
+ 1026 | |         setWorkspaceAttachments({
+ 1027 | |           scopeKey: workspaceAttachmentScopeKey,
+ 1028 | |           attachments: [
+ 1029 | |             ...workspaceAttachments,
+ 1030 | |             {
+ 1031 | |               kind: "browser_element",
+ 1032 | |               attachment: buildBrowserElementAttachment(selection, annotation, screenshot),
+ 1033 | |             },
+ 1034 | |           ],
+ 1035 | |         });
+ 1036 | |       },
+ 1037 | |       [setWorkspaceAttachments, workspaceAttachmentScopeKey, workspaceAttachments],
+ 1038 | |     );
+ 1039 | |   
+ 1040 | |     const captureElementScreenshot = useCallback(
+ 1041 | |       async (selection: BrowserElementSelection): Promise<AttachmentMetadata | undefined> => {
+ 1042 | |         const captureElement = getDesktopHost()?.browser?.captureElement;
+ 1043 | |         if (typeof captureElement !== "function") {
+ 1044 | |           return undefined;
+ 1045 | |         }
+ 1046 | |         const { x, y, width, height } = selection.boundingRect;
+ 1047 | |         if (width <= 0 || height <= 0) {
+ 1048 | |           return undefined;
+ 1049 | |         }
+ 1050 | |         try {
+ 1051 | |           const dataUrl = await captureElement(browserIdRef.current, { x, y, width, height });
+ 1052 | |           if (!dataUrl) {
+ 1053 | |             return undefined;
+ 1054 | |           }
+ 1055 | |           return await persistAttachmentFromDataUrl({
+ 1056 | |             dataUrl,
+ 1057 | |             mimeType: "image/png",
+ 1058 | |             fileName: `element-${selection.tag}.png`,
+ 1059 | |           });
+ 1060 | |         } catch (error) {
+ 1061 | |           console.warn("[browser-pane] captureElement failed", error);
+ 1062 | |           return undefined;
+ 1063 | |         }
+ 1064 | |       },
+ 1065 | |       [],
+ 1066 | |     );
+ 1067 | |   
+ 1068 | |     const screenshotElementToClipboard = useCallback(
+ 1069 | |       async (selection: BrowserElementSelection) => {
+ 1070 | |         const text = formatElementAttachment(selection);
+ 1071 | |         const copyElement = getDesktopHost()?.browser?.copyElement;
+ 1072 | |         const captureElement = getDesktopHost()?.browser?.captureElement;
+ 1073 | |         const { x, y, width, height } = selection.boundingRect;
+ 1074 | |   
+ 1075 | |         let imageDataUrl: string | undefined;
+ 1076 | |         if (typeof captureElement === "function" && width > 0 && height > 0) {
+ 1077 | |           try {
+ 1078 | |             const dataUrl = await captureElement(browserIdRef.current, { x, y, width, height });
+ 1079 | |             imageDataUrl = dataUrl ?? undefined;
+ 1080 | |           } catch (error) {
+ 1081 | |             console.warn("[browser-pane] capture element for screenshot failed", error);
+ 1082 | |           }
+ 1083 | |         }
+ 1084 | |   
+ 1085 | |         const copiedMessage = imageDataUrl
+ 1086 | |           ? t("workspace.browser.controls.screenshotCopied")
+ 1087 | |           : t("workspace.browser.controls.elementCopied");
+ 1088 | |   
+ 1089 | |         // Copy via the main process; the renderer's navigator.clipboard rejects
+ 1090 | |         // with NotAllowedError because focus is inside the guest <webview>.
+ 1091 | |         if (typeof copyElement === "function") {
+ 1092 | |           try {
+ 1093 | |             const ok = await copyElement({ text, imageDataUrl });
+ 1094 | |             if (ok) {
+ 1095 | |               toastRef.current?.show(copiedMessage, { variant: "success" });
+ 1096 | |             } else {
+ 1097 | |               toastRef.current?.error(t("workspace.browser.controls.screenshotFailed"));
+ 1098 | |             }
+ 1099 | |             return;
+ 1100 | |           } catch (error) {
+ 1101 | |             console.warn("[browser-pane] copyElement bridge failed", error);
+ 1102 | |           }
+ 1103 | |         }
+ 1104 | |   
+ 1105 | |         // Fallback to expo-clipboard (text only) when the bridge is unavailable.
+ 1106 | |         try {
+ 1107 | |           await Clipboard.setStringAsync(text);
+ 1108 | |           toastRef.current?.show(t("workspace.browser.controls.elementCopied"), {
+ 1109 | |             variant: "success",
+ 1110 | |           });
+ 1111 | |         } catch (error) {
+ 1112 | |           console.warn("[browser-pane] clipboard fallback failed", error);
+ 1113 | |           toastRef.current?.error(t("workspace.browser.controls.screenshotFailed"));
+ 1114 | |         }
+ 1115 | |       },
+ 1116 | |       [t],
+ 1117 | |     );
+ 1118 | |   
+ 1119 | |     const handleSelectorResult = useCallback(
+ 1120 | |       (selection: BrowserElementSelection, mode: "annotate" | "screenshot") => {
+ 1121 | |         if (mode === "screenshot") {
+ 1122 | |           void screenshotElementToClipboard(selection);
+ 1123 | |           return;
+ 1124 | |         }
+ 1125 | |         pendingScreenshotRef.current = undefined;
+ 1126 | |         setPendingSelection(selection);
+ 1127 | |         void captureElementScreenshot(selection).then((screenshot) => {
+ 1128 | |           pendingScreenshotRef.current = screenshot;
+ 1129 | |           return undefined;
+ 1130 | |         });
+ 1131 | |       },
+ 1132 | |       [captureElementScreenshot, screenshotElementToClipboard],
+ 1133 | |     );
+ 1134 | |   
+ 1135 | |     const submitAnnotation = useCallback(
+ 1136 | |       (annotation: BrowserElementAnnotation) => {
+ 1137 | |         const selection = pendingSelection;
+ 1138 | |         const screenshot = pendingScreenshotRef.current;
+ 1139 | |         pendingScreenshotRef.current = undefined;
+ 1140 | |         setPendingSelection(null);
+ 1141 | |         if (!selection) {
+ 1142 | |           return;
+ 1143 | |         }
+ 1144 | |         addElementAttachment(selection, annotation, screenshot);
+ 1145 | |       },
+ 1146 | |       [addElementAttachment, pendingSelection],
+ 1147 | |     );
+ 1148 | |   
+ 1149 | |     const cancelAnnotation = useCallback(() => {
+ 1150 | |       pendingScreenshotRef.current = undefined;
+ 1151 | |       setPendingSelection(null);
+ 1152 | |     }, []);
+ 1153 | |   
+ 1154 | |     const showSelectorFailure = useCallback(
+ 1155 | |       (reason: "loading" | "timeout" | "unavailable") => {
+ 1156 | |         const message =
+ 1157 | |           reason === "loading"
+ 1158 | |             ? t("workspace.browser.controls.selectorLoading")
+ 1159 | |             : t("workspace.browser.controls.selectorFailed");
+ 1160 | |         toastRef.current?.error(message);
+ 1161 | |       },
+ 1162 | |       [t],
+ 1163 | |     );
+ 1164 | |   
+ 1165 | |     const handleElementSelectorOutcome = useCallback(
+ 1166 | |       (outcome: ElementSelectorOutcome) => {
+ 1167 | |         setSelectorMode(null);
+ 1168 | |         if (outcome.type === "selected") {
+ 1169 | |           handleSelectorResult(outcome.selection, outcome.mode);
+ 1170 | |         } else if (outcome.type === "failed") {
+ 1171 | |           showSelectorFailure(outcome.reason);
+ 1172 | |         }
+ 1173 | |       },
+ 1174 | |       [handleSelectorResult, showSelectorFailure],
+ 1175 | |     );
+ 1176 | |   
+ 1177 | |     const startElementSelector = useCallback(
+ 1178 | |       (mode: "annotate" | "screenshot") => {
+ 1179 | |         if (mode === "annotate" && !workspaceAttachmentScopeKey) {
+ 1180 | |           showSelectorFailure("unavailable");
+ 1181 | |           return;
+ 1182 | |         }
+ 1183 | |         const webview = webviewRef.current;
+ 1184 | |         const controller = selectorControllerRef.current;
+ 1185 | |         if (!webview || !controller) {
+ 1186 | |           showSelectorFailure("unavailable");
+ 1187 | |           return;
+ 1188 | |         }
+ 1189 | |   
+ 1190 | |         const startResult = controller.start({
+ 1191 | |           webview,
+ 1192 | |           mode,
+ 1193 | |           onFinish: handleElementSelectorOutcome,
+ 1194 | |         });
+ 1195 | |         if (startResult !== "started") {
+ 1196 | |           showSelectorFailure(startResult);
+ 1197 | |           return;
+ 1198 | |         }
+ 1199 | |   
+ 1200 | |         pendingScreenshotRef.current = undefined;
+ 1201 | |         setPendingSelection(null);
+ 1202 | |         setSelectorMode(mode);
+ 1203 | |       },
+ 1204 | |       [handleElementSelectorOutcome, showSelectorFailure, workspaceAttachmentScopeKey],
+ 1205 | |     );
+ 1206 | |   
+ 1207 | |     const cancelElementSelector = useCallback(() => {
+ 1208 | |       selectorControllerRef.current?.cancel();
+ 1209 | |       setSelectorMode(null);
+ 1210 | |     }, []);
+ 1211 | |   
+ 1212 | |     const currentPageUrl = browser?.url ?? null;
+ 1213 | |     const annotationMarkers = useMemo<BrowserAnnotationMarker[]>(() => {
+ 1214 | |       if (!currentPageUrl) {
+ 1215 | |         return [];
+ 1216 | |       }
+ 1217 | |       const normalizedCurrent = normalizeWorkspaceBrowserUrl(currentPageUrl);
+ 1218 | |       const markers: BrowserAnnotationMarker[] = [];
+ 1219 | |       let index = 0;
+ 1220 | |       for (const attachment of workspaceAttachments) {
+ 1221 | |         if (attachment.kind !== "browser_element") {
+ 1222 | |           continue;
+ 1223 | |         }
+ 1224 | |         index += 1;
+ 1225 | |         if (normalizeWorkspaceBrowserUrl(attachment.attachment.url) !== normalizedCurrent) {
+ 1226 | |           continue;
+ 1227 | |         }
+ 1228 | |         markers.push({ index, selector: attachment.attachment.selector });
+ 1229 | |       }
+ 1230 | |       return markers;
+ 1231 | |     }, [currentPageUrl, workspaceAttachments]);
+ 1232 | |   
+ 1233 | |     const markersKey = useMemo(() => JSON.stringify(annotationMarkers), [annotationMarkers]);
+ 1234 | |     annotationMarkersRef.current = annotationMarkers;
+ 1235 | |   
+ 1236 | |     useEffect(() => {
+ 1237 | |       if (!isElectronRuntime()) {
+ 1238 | |         return;
+ 1239 | |       }
+ 1240 | |       const webview = webviewRef.current;
+ 1241 | |       if (!webview) {
+ 1242 | |         return;
+ 1243 | |       }
+ 1244 | |       if (annotationMarkers.length === 0) {
+ 1245 | |         clearAnnotationMarkers(webview);
+ 1246 | |         return;
+ 1247 | |       }
+ 1248 | |       applyAnnotationMarkers(webview, annotationMarkers);
+ 1249 | |       // markersKey captures the marker contents; re-run when they change.
+ 1250 | |       // eslint-disable-next-line react-hooks/exhaustive-deps
+ 1251 | |     }, [markersKey, currentPageUrl]);
+ 1252 | |   
+ 1253 | |     const handleToggleElementSelector = useCallback(() => {
+ 1254 | |       if (selectorActive) {
+ 1255 | |         cancelElementSelector();
+ 1256 | |         return;
+ 1257 | |       }
+ 1258 | |       startElementSelector("annotate");
+ 1259 | |     }, [cancelElementSelector, selectorActive, startElementSelector]);
+ 1260 | |   
+ 1261 | |     const handleToggleScreenshot = useCallback(() => {
+ 1262 | |       if (selectorActive) {
+ 1263 | |         cancelElementSelector();
+ 1264 | |         return;
+ 1265 | |       }
+ 1266 | |       startElementSelector("screenshot");
+ 1267 | |     }, [cancelElementSelector, selectorActive, startElementSelector]);
+ 1268 | |   
+ 1269 | |     const handleOpenDevTools = useCallback(() => {
+ 1270 | |       const currentBrowserId = browserIdRef.current;
+ 1271 | |       const openDevTools = getDesktopHost()?.browser?.openDevTools;
+ 1272 | |       if (typeof openDevTools !== "function") {
+ 1273 | |         console.warn("[browser-pane] openDevTools bridge missing", { browserId: currentBrowserId });
+ 1274 | |         return;
+ 1275 | |       }
+ 1276 | |       void openDevTools(currentBrowserId)
+ 1277 | |         .then((result) => {
+ 1278 | |           console.info("[browser-pane] openDevTools result", {
+ 1279 | |             browserId: currentBrowserId,
+ 1280 | |             result,
+ 1281 | |           });
+ 1282 | |           return undefined;
+ 1283 | |         })
+ 1284 | |         .catch((error: unknown) => {
+ 1285 | |           console.warn("[browser-pane] openDevTools failed", { browserId: currentBrowserId, error });
+ 1286 | |         });
+ 1287 | |     }, []);
+ 1288 | |   
+ 1289 | |     const baseIconButtonStyle = useCallback(
+ 1290 | |       ({ hovered, pressed }: { hovered?: boolean; pressed?: boolean }) => [
+ 1291 | |         styles.iconButton,
+ 1292 | |         (hovered || pressed) && styles.iconButtonHovered,
+ 1293 | |       ],
+ 1294 | |       [],
+ 1295 | |     );
+ 1296 | |     const backIconButtonStyle = useCallback(
+ 1297 | |       ({ hovered, pressed }: { hovered?: boolean; pressed?: boolean }) => [
+ 1298 | |         styles.iconButton,
+ 1299 | |         (hovered || pressed) && styles.iconButtonHovered,
+ 1300 | |         !browser?.canGoBack && styles.iconButtonDisabled,
+ 1301 | |       ],
+ 1302 | |       [browser?.canGoBack],
+ 1303 | |     );
+ 1304 | |     const forwardIconButtonStyle = useCallback(
+ 1305 | |       ({ hovered, pressed }: { hovered?: boolean; pressed?: boolean }) => [
+ 1306 | |         styles.iconButton,
+ 1307 | |         (hovered || pressed) && styles.iconButtonHovered,
+ 1308 | |         !browser?.canGoForward && styles.iconButtonDisabled,
+ 1309 | |       ],
+ 1310 | |       [browser?.canGoForward],
+ 1311 | |     );
+ 1312 | |     const annotateIconButtonStyle = useCallback(
+ 1313 | |       ({ hovered, pressed }: { hovered?: boolean; pressed?: boolean }) => [
+ 1314 | |         styles.iconButton,
+ 1315 | |         selectorMode === "annotate" && styles.selectorActiveButton,
+ 1316 | |         (hovered || pressed) && styles.iconButtonHovered,
+ 1317 | |       ],
+ 1318 | |       [selectorMode],
+ 1319 | |     );
+ 1320 | |     const screenshotIconButtonStyle = useCallback(
+ 1321 | |       ({ hovered, pressed }: { hovered?: boolean; pressed?: boolean }) => [
+ 1322 | |         styles.iconButton,
+ 1323 | |         selectorMode === "screenshot" && styles.selectorActiveButton,
+ 1324 | |         (hovered || pressed) && styles.iconButtonHovered,
+ 1325 | |       ],
+ 1326 | |       [selectorMode],
+ 1327 | |     );
+ 1328 | |   
+ 1329 | |     const selectedDeviceSizeId = useMemo(
+ 1330 | |       () => deviceSizeIdForViewport(browserViewport),
+ 1331 | |       [browserViewport],
+ 1332 | |     );
+ 1333 | |     const isResponsiveDevice = browserViewport.mode === "responsive";
+ 1334 | |   
+ 1335 | |     const handleSelectDeviceSize = useCallback(
+ 1336 | |       (deviceSizeId: DeviceSizeId) => {
+ 1337 | |         const preset =
+ 1338 | |           DEVICE_SIZE_PRESETS.find((candidate) => candidate.id === deviceSizeId) ??
+ 1339 | |           DEVICE_SIZE_PRESETS[0];
+ 1340 | |         setBrowserViewport(
+ 1341 | |           browserId,
+ 1342 | |           preset.width === null || preset.height === null
+ 1343 | |             ? RESPONSIVE_BROWSER_VIEWPORT
+ 1344 | |             : createFixedBrowserViewport(preset.width, preset.height),
+ 1345 | |         );
+ 1346 | |       },
+ 1347 | |       [browserId, setBrowserViewport],
+ 1348 | |     );
+ 1349 | |   
+ 1350 | |     const webviewHostStyle = useMemo<CSSProperties>(
+ 1351 | |       () =>
+ 1352 | |         isResponsiveDevice
+ 1353 | |           ? {
+ 1354 | |               display: "flex",
+ 1355 | |               flex: 1,
+ 1356 | |               width: "100%",
+ 1357 | |               height: "100%",
+ 1358 | |               minHeight: 0,
+ 1359 | |               background: theme.colors.surface0,
+ 1360 | |             }
+ 1361 | |           : {
+ 1362 | |               // Fixed-size device frame, centered within webviewWrap (see styles).
+ 1363 | |               display: "flex",
+ 1364 | |               width: browserViewport.width,
+ 1365 | |               height: browserViewport.height,
+ 1366 | |               minHeight: 0,
+ 1367 | |               background: theme.colors.surface0,
+ 1368 | |               boxShadow: "0 2px 16px rgba(0,0,0,0.25)",
+ 1369 | |             },
+ 1370 | |       [browserViewport, isResponsiveDevice, theme.colors.surface0],
+ 1371 | |     );
+ 1372 | |   
+ 1373 | |     const webviewWrapStyle = useMemo(
+ 1374 | |       () => [styles.webviewWrap, !isResponsiveDevice && styles.webviewWrapDeviceFrame],
+ 1375 | |       [isResponsiveDevice],
+ 1376 | |     );
+ 1377 | |   
+ 1378 | |     const setWebviewHostNode = useCallback((node: HTMLDivElement | null) => {
+ 1379 | |       webviewHostRef.current = node;
+ 1380 | |     }, []);
+ 1381 | |   
+ 1382 | |     const setWebviewClipNode = useCallback((node: unknown) => {
+ 1383 | |       webviewClipRef.current = node instanceof HTMLElement ? node : null;
+ 1384 | |     }, []);
+ 1385 | |   
+ 1386 | |     if (!isElectronRuntime()) {
+ 1387 | |       return (
+ 1388 | |         <View style={styles.unavailableState}>
+ 1389 | |           <Text style={titleStyle}>{t("workspace.browser.unavailable.title")}</Text>
+ 1390 | |           <Text style={subtitleStyle}>{t("workspace.browser.unavailable.subtitle")}</Text>
+ 1391 | |         </View>
+ 1392 | |       );
+ 1393 | |     }
+ 1394 | |   
+ 1395 | |     return (
+ 1396 | |       <View style={styles.container}>
+ 1397 | |         <View style={styles.chromeRow}>
+ 1398 | |           <View style={styles.chromeLeft}>
+ 1399 | |             <ToolbarButton
+ 1400 | |               label={t("workspace.browser.controls.back")}
+ 1401 | |               disabled={!browser?.canGoBack}
+ 1402 | |               onPress={handleBack}
+ 1403 | |               style={backIconButtonStyle}
+ 1404 | |             >
+ 1405 | |               <ArrowLeft size={16} color={theme.colors.foregroundMuted} />
+ 1406 | |             </ToolbarButton>
+ 1407 | |             <ToolbarButton
+ 1408 | |               label={t("workspace.browser.controls.forward")}
+ 1409 | |               disabled={!browser?.canGoForward}
+ 1410 | |               onPress={handleForward}
+ 1411 | |               style={forwardIconButtonStyle}
+ 1412 | |             >
+ 1413 | |               <ArrowRight size={16} color={theme.colors.foregroundMuted} />
+ 1414 | |             </ToolbarButton>
+ 1415 | |             <ToolbarButton
+ 1416 | |               label={
+ 1417 | |                 browser?.isLoading
+ 1418 | |                   ? t("workspace.browser.controls.stopLoading")
+ 1419 | |                   : t("workspace.browser.controls.refresh")
+ 1420 | |               }
+ 1421 | |               onPress={handleRefresh}
+ 1422 | |               style={baseIconButtonStyle}
+ 1423 | |             >
+ 1424 | |               <RotateCw size={16} color={theme.colors.foregroundMuted} />
+ 1425 | |             </ToolbarButton>
+ 1426 | |           </View>
+ 1427 | |           <View style={styles.urlBarWrap}>
+ 1428 | |             <TextInput
+ 1429 | |               accessibilityLabel={t("workspace.browser.controls.browserUrl")}
+ 1430 | |               autoCapitalize="none"
+ 1431 | |               autoCorrect={false}
+ 1432 | |               onChangeText={setDraftUrl}
+ 1433 | |               onFocus={handleUrlBarFocus}
+ 1434 | |               onSubmitEditing={handleNavigateDraftUrl}
+ 1435 | |               placeholder={t("workspace.browser.controls.enterUrl")}
+ 1436 | |               placeholderTextColor={theme.colors.foregroundMuted}
+ 1437 | |               ref={urlInputRef}
+ 1438 | |               style={urlInputStyle}
+ 1439 | |               initialValue={draftUrl}
+ 1440 | |             />
+ 1441 | |           </View>
+ 1442 | |           <View style={styles.chromeRight}>
+ 1443 | |             <ExtensionsMenu
+ 1444 | |               browserId={browserId}
+ 1445 | |               triggerStyle={baseIconButtonStyle}
+ 1446 | |               tooltipTextStyle={styles.toolbarTooltipText}
+ 1447 | |             />
+ 1448 | |             <DeviceSizeMenu
+ 1449 | |               selectedId={selectedDeviceSizeId}
+ 1450 | |               onSelect={handleSelectDeviceSize}
+ 1451 | |               triggerStyle={baseIconButtonStyle}
+ 1452 | |             />
+ 1453 | |             <ToolbarButton
+ 1454 | |               label={t("workspace.browser.controls.openDevTools")}
+ 1455 | |               onPress={handleOpenDevTools}
+ 1456 | |               style={baseIconButtonStyle}
+ 1457 | |             >
+ 1458 | |               <Wrench size={16} color={theme.colors.foregroundMuted} />
+ 1459 | |             </ToolbarButton>
+ 1460 | |             <ToolbarButton
+ 1461 | |               label={
+ 1462 | |                 selectorMode === "annotate"
+ 1463 | |                   ? t("workspace.browser.controls.cancelSelector")
+ 1464 | |                   : t("workspace.browser.controls.annotateElement")
+ 1465 | |               }
+ 1466 | |               active={selectorMode === "annotate"}
+ 1467 | |               onPress={handleToggleElementSelector}
+ 1468 | |               style={annotateIconButtonStyle}
+ 1469 | |             >
+ 1470 | |               <MousePointer2
+ 1471 | |                 size={16}
+ 1472 | |                 color={
+ 1473 | |                   selectorMode === "annotate" ? theme.colors.accent : theme.colors.foregroundMuted
+ 1474 | |                 }
+ 1475 | |               />
+ 1476 | |             </ToolbarButton>
+ 1477 | |             <ToolbarButton
+ 1478 | |               label={
+ 1479 | |                 selectorMode === "screenshot"
+ 1480 | |                   ? t("workspace.browser.controls.cancelSelector")
+ 1481 | |                   : t("workspace.browser.controls.screenshotElement")
+ 1482 | |               }
+ 1483 | |               active={selectorMode === "screenshot"}
+ 1484 | |               onPress={handleToggleScreenshot}
+ 1485 | |               style={screenshotIconButtonStyle}
+ 1486 | |             >
+ 1487 | |               <Camera
+ 1488 | |                 size={16}
+ 1489 | |                 color={
+ 1490 | |                   selectorMode === "screenshot" ? theme.colors.accent : theme.colors.foregroundMuted
+ 1491 | |                 }
+ 1492 | |               />
+ 1493 | |             </ToolbarButton>
+ 1494 | |           </View>
+ 1495 | |         </View>
+ 1496 | |         {browser?.lastError ? (
+ 1497 | |           <View style={styles.errorRow}>
+ 1498 | |             <Text numberOfLines={1} style={errorTextStyle}>
+ 1499 | |               {browser.lastError}
+ 1500 | |             </Text>
+ 1501 | |           </View>
+ 1502 | |         ) : null}
+ 1503 | |         <View
+ 1504 | |           ref={setWebviewClipNode}
+ 1505 | |           style={webviewWrapStyle}
+ 1506 | |           testID={`browser-webview-clip-${browserId}`}
+ 1507 | |         >
+ 1508 | |           {createElement("div", {
+ 1509 | |             ref: setWebviewHostNode,
+ 1510 | |             style: webviewHostStyle,
+ 1511 | |           })}
+ 1512 | |           {pendingSelection ? (
+ 1513 | |             <BrowserElementAnnotationCard
+ 1514 | |               anchor={webviewClipRef.current}
+ 1515 | |               selection={pendingSelection}
+ 1516 | |               onSubmit={submitAnnotation}
+ 1517 | |               onCancel={cancelAnnotation}
+ 1518 | |             />
+ 1519 | |           ) : null}
+ 1520 | |         </View>
+ 1521 | |       </View>
+ 1522 | |     );
+ 1523 | `-> }
+ 1524 |     
+      `----
+
+  x eslint-plugin-promise(always-return): Each then() should return a value or throw
+      ,-[packages/app/src/screens/workspace/workspace-screen.tsx:1914:17]
+ 1913 |             void removeResidentNativeBrowser(browserId)
+ 1914 | ,->           .then((closedNative) => {
+ 1915 | |               if (!closedNative)
+ 1916 | |                 return getDesktopHost()?.browser?.unregisterWorkspaceBrowser?.(browserId);
+ 1917 | `->           })
+ 1918 |               .catch(console.error);
+      `----
+
+Found 0 warnings and 3 errors.
+Finished in 699ms on 18 files with 177 rules using 2 threads.

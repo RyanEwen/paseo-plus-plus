@@ -1,0 +1,1242 @@
+{
+  "label": "async-sampler-first",
+  "startedAtUtc": "2026-10-15T04:37:05.839Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T04:37:06.715Z",
+      "incrementalAllocatedBytes": 36864,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 4671
+    },
+    {
+      "atUtc": "2026-10-15T04:37:07.728Z",
+      "incrementalAllocatedBytes": 1384448,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 9965
+    },
+    {
+      "atUtc": "2026-10-15T04:37:08.719Z",
+      "incrementalAllocatedBytes": 1388544,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 10893
+    },
+    {
+      "atUtc": "2026-10-15T04:37:09.722Z",
+      "incrementalAllocatedBytes": 1388544,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 11821
+    },
+    {
+      "atUtc": "2026-10-15T04:37:10.141Z",
+      "incrementalAllocatedBytes": 1404928,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 16229
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 2421288,
+      "birth": "4488887",
+      "parent": 2421195,
+      "group": 2421288,
+      "session": 2421288,
+      "state": "R"
+    },
+    {
+      "pid": 2421292,
+      "birth": "4488898",
+      "parent": 2421195,
+      "group": 2421292,
+      "session": 2421292,
+      "state": "R"
+    },
+    {
+      "pid": 2421300,
+      "birth": "4488902",
+      "parent": 2421195,
+      "group": 2421300,
+      "session": 2421300,
+      "state": "R"
+    },
+    {
+      "pid": 2421304,
+      "birth": "4488908",
+      "parent": 2421195,
+      "group": 2421304,
+      "session": 2421304,
+      "state": "Z"
+    },
+    {
+      "pid": 2421347,
+      "birth": "4488913",
+      "parent": 2421195,
+      "group": 2421347,
+      "session": 2421347,
+      "state": "Z"
+    },
+    {
+      "pid": 2421376,
+      "birth": "4488919",
+      "parent": 2421195,
+      "group": 2421376,
+      "session": 2421376,
+      "state": "R"
+    },
+    {
+      "pid": 2421385,
+      "birth": "4488924",
+      "parent": 2421195,
+      "group": 2421385,
+      "session": 2421385,
+      "state": "R"
+    },
+    {
+      "pid": 2421393,
+      "birth": "4488930",
+      "parent": 2421195,
+      "group": 2421393,
+      "session": 2421393,
+      "state": "R"
+    },
+    {
+      "pid": 2421410,
+      "birth": "4489002",
+      "parent": 2421195,
+      "group": 2421410,
+      "session": 2421410,
+      "state": "R"
+    },
+    {
+      "pid": 2421477,
+      "birth": "4489102",
+      "parent": 2421195,
+      "group": 2421477,
+      "session": 2421477,
+      "state": "R"
+    },
+    {
+      "pid": 2421565,
+      "birth": "4489202",
+      "parent": 2421195,
+      "group": 2421565,
+      "session": 2421565,
+      "state": "R"
+    },
+    {
+      "pid": 2421566,
+      "birth": "4489231",
+      "parent": 2421195,
+      "group": 2421566,
+      "session": 2421566,
+      "state": "R"
+    },
+    {
+      "pid": 2421573,
+      "birth": "4489236",
+      "parent": 2421195,
+      "group": 2421573,
+      "session": 2421573,
+      "state": "R"
+    },
+    {
+      "pid": 2421574,
+      "birth": "4489239",
+      "parent": 2421195,
+      "group": 2421574,
+      "session": 2421574,
+      "state": "R"
+    },
+    {
+      "pid": 2421581,
+      "birth": "4489244",
+      "parent": 2421195,
+      "group": 2421581,
+      "session": 2421581,
+      "state": "R"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2421288,
+        "birth": "4488887",
+        "parent": 2421195,
+        "group": 2421288,
+        "session": 2421288,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44888899736759",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44888921129518"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44888927975336"
+      }
+    },
+    {
+      "role": "controlled-node",
+      "identity": {
+        "pid": 2421292,
+        "birth": "4488898",
+        "parent": 2421195,
+        "group": 2421292,
+        "session": 2421292,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44889010922621",
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "44892518894186"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "44892524808523"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2421300,
+        "birth": "4488902",
+        "parent": 2421195,
+        "group": 2421300,
+        "session": 2421300,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44889036432128",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44889060849111"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44889065356481"
+      }
+    },
+    {
+      "role": "controlled-disk-collector",
+      "identity": {
+        "pid": 2421304,
+        "birth": "4488908",
+        "parent": 2421195,
+        "group": 2421304,
+        "session": 2421304,
+        "state": "Z"
+      },
+      "registeredMonotonicNs": "44889098237611",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44889102914310"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44889108336612"
+      }
+    },
+    {
+      "role": "controlled-disk-collector",
+      "identity": {
+        "pid": 2421347,
+        "birth": "4488913",
+        "parent": 2421195,
+        "group": 2421347,
+        "session": 2421347,
+        "state": "Z"
+      },
+      "registeredMonotonicNs": "44889146511032",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44889155693905"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44889161871666"
+      }
+    },
+    {
+      "role": "controlled-disk-collector",
+      "identity": {
+        "pid": 2421376,
+        "birth": "4488919",
+        "parent": 2421195,
+        "group": 2421376,
+        "session": 2421376,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44889210394649",
+      "exit": {
+        "code": 7,
+        "signal": null,
+        "atMonotonicNs": "44889229809417"
+      },
+      "close": {
+        "code": 7,
+        "signal": null,
+        "atMonotonicNs": "44889235216389"
+      }
+    },
+    {
+      "role": "controlled-disk-collector",
+      "identity": {
+        "pid": 2421385,
+        "birth": "4488924",
+        "parent": 2421195,
+        "group": 2421385,
+        "session": 2421385,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44889264989078",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44889286922972"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44889296627071"
+      }
+    },
+    {
+      "role": "controlled-disk-collector",
+      "identity": {
+        "pid": 2421393,
+        "birth": "4488930",
+        "parent": 2421195,
+        "group": 2421393,
+        "session": 2421393,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44889317910726",
+      "exit": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "44892304069798"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "44892309121337"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2421410,
+        "birth": "4489002",
+        "parent": 2421195,
+        "group": 2421410,
+        "session": 2421410,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44890050691750",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44890067329710"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44890078091435"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2421477,
+        "birth": "4489102",
+        "parent": 2421195,
+        "group": 2421477,
+        "session": 2421477,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44891042369524",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44891063077815"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44891068639832"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2421565,
+        "birth": "4489202",
+        "parent": 2421195,
+        "group": 2421565,
+        "session": 2421565,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44892038317251",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44892065024971"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44892070304255"
+      }
+    },
+    {
+      "role": "controlled-disk-collector",
+      "identity": {
+        "pid": 2421566,
+        "birth": "4489231",
+        "parent": 2421195,
+        "group": 2421566,
+        "session": 2421566,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44892329989213",
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "atMonotonicNs": "44892352880786"
+      },
+      "close": {
+        "code": 1,
+        "signal": null,
+        "atMonotonicNs": "44892359664535"
+      }
+    },
+    {
+      "role": "controlled-disk-collector",
+      "identity": {
+        "pid": 2421573,
+        "birth": "4489236",
+        "parent": 2421195,
+        "group": 2421573,
+        "session": 2421573,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44892377970092",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44892383037577"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44892387781231"
+      }
+    },
+    {
+      "role": "controlled-disk-collector",
+      "identity": {
+        "pid": 2421574,
+        "birth": "4489239",
+        "parent": 2421195,
+        "group": 2421574,
+        "session": 2421574,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44892407984841",
+      "exit": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "44892427014862"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "44892431635976"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2421581,
+        "birth": "4489244",
+        "parent": 2421195,
+        "group": 2421581,
+        "session": 2421581,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "44892453700316",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44892485049367"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "44892490696582"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 43597,
+      "refused": true,
+      "listenerBefore": {
+        "port": 43597,
+        "atMonotonicNs": "44892556634204",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:43597",
+        "startedMonotonicNs": "44892556708849",
+        "endedMonotonicNs": "44892557384668"
+      },
+      "listenerAfter": {
+        "port": 43597,
+        "atMonotonicNs": "44892559695175",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    }
+  ],
+  "monitorTimings": {
+    "checkpoint": {
+      "count": 76,
+      "totalMs": 455.5907839999999,
+      "maxMs": 20.3807,
+      "recent": [
+        {
+          "startedMonotonicNs": "44892408071810",
+          "endedMonotonicNs": "44892412287333",
+          "elapsedMs": 4.215523
+        },
+        {
+          "startedMonotonicNs": "44892427019671",
+          "endedMonotonicNs": "44892431605917",
+          "elapsedMs": 4.586246
+        },
+        {
+          "startedMonotonicNs": "44892431638481",
+          "endedMonotonicNs": "44892435700104",
+          "elapsedMs": 4.061623
+        },
+        {
+          "startedMonotonicNs": "44892436064314",
+          "endedMonotonicNs": "44892440877002",
+          "elapsedMs": 4.812688
+        },
+        {
+          "startedMonotonicNs": "44892449167574",
+          "endedMonotonicNs": "44892453683383",
+          "elapsedMs": 4.515809
+        },
+        {
+          "startedMonotonicNs": "44892453734783",
+          "endedMonotonicNs": "44892459521972",
+          "elapsedMs": 5.787189
+        },
+        {
+          "startedMonotonicNs": "44892485058484",
+          "endedMonotonicNs": "44892490636165",
+          "elapsedMs": 5.577681
+        },
+        {
+          "startedMonotonicNs": "44892490702093",
+          "endedMonotonicNs": "44892495415588",
+          "elapsedMs": 4.713495
+        },
+        {
+          "startedMonotonicNs": "44892495613073",
+          "endedMonotonicNs": "44892498262341",
+          "elapsedMs": 2.649268
+        },
+        {
+          "startedMonotonicNs": "44892498848384",
+          "endedMonotonicNs": "44892503752650",
+          "elapsedMs": 4.904266
+        },
+        {
+          "startedMonotonicNs": "44892507952843",
+          "endedMonotonicNs": "44892512928349",
+          "elapsedMs": 4.975506
+        },
+        {
+          "startedMonotonicNs": "44892518899997",
+          "endedMonotonicNs": "44892524769246",
+          "elapsedMs": 5.869249
+        },
+        {
+          "startedMonotonicNs": "44892524813533",
+          "endedMonotonicNs": "44892529514202",
+          "elapsedMs": 4.700669
+        },
+        {
+          "startedMonotonicNs": "44892546990893",
+          "endedMonotonicNs": "44892551582950",
+          "elapsedMs": 4.592057
+        },
+        {
+          "startedMonotonicNs": "44892561619528",
+          "endedMonotonicNs": "44892574588727",
+          "elapsedMs": 12.969199
+        },
+        {
+          "startedMonotonicNs": "44893252745573",
+          "endedMonotonicNs": "44893261076624",
+          "elapsedMs": 8.331051
+        }
+      ]
+    },
+    "collector": {
+      "count": 14,
+      "totalMs": 3662.2447900000006,
+      "maxMs": 3012.804271,
+      "recent": [
+        {
+          "startedMonotonicNs": "44888864056678",
+          "endedMonotonicNs": "44888935345665",
+          "elapsedMs": 71.288987
+        },
+        {
+          "startedMonotonicNs": "44889021720040",
+          "endedMonotonicNs": "44889069734141",
+          "elapsedMs": 48.014101
+        },
+        {
+          "startedMonotonicNs": "44889079419824",
+          "endedMonotonicNs": "44889113040386",
+          "elapsedMs": 33.620562
+        },
+        {
+          "startedMonotonicNs": "44889128534811",
+          "endedMonotonicNs": "44889166699476",
+          "elapsedMs": 38.164665
+        },
+        {
+          "startedMonotonicNs": "44889194378800",
+          "endedMonotonicNs": "44889240950173",
+          "elapsedMs": 46.571373
+        },
+        {
+          "startedMonotonicNs": "44889241361897",
+          "endedMonotonicNs": "44889300898117",
+          "elapsedMs": 59.53622
+        },
+        {
+          "startedMonotonicNs": "44890018941493",
+          "endedMonotonicNs": "44890083033680",
+          "elapsedMs": 64.092187
+        },
+        {
+          "startedMonotonicNs": "44891018530224",
+          "endedMonotonicNs": "44891073868936",
+          "elapsedMs": 55.338712
+        },
+        {
+          "startedMonotonicNs": "44892018614221",
+          "endedMonotonicNs": "44892075559023",
+          "elapsedMs": 56.944802
+        },
+        {
+          "startedMonotonicNs": "44889300958641",
+          "endedMonotonicNs": "44892313762912",
+          "elapsedMs": 3012.804271
+        },
+        {
+          "startedMonotonicNs": "44892313852169",
+          "endedMonotonicNs": "44892364182398",
+          "elapsedMs": 50.330229
+        },
+        {
+          "startedMonotonicNs": "44892364686982",
+          "endedMonotonicNs": "44892393240981",
+          "elapsedMs": 28.553999
+        },
+        {
+          "startedMonotonicNs": "44892393298493",
+          "endedMonotonicNs": "44892435745692",
+          "elapsedMs": 42.447199
+        },
+        {
+          "startedMonotonicNs": "44892440963070",
+          "endedMonotonicNs": "44892495500553",
+          "elapsedMs": 54.537483
+        }
+      ]
+    },
+    "event-loop": {
+      "count": 33,
+      "totalMs": 96.63462799999999,
+      "maxMs": 33.16485,
+      "recent": [
+        {
+          "startedMonotonicNs": "44890887338839",
+          "endedMonotonicNs": "44890887888171",
+          "elapsedMs": 0.549332
+        },
+        {
+          "startedMonotonicNs": "44890987193473",
+          "endedMonotonicNs": "44890987193473",
+          "elapsedMs": 0
+        },
+        {
+          "startedMonotonicNs": "44891087194672",
+          "endedMonotonicNs": "44891087669068",
+          "elapsedMs": 0.474396
+        },
+        {
+          "startedMonotonicNs": "44891187557668",
+          "endedMonotonicNs": "44891187557668",
+          "elapsedMs": 0
+        },
+        {
+          "startedMonotonicNs": "44891287450964",
+          "endedMonotonicNs": "44891287450964",
+          "elapsedMs": 0
+        },
+        {
+          "startedMonotonicNs": "44891387450273",
+          "endedMonotonicNs": "44891388370935",
+          "elapsedMs": 0.920662
+        },
+        {
+          "startedMonotonicNs": "44891488370634",
+          "endedMonotonicNs": "44891489586314",
+          "elapsedMs": 1.21568
+        },
+        {
+          "startedMonotonicNs": "44891589586914",
+          "endedMonotonicNs": "44891593340620",
+          "elapsedMs": 3.753706
+        },
+        {
+          "startedMonotonicNs": "44891693340120",
+          "endedMonotonicNs": "44891693383948",
+          "elapsedMs": 0.043828
+        },
+        {
+          "startedMonotonicNs": "44891793383648",
+          "endedMonotonicNs": "44891793573670",
+          "elapsedMs": 0.190022
+        },
+        {
+          "startedMonotonicNs": "44891893365337",
+          "endedMonotonicNs": "44891893365337",
+          "elapsedMs": 0
+        },
+        {
+          "startedMonotonicNs": "44891993364836",
+          "endedMonotonicNs": "44891994155843",
+          "elapsedMs": 0.791007
+        },
+        {
+          "startedMonotonicNs": "44892094153642",
+          "endedMonotonicNs": "44892094173855",
+          "elapsedMs": 0.020213
+        },
+        {
+          "startedMonotonicNs": "44892194174955",
+          "endedMonotonicNs": "44892195128267",
+          "elapsedMs": 0.953312
+        },
+        {
+          "startedMonotonicNs": "44892295130569",
+          "endedMonotonicNs": "44892295378928",
+          "elapsedMs": 0.248359
+        },
+        {
+          "startedMonotonicNs": "44892395373826",
+          "endedMonotonicNs": "44892412413179",
+          "elapsedMs": 17.039353
+        }
+      ]
+    },
+    "observer": {
+      "count": 33,
+      "totalMs": 176.84877899999995,
+      "maxMs": 21.8397,
+      "recent": [
+        {
+          "startedMonotonicNs": "44890887906955",
+          "endedMonotonicNs": "44890904987366",
+          "elapsedMs": 17.080411
+        },
+        {
+          "startedMonotonicNs": "44890987207161",
+          "endedMonotonicNs": "44890990111363",
+          "elapsedMs": 2.904202
+        },
+        {
+          "startedMonotonicNs": "44891087688351",
+          "endedMonotonicNs": "44891091049461",
+          "elapsedMs": 3.36111
+        },
+        {
+          "startedMonotonicNs": "44891187576852",
+          "endedMonotonicNs": "44891191187347",
+          "elapsedMs": 3.610495
+        },
+        {
+          "startedMonotonicNs": "44891287470648",
+          "endedMonotonicNs": "44891290913587",
+          "elapsedMs": 3.442939
+        },
+        {
+          "startedMonotonicNs": "44891388387645",
+          "endedMonotonicNs": "44891391410283",
+          "elapsedMs": 3.022638
+        },
+        {
+          "startedMonotonicNs": "44891489604926",
+          "endedMonotonicNs": "44891494432520",
+          "elapsedMs": 4.827594
+        },
+        {
+          "startedMonotonicNs": "44891593573570",
+          "endedMonotonicNs": "44891599118724",
+          "elapsedMs": 5.545154
+        },
+        {
+          "startedMonotonicNs": "44891693401259",
+          "endedMonotonicNs": "44891715240959",
+          "elapsedMs": 21.8397
+        },
+        {
+          "startedMonotonicNs": "44891793589380",
+          "endedMonotonicNs": "44891797105134",
+          "elapsedMs": 3.515754
+        },
+        {
+          "startedMonotonicNs": "44891893384549",
+          "endedMonotonicNs": "44891896893198",
+          "elapsedMs": 3.508649
+        },
+        {
+          "startedMonotonicNs": "44891994170853",
+          "endedMonotonicNs": "44891997230114",
+          "elapsedMs": 3.059261
+        },
+        {
+          "startedMonotonicNs": "44892094186363",
+          "endedMonotonicNs": "44892097897942",
+          "elapsedMs": 3.711579
+        },
+        {
+          "startedMonotonicNs": "44892195142476",
+          "endedMonotonicNs": "44892198045937",
+          "elapsedMs": 2.903461
+        },
+        {
+          "startedMonotonicNs": "44892295393737",
+          "endedMonotonicNs": "44892298230255",
+          "elapsedMs": 2.836518
+        },
+        {
+          "startedMonotonicNs": "44892412416786",
+          "endedMonotonicNs": "44892415149316",
+          "elapsedMs": 2.73253
+        }
+      ]
+    }
+  },
+  "budgetTelemetryValid": true,
+  "inputsBefore": {
+    "files": 14555,
+    "changed": []
+  },
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "sampling": {
+    "launched": 6,
+    "coalescedTicks": 0,
+    "pending": false,
+    "closed": true,
+    "lastOutcome": "completed"
+  },
+  "phase": "cleanup-complete",
+  "readOnlySourceAllocatedBaselineBytes": 160624640,
+  "runtimeRoot": "/tmp/pnm-26TEVE",
+  "shortAlias": null,
+  "runtimeLayout": "physical-short-directory",
+  "runtimeDirectoryIdentity": {
+    "dev": 2096,
+    "ino": 5654936
+  },
+  "diagnostic": null,
+  "mode": "async-sampler",
+  "createdPorts": [
+    [
+      "diagnosticPort",
+      43597
+    ]
+  ],
+  "portOwnerAdmissions": [
+    {
+      "name": "diagnosticPort",
+      "port": 43597,
+      "identity": {
+        "pid": 2421195,
+        "birth": "4488776",
+        "parent": 2421193,
+        "group": 2421193,
+        "session": 2421192,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "21",
+          "inode": "8348871"
+        }
+      ],
+      "admittedMonotonicNs": "44888974274946"
+    }
+  ],
+  "diagnosticConnectionBeforeStop": {
+    "outcome": "connected",
+    "startedMonotonicNs": "44888982650696",
+    "endedMonotonicNs": "44888983650343"
+  },
+  "peakIncrementalBytes": 1404928,
+  "asyncSamplingProbe": {
+    "parity": {
+      "roots": [
+        "/tmp/pnm-26TEVE/allocation-probe/source",
+        "/tmp/pnm-26TEVE/allocation-probe/cache",
+        "/tmp/pnm-26TEVE/allocation-probe/evidence"
+      ],
+      "baseline": 12288,
+      "grown": 274432,
+      "reference": 274432
+    },
+    "failures": [
+      "synthetic nonzero",
+      "synthetic malformed",
+      "actual three-second timeout",
+      "synthetic permission output, not an OS permission observation"
+    ],
+    "singleFlight": {
+      "singleFlight": {
+        "launched": 2,
+        "coalescedTicks": 3,
+        "pending": false,
+        "closed": true,
+        "lastOutcome": "failed"
+      },
+      "cancelledAtMonotonicNs": "44892426065610",
+      "actualHeldLifecycle": {
+        "role": "controlled-disk-collector",
+        "identity": {
+          "pid": 2421574,
+          "birth": "4489239",
+          "parent": 2421195,
+          "group": 2421574,
+          "session": 2421574,
+          "state": "R"
+        },
+        "registeredMonotonicNs": "44892407984841",
+        "exit": {
+          "code": null,
+          "signal": "SIGKILL",
+          "atMonotonicNs": "44892427014862"
+        },
+        "close": {
+          "code": null,
+          "signal": "SIGKILL",
+          "atMonotonicNs": "44892431635976"
+        }
+      },
+      "scope": "Actual owned files/du/children and synthetic fault output only; no GUI or native menu proof"
+    }
+  },
+  "exitCode": 0,
+  "cleanupWindow": {
+    "startedMonotonicNs": "44892498727548",
+    "maxMs": 5000,
+    "endedMonotonicNs": "44893261113596",
+    "elapsedMs": 762.4206159999994,
+    "exceeded": false
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "44892507933405",
+      "ports": [
+        {
+          "port": 43597,
+          "atMonotonicNs": "44892507700952",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "8348871",
+              "ownedBy": [
+                {
+                  "pid": 2421195,
+                  "birth": "4488776",
+                  "parent": 2421193,
+                  "group": 2421193,
+                  "session": 2421192,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2421195,
+                "birth": "4488776",
+                "parent": 2421193,
+                "group": 2421193,
+                "session": 2421192,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2421195,
+                "birth": "4488776",
+                "parent": 2421193,
+                "group": 2421193,
+                "session": 2421192,
+                "state": "R"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2421195,
+                "birth": "4488776",
+                "parent": 2421193,
+                "group": 2421193,
+                "session": 2421192,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2421195,
+                "birth": "4488776",
+                "parent": 2421193,
+                "group": 2421193,
+                "session": 2421192,
+                "state": "R"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "21",
+              "inode": "8348871",
+              "target": "socket:[8348871]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "44892546987085",
+      "ports": [
+        {
+          "port": 43597,
+          "atMonotonicNs": "44892546923762",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "8348871",
+              "ownedBy": [
+                {
+                  "pid": 2421195,
+                  "birth": "4488776",
+                  "parent": 2421193,
+                  "group": 2421193,
+                  "session": 2421192,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2421195,
+                "birth": "4488776",
+                "parent": 2421193,
+                "group": 2421193,
+                "session": 2421192,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2421195,
+                "birth": "4488776",
+                "parent": 2421193,
+                "group": 2421193,
+                "session": 2421192,
+                "state": "R"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2421195,
+                "birth": "4488776",
+                "parent": 2421193,
+                "group": 2421193,
+                "session": 2421192,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2421195,
+                "birth": "4488776",
+                "parent": 2421193,
+                "group": 2421193,
+                "session": 2421192,
+                "state": "R"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "21",
+              "inode": "8348871",
+              "target": "socket:[8348871]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "44892561613617",
+      "ports": [
+        {
+          "port": 43597,
+          "atMonotonicNs": "44892561607805",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 14555,
+    "changed": []
+  },
+  "measurementScope": "One-second sample ticks, single-flight allocated-disk collection and100ms process observations. Coalesced ticks and actual collector timings are recorded; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "44892498833455",
+      "endedMonotonicNs": "44892503790424"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "44892503796035",
+      "endedMonotonicNs": "44892512956003"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "44892512959009",
+      "endedMonotonicNs": "44892544830379"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "44892544835388",
+      "endedMonotonicNs": "44892544953919"
+    },
+    {
+      "name": "settle-owned-disk-collection",
+      "startedMonotonicNs": "44892544955322",
+      "endedMonotonicNs": "44892544966444"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "44892544967546",
+      "endedMonotonicNs": "44892544976664"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "44892544977866",
+      "endedMonotonicNs": "44892551647176"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "44892551655592",
+      "endedMonotonicNs": "44892552260372"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "44892552264279",
+      "endedMonotonicNs": "44892552457957"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "44892552487815",
+      "endedMonotonicNs": "44892559722127"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "44892559725233",
+      "endedMonotonicNs": "44892574624897"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "44892574629206",
+      "endedMonotonicNs": "44892574808756"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "44892574815369",
+      "endedMonotonicNs": "44892575522047"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "44892575525253",
+      "endedMonotonicNs": "44892575572546"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "44892575573948",
+      "endedMonotonicNs": "44893252624838"
+    },
+    {
+      "name": "final-ownership-checkpoint",
+      "startedMonotonicNs": "44893252659305",
+      "endedMonotonicNs": "44893261100872"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T04:37:10.898Z",
+  "budgetQualification": "observed samples only; finite coverage"
+}

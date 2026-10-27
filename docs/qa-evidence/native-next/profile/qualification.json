@@ -1,0 +1,31 @@
+{
+  "outcome": "WRITE FAIL at document-start tab assertion; READ NOTRUN",
+  "platform": "Linux ARM64 Electron44.5.1 private authenticated X11",
+  "backend": "Production NativeBrowserViewOwner, no webview backend",
+  "actualHostWindowId": 2,
+  "actualHostContentsId": 2,
+  "actualNativePageContentsIds": [
+    3,
+    4
+  ],
+  "actualUserDataPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-next-profile/profile",
+  "independentGates": {
+    "creatorIdentityProfileRendererClaimRejection": "PASS before failure for actual two native pages",
+    "offlineStoreNotificationShim": "PASS",
+    "contentInjectionBothPages": "PASS",
+    "catalogDisableReenable": "PASS",
+    "sandboxedExtensionPopup": "PASS realChrome storage APIs, sharedsession, noNode/noPaseobridge",
+    "documentStartSelectedAssertion": "FAIL, actual response fields were not logged; cannot claim active=false was runtime observed",
+    "freshSelectedTabAndContentMessaging": "UNQUALIFIED: initial popup promise returned but final fullidentity/messaging assertions not reached",
+    "cookieAndLocalStorageSharingFinalAssertions": "UNRUN",
+    "catalogRestoreAndRestartRetention": "UNRUN because write failed before read",
+    "workerWakeActivityAlarmEventsResourcesFinalSecurityAssertions": "UNRUN",
+    "realReactToolbarMenuThirdPartyCorpus": "UNRUN"
+  },
+  "sourceDiagnosis": "Native identity exists before navigation. Worker stores tabs.get before later explicit selection. Requiring that old snapshot active=true is a fixture ordering defect candidate. Separate snapshot identity and fresh post-selection query before any product policy change.",
+  "warnings": "Native loader reported webNavigation/notifications/contextMenus unknown; own compatibility bridges still require full behavior qualification. Optional permissions and alarms-manifest denials were observed, final assertions were not reached.",
+  "phaseAttempts": 1,
+  "automaticRetry": false,
+  "cleanup": "teardown.json",
+  "freeze": "frozen-source.json; verified unchanged before/after the one pair"
+}

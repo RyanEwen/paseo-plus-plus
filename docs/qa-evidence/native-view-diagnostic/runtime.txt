@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1280 !== 672
+
+    at Object.runNativeViewFixture (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/native-view-fixture.js:139:16)
+    at async main (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:3920:11) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1280,
+  expected: 672,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

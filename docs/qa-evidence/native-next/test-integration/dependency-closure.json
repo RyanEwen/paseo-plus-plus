@@ -1,0 +1,516 @@
+{
+  "status": "AUDITED, SELECTIVE SOURCE RESTORATION PREPARED SEPARATELY; INTEGRATED VALIDATION PENDING",
+  "scope": "Read-only Git/candidate/source audit and bounded publisher/npm metadata only; no restore, install, build, runtime, commit or root mutation",
+  "owningBase": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "combinedHead": "d102f0b89ff876e2dcd51c8937ddde7361eb2973",
+  "combinedUncommittedUi": "before snapshot hashes captured in root assembly manifest; no claim current root is pristine",
+  "removal": {
+    "commit": "8553ec2be2eea9017c706aac184bf98da1455f3a",
+    "subject": "Remove Electron browser extension support ahead of Chromium replacement",
+    "ancestorOfCombined": true,
+    "changedPaths": 97,
+    "statusCounts": {
+      "M": 32,
+      "D": 65
+    },
+    "intentEvidence": "Commit title links removal to old replacement direction. It is evidence of deliberate removal, not evidence of a permanent no-extensions policy. No original user removal instruction found in inspected local decision records. Latest session explicitly approves WCV and practical extensions; coordinator must reconcile this before selecting restoration scope."
+  },
+  "acceptedPacket": {
+    "path": ".dev/native-browser-zoom-handoff/source.patch",
+    "sha256": "1ab9554a64ad9d1e90ae5cfc309c439737105be400f4f9b22c8c6228673ca980",
+    "paths": 46,
+    "unchanged": true
+  },
+  "candidate": {
+    "path": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/.dev/user-test-delivery/browser-assembly/candidate",
+    "manifestSha256": "6fd3ad4625c5d1a0aaa3fd02585fba198b4d6bb4ad80a72d2af214248db148e1",
+    "notApplied": true,
+    "conflictFiles": [
+      "CLAUDE.md",
+      "packages/app/src/desktop/host.ts",
+      "packages/desktop/capture-harness/main.js",
+      "packages/desktop/capture-harness/worker-activity-fixture.js",
+      "packages/desktop/e2e/browser-tabs.e2e.mjs",
+      "packages/desktop/src/main.ts",
+      "packages/desktop/src/preload.ts"
+    ],
+    "beforeSnapshotStillMatchesRoot": true,
+    "rootChangedSinceSnapshot": []
+  },
+  "missingDeletedPaths": {
+    "packages/app/src/components/icons/browser-extensions-icon.tsx": {
+      "baseSha256": "379815b075e844c29c2965143e43527810d4189ce61b22c53f4cbaa9a236774c",
+      "bytes": 689,
+      "test": false
+    },
+    "packages/app/src/desktop/browser/pane/extensions-menu.electron.tsx": {
+      "baseSha256": "7b06a823f67824e5641246572bc898423b3b5b3531c05488a1a473296774d511",
+      "bytes": 5822,
+      "test": false
+    },
+    "packages/app/src/desktop/browser/settings/extensions-section.tsx": {
+      "baseSha256": "ebe5b07a7bbc375c1ed4e2fd333809fd390cd78d7b004d3ce2b32357959c0420",
+      "bytes": 7301,
+      "test": false
+    },
+    "packages/app/src/desktop/browser/settings/index.tsx": {
+      "baseSha256": "6159bfaffba90d02207da38c605ed3614e45c11e772776eaffa9cabcefa08f6b",
+      "bytes": 379,
+      "test": false
+    },
+    "packages/desktop/capture-harness/alarm-extension/background.js": {
+      "baseSha256": "d16dca3d7671e38d4fb0dec0b8150773ceaebcf4be8fff2c76b6ceab66cad86e",
+      "bytes": 1159,
+      "test": false
+    },
+    "packages/desktop/capture-harness/alarm-extension/manifest.json": {
+      "baseSha256": "b228b7a80b63ef204eefacec4ae06c3364071a8db56012e36a76e5411f1ca336",
+      "bytes": 187,
+      "test": false
+    },
+    "packages/desktop/capture-harness/alarm-extension/popup.html": {
+      "baseSha256": "35384b7a647c402492494b9b91de50a9290ba3a453aac1a3ae2707127e79900b",
+      "bytes": 87,
+      "test": false
+    },
+    "packages/desktop/capture-harness/alarm-fixture.js": {
+      "baseSha256": "de5e808e03de07e97ba1e3485b221a03b5602bdac3c62877a2a43ce67d6a7bf8",
+      "bytes": 2654,
+      "test": false
+    },
+    "packages/desktop/capture-harness/compatibility-extension/background.js": {
+      "baseSha256": "b2377ec744a9532c5ad146bccb4ead3cfda7b7b7c6d96fe279486747fa227d12",
+      "bytes": 4859,
+      "test": false
+    },
+    "packages/desktop/capture-harness/compatibility-extension/content.js": {
+      "baseSha256": "110fc417c88a715c38c125dcd0f24003db472017d7ec9fecef250154ca31e4e4",
+      "bytes": 383,
+      "test": false
+    },
+    "packages/desktop/capture-harness/compatibility-extension/manifest.json": {
+      "baseSha256": "e74d96fca13889ba13ae8a830cf21549ce73ef0388a66f3aaa450c59185dc6bc",
+      "bytes": 720,
+      "test": false
+    },
+    "packages/desktop/capture-harness/compatibility-extension/popout.html": {
+      "baseSha256": "a0bf5ffddf84846b0805cef116e448efa197864852f7176fc5e288317dc6c154",
+      "bytes": 230,
+      "test": false
+    },
+    "packages/desktop/capture-harness/compatibility-extension/popout.js": {
+      "baseSha256": "6f0e2537857bb5a109bfbae0a29acfff1c27e2cb5372f7b15a41cbfbcda59d19",
+      "bytes": 671,
+      "test": false
+    },
+    "packages/desktop/capture-harness/compatibility-extension/popup.html": {
+      "baseSha256": "745e0af84ac885b126b001050b33cdef0190a39a5b6d54be710c1ed21f836e33",
+      "bytes": 121,
+      "test": false
+    },
+    "packages/desktop/capture-harness/compatibility-extension/popup.js": {
+      "baseSha256": "5d1011edbfd7f9ebfb5d21e34c45597f82cbb93e35fa53322eca2841b4cf2fa5",
+      "bytes": 1146,
+      "test": false
+    },
+    "packages/desktop/capture-harness/compatibility-extension/public.html": {
+      "baseSha256": "7d99452d056a598ffe03e18f1d589f74a46fd06da3d20066859b0eabf1ae000e",
+      "bytes": 123,
+      "test": false
+    },
+    "packages/desktop/capture-harness/compatibility-extension/public.js": {
+      "baseSha256": "74049bc9949278f2c31e52f0803d2d984388e61800b0475f4a08a24ae584a03b",
+      "bytes": 351,
+      "test": false
+    },
+    "packages/desktop/capture-harness/event-subscription-extension/background.js": {
+      "baseSha256": "1441ab99fc888dc5b54b5b5cc39cff8900b6f7a42fd4783faeddbbe37e053f6a",
+      "bytes": 1500,
+      "test": false
+    },
+    "packages/desktop/capture-harness/event-subscription-extension/manifest.json": {
+      "baseSha256": "07cf2d68ad108923d6cd3b4299e39f20a6b949cc3559d2d3d5a672d4830058a3",
+      "bytes": 189,
+      "test": false
+    },
+    "packages/desktop/capture-harness/event-subscription-extension/popup.html": {
+      "baseSha256": "4c15aee92e619a1203f0668eb7e716a218c6a30560d013e47a85ccfcd8e51ef8",
+      "bytes": 67,
+      "test": false
+    },
+    "packages/desktop/capture-harness/event-subscription-fixture.js": {
+      "baseSha256": "720d17e7d8d580824e485633793448375cc7d2ea40d2a7b4021f37f58deff24a",
+      "bytes": 5987,
+      "test": false
+    },
+    "packages/desktop/capture-harness/extension-popout-fixture.js": {
+      "baseSha256": "f3de55faf793635cc2555dc05df22dab3a53d18a0986405c9506134d5ad871de",
+      "bytes": 6218,
+      "test": false
+    },
+    "packages/desktop/capture-harness/extension/content.js": {
+      "baseSha256": "b70e0186dae97341ccad894a1f466a4a4fead1b55ecd12df33ce0ba08eb360d2",
+      "bytes": 67,
+      "test": false
+    },
+    "packages/desktop/capture-harness/extension/manifest.json": {
+      "baseSha256": "dfd175c03adf81db71c1743926021d38fe223b3a9aed977b4bae3172d25d0b64",
+      "bytes": 310,
+      "test": false
+    },
+    "packages/desktop/capture-harness/extension/popup.html": {
+      "baseSha256": "632a4e59dbb537c2739c325db0089bed19b211a811ff2d3c09260f4b08d40f27",
+      "bytes": 204,
+      "test": false
+    },
+    "packages/desktop/capture-harness/extension/popup.js": {
+      "baseSha256": "31683b81a71558a7178671fe459f38a069c4aa5a71ccc4906a81d66fee24304a",
+      "bytes": 511,
+      "test": false
+    },
+    "packages/desktop/capture-harness/generic-window-extension/document.html": {
+      "baseSha256": "42b6317e596d9da99b9049f73dda171fe34b74987b55b93da837ea3196f8ba0a",
+      "bytes": 192,
+      "test": false
+    },
+    "packages/desktop/capture-harness/generic-window-extension/document.js": {
+      "baseSha256": "be8fca58707ad2b7669327d1db9094e91d9d80491fa0306c70c8698c93a6eeb9",
+      "bytes": 360,
+      "test": false
+    },
+    "packages/desktop/capture-harness/generic-window-extension/manifest.json": {
+      "baseSha256": "c9d8c2623a2691352189563d9e5b8b8d5bcf93509e189ad8dc94ca59d901b55b",
+      "bytes": 169,
+      "test": false
+    },
+    "packages/desktop/capture-harness/generic-window-extension/popup.html": {
+      "baseSha256": "e49ea34abe2cfa30eb4152e5077eebb0b0b25effebfb2b45307324b5046dbfb4",
+      "bytes": 178,
+      "test": false
+    },
+    "packages/desktop/capture-harness/generic-window-extension/popup.js": {
+      "baseSha256": "71a25d4bf259c2c5f4035f438c9ca15f61b85e1e8ff86bab3ef578f16b326fbe",
+      "bytes": 112,
+      "test": false
+    },
+    "packages/desktop/capture-harness/generic-window-fixture.js": {
+      "baseSha256": "3f05ea9369b9284b5bdfcbcb879ecdb017e3765c1d75079417a9d51603312b39",
+      "bytes": 5526,
+      "test": false
+    },
+    "packages/desktop/capture-harness/worker-activity-extension/background.js": {
+      "baseSha256": "09a99f54b3df88929bd22b756bd402e892926b380deebb86e97450c01ccf6cc4",
+      "bytes": 1858,
+      "test": false
+    },
+    "packages/desktop/capture-harness/worker-activity-extension/manifest.json": {
+      "baseSha256": "a63f1a04b2f6dc10bba4021851d2741512edf11ee14843676324d4d14bac6ddf",
+      "bytes": 148,
+      "test": false
+    },
+    "packages/desktop/e2e/browser-extensions.electron.mjs": {
+      "baseSha256": "56509ee3c0b5917935fc31e68e650033a1cc0c54f3a2d7b93fcfaa806878b8a4",
+      "bytes": 7191,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/actions.ts": {
+      "baseSha256": "ca00bb7a23e7b98307fb1f1ba188c77dd0404b10f4face449a0288f563c9b1f1",
+      "bytes": 3507,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/alarms.test.ts": {
+      "baseSha256": "ace653908cf9a29f4b78c3748d44d399d7ed41506bac58cc7af6517e7273e50f",
+      "bytes": 14027,
+      "test": true
+    },
+    "packages/desktop/src/features/browser-extensions/alarms.ts": {
+      "baseSha256": "986a3ba6b3ee70e2549a5823d5a0db69d79622cd4ae1344ce3e23458f9e90564",
+      "bytes": 12991,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/atomic-json.ts": {
+      "baseSha256": "197985979f9dc8355b1b228ba111ebc182f6ced32042e66e55233665e83fdce8",
+      "bytes": 513,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/catalog.test.ts": {
+      "baseSha256": "e10ce1750b59051ccbdac90ac895a6de90a9691d8e5bce0e175ccaa540029778",
+      "bytes": 6335,
+      "test": true
+    },
+    "packages/desktop/src/features/browser-extensions/catalog.ts": {
+      "baseSha256": "ab2143a9782d811c88045e4aa250ee7484eedef3faf758d2bb6f6af5ef84e1a6",
+      "bytes": 6584,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/compatibility-preload.ts": {
+      "baseSha256": "87a77cb1bd63cf142f2479416eb3030019042a7d4da57190ebf12f7c84ae1fba",
+      "bytes": 13122,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/compatibility.ts": {
+      "baseSha256": "8306e6fb16a1c241b311f2303a931c656ae43d1d8bf1460ab3522372fdd838d3",
+      "bytes": 17917,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/context-menus.test.ts": {
+      "baseSha256": "08f4b827fd44d72d4d926a5567bff24cb182802f44ec6c49abe59a4b573ba3b7",
+      "bytes": 13175,
+      "test": true
+    },
+    "packages/desktop/src/features/browser-extensions/context-menus.ts": {
+      "baseSha256": "a879e16c6cfcb0c00761ba5563e1f77d2ee01d105ddf2cbec1ab52c7ac731a82",
+      "bytes": 15328,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/document-window.ts": {
+      "baseSha256": "f7069434cbd3fc485da3054d95cf152eda348ab7f058a719b52b1a15f7c05b49",
+      "bytes": 2533,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/events.ts": {
+      "baseSha256": "b5a4f26116eb96cbf9e1a6b9db567209fee48d70adfe76abc6b742d0e6fc3356",
+      "bytes": 3445,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/frames.ts": {
+      "baseSha256": "e0bd02ea7262cea34eb6a1b6f030b257d33dd72afe5ba8294a6c3868d3328924",
+      "bytes": 581,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/host-patterns.test.ts": {
+      "baseSha256": "7ee243e368575072a03abf0fb889ce8d58883f75eff62860a2e02bae100bcdc1",
+      "bytes": 2581,
+      "test": true
+    },
+    "packages/desktop/src/features/browser-extensions/host-patterns.ts": {
+      "baseSha256": "e280a890406bd71f0e2e258de99ca8458a1bef53f9df6074f711a4a3cbd5f269",
+      "bytes": 3181,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/index.ts": {
+      "baseSha256": "bdb7816b127f1ad5e633708a7050818c8745635c9942b5eb250dc05aa0b00c51",
+      "bytes": 7362,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/manifest.test.ts": {
+      "baseSha256": "c4bb2f22519345e40ce5b54018d52840b9009530c5585fde60b18c62011f3f77",
+      "bytes": 951,
+      "test": true
+    },
+    "packages/desktop/src/features/browser-extensions/manifest.ts": {
+      "baseSha256": "823a6459ba679b30431d22815e2aeb4722ca128216b2fb57a2518a66aebebcff",
+      "bytes": 954,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/navigation.ts": {
+      "baseSha256": "1661102aa45ee1d999f8f3419348be66c7600995267785ac437f43bb2e66d6ba",
+      "bytes": 2586,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/notifications.ts": {
+      "baseSha256": "ca4d822fb4770e9fd2ec9671380f7574f70bb15564b7622c830b354800c5d77d",
+      "bytes": 2610,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/tab-access.test.ts": {
+      "baseSha256": "392b49eab639d7fc51a3842ac1829b19c84320f0477294d663f18267fa3d1a33",
+      "bytes": 5117,
+      "test": true
+    },
+    "packages/desktop/src/features/browser-extensions/tab-access.ts": {
+      "baseSha256": "47f83bac512b490667df2c7981436a67f0cfaa4369668a16bfe8006a0a062795",
+      "bytes": 2475,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/tab-observation.ts": {
+      "baseSha256": "0cfacae3ff45e8bf11d223060f081898fb887c976a760919701954150b2c4fa7",
+      "bytes": 2186,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/tab-projection.ts": {
+      "baseSha256": "be4c471d50d7fcdda962de6c82213eff7e00c7efeb02835ac63eb4dcf8586150",
+      "bytes": 2111,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/tabs.ts": {
+      "baseSha256": "1440dee38c354cdf6f9c85a97d9401eef5e4635a9372713fb07f15c177e5401c",
+      "bytes": 4668,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/windows.ts": {
+      "baseSha256": "31558069dc8e6fa9fd259dbbf46005e89d70d0f43b4ba368f8dfa79a61464bab",
+      "bytes": 13931,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/worker-activity-preload.ts": {
+      "baseSha256": "29d981cfe99c7388188c13d66e09fbfeb31b2894da202e252ca5125b7d5758c6",
+      "bytes": 2472,
+      "test": false
+    },
+    "packages/desktop/src/features/browser-extensions/worker-activity.ts": {
+      "baseSha256": "da0fb48df490e8983467e67428fb716ace38648d94f77d4e4d7cb1d9507ee627",
+      "bytes": 1907,
+      "test": false
+    },
+    "patches/electron-chrome-web-store+0.13.0.patch": {
+      "baseSha256": "0e92dabb439bcac667bdd2f920ea5ca05938ae9f5c6677c668076a8f49c49976",
+      "bytes": 1007,
+      "test": false
+    }
+  },
+  "missingGroups": {
+    "desktopExtensionModules": 28,
+    "desktopProductionModules": 22,
+    "desktopUnitSuites": 6,
+    "harnessFilesAssets": 30,
+    "rendererUi": 4,
+    "e2e": 1,
+    "patch": 1,
+    "total": 64
+  },
+  "modifiedRemovalPathsToReview": [
+    "docs/architecture.md",
+    "docs/browser-capture-harness.md",
+    "package-lock.json",
+    "packages/app/src/desktop/browser/pane/index.electron.tsx",
+    "packages/app/src/desktop/browser/resident-webviews.browser.test.ts",
+    "packages/app/src/desktop/browser/resident-webviews.ts",
+    "packages/app/src/desktop/host.ts",
+    "packages/app/src/i18n/resources/ar.ts",
+    "packages/app/src/i18n/resources/en.ts",
+    "packages/app/src/i18n/resources/es.ts",
+    "packages/app/src/i18n/resources/fr.ts",
+    "packages/app/src/i18n/resources/ja.ts",
+    "packages/app/src/i18n/resources/ko.ts",
+    "packages/app/src/i18n/resources/pt-BR.ts",
+    "packages/app/src/i18n/resources/ru.ts",
+    "packages/app/src/i18n/resources/zh-CN.ts",
+    "packages/app/src/screens/settings-screen.tsx",
+    "packages/app/test-stubs/lucide-react-native.ts",
+    "packages/desktop/capture-harness/index.html",
+    "packages/desktop/capture-harness/main.js",
+    "packages/desktop/e2e/browser-tabs.e2e.mjs",
+    "packages/desktop/package.json",
+    "packages/desktop/src/features/browser-webviews/index.test.ts",
+    "packages/desktop/src/features/browser-webviews/index.ts",
+    "packages/desktop/src/features/browser-webviews/registry.test.ts",
+    "packages/desktop/src/features/browser-webviews/registry.ts",
+    "packages/desktop/src/features/browser-webviews/window-open.test.ts",
+    "packages/desktop/src/features/browser-webviews/window-open.ts",
+    "packages/desktop/src/main.ts",
+    "packages/desktop/src/preload.ts",
+    "public-docs/browser.md",
+    "scripts/postinstall-patches.mjs"
+  ],
+  "cleanMergeBehaviorLosses": [
+    "Candidate main has no await registerBrowserExtensions() startup call, so restoring imports/modules alone does not load persistent catalog or install compatibility/worker preloads/settings IPC.",
+    "Candidate main builds standard context items only, dropping buildBrowserExtensionContextMenuItems wiring.",
+    "Candidate renderer pane has no ExtensionsMenu and root settings retains only BrowserDataSection; restoring files alone does not restore action/settings workflows.",
+    "Candidate host extensions bridge references removed DesktopBrowserExtension and DesktopBrowserExtensionAction types.",
+    "Candidate browser-webviews index lacks isPreparedPaseoBrowserWebContents export; restored compatibility.ts imports it. Its tabs.get requires registry.waitForRegistration; restored tabs.ts requires registry.subscribe. Both were removed from registry.ts.",
+    "Extension-aware profile-scoped subframe navigation policy was removed from window-open.ts/index.ts; restoring compiler closure alone still blocks extension frames.",
+    "Settings locale keys, settings entry, icon/test stub and Store patch postinstall hook are absent. Modified source must be integrated selectively, preserving newer combined UI.",
+    "Restored capture/profile entry imports deleted helper JS and needs manifests/HTML/scripts. Existing e2e source imports deleted browser-extensions.electron.mjs. Native-only branch does not eliminate static module resolution or profile corpus dependencies."
+  ],
+  "package": {
+    "name": "electron-chrome-web-store",
+    "currentStableRegistryVersion": "0.13.0",
+    "registryUrl": "https://registry.npmjs.org/electron-chrome-web-store/latest",
+    "registryMetadataBytes": 1989,
+    "registryMetadataSha256": "95821c838a78c5d6fd9c137d956c9234621d000b30801801a2822c4353bcc541",
+    "versionConstraintInOldDesktop": "^0.13.0",
+    "resolvedVersion": "0.13.0",
+    "integrity": "sha512-2haYZKPo+Hnkcffxae1QxTu9usYDz0KGl1vUlgTSLYgfuILPVymMoGKDk4RUFG0CJLVS40VLnY+FifT7UxUJFw==",
+    "unpackedBytesPublisherMetadata": 113471,
+    "license": "MIT",
+    "archiveDownloaded": false,
+    "installed": false,
+    "historicalLockRecordsRemoved": [
+      {
+        "path": "node_modules/@types/chrome",
+        "oldVersion": "0.0.287",
+        "license": "MIT",
+        "integrity": "sha512-wWhBNPNXZHwycHKNYnexUcpSbrihVZu++0rdp6GEk5ZgAglenLx+RwdEouh6FrHS0XQiOxSd62yaujM1OoQlZQ==",
+        "presentInTargetLock": false
+      },
+      {
+        "path": "node_modules/@types/filesystem",
+        "oldVersion": "0.0.36",
+        "license": "MIT",
+        "integrity": "sha512-vPDXOZuannb9FZdxgHnqSwAG/jvdGM8Wq+6N4D/d80z+D4HWH+bItqsZaVRQykAn6WEVeEkLm2oQigyHtgb0RA==",
+        "presentInTargetLock": false
+      },
+      {
+        "path": "node_modules/@types/filewriter",
+        "oldVersion": "0.0.33",
+        "license": "MIT",
+        "integrity": "sha512-xFU8ZXTw4gd358lb2jw25nxY9QAgqn2+bKKjKOYfNCzN4DKCFetK7sPtrlpg66Ywe3vWY9FNxprZawAh9wfJ3g==",
+        "presentInTargetLock": false
+      },
+      {
+        "path": "node_modules/@types/har-format",
+        "oldVersion": "1.2.16",
+        "license": "MIT",
+        "integrity": "sha512-fluxdy7ryD3MV6h8pTfTYpy/xQzCFC7m89nOH9y94cNqJ1mDIDPut7MnRHI3F6qRmh/cT2fUjG1MLdCNb4hE9A==",
+        "presentInTargetLock": false
+      },
+      {
+        "path": "node_modules/adm-zip",
+        "oldVersion": "0.5.18",
+        "license": "MIT",
+        "integrity": "sha512-ufJnssQGbxzLNS1Ho9bCtX4rQKCCvoVuDLHoJyc3F9dOGDB4BkWs2Ci0kv53lqocAEQ/Cbi+I2XCsNYGqVYqng==",
+        "presentInTargetLock": false
+      },
+      {
+        "path": "node_modules/electron-chrome-web-store",
+        "oldVersion": "0.13.0",
+        "license": "MIT",
+        "integrity": "sha512-2haYZKPo+Hnkcffxae1QxTu9usYDz0KGl1vUlgTSLYgfuILPVymMoGKDk4RUFG0CJLVS40VLnY+FifT7UxUJFw==",
+        "presentInTargetLock": false
+      },
+      {
+        "path": "node_modules/pbf",
+        "oldVersion": "4.0.2",
+        "license": "BSD-3-Clause",
+        "integrity": "sha512-J0ajxARhZfpUEebxYs1vhMGMuLSXtBe1e+fFPDrf2uA2hgo+UshKfNUWOz92HJNz6/NFEXseQPddnHkTreWRqg==",
+        "presentInTargetLock": false
+      },
+      {
+        "path": "node_modules/protocol-buffers-schema",
+        "oldVersion": "3.6.1",
+        "license": "MIT",
+        "integrity": "sha512-VG2K63Igkiv9p76tk1lilczEK1cT+kCjKtkdhw1dQZV3k3IXJbd3o6Ho8b9zJZaHSnT2hKe4I+ObmX9w6m5SmQ==",
+        "presentInTargetLock": false
+      },
+      {
+        "path": "node_modules/resolve-protobuf-schema",
+        "oldVersion": "2.1.0",
+        "license": "MIT",
+        "integrity": "sha512-kI5ffTiZWmJaS/huM8wZfEMer1eRd7oJQhDuxeCLe3t7N7mX3z94CN0xPxBQxFYQTSNz9T0i+v6inKqSdK8xrQ==",
+        "presentInTargetLock": false
+      }
+    ],
+    "note": "debug was already shared and is not one of the nine removed lock records. unzip-crx-3 remained for React DevTools and is not a missing extension dependency. Current registry confirms 0.13.0; no new pin/install selected."
+  },
+  "licenseBoundary": {
+    "webStore": "Publisher package manifest and package README explicitly MIT; monorepo README says most packages MIT except electron-chrome-extensions. Do not import that separate package or assign the monorepo GPL license to this MIT package. Preserve applicable copyright/notices and transitive BSD/MIT texts in distribution.",
+    "primarySources": [
+      "https://raw.githubusercontent.com/samuelmaddock/electron-browser-shell/master/packages/electron-chrome-web-store/package.json",
+      "https://raw.githubusercontent.com/samuelmaddock/electron-browser-shell/master/packages/electron-chrome-web-store/README.md",
+      "https://raw.githubusercontent.com/samuelmaddock/electron-browser-shell/master/README.md"
+    ],
+    "paseoCompatibility": "Existing repository-owned source inherits Paseo license; no electron-chrome-extensions dependency in old or proposed closure. Third-party provenance still must be retained.",
+    "nativeView": "Accepted Microsoft MIT source notice and packaging resource remain required.",
+    "packaging": "Store preload must be present under production node_modules; own compiled compatibility-preload.js and worker-activity-preload.js must be emitted beside compatibility.js. No packaged artifact examined/built."
+  },
+  "dataAndPolicy": "Keep persist:paseo-browser and existing userData browser-extensions.json, browser-extensions directories, alarm/context-menu stores. Do not delete/rewrite data or attach live profile. Old Store loadExtensions:false/autoUpdate:false stay explicit, not silently enabled. Restore must not re-enable disabled catalog entries or widen sender/session/permission checks.",
+  "recommendation": "Hold current candidate. Prepare a separate dependency-closed port of selected native pane plus audited practical extension support against d102+combined UI, if coordinator confirms latest approved scope supersedes temporary removal. Do not whole-commit-revert 8553ec2 or choose theirs for all conflicts. A pane-only no-extensions candidate is a separately disclosed temporary test scope, not this feature or its accepted profile qualification.",
+  "validationAfterSourceClosure": "New source/lock/patch provenance and semantic diff review first. Then separately admitted focused affected existing suites, targeted lint, desktop/app TC, owning build and Electron-mode real-pane/profile/menu QA. Prior ca7 green results are evidence, not qualification of this new integration. Root APK/plain web remains independent.",
+  "scopeResolution": {
+    "relay": "fc615e23-443a-4d3a-bfad-9a33d1be666f",
+    "approved": "WCV practical extensions; temporary removal superseded",
+    "sourcePort": "d102-port.json",
+    "rootApplied": false
+  }
+}

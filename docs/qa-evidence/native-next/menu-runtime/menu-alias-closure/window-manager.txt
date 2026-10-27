@@ -1,0 +1,2 @@
+Openbox-Message: Unable to find a valid menu file "menu.xml"
+X connection to :28758 broken (explicit kill or server shutdown).

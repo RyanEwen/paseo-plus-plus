@@ -1,0 +1,34 @@
+{
+  "status": "SOURCE/ADMISSION READY, runtime UNRUN",
+  "command": "taskset -c 0,1 node --import tsx docs/qa-evidence/native-next/prepared-runtime.ts minimized minimized-first",
+  "sourceFreeze": "frozen-source-dist.json",
+  "staticProvenance": "../zoom-policy/qualification.json",
+  "existingFixture": "packages/desktop/capture-harness/native-view-fixture.js runNativeViewFixture gate=minimized",
+  "producerDist": "same qualified owner94e2bb587173ff4089b465f4cf77db3f9c047066888d5a7c16627bfe5d17ec0d, no build needed",
+  "preconditions": [
+    "fresh in-memory page/session and owned disk profile",
+    "authenticated private Xlib+WM admission",
+    "actual isMinimized true, no request/event-only inference",
+    "observed guest/host zoom1, fixed672x1497",
+    "same native identity and draft/cookie across hidden/minimized/normal restore"
+  ],
+  "runtimeRequiresSeparateGrant": true,
+  "productExecutableChangesSinceAcceptedZoom": false,
+  "pendingIndependentGates": [
+    "DPR1.5",
+    "actualReact nonunit frame/shadow/draft",
+    "guest pagezoom1.25",
+    "native Windows/macOS",
+    "menu integration"
+  ],
+  "budget": {
+    "cpus": 2,
+    "watchdogSeconds": 45,
+    "hardMiB": 256,
+    "stopMiB": 220,
+    "PNGcount": 3,
+    "PNGMiB": 64,
+    "logMiB": 4,
+    "samplerSeconds": 1
+  }
+}

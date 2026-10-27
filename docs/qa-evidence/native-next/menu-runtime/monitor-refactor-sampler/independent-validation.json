@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "journalCreationBeforeStop": true,
+    "journalBirthMatches": true,
+    "expectedReason": true,
+    "budgetUnqualified": true,
+    "partialAndFinal": true,
+    "journalBounded": true,
+    "birthGone1367508": true,
+    "portRefused36473": true,
+    "profileGone": true,
+    "aliasGone": true,
+    "noNativeFields": true,
+    "noCleanupErrors": true,
+    "allInputsUnchanged": true
+  },
+  "births": [
+    {
+      "pid": 1367508,
+      "expectedBirth": "2824566",
+      "actualBirth": null
+    }
+  ],
+  "ports": [
+    {
+      "port": 36473,
+      "connectErrno": 111
+    }
+  ],
+  "passed": true,
+  "clockPolicy": "Journal ordering uses monotonicNs; UTC clock changed during fixture."
+}

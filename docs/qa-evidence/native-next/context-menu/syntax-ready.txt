@@ -1,0 +1,3 @@
+packages/desktop/capture-harness/main.js: 0
+packages/desktop/capture-harness/native-input-fixture.js: 0
+Python AST PASS; no bytecode written

@@ -1,0 +1,45 @@
+{
+  "hashesUnchanged": true,
+  "recordedOwnedPids": [
+    812505,
+    812513,
+    812541
+  ],
+  "remainingRecordedPids": [],
+  "originalDetachedGroup": 812541,
+  "remainingGroupMembers": [],
+  "serverPortReceipts": [
+    {
+      "stage": "server-port",
+      "status": "listening",
+      "recordedAtUtc": "2026-10-14T20:53:51.810Z",
+      "host": "127.0.0.1",
+      "port": 46075
+    },
+    {
+      "stage": "server-port",
+      "status": "closed",
+      "recordedAtUtc": "2026-10-14T20:53:52.268Z",
+      "host": "127.0.0.1",
+      "port": 46075
+    }
+  ],
+  "displaySocketRemoved": true,
+  "authorityRemoved": true,
+  "shortAliasRemoved": true,
+  "runtimeProfileRemoved": true,
+  "pidSamplingLimit": "Subsecond fixture completed before first1s sampler; one Electron group PID recorded. Postrun entire original group scanned separately; no universal descendant-birth claim.",
+  "peakSamplingLimit": "peakIncrementalBytes0 means no periodic disk sample before exit, not measured zero peak; retained output21403B at runner finish.",
+  "namedPortTcpVerification": {
+    "command": "ss -ltnp 'sport = :46075'",
+    "exitCode": 0,
+    "listeners": []
+  },
+  "pngFiles": [
+    {
+      "path": "direct-host-composition.png",
+      "bytes": 7253
+    }
+  ],
+  "logBytes": 5365
+}

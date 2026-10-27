@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/app/src/desktop/browser/native-page.electron.ts packages/desktop/capture-harness/native-view-fixture.js docs/qa-evidence/native-next/prepared-runtime.ts
+
+Finished in 20ms on 3 files using 2 threads.

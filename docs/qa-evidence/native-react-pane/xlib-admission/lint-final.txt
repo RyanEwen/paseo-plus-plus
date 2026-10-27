@@ -1,0 +1,6 @@
+
+> paseo@0.11.1 lint
+> oxlint docs/qa-evidence/native-react-pane/xlib-admission/runner-source.ts
+
+Found 0 warnings and 0 errors.
+Finished in 25ms on 1 file with 177 rules using 2 threads.

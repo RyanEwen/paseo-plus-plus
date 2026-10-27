@@ -1,0 +1,30 @@
+PASS Store notifications retain the Electron shim after extension activation
+PASS browser profile extension content scripts execute in both resident browser pages
+PASS browser profile extensions disable and re-enable without restarting Paseo
+PASS extension popup loads real Chrome APIs with shared persistent storage and no app privileges
+(node:534557) ExtensionLoadWarning: Warnings loading extension at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/compatibility-extension:
+  Permission 'webNavigation' is unknown.
+  Permission 'notifications' is unknown.
+  Permission 'contextMenus' is unknown.
+
+(Use `electron --trace-warnings ...` to show where the warning was created)
+Error occurred in handler for 'paseo:extension-compatibility': Error: Optional extension permissions are not supported in Paseo.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:296:19)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+Error occurred in handler for 'paseo:extension-compatibility': Error: The alarms permission is required.
+    at request (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:332:23)
+    at /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-extensions/compatibility.js:342:16
+    at Session.<anonymous> (node:electron/js2c/browser_init:1:118964)
+    at Session.emit (node:events:514:28)
+FAIL extension tabs.get did not share the selected browser's actual window identity
+Error: extension tabs.get did not share the selected browser's actual window identity
+    at fail (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:399:9)
+    at assertBrowserTabIdentity (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:3394:5)
+    at assertBrowserExtensionEarlyRegistration (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:3597:9)
+    at async assertBrowserExtensionCompatibility (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:3678:5)
+    at async runBrowserProfileGroup (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:3891:5)
+    at async Object.step (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/native-view-fixture.js:106:22)
+    at async runBrowserProfileHarness (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:3969:7)
+    at async main (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:4016:5)

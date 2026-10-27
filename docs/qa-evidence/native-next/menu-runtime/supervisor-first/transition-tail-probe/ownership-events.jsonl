@@ -1,0 +1,10 @@
+{"version":3,"id":"checkpoint:initial","kind":"checkpoint","monotonicNs":"118990923855658","value":{"phase":"initial"}}
+{"version":3,"id":"birth:2147483001/inert","kind":"birth","monotonicNs":"118990925083322","value":{"pid":2147483001,"birth":"inert","parent":0,"group":0,"session":0,"state":"S"}}
+{"version":3,"id":"checkpoint:owned-process-created","kind":"checkpoint","monotonicNs":"118990925083322","value":{"phase":"owned-process-created"}}
+{"version":3,"id":"child-registered:9a76c3200c60d6efbd80d231067d55435fbfeffecf315f8e9f4d433b0d3dc2c4","kind":"child-registered","monotonicNs":"118990925573413","value":{"role":"inert-only","identity":"birth:2147483001/inert","registeredMonotonicNs":"1"}}
+{"version":3,"id":"checkpoint:child-handle-registered","kind":"checkpoint","monotonicNs":"118990925573413","value":{"phase":"child-handle-registered"}}
+{"version":3,"id":"child-exit:child-registered:9a76c3200c60d6efbd80d231067d55435fbfeffecf315f8e9f4d433b0d3dc2c4","kind":"child-exit","monotonicNs":"118990926129741","value":{"code":0,"signal":null,"atMonotonicNs":"2"}}
+{"version":3,"id":"checkpoint:child-exit-observed","kind":"checkpoint","monotonicNs":"118990926129741","value":{"phase":"child-exit-observed"}}
+{"version":3,"id":"child-close:child-registered:9a76c3200c60d6efbd80d231067d55435fbfeffecf315f8e9f4d433b0d3dc2c4","kind":"child-close","monotonicNs":"118990926633098","value":{"code":0,"signal":null,"atMonotonicNs":"3"}}
+{"version":3,"id":"checkpoint:child-close-observed","kind":"checkpoint","monotonicNs":"118990926633098","value":{"phase":"child-close-observed"}}
+{"version":3,"id":"checkpoint:logical-completion","kind":"checkpoint","monotonicNs":"118990928804766","value":{"phase":"logical-completion"}}

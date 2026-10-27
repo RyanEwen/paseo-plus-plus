@@ -1,0 +1,24 @@
+{
+  "status": "SOURCE PREPARED ONLY",
+  "checks": {
+    "targetedNpmFormat": "PASS, changed files only, two CPU affinity",
+    "jsSyntax": "PASS, node --check for 4 changed existing capture fixture modules",
+    "wrapperSyntax": "PASS, TypeScript transpileModule syntax only; no execution/typecheck",
+    "gitDiffCheck": "PASS",
+    "targetedNpmLint": "PENDING serial grant",
+    "changedExistingDesktopOwnershipAndAppSelectorSuites": "PENDING serial grant",
+    "desktopAndAppTypecheck": "PENDING serial grant",
+    "owningMainBuild": "PENDING serial grant, production contract/owner changed",
+    "runtime": "NOT RUN"
+  },
+  "sourceDeltaSha256": "5cb6ea21dae30bef2fdedd7d047ddf31f49336346f409912fc54953cc28dd6ed",
+  "sourceDeltaBytes": 54224,
+  "sourceManifest": "source-manifest.json",
+  "menuIntegration": "approved policy, concrete canonical source plan only; native suppression/stillframe wiring not implemented by this zoom slice",
+  "minimizedDPRGates": "implemented in existing fixture, unrun",
+  "thirdParty": "publisher metadata/source proposal only, no archive download",
+  "acceptedProfilePacketUnchanged": ".dev/native-browser-profile-handoff/handoff.json",
+  "runtimeResourceCeilingMiB": 256,
+  "runtimeStopMiB": 220,
+  "noRuntimeHeavyChecksBuildDepsDownloadsOrLiveControls": true
+}

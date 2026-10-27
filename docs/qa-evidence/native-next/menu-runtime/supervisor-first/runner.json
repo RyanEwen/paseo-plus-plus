@@ -1,0 +1,1052 @@
+{
+  "label": "supervisor-first",
+  "startedAtUtc": "2026-10-15T23:20:49.855Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T23:20:51.859Z",
+      "incrementalAllocatedBytes": 40960,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 4871
+    },
+    {
+      "atUtc": "2026-10-15T23:20:52.073Z",
+      "incrementalAllocatedBytes": 589824,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 7833
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 2852379,
+      "birth": "11899080",
+      "parent": 2852158,
+      "group": 2852379,
+      "session": 2852379,
+      "state": "D"
+    },
+    {
+      "pid": 2852381,
+      "birth": "11899087",
+      "parent": 2852158,
+      "group": 2852381,
+      "session": 2852381,
+      "state": "R"
+    },
+    {
+      "pid": 2852387,
+      "birth": "11899087",
+      "parent": 2852158,
+      "group": 2852387,
+      "session": 2852387,
+      "state": "R"
+    },
+    {
+      "pid": 2852397,
+      "birth": "11899109",
+      "parent": 2852158,
+      "group": 2852397,
+      "session": 2852397,
+      "state": "R"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2852379,
+        "birth": "11899080",
+        "parent": 2852158,
+        "group": 2852379,
+        "session": 2852379,
+        "state": "D"
+      },
+      "registeredMonotonicNs": "118990808876019",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "118990852081957"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "118990852845959"
+      }
+    },
+    {
+      "role": "controlled-node",
+      "identity": {
+        "pid": 2852381,
+        "birth": "11899087",
+        "parent": 2852158,
+        "group": 2852381,
+        "session": 2852381,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "118990873916421",
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "118991164698495"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "118991165415649"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2852387,
+        "birth": "11899087",
+        "parent": 2852158,
+        "group": 2852387,
+        "session": 2852387,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "118990880760541",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "118990919876204"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "118990920607955"
+      }
+    },
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 2852397,
+        "birth": "11899109",
+        "parent": 2852158,
+        "group": 2852397,
+        "session": 2852397,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "118991098887969",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "118991133735439"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "118991134473011"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 39897,
+      "refused": true,
+      "listenerBefore": {
+        "port": 39897,
+        "atMonotonicNs": "118991212051266",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:39897",
+        "startedMonotonicNs": "118991212086804",
+        "endedMonotonicNs": "118991212452038"
+      },
+      "listenerAfter": {
+        "port": 39897,
+        "atMonotonicNs": "118991215672660",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    }
+  ],
+  "monitorTimings": {
+    "snapshot": {
+      "count": 14,
+      "totalMs": 16.551841999999997,
+      "maxMs": 1.736781,
+      "recent": [
+        {
+          "startedMonotonicNs": "118990798118210",
+          "endedMonotonicNs": "118990799166372",
+          "elapsedMs": 1.048162
+        },
+        {
+          "startedMonotonicNs": "118990853852021",
+          "endedMonotonicNs": "118990854698320",
+          "elapsedMs": 0.846299
+        },
+        {
+          "startedMonotonicNs": "118990855400515",
+          "endedMonotonicNs": "118990856281429",
+          "elapsedMs": 0.880914
+        },
+        {
+          "startedMonotonicNs": "118990861618875",
+          "endedMonotonicNs": "118990862566156",
+          "elapsedMs": 0.947281
+        },
+        {
+          "startedMonotonicNs": "118990868154168",
+          "endedMonotonicNs": "118990869042667",
+          "elapsedMs": 0.888499
+        },
+        {
+          "startedMonotonicNs": "118990874747471",
+          "endedMonotonicNs": "118990876208728",
+          "elapsedMs": 1.461257
+        },
+        {
+          "startedMonotonicNs": "118990921626000",
+          "endedMonotonicNs": "118990922809500",
+          "elapsedMs": 1.1835
+        },
+        {
+          "startedMonotonicNs": "118991092955162",
+          "endedMonotonicNs": "118991094355844",
+          "elapsedMs": 1.400682
+        },
+        {
+          "startedMonotonicNs": "118991135342664",
+          "endedMonotonicNs": "118991136606557",
+          "elapsedMs": 1.263893
+        },
+        {
+          "startedMonotonicNs": "118991137224842",
+          "endedMonotonicNs": "118991138404845",
+          "elapsedMs": 1.180003
+        },
+        {
+          "startedMonotonicNs": "118991143125288",
+          "endedMonotonicNs": "118991144473551",
+          "elapsedMs": 1.348263
+        },
+        {
+          "startedMonotonicNs": "118991206563745",
+          "endedMonotonicNs": "118991207728810",
+          "elapsedMs": 1.165065
+        },
+        {
+          "startedMonotonicNs": "118991220198052",
+          "endedMonotonicNs": "118991221399295",
+          "elapsedMs": 1.201243
+        },
+        {
+          "startedMonotonicNs": "118992950958065",
+          "endedMonotonicNs": "118992952694846",
+          "elapsedMs": 1.736781
+        }
+      ]
+    },
+    "journal-append": {
+      "count": 30,
+      "totalMs": 17.490099,
+      "maxMs": 3.569816,
+      "recent": [
+        {
+          "startedMonotonicNs": "118990920049473",
+          "endedMonotonicNs": "118990920572037",
+          "elapsedMs": 0.522564
+        },
+        {
+          "startedMonotonicNs": "118990920693858",
+          "endedMonotonicNs": "118990921163441",
+          "elapsedMs": 0.469583
+        },
+        {
+          "startedMonotonicNs": "118990922815601",
+          "endedMonotonicNs": "118990923280245",
+          "elapsedMs": 0.464644
+        },
+        {
+          "startedMonotonicNs": "118991094362317",
+          "endedMonotonicNs": "118991094830226",
+          "elapsedMs": 0.467909
+        },
+        {
+          "startedMonotonicNs": "118991098375214",
+          "endedMonotonicNs": "118991098871728",
+          "elapsedMs": 0.496514
+        },
+        {
+          "startedMonotonicNs": "118991098990434",
+          "endedMonotonicNs": "118991099458844",
+          "elapsedMs": 0.46841
+        },
+        {
+          "startedMonotonicNs": "118991133909851",
+          "endedMonotonicNs": "118991134439678",
+          "elapsedMs": 0.529827
+        },
+        {
+          "startedMonotonicNs": "118991134581227",
+          "endedMonotonicNs": "118991135013459",
+          "elapsedMs": 0.432232
+        },
+        {
+          "startedMonotonicNs": "118991136611927",
+          "endedMonotonicNs": "118991136629821",
+          "elapsedMs": 0.017894
+        },
+        {
+          "startedMonotonicNs": "118991138410365",
+          "endedMonotonicNs": "118991138866122",
+          "elapsedMs": 0.455757
+        },
+        {
+          "startedMonotonicNs": "118991144479853",
+          "endedMonotonicNs": "118991144979292",
+          "elapsedMs": 0.499439
+        },
+        {
+          "startedMonotonicNs": "118991164883748",
+          "endedMonotonicNs": "118991165389168",
+          "elapsedMs": 0.50542
+        },
+        {
+          "startedMonotonicNs": "118991165545806",
+          "endedMonotonicNs": "118991166022182",
+          "elapsedMs": 0.476376
+        },
+        {
+          "startedMonotonicNs": "118991207736334",
+          "endedMonotonicNs": "118991208260851",
+          "elapsedMs": 0.524517
+        },
+        {
+          "startedMonotonicNs": "118991221406569",
+          "endedMonotonicNs": "118991221895609",
+          "elapsedMs": 0.48904
+        },
+        {
+          "startedMonotonicNs": "118992952704555",
+          "endedMonotonicNs": "118992953258458",
+          "elapsedMs": 0.553903
+        }
+      ]
+    },
+    "checkpoint": {
+      "count": 30,
+      "totalMs": 39.363681,
+      "maxMs": 3.662462,
+      "recent": [
+        {
+          "startedMonotonicNs": "118990919883708",
+          "endedMonotonicNs": "118990920575834",
+          "elapsedMs": 0.692126
+        },
+        {
+          "startedMonotonicNs": "118990920610520",
+          "endedMonotonicNs": "118990921165595",
+          "elapsedMs": 0.555075
+        },
+        {
+          "startedMonotonicNs": "118990921535728",
+          "endedMonotonicNs": "118990923284763",
+          "elapsedMs": 1.749035
+        },
+        {
+          "startedMonotonicNs": "118991092841125",
+          "endedMonotonicNs": "118991094832971",
+          "elapsedMs": 1.991846
+        },
+        {
+          "startedMonotonicNs": "118991098252441",
+          "endedMonotonicNs": "118991098874764",
+          "elapsedMs": 0.622323
+        },
+        {
+          "startedMonotonicNs": "118991098902256",
+          "endedMonotonicNs": "118991099461159",
+          "elapsedMs": 0.558903
+        },
+        {
+          "startedMonotonicNs": "118991133743013",
+          "endedMonotonicNs": "118991134444347",
+          "elapsedMs": 0.701334
+        },
+        {
+          "startedMonotonicNs": "118991134475937",
+          "endedMonotonicNs": "118991135015763",
+          "elapsedMs": 0.539826
+        },
+        {
+          "startedMonotonicNs": "118991135250910",
+          "endedMonotonicNs": "118991136631244",
+          "elapsedMs": 1.380334
+        },
+        {
+          "startedMonotonicNs": "118991137129892",
+          "endedMonotonicNs": "118991138868286",
+          "elapsedMs": 1.738394
+        },
+        {
+          "startedMonotonicNs": "118991142857940",
+          "endedMonotonicNs": "118991144981797",
+          "elapsedMs": 2.123857
+        },
+        {
+          "startedMonotonicNs": "118991164704928",
+          "endedMonotonicNs": "118991165392855",
+          "elapsedMs": 0.687927
+        },
+        {
+          "startedMonotonicNs": "118991165418414",
+          "endedMonotonicNs": "118991166024967",
+          "elapsedMs": 0.606553
+        },
+        {
+          "startedMonotonicNs": "118991206389825",
+          "endedMonotonicNs": "118991208264017",
+          "elapsedMs": 1.874192
+        },
+        {
+          "startedMonotonicNs": "118991218898081",
+          "endedMonotonicNs": "118991221898224",
+          "elapsedMs": 3.000143
+        },
+        {
+          "startedMonotonicNs": "118992950654889",
+          "endedMonotonicNs": "118992953261794",
+          "elapsedMs": 2.606905
+        }
+      ]
+    },
+    "collector": {
+      "count": 3,
+      "totalMs": 138.03266,
+      "maxMs": 53.362995,
+      "recent": [
+        {
+          "startedMonotonicNs": "118990800402472",
+          "endedMonotonicNs": "118990853765467",
+          "elapsedMs": 53.362995
+        },
+        {
+          "startedMonotonicNs": "118990876783140",
+          "endedMonotonicNs": "118990921253191",
+          "elapsedMs": 44.470051
+        },
+        {
+          "startedMonotonicNs": "118991094910268",
+          "endedMonotonicNs": "118991135109882",
+          "elapsedMs": 40.199614
+        }
+      ]
+    },
+    "event-loop": {
+      "count": 2,
+      "totalMs": 0.053657,
+      "maxMs": 0.053657,
+      "recent": [
+        {
+          "startedMonotonicNs": "118990974623606",
+          "endedMonotonicNs": "118990974677263",
+          "elapsedMs": 0.053657
+        },
+        {
+          "startedMonotonicNs": "118991074497136",
+          "endedMonotonicNs": "118991074497136",
+          "elapsedMs": 0
+        }
+      ]
+    },
+    "observer": {
+      "count": 2,
+      "totalMs": 39.314541,
+      "maxMs": 22.327461,
+      "recent": [
+        {
+          "startedMonotonicNs": "118990974703292",
+          "endedMonotonicNs": "118990997030753",
+          "elapsedMs": 22.327461
+        },
+        {
+          "startedMonotonicNs": "118991074511703",
+          "endedMonotonicNs": "118991091498783",
+          "elapsedMs": 16.98708
+        }
+      ]
+    }
+  },
+  "budgetTelemetryValid": true,
+  "inputVerificationWorkers": [
+    {
+      "threadId": 4,
+      "createdMonotonicNs": "118988987843641",
+      "files": 7642,
+      "startedMonotonicNs": "118989065353606",
+      "affinity": "0-1",
+      "bytesRead": 844301080,
+      "maxChunkBytes": 262144,
+      "exitCode": 0,
+      "exitedMonotonicNs": "118990797429611"
+    },
+    {
+      "threadId": 5,
+      "createdMonotonicNs": "118988993544437",
+      "files": 7642,
+      "startedMonotonicNs": "118989068549692",
+      "affinity": "0-1",
+      "bytesRead": 393167983,
+      "maxChunkBytes": 262144,
+      "exitCode": 0,
+      "exitedMonotonicNs": "118990593099759"
+    },
+    {
+      "threadId": 12,
+      "createdMonotonicNs": "118991258826128",
+      "files": 7642,
+      "startedMonotonicNs": "118991303349341",
+      "affinity": "0-1",
+      "bytesRead": 844301080,
+      "maxChunkBytes": 262144,
+      "exitCode": 0,
+      "exitedMonotonicNs": "118992950468594"
+    },
+    {
+      "threadId": 13,
+      "createdMonotonicNs": "118991264332185",
+      "files": 7642,
+      "startedMonotonicNs": "118991307497295",
+      "affinity": "0-1",
+      "bytesRead": 393167983,
+      "maxChunkBytes": 262144,
+      "exitCode": 0,
+      "exitedMonotonicNs": "118992716016656"
+    }
+  ],
+  "inputsBefore": {
+    "files": 15284,
+    "changed": []
+  },
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "phase": "cleanup-complete",
+  "sampling": {
+    "launched": 3,
+    "coalescedTicks": 0,
+    "pending": false,
+    "closed": true,
+    "lastOutcome": "completed"
+  },
+  "readOnlySourceAllocatedBaselineBytes": 620630016,
+  "fixedInputAccounting": {
+    "stagedSource": "/development/paseo.worktrees/bundled-chromium-browser/.dev/native-browser-menu-static",
+    "fixedRuntime": "/development/paseo.worktrees/bundled-chromium-browser/.dev/native-browser-x64-runtime",
+    "scope": "Both roots included in baseline and every sample"
+  },
+  "runtimeRoot": "/tmp/pnm-dhBhBc",
+  "shortAlias": null,
+  "runtimeLayout": "physical-short-directory",
+  "runtimeDirectoryIdentity": {
+    "dev": 66308,
+    "ino": 6947360
+  },
+  "diagnostic": null,
+  "mode": "async-sampler",
+  "createdPorts": [
+    [
+      "diagnosticPort",
+      39897
+    ]
+  ],
+  "portOwnerAdmissions": [
+    {
+      "name": "diagnosticPort",
+      "port": 39897,
+      "identity": {
+        "pid": 2852158,
+        "birth": "11898854",
+        "parent": 2852157,
+        "group": 2852157,
+        "session": 2852157,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "21",
+          "inode": "27729448"
+        }
+      ],
+      "admittedMonotonicNs": "118990868032005"
+    }
+  ],
+  "diagnosticConnectionBeforeStop": {
+    "outcome": "connected",
+    "startedMonotonicNs": "118990869599225",
+    "endedMonotonicNs": "118990870321968"
+  },
+  "peakIncrementalBytes": 589824,
+  "supervisorCorrectionProbe": {
+    "tail": {
+      "recoveredEvents": 9,
+      "tailEvents": 8,
+      "snapshotUnchangedDuringTransitions": true,
+      "boundedPublicationFailure": true,
+      "scope": "Inert identity data only, no process authority"
+    },
+    "streaming": {
+      "cases": [
+        "complete",
+        "changed",
+        "missing",
+        "link mismatch",
+        "held-worker cancellation"
+      ],
+      "workers": [
+        [
+          {
+            "threadId": 6,
+            "createdMonotonicNs": "118990937195856",
+            "files": 1,
+            "startedMonotonicNs": "118990964935415",
+            "affinity": "0-1",
+            "bytesRead": 524288,
+            "maxChunkBytes": 262144,
+            "exitCode": 0,
+            "exitedMonotonicNs": "118990968539105"
+          },
+          {
+            "threadId": 7,
+            "createdMonotonicNs": "118990937419030",
+            "files": 1,
+            "startedMonotonicNs": "118990966721770",
+            "affinity": "0-1",
+            "bytesRead": 0,
+            "maxChunkBytes": 0,
+            "exitCode": 0,
+            "exitedMonotonicNs": "118990968503157"
+          }
+        ],
+        [
+          {
+            "threadId": 8,
+            "createdMonotonicNs": "118990969075314",
+            "files": 1,
+            "startedMonotonicNs": "118990997102971",
+            "affinity": "0-1",
+            "bytesRead": 524288,
+            "maxChunkBytes": 262144,
+            "exitCode": 0,
+            "exitedMonotonicNs": "118990997254439"
+          }
+        ],
+        [
+          {
+            "threadId": 9,
+            "createdMonotonicNs": "118990997862685",
+            "files": 1,
+            "startedMonotonicNs": "118991021095377",
+            "affinity": "0-1",
+            "exitCode": 1,
+            "exitedMonotonicNs": "118991022590379",
+            "error": "Error: Error: ENOENT: no such file or directory, open '/tmp/pnm-dhBhBc/streaming-input-probe/data-missing'"
+          }
+        ],
+        [
+          {
+            "threadId": 10,
+            "createdMonotonicNs": "118991023106470",
+            "files": 1,
+            "startedMonotonicNs": "118991048455915",
+            "affinity": "0-1",
+            "bytesRead": 0,
+            "maxChunkBytes": 0,
+            "exitCode": 0,
+            "exitedMonotonicNs": "118991049478639"
+          }
+        ],
+        [
+          {
+            "threadId": 11,
+            "createdMonotonicNs": "118991050035648",
+            "files": 2,
+            "startedMonotonicNs": "118991091563186",
+            "affinity": "0-1",
+            "exitCode": 1,
+            "exitedMonotonicNs": "118991092655632",
+            "error": "Error: Verifier worker exited without a complete result: 1"
+          }
+        ]
+      ],
+      "maxWorkersPerCall": 2,
+      "streamBufferBytes": 262144
+    }
+  },
+  "asyncSamplingProbe": {
+    "tail": {
+      "recoveredEvents": 9,
+      "tailEvents": 8,
+      "snapshotUnchangedDuringTransitions": true,
+      "boundedPublicationFailure": true,
+      "scope": "Inert identity data only, no process authority"
+    },
+    "streaming": {
+      "cases": [
+        "complete",
+        "changed",
+        "missing",
+        "link mismatch",
+        "held-worker cancellation"
+      ],
+      "workers": [
+        [
+          {
+            "threadId": 6,
+            "createdMonotonicNs": "118990937195856",
+            "files": 1,
+            "startedMonotonicNs": "118990964935415",
+            "affinity": "0-1",
+            "bytesRead": 524288,
+            "maxChunkBytes": 262144,
+            "exitCode": 0,
+            "exitedMonotonicNs": "118990968539105"
+          },
+          {
+            "threadId": 7,
+            "createdMonotonicNs": "118990937419030",
+            "files": 1,
+            "startedMonotonicNs": "118990966721770",
+            "affinity": "0-1",
+            "bytesRead": 0,
+            "maxChunkBytes": 0,
+            "exitCode": 0,
+            "exitedMonotonicNs": "118990968503157"
+          }
+        ],
+        [
+          {
+            "threadId": 8,
+            "createdMonotonicNs": "118990969075314",
+            "files": 1,
+            "startedMonotonicNs": "118990997102971",
+            "affinity": "0-1",
+            "bytesRead": 524288,
+            "maxChunkBytes": 262144,
+            "exitCode": 0,
+            "exitedMonotonicNs": "118990997254439"
+          }
+        ],
+        [
+          {
+            "threadId": 9,
+            "createdMonotonicNs": "118990997862685",
+            "files": 1,
+            "startedMonotonicNs": "118991021095377",
+            "affinity": "0-1",
+            "exitCode": 1,
+            "exitedMonotonicNs": "118991022590379",
+            "error": "Error: Error: ENOENT: no such file or directory, open '/tmp/pnm-dhBhBc/streaming-input-probe/data-missing'"
+          }
+        ],
+        [
+          {
+            "threadId": 10,
+            "createdMonotonicNs": "118991023106470",
+            "files": 1,
+            "startedMonotonicNs": "118991048455915",
+            "affinity": "0-1",
+            "bytesRead": 0,
+            "maxChunkBytes": 0,
+            "exitCode": 0,
+            "exitedMonotonicNs": "118991049478639"
+          }
+        ],
+        [
+          {
+            "threadId": 11,
+            "createdMonotonicNs": "118991050035648",
+            "files": 2,
+            "startedMonotonicNs": "118991091563186",
+            "affinity": "0-1",
+            "exitCode": 1,
+            "exitedMonotonicNs": "118991092655632",
+            "error": "Error: Verifier worker exited without a complete result: 1"
+          }
+        ]
+      ],
+      "maxWorkersPerCall": 2,
+      "streamBufferBytes": 262144
+    }
+  },
+  "exitCode": 0,
+  "cleanupWindow": {
+    "startedMonotonicNs": "118991136986539",
+    "maxMs": 5000,
+    "endedMonotonicNs": "118992953267946",
+    "elapsedMs": 1816.294602,
+    "exceeded": false
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "118991142850936",
+      "ports": [
+        {
+          "port": 39897,
+          "atMonotonicNs": "118991142676545",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "27729448",
+              "ownedBy": [
+                {
+                  "pid": 2852158,
+                  "birth": "11898854",
+                  "parent": 2852157,
+                  "group": 2852157,
+                  "session": 2852157,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2852158,
+                "birth": "11898854",
+                "parent": 2852157,
+                "group": 2852157,
+                "session": 2852157,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2852158,
+                "birth": "11898854",
+                "parent": 2852157,
+                "group": 2852157,
+                "session": 2852157,
+                "state": "R"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2852158,
+                "birth": "11898854",
+                "parent": 2852157,
+                "group": 2852157,
+                "session": 2852157,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2852158,
+                "birth": "11898854",
+                "parent": 2852157,
+                "group": 2852157,
+                "session": 2852157,
+                "state": "R"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "21",
+              "inode": "27729448",
+              "target": "socket:[27729448]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "118991206385637",
+      "ports": [
+        {
+          "port": 39897,
+          "atMonotonicNs": "118991206309051",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "27729448",
+              "ownedBy": [
+                {
+                  "pid": 2852158,
+                  "birth": "11898854",
+                  "parent": 2852157,
+                  "group": 2852157,
+                  "session": 2852157,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2852158,
+                "birth": "11898854",
+                "parent": 2852157,
+                "group": 2852157,
+                "session": 2852157,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2852158,
+                "birth": "11898854",
+                "parent": 2852157,
+                "group": 2852157,
+                "session": 2852157,
+                "state": "R"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2852158,
+                "birth": "11898854",
+                "parent": 2852157,
+                "group": 2852157,
+                "session": 2852157,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2852158,
+                "birth": "11898854",
+                "parent": 2852157,
+                "group": 2852157,
+                "session": 2852157,
+                "state": "R"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "21",
+              "inode": "27729448",
+              "target": "socket:[27729448]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "118991218894885",
+      "ports": [
+        {
+          "port": 39897,
+          "atMonotonicNs": "118991218887601",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 15284,
+    "changed": []
+  },
+  "measurementScope": "One-second sample ticks, single-flight allocated-disk collection and100ms process observations. Coalesced ticks and actual collector timings are recorded; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "118991137112649",
+      "endedMonotonicNs": "118991138878826"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "118991138884898",
+      "endedMonotonicNs": "118991144989912"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "118991144992217",
+      "endedMonotonicNs": "118991202646920"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "118991202650066",
+      "endedMonotonicNs": "118991202751438"
+    },
+    {
+      "name": "settle-owned-disk-collection",
+      "startedMonotonicNs": "118991202753683",
+      "endedMonotonicNs": "118991202775013"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "118991202775845",
+      "endedMonotonicNs": "118991202786084"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "118991202786896",
+      "endedMonotonicNs": "118991208273285"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "118991208275770",
+      "endedMonotonicNs": "118991208395537"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "118991208397130",
+      "endedMonotonicNs": "118991208562925"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "118991208569388",
+      "endedMonotonicNs": "118991215693449"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "118991215695784",
+      "endedMonotonicNs": "118991221903915"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "118991221905087",
+      "endedMonotonicNs": "118991221949972"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "118991221950844",
+      "endedMonotonicNs": "118991222199076"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "118991222200318",
+      "endedMonotonicNs": "118991222225656"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "118991222226317",
+      "endedMonotonicNs": "118992950611566"
+    },
+    {
+      "name": "final-ownership-checkpoint",
+      "startedMonotonicNs": "118992950628849",
+      "endedMonotonicNs": "118992953265030"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T23:20:53.888Z",
+  "budgetQualification": "observed samples only; finite coverage"
+}

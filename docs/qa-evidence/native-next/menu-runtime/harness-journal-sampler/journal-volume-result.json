@@ -1,0 +1,11 @@
+{
+  "elapsedMs": 1589.237224,
+  "historicalBirths": 74,
+  "trackedLifecycles": 74,
+  "events": 401,
+  "journalBytes": 192689,
+  "snapshotBytes": 508942,
+  "repeatedCheckpoints": 10,
+  "overflowThrowsWithLatestRetained": true,
+  "scope": "Inert serialization regression; none of these historical PIDs are cleanup targets"
+}

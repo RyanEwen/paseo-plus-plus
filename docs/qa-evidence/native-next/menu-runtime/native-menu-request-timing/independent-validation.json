@@ -1,0 +1,74 @@
+{
+  "status": "Independent final resource-state audit; does not rewrite original cleanup FAIL/UNKNOWN",
+  "observedKnownBirths": 15,
+  "sameBirthsStillPresent": [],
+  "ownedGroupMembersStillPresent": [],
+  "currentNamedListeners": [],
+  "physicalRuntimeGone": true,
+  "authorityDirectoryGone": true,
+  "displaySocketGone": true,
+  "trackedChildEvents": [
+    {
+      "role": "private-window-manager",
+      "identity": {
+        "pid": 2295103,
+        "birth": "4318101",
+        "parent": 2294915,
+        "group": 2295103,
+        "session": 2295103,
+        "state": "R"
+      },
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "43308701630371"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "43308720349348"
+      }
+    },
+    {
+      "role": "native-journey",
+      "identity": {
+        "pid": 2295291,
+        "birth": "4318123",
+        "parent": 2294915,
+        "group": 2295291,
+        "session": 2295291,
+        "state": "R"
+      },
+      "exit": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "43310657622916"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGKILL",
+        "atMonotonicNs": "43311103220685"
+      }
+    }
+  ],
+  "frozenInputs": {
+    "records": 14537,
+    "changed": []
+  },
+  "wrapperRawRefusedNames": [
+    "daemonPort",
+    "expoPort",
+    "targetPort"
+  ],
+  "originalUnknownNames": [
+    "cdpPort",
+    "inspectorPort"
+  ],
+  "networkAudit": "No additional connects/signals. Never-admitted CDP/inspector remain UNKNOWN; Original sampler failure and total cleanup FAIL retained even if current tables are empty.",
+  "artifactBytes": {
+    "ownership-events.jsonl": 32840,
+    "runner.partial.json": 83848,
+    "runner.json": 44331
+  },
+  "actualPNGCount": 0
+}

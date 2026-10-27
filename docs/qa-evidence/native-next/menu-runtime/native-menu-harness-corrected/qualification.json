@@ -1,0 +1,175 @@
+{
+  "status": "FAIL; native menu behavior remains UNQUALIFIED",
+  "label": "native-menu-harness-corrected",
+  "environment": "Qualified native environment unchanged; static/control compile-cache disable was not carried into this run",
+  "sourceFreeze": {
+    "qualifiedPatchSha256": "3a8d794e92a1638700115e0647ccd6ec97a18ba3f9d3532f085ae6c0cc3a61a5",
+    "qualified14403ManifestSha256": "568b412064b373bcfabecf83aadbdbe646d54601279f205e73a8ad03d58c77fa",
+    "before": {
+      "files": 14403,
+      "changed": []
+    },
+    "after": {
+      "files": 14403,
+      "changed": []
+    }
+  },
+  "passedStages": [
+    {
+      "name": "metro-document-and-bundles-ready",
+      "elapsedMs": 100081
+    },
+    {
+      "name": "paseo-settings-ui-ready",
+      "elapsedMs": 3230
+    },
+    {
+      "name": "select-real-workspace",
+      "elapsedMs": 1045
+    },
+    {
+      "name": "background-native-new-tab",
+      "elapsedMs": 1756
+    },
+    {
+      "name": "select-real-browser-tab",
+      "elapsedMs": 666
+    },
+    {
+      "name": "actual-native-pane-presentation",
+      "elapsedMs": 25
+    },
+    {
+      "name": "native-pane-url-navigation",
+      "elapsedMs": 226
+    },
+    {
+      "name": "real-fixed-viewport-store-update",
+      "elapsedMs": 125
+    },
+    {
+      "name": "real-fixed-viewport-presentation",
+      "elapsedMs": 16
+    },
+    {
+      "name": "private-native-draft-input",
+      "elapsedMs": 259
+    },
+    {
+      "name": "menu-native-source-preconditions",
+      "elapsedMs": 73
+    }
+  ],
+  "firstFailedStage": {
+    "name": "menu-fresh-real-still-and-key-routing",
+    "state": "failed",
+    "recordedAtUtc": "2026-10-15T01:23:08.210Z",
+    "elapsedMs": 25002,
+    "error": "Error: Native pane stage deadline: menu-fresh-real-still-and-key-routing"
+  },
+  "paintInspection": "Genuine root-composed menu-failure-before-cleanup.png inspected: real native page painted fresh blue and unsaveddraft remains visible; no menu visible. This does not identify which internal operation timed out.",
+  "unrunOrUnqualified": [
+    "Normal fresh menu still and trusted menu keyboard routing",
+    "Backdrop click containment and same-view restoration",
+    "Flyout registration lifetime",
+    "Synthetic second canonical scope/refcount",
+    "Approved blank capture-failure behavior",
+    "Held reply/workspace unmount cancellation",
+    "Navigation/closed-owner late-image fences",
+    "Native outer failure PNG guard (outer catch not reached)"
+  ],
+  "termination": {
+    "exitCode": 124,
+    "stop": {
+      "kind": "cancelled",
+      "error": ""
+    },
+    "scope": "First failure at25-second stage deadline saved decisive paint. Fixture local finally did not finish; existing295-second outer TERM initiated wrapper awaited cleanup. Natural failure cleanup latency is NOT qualified."
+  },
+  "cleanupReceiptFailures": [
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "33363242290466",
+      "endedMonotonicNs": "33363251938765",
+      "error": "Error: EACCES: permission denied, scandir '/proc/1634402/fd'"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "33364830835495",
+      "endedMonotonicNs": "33364909539279",
+      "error": "Error: Owned latest snapshot budget exceeded"
+    },
+    {
+      "name": "final-ownership-checkpoint",
+      "startedMonotonicNs": "33366477300544",
+      "endedMonotonicNs": "33366503973632",
+      "error": "Error: Owned latest snapshot budget exceeded"
+    }
+  ],
+  "boundedEvidence": {
+    "journalBytes": 430320,
+    "journalLimitBytes": 524288,
+    "retainedAtomicLatestBytes": 1128337,
+    "retainedAtomicLatestBirths": 444,
+    "latestLimitBytes": 2097152,
+    "finalReceiptBytes": 4029073,
+    "note": "Latest overflow remains FAIL. Retained atomic snapshot still contains all444 ownership identities; final report retains full port/snapshot results separately."
+  },
+  "resources": {
+    "finiteSamples": 294,
+    "observedPeakIncrementalBytes": 204627968,
+    "scope": "Finite samples only; no unseen peak or complete short-lived birth timeline claim. Overall run remains FAIL.",
+    "cleanupElapsedMsAfterWatchdog": 3280.551821000001
+  },
+  "independentResourceCleanup": {
+    "passed": true,
+    "exactBirthsGone": 444,
+    "groupOrSessionMembers": [],
+    "ports": [
+      {
+        "name": "daemonPort",
+        "port": 36771,
+        "errno": 111,
+        "errnoName": "ECONNREFUSED",
+        "startedMonotonicNs": "33437300994031",
+        "endedMonotonicNs": "33437301213627"
+      },
+      {
+        "name": "expoPort",
+        "port": 35075,
+        "errno": 111,
+        "errnoName": "ECONNREFUSED",
+        "startedMonotonicNs": "33437301215459",
+        "endedMonotonicNs": "33437301257587"
+      },
+      {
+        "name": "cdpPort",
+        "port": 45553,
+        "errno": 111,
+        "errnoName": "ECONNREFUSED",
+        "startedMonotonicNs": "33437301258503",
+        "endedMonotonicNs": "33437301280584"
+      },
+      {
+        "name": "inspectorPort",
+        "port": 39657,
+        "errno": 111,
+        "errnoName": "ECONNREFUSED",
+        "startedMonotonicNs": "33437301281500",
+        "endedMonotonicNs": "33437301316607"
+      },
+      {
+        "name": "targetPort",
+        "port": 34839,
+        "errno": 111,
+        "errnoName": "ECONNREFUSED",
+        "startedMonotonicNs": "33437301318133",
+        "endedMonotonicNs": "33437301352324"
+      }
+    ],
+    "displayAuthProfileAliasRemoved": true,
+    "scope": "Independent post-teardown observations. Snapshot/checkpoint errors remain failed separately."
+  },
+  "priorEvidence": "All original failures and static/controlled passes retained; no retry, product/source changes or root/live controls.",
+  "slot": "RELEASED after independent cleanup"
+}

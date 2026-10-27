@@ -1,0 +1,5 @@
+Error: Native browser registration rejected
+    at NativeBrowserViewOwner.create (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/dist/features/browser-views/owner.js:103:23)
+    at Object.runNativeViewFixture (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/native-view-fixture.js:50:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:3920:11)

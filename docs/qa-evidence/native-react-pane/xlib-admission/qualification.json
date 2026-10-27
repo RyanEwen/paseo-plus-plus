@@ -1,0 +1,72 @@
+{
+  "result": "diagnosed-native-inactive-resize-empty-parent-intersection",
+  "platform": "LinuxARM64 Electron44.5.1 Chromium152.0.7977.130",
+  "branch": "feat/bundled-chromium-browser",
+  "productSourceUnchanged": true,
+  "privateDisplayAdmission": {
+    "authenticatedXlib": "pass",
+    "freshDisplayHadNoWM": true,
+    "wm": "pass",
+    "priorWMFailureCause": "unproven"
+  },
+  "failingStage": [
+    {
+      "name": "inactive-native-painted-frame",
+      "state": "failed",
+      "recordedAtUtc": "2026-10-14T18:21:33.053Z",
+      "elapsedMs": 462,
+      "error": "Error: Native CSS viewport mismatch: {\"width\":1920,\"height\":1080,\"scale\":1,\"draft\":\"unsaveddraft\"}"
+    }
+  ],
+  "geometry": "inactive-real-native-pane-geometry.json",
+  "observed": {
+    "expectedViewport": [
+      412,
+      915
+    ],
+    "nativeBoundsBeforeAndAfterCapture": {
+      "x": -520,
+      "y": 0,
+      "width": 412,
+      "height": 915
+    },
+    "clip": {
+      "x": 320,
+      "y": 120,
+      "width": 880,
+      "height": 680
+    },
+    "sameContentsAndHostOwner": true,
+    "nativeResizeAppliedAndNotOverwrittenDuringCapture": true,
+    "parentIntersectionWidth": 0,
+    "rendererAndPngViewport": [
+      1920,
+      1080
+    ],
+    "draft": "unsaveddraft"
+  },
+  "sourceSupportedMechanism": "Chromium NativeViewHost skips ShowWidget native size update and hides widget when ancestor visible intersection is empty. This is the precise correction candidate, not a counterfactual geometry-fix pass.",
+  "nextProposal": "Apply hidden full viewport geometry independent of stale visible pane position/clip; hide before geometry changes, preserve native size/identity/focus gates and existing capture function. Review transient host composition/privacy as independent acceptance. No fix yet applied.",
+  "returnAndExplicitClose": "unrun",
+  "remainingGates": [
+    "hidden resize and workspace return after causal correction",
+    "menu freeze/capture failure policy",
+    "nonunit host zoom/DPR",
+    "minimized/native Windows/macOS",
+    "extensions/profile restart/crash recovery",
+    "keyboard shortcuts/IME/accessibility"
+  ],
+  "resources": {
+    "peakIncrementalBytes": 193267252,
+    "remainingEvidenceBytes": 562610
+  },
+  "checks": {
+    "wrapperLint": "0warnings0errors",
+    "wrapperFormat": "pass",
+    "nodeSyntax": "pass",
+    "productBuildUnchangedGreenTests": "not repeated"
+  },
+  "teardown": "teardown.json",
+  "source": "source-manifest.json",
+  "runtimeAttempts": 1
+}

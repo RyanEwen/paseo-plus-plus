@@ -1,0 +1,55 @@
+{
+  "status": "SELECTIVE D102 PORT STATIC QUALIFIED; ROOT UNAPPLIED; RUNTIME/MENU PENDING",
+  "branch": "feat/bundled-chromium-browser",
+  "base": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "uncommitted": true,
+  "acceptedPacket": {
+    "patch": ".dev/native-browser-zoom-handoff/source.patch",
+    "sha256": "1ab9554a64ad9d1e90ae5cfc309c439737105be400f4f9b22c8c6228673ca980",
+    "bytes": 338807,
+    "paths": 46,
+    "manifest": ".dev/native-browser-zoom-handoff/source-files.json"
+  },
+  "currentDifferencesFromAcceptedPacket": [
+    "docs/native-browser-feasibility.md",
+    "packages/desktop/capture-harness/main.js",
+    "packages/desktop/capture-harness/native-view-fixture.js",
+    "packages/desktop/capture-harness/private-display-pointer.py"
+  ],
+  "additionalDiagnosticFile": "packages/desktop/capture-harness/native-focus-fixture.js",
+  "productionMatchesAcceptedPacket": true,
+  "menuExecutableImplemented": false,
+  "integrationBoundary": "Coordinator confirmed temporary extension removal superseded. Separate133-path source overlay preserves current combined UI and restores audited extension closure. Source-only dry run, no root apply. Accepted ca7 packet remains immutable. Typecheck/lint/build/runtime/menu gates remain pending.",
+  "qualified": [
+    "Linux ARM64 isolated real Electron React native pane/navigation/URL/title/loading; background new tab; inactive viewport resize/draft/return/close",
+    "Persistent owned MV3 extension corpus, cookies/page storage/extension local storage/catalog restart, worker sleep/wake and context action fixture",
+    "Host UI zoom 1.25/page zoom 1: exact 672x1497 CSS/native/physical frame with fresh full-height pixels, crop, painted clip and trusted inside/outside containment in geometry primitive"
+  ],
+  "laterIndependentEvidence": {
+    "minimized": "Actual private WM minimized ACK and fresh full 672x1497 pixels/draft/cookie/identity/focus preservation PASS. Ordinary restore focus assertion FAIL, not capture causal proof. Not part of accepted packet qualification claim.",
+    "receipt": "../minimized-first/runtime/qualification.json"
+  },
+  "blockersForGeneralDesktopUse": [
+    "Native pane currently replaces webview without menu suppression. App overlays/backdrop may be covered or intercepted. Approved freeze/blank fallback not implemented."
+  ],
+  "unqualified": [
+    "Ordinary restore focus causation",
+    "DPR1.5 and native Windows150%",
+    "Actual React oversized frame/centering/shadow/draft at nonunit host zoom",
+    "Nonunit guest zoom runtime",
+    "Native Windows x64/ARM64/macOS and packaging",
+    "Third-party extensions/install/update/Store/actual toolbar UI",
+    "IME/accessibility/clipboard/dialogs/downloads/uploads/DevTools and remaining crash/update/cancellation workflows"
+  ],
+  "platformAudit": {
+    "electron": "Only Electron web overlay selects index.electron.tsx and can create native browser. Requires own desktop main/preload and Electron-mode Metro, not plain web server alone.",
+    "webAndroid": "Existing index.web.tsx and base index.tsx unavailable-pane fallbacks unchanged; create browser UI is Electron-gated. Browser automation mount requires desktop executeAutomationCommand bridge. APK/plain web cannot exercise native replacement.",
+    "commonImports": "handler.ts and workspace-screen.tsx explicitly import resident-native-pages.electron. This bypasses platform filename fallback, but inspected imports have no electron package dependency or top-level DOM/native session creation. Map-only initialization and missing-map close are inert without desktop creation.",
+    "verification": "Prior app typecheck PASS; no new Android/plain web bundle/runtime/build run under resource hold. Root combined build smoke required, typecheck is not bundle proof."
+  },
+  "currentRestrictions": "SOURCE ONLY while root owns APK/web preview resource window. No runtime/build/heavy checks/downloads/root mutation.",
+  "nextSourceSlice": "Canonical overlay admission, host-owned suppression tokens, bounded fresh stillframe or blank on capture failure, same-page restore; separate delta from accepted packet.",
+  "dependencyClosureAudit": "dependency-closure.json",
+  "selectivePort": "d102-port.json",
+  "staticQualification": "static-qualified/qualification.json"
+}

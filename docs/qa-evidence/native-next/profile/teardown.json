@@ -1,0 +1,33 @@
+{
+  "sourceAndProductHashUnchanged": true,
+  "checkedOwnedPids": [
+    534546,
+    534550,
+    534557,
+    534560,
+    534561,
+    534563,
+    534587,
+    534588,
+    534657,
+    534666,
+    534674,
+    534690,
+    534699,
+    534539,
+    534531
+  ],
+  "remainingOwnedPids": [],
+  "remainingOwnedTcpListeners": [],
+  "tcpObservation": "Read-only ss after teardown scoped to recorded fixture PIDs; exact ephemeral port numbers not recorded by this harness",
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "shortAliasRemoved": true,
+  "runtimeProfileRemoved": true,
+  "writeFailedBeforeRead": true,
+  "pngCount": 0,
+  "logBytes": 5012,
+  "observedPeakIncrementalBytes": 8715950,
+  "retainedEvidenceBytesAtRunnerFinish": 11071,
+  "platform": "Electron44.5.1 Linux ARM64 private X11"
+}

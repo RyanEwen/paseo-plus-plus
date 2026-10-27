@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/desktop/capture-harness/main.js docs/qa-evidence/native-next/prepared-runtime.ts
+
+Finished in 44ms on 2 files using 2 threads.

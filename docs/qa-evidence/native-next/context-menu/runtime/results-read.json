@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-10-14T19:56:37.170Z",
+  "browserBackend": "production-native-owner",
+  "browserProfileResults": [
+    {
+      "group": "browser-profile",
+      "check": "store-install-notification",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "trusted-main-created-identity",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "shared-profile-data",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-content-scripts",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-enable-disable",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-popup",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-compatibility",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "extension-event-subscriptions",
+      "pass": true
+    },
+    {
+      "group": "browser-profile",
+      "check": "process-restart-persistence",
+      "pass": true
+    }
+  ]
+}

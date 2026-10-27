@@ -1,0 +1,137 @@
+{
+  "status": "CORRECTED SOURCE ONLY, remaining static grant requested",
+  "source": {
+    "previousFrozenPatchSha256": "72ca0be7661c9983b8e631a86983722812e2b4d2369b94b22b255a4bb07b9832",
+    "correctedFull13PatchSha256": "dadc1fc63c1d5ea6d6b9efac50c15f7087633e48688ec91ee82ff0c30758d054",
+    "correctedFullBytes": 61985,
+    "narrowOnePathPatchSha256": "0c9a8bf291bc4205c24a4c9f47440cb1a2e105223d944954f8222bd16a71d257",
+    "narrowBytes": 1158,
+    "change": {
+      "path": "packages/app/src/desktop/browser/native-overlays.electron.ts",
+      "beforeSha256": "ea777d1a5ca81c8f6ac28e296aa7b5f255666ac0e8b529e2f41b0334d2341db5",
+      "afterSha256": "92fca069f7bba0c9a4d8746b3ccce2a0e03606a29ae88ae78b8ea82f0fc999b8",
+      "bytes": 4781
+    },
+    "reason": "TS2722 optional event subscribe method; narrow extracted optional method before use, matching existing native-session convention. No normal-path capture/geometry/focus/lifetime policy changes.",
+    "checksRun": [
+      "Source-only own-file npm formatting",
+      "Read-only full and narrow applicability checks"
+    ],
+    "testsRepeated": false,
+    "failedMenuStageMutated": false,
+    "acceptedStageMutated": false
+  },
+  "failedQualification": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static-evidence/qualification.json",
+  "firstError": "TS2722 at native-overlays.electron.ts42: events.on possibly undefined",
+  "preservedPasses": [
+    "Five staged producer builds",
+    "61workspace import containment",
+    "Nine menu ownership tests,28old skipped",
+    "Ten affected overlay-root cases",
+    "Desktop TC"
+  ],
+  "reuseStage": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static",
+  "admission": "Verify old13+133 accepted hashes, previous-stage source/dist, immutable Store/FlatList/tools and all failed-stage source hashes. Apply ONLY1158B one-path correction to owning failed stage after readonly applicability check. Preserve old source manifest and exact before file; verify all corrected13 after hashes. No root apply.",
+  "correctionPatch": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-correction/source.patch",
+  "correctionSha256": "0c9a8bf291bc4205c24a4c9f47440cb1a2e105223d944954f8222bd16a71d257",
+  "correctedFullPatch": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-port-v2/source.patch",
+  "correctedFullSha256": "dadc1fc63c1d5ea6d6b9efac50c15f7087633e48688ec91ee82ff0c30758d054",
+  "correctedFullManifest": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-port-v2/source-files.json",
+  "commandsSerial": [
+    {
+      "purpose": "Required app/fallback TC",
+      "argv": [
+        "npm",
+        "run",
+        "typecheck",
+        "--workspace=@getpaseo/app"
+      ]
+    },
+    {
+      "purpose": "Only 13 changed paths",
+      "argv": [
+        "npm",
+        "run",
+        "lint",
+        "--",
+        "packages/app/src/components/ui/menu/menu-overlay.tsx",
+        "packages/app/src/desktop/browser/native-overlays.electron.ts",
+        "packages/app/src/desktop/browser/resident-native-pages.electron.ts",
+        "packages/app/src/desktop/host.ts",
+        "packages/app/src/lib/overlay-presentation.ts",
+        "packages/app/src/lib/overlay-root.test.tsx",
+        "packages/app/src/lib/overlay-root.ts",
+        "packages/desktop/src/features/browser-views/contracts.ts",
+        "packages/desktop/src/features/browser-views/ipc.ts",
+        "packages/desktop/src/features/browser-views/overlays.ts",
+        "packages/desktop/src/features/browser-views/owner.ts",
+        "packages/desktop/src/features/browser-webviews/index.test.ts",
+        "packages/desktop/src/preload.ts"
+      ]
+    },
+    {
+      "purpose": "Frozen source formatting check only",
+      "argv": [
+        "npm",
+        "run",
+        "format:check:files",
+        "--",
+        "packages/app/src/components/ui/menu/menu-overlay.tsx",
+        "packages/app/src/desktop/browser/native-overlays.electron.ts",
+        "packages/app/src/desktop/browser/resident-native-pages.electron.ts",
+        "packages/app/src/desktop/host.ts",
+        "packages/app/src/lib/overlay-presentation.ts",
+        "packages/app/src/lib/overlay-root.test.tsx",
+        "packages/app/src/lib/overlay-root.ts",
+        "packages/desktop/src/features/browser-views/contracts.ts",
+        "packages/desktop/src/features/browser-views/ipc.ts",
+        "packages/desktop/src/features/browser-views/overlays.ts",
+        "packages/desktop/src/features/browser-views/owner.ts",
+        "packages/desktop/src/features/browser-webviews/index.test.ts",
+        "packages/desktop/src/preload.ts"
+      ]
+    },
+    {
+      "purpose": "Changed owner/preload/IPC build, future runtime separately granted",
+      "argv": [
+        "npm",
+        "run",
+        "build:main",
+        "--workspace=@getpaseo/desktop"
+      ]
+    }
+  ],
+  "skip": "No repeated producers, nine native tests, ten overlay tests, desktop TC, green profile/runtime or unrelated checks. The only source change is app subscription method narrowing; lint13/formatcheck13/buildmain were never run.",
+  "resourceProposal": {
+    "cpus": [
+      0,
+      1
+    ],
+    "workers": 1,
+    "retries": 0,
+    "outerSeconds": 180,
+    "hardBytes": 268435456,
+    "stopBytes": 230686720,
+    "maxLogBytes": 4194304,
+    "existingFailedStagePeakAllocatedBytes": 160452608,
+    "monitorScope": "Entire reused menu stage plus old and new static evidence, not only incremental bytes"
+  },
+  "cleanup": "Birth/group-checked owned commands; no runtime/display/daemon/input launched. Preserve first logs, record complete corrected source/dist hashes and exact receipts, release on completion/failure.",
+  "checksNow": [
+    "Narrow own-file npm source format PASS",
+    "Full13 and narrow1 readonly applycheck PASS"
+  ],
+  "notRun": [
+    "App TC after correction",
+    "Lint13",
+    "Formatcheck13",
+    "Desktop main build"
+  ],
+  "additionalSetupReview": {
+    "preloadSource": "packages/desktop/src/preload.ts:46-55 in failed exact stage",
+    "confirmedContract": "events.on is a closure arrow, synchronously calls ipcRenderer.on before Promise.resolve(unsubscribe); it does not depend on this.",
+    "narrowFix": "Extract and guard optional events?.on before use, following native-session. Synchronous listener attach and invalidation semantics remain unchanged.",
+    "separateInitializerObservation": "installed is assigned before subscribe and presentation-guard installation. A synchronous setup throw would leave that boolean true. No such throw was observed; the missing method now rejects before the assignment. No extra initializer lifetime change is included in this TS correction.",
+    "futureSetupCase": "If setup-failure recovery is implemented, keep transactional installed/listener/guard cleanup in a separately reviewed delta with an injected synchronous attach failure regression."
+  }
+}

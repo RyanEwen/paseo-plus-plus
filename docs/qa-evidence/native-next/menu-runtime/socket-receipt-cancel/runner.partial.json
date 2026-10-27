@@ -1,0 +1,437 @@
+{
+  "label": "socket-receipt-cancel",
+  "startedAtUtc": "2026-10-15T00:38:16.611Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T00:38:17.324Z",
+      "incrementalAllocatedBytes": 24576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 2842
+    },
+    {
+      "atUtc": "2026-10-15T00:38:17.367Z",
+      "incrementalAllocatedBytes": 24576,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 2842
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 1471814,
+      "birth": "3047285",
+      "parent": 1471675,
+      "group": 1471814,
+      "session": 1471814,
+      "state": "R"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "controlled-node",
+      "identity": {
+        "pid": 1471814,
+        "birth": "3047285",
+        "parent": 1471675,
+        "group": 1471814,
+        "session": 1471814,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "30472863144857",
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "30473007471172"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "30473013163211"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 33343,
+      "refused": true,
+      "listenerBefore": {
+        "port": 33343,
+        "atMonotonicNs": "30473043332961",
+        "listeners": [],
+        "processes": [
+          {
+            "expected": {
+              "pid": 1471814,
+              "birth": "3047285",
+              "parent": 1471675,
+              "group": 1471814,
+              "session": 1471814,
+              "state": "R"
+            },
+            "readError": {
+              "code": "ENOENT",
+              "message": "Error: ENOENT: no such file or directory, open '/proc/1471814/stat'"
+            }
+          },
+          {
+            "expected": {
+              "pid": 1471675,
+              "birth": "3047191",
+              "parent": 1471673,
+              "group": 1471673,
+              "session": 1471673,
+              "state": "R"
+            },
+            "actual": {
+              "pid": 1471675,
+              "birth": "3047191",
+              "parent": 1471673,
+              "group": 1471673,
+              "session": 1471673,
+              "state": "R"
+            }
+          }
+        ]
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:33343",
+        "startedMonotonicNs": "30473043437847",
+        "endedMonotonicNs": "30473044422709"
+      },
+      "listenerAfter": {
+        "port": 33343,
+        "atMonotonicNs": "30473046835589",
+        "listeners": [],
+        "processes": [
+          {
+            "expected": {
+              "pid": 1471814,
+              "birth": "3047285",
+              "parent": 1471675,
+              "group": 1471814,
+              "session": 1471814,
+              "state": "R"
+            },
+            "readError": {
+              "code": "ENOENT",
+              "message": "Error: ENOENT: no such file or directory, open '/proc/1471814/stat'"
+            }
+          },
+          {
+            "expected": {
+              "pid": 1471675,
+              "birth": "3047191",
+              "parent": 1471673,
+              "group": 1471673,
+              "session": 1471673,
+              "state": "R"
+            },
+            "actual": {
+              "pid": 1471675,
+              "birth": "3047191",
+              "parent": 1471673,
+              "group": 1471673,
+              "session": 1471673,
+              "state": "R"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "inputsBefore": {
+    "files": 14395,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160399360,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "runtimeRoot": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/.dev/menu-runtime-socket-receipt-cancel",
+  "shortAlias": "/tmp/pnm-mw7FUW",
+  "diagnostic": "cancel",
+  "budgetTelemetryValid": true,
+  "mode": "cancel",
+  "phase": "cleanup-complete",
+  "createdPorts": [
+    [
+      "diagnosticPort",
+      33343
+    ]
+  ],
+  "diagnosticConnectionBeforeStop": {
+    "outcome": "connected",
+    "startedMonotonicNs": "30472840920347",
+    "endedMonotonicNs": "30472847883793"
+  },
+  "peakIncrementalBytes": 24576,
+  "cancelled": true,
+  "error": "Error: Owned runtime stopped: cancelled",
+  "cleanupWindow": {
+    "startedMonotonicNs": "30472980799654",
+    "maxMs": 5000
+  },
+  "stop": {
+    "kind": "cancelled",
+    "error": ""
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "30472989262167",
+      "ports": [
+        {
+          "port": 33343,
+          "atMonotonicNs": "30472989254500",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "5123228",
+              "ownedBy": [
+                {
+                  "pid": 1471675,
+                  "birth": "3047191",
+                  "parent": 1471673,
+                  "group": 1471673,
+                  "session": 1471673,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 1471814,
+                "birth": "3047285",
+                "parent": 1471675,
+                "group": 1471814,
+                "session": 1471814,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 1471814,
+                "birth": "3047285",
+                "parent": 1471675,
+                "group": 1471814,
+                "session": 1471814,
+                "state": "S"
+              }
+            },
+            {
+              "expected": {
+                "pid": 1471675,
+                "birth": "3047191",
+                "parent": 1471673,
+                "group": 1471673,
+                "session": 1471673,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 1471675,
+                "birth": "3047191",
+                "parent": 1471673,
+                "group": 1471673,
+                "session": 1471673,
+                "state": "R"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "30473035387005",
+      "ports": [
+        {
+          "port": 33343,
+          "atMonotonicNs": "30473035383018",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "5123228",
+              "ownedBy": [
+                {
+                  "pid": 1471675,
+                  "birth": "3047191",
+                  "parent": 1471673,
+                  "group": 1471673,
+                  "session": 1471673,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 1471814,
+                "birth": "3047285",
+                "parent": 1471675,
+                "group": 1471814,
+                "session": 1471814,
+                "state": "R"
+              },
+              "readError": {
+                "code": "ENOENT",
+                "message": "Error: ENOENT: no such file or directory, open '/proc/1471814/stat'"
+              }
+            },
+            {
+              "expected": {
+                "pid": 1471675,
+                "birth": "3047191",
+                "parent": 1471673,
+                "group": 1471673,
+                "session": 1471673,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 1471675,
+                "birth": "3047191",
+                "parent": 1471673,
+                "group": 1471673,
+                "session": 1471673,
+                "state": "R"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "30473049313487",
+      "ports": [
+        {
+          "port": 33343,
+          "atMonotonicNs": "30473049308375",
+          "listeners": [],
+          "processes": [
+            {
+              "expected": {
+                "pid": 1471814,
+                "birth": "3047285",
+                "parent": 1471675,
+                "group": 1471814,
+                "session": 1471814,
+                "state": "R"
+              },
+              "readError": {
+                "code": "ENOENT",
+                "message": "Error: ENOENT: no such file or directory, open '/proc/1471814/stat'"
+              }
+            },
+            {
+              "expected": {
+                "pid": 1471675,
+                "birth": "3047191",
+                "parent": 1471673,
+                "group": 1471673,
+                "session": 1471673,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 1471675,
+                "birth": "3047191",
+                "parent": 1471673,
+                "group": 1471673,
+                "session": 1471673,
+                "state": "R"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 14395,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "30472980902904",
+      "endedMonotonicNs": "30472986035042"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "30472986047821",
+      "endedMonotonicNs": "30472996808515"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "30472996816897",
+      "endedMonotonicNs": "30473033003464"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "30473033007553",
+      "endedMonotonicNs": "30473033180216"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "30473033181647",
+      "endedMonotonicNs": "30473033193301"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "30473033194527",
+      "endedMonotonicNs": "30473039338311"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "30473039341173",
+      "endedMonotonicNs": "30473039455975"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "30473039457202",
+      "endedMonotonicNs": "30473039804571"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "30473039805798",
+      "endedMonotonicNs": "30473046898357"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "30473047077562",
+      "endedMonotonicNs": "30473053162871"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "30473053166347",
+      "endedMonotonicNs": "30473053241791"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "30473053242916",
+      "endedMonotonicNs": "30473053454936"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "30473053455958",
+      "endedMonotonicNs": "30473053478755"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "30473053479573",
+      "endedMonotonicNs": "30473551596382"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T00:38:17.941Z",
+  "budgetQualification": "observed samples only; finite coverage"
+}

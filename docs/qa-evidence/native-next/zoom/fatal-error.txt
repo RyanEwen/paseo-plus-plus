@@ -1,0 +1,13 @@
+AssertionError [ERR_ASSERTION]: Requested CSS viewport remains exact without guest zoom repair
++ actual - expected
+
+  {
++   height: 1871,
+-   height: 1497,
+    scale: 1,
++   width: 840
+-   width: 672
+  }
+
+    at Object.runNativeParentClipFixture (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/native-parent-clip-fixture.js:373:12)
+    at async main (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:4030:9)

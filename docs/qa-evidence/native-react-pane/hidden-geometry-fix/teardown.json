@@ -1,0 +1,24 @@
+{
+  "checkedAtUtc": "2026-10-14T18:36:15Z",
+  "processesAbsent": {
+    "370364": true,
+    "370357": true,
+    "376490": true,
+    "370349": true,
+    "370372": true,
+    "370619": true
+  },
+  "portsClosed": {
+    "34443": true,
+    "35829": true,
+    "37227": true,
+    "35825": true,
+    "40611": true
+  },
+  "displaySocketAbsent": true,
+  "authorityDirectoryAbsent": true,
+  "shortAliasAbsent": true,
+  "runtimeDirectoryAbsent": true,
+  "remainingOwnCommandPids": [],
+  "sourceHashesMatch": true
+}

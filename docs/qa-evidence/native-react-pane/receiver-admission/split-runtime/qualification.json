@@ -1,0 +1,101 @@
+{
+  "result": "passed-basic-Linux-real-React-native-pane-milestone",
+  "branch": "feat/bundled-chromium-browser",
+  "base": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "platform": "LinuxARM64 Electron44.5.1 Chromium152.0.7977.130",
+  "hostZoom": 1,
+  "devicePixelRatio": 1,
+  "runtimePrograms": 1,
+  "acceptance": {
+    "mainOwnedNativePaneActualHostPaint": "pass inspected real-react-native-pane.png",
+    "noDomWebview": "pass",
+    "navigationURLTitleLoading": "pass",
+    "full1920x1080FreshNativeViewport": "pass",
+    "privateOSBrowserTyping": "pass unsaveddraft",
+    "inactiveWorkspaceViewHidden": "pass",
+    "backgroundNewTabRouteAndFocusGuard": "pass",
+    "inactive412x915NativeCssPhysicalViewport": "pass",
+    "newHiddenTopBottomMarkerPixels": {
+      "size": {
+        "width": 412,
+        "height": 915
+      },
+      "top": [
+        51,
+        85,
+        170
+      ],
+      "bottom": [
+        136,
+        153,
+        119
+      ]
+    },
+    "unsavedDraftRetained": "pass",
+    "selectedHostNativeInputBaselineAndCapture": "pass a then ab",
+    "finiteNoObservedSpill": {
+      "baseline": {
+        "sampleCycles": 9430,
+        "windowNs": 434040526,
+        "largestGapNs": 3174676,
+        "observedPixelChanges": [],
+        "receiverValue": "a",
+        "trustedKeys": [
+          "a"
+        ],
+        "osFocusSameNativeHost": true,
+        "bothGuestsInputEvents": {
+          "2": [],
+          "3": []
+        }
+      },
+      "capture": {
+        "sampleCycles": 29821,
+        "windowNs": 1619747657,
+        "largestGapNs": 8184896,
+        "observedPixelChanges": [],
+        "receiverValue": "ab",
+        "trustedKeys": [
+          "a",
+          "b"
+        ],
+        "osFocusSameNativeHost": true,
+        "bothGuestsInputEvents": {
+          "2": [],
+          "3": []
+        }
+      }
+    },
+    "returnSameContentsAndDraft": "pass contents2",
+    "closeOriginalAndBackground": "pass registry destroyed"
+  },
+  "coverageLimits": [
+    "injected selected-host DOM input establishes native hit/focus primitive, not actual composer workflow",
+    "finite two-point sampling, not exhaustive native-layer or all-timing proof",
+    "capture key dispatched with request, not guaranteed exact instant of visibility setters",
+    "no evidence correlating fixture failures with Ryan live focus losses",
+    "cookie retention tested only in earlier hidden fixture, no profile restart or live profile qualification"
+  ],
+  "unverified": [
+    "overlapping menus and annotation cards",
+    "non-unit host zoom/DPR1.5",
+    "minimized host",
+    "extensions/profile restart/crash recovery",
+    "native Windows ARM64/x64/macOS",
+    "IME/accessibility/clipboard/native dialogs",
+    "packaged native OS/architecture execution",
+    "permissions/download/upload/DevTools workflow",
+    "concurrent operation/cancellation/crash/shutdown/update lifecycle beyond focused source tests"
+  ],
+  "checks": {
+    "fixtureFormatLintSyntax": "pass",
+    "productBuildOrGreen22Ownership": "not repeated; unchanged qualified production source/output"
+  },
+  "sources": "source-manifest.json",
+  "teardown": "teardown.json",
+  "resource": {
+    "peakIncrementalBytes": 193460688,
+    "retainedBytes": 635449
+  },
+  "status": "basic Linux milestone qualified; overall browser replacement incomplete/uncommitted/not integrated/deployed"
+}

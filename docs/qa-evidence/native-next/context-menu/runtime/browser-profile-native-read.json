@@ -1,0 +1,51 @@
+{
+  "backend": "production-native-owner",
+  "phase": "read",
+  "userDataPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-next-profile/profile",
+  "hostWindowId": 2,
+  "hostContentsId": 2,
+  "identities": [
+    {
+      "browserId": "browser-first",
+      "workspaceId": "compatibility-workspace",
+      "webContentsId": 3,
+      "url": "",
+      "title": "",
+      "faviconUrl": null,
+      "isLoading": true,
+      "canGoBack": false,
+      "canGoForward": false,
+      "visible": false,
+      "focused": false,
+      "lastError": null
+    },
+    {
+      "browserId": "browser-second",
+      "workspaceId": "compatibility-workspace",
+      "webContentsId": 4,
+      "url": "",
+      "title": "",
+      "faviconUrl": null,
+      "isLoading": true,
+      "canGoBack": false,
+      "canGoForward": false,
+      "visible": false,
+      "focused": false,
+      "lastError": null
+    }
+  ],
+  "guests": [
+    {
+      "contentsId": 3,
+      "type": "window",
+      "profileMatches": true,
+      "ownerWindowId": 2
+    },
+    {
+      "contentsId": 4,
+      "type": "window",
+      "profileMatches": true,
+      "ownerWindowId": 2
+    }
+  ]
+}

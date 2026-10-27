@@ -1,0 +1,850 @@
+--- a/docs/qa-evidence/native-next/menu-runtime/prepared/runner-source.ts
++++ b/docs/qa-evidence/native-next/menu-runtime/prepared/runner-source.ts
+@@ -2,7 +2,7 @@
+  * The only test entrypoint remains the existing browser-tabs native-pane journey.
+  * Launch only after a separate coordinator runtime grant for this frozen source.
+  */
+-import { spawn, execFileSync, type ChildProcess } from "node:child_process";
++import { execFileSync } from "node:child_process";
+ import { createHash } from "node:crypto";
+ import fs from "node:fs";
+ import net from "node:net";
+@@ -10,6 +10,14 @@
+ import { fileURLToPath } from "node:url";
+ import { createRuntimeControl } from "./runtime-control.ts";
+ import { createLifecycleProbe } from "./runtime-probe.ts";
++import { launchNativeFixture } from "./runtime-native.ts";
++import { finalizeOwnedRuntime } from "./runtime-finalize.ts";
++import type {
++  ProcessIdentity,
++  RuntimeReceipt,
++  RuntimeResources,
++  RuntimeContext,
++} from "./runtime-types.ts";
+ 
+ const owner = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
+ const root = path.join(owner, ".dev/native-browser-menu-static");
+@@ -26,18 +34,21 @@
+   "/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts";
+ const toolRoot = path.join(owner, ".dev/native-embed-tools/root");
+ const xlib = path.join(owner, ".dev/x11-surface");
+-const owned = new Map<number, ReturnType<typeof identity>>();
++const owned = new Map<number, ProcessIdentity>();
+ const groups = new Set<number>();
+-let displayPid: number | undefined;
++const resources: RuntimeResources = { runtimeRoot, descriptors: [] };
+ const control = createRuntimeControl();
+-const receipt: Record<string, any> = {
++const receipt: RuntimeReceipt = {
+   label,
+   startedAtUtc: new Date().toISOString(),
+   measurements: [],
++  ownedBirths: [],
++  survivors: [],
++  ports: [],
+ };
+ 
+ /** Record only Linux process identities, never environments, cookies or command secrets. */
+-function identity(pid: number) {
++function identity(pid: number): ProcessIdentity | undefined {
+   try {
+     const parts = fs.readFileSync(`/proc/${pid}/stat`, "utf8").split(") ").at(-1)!.split(" ");
+     return {
+@@ -100,7 +111,7 @@
+   } catch (error) {
+     (receipt.cleanupObservationErrors ??= []).push(String(error).slice(0, 2048));
+   }
+-  for (const entry of alive().filter((entry) => entry!.pid !== displayPid)) {
++  for (const entry of alive().filter((member) => member.pid !== resources.displayPid)) {
+     try {
+       process.kill(entry!.pid, signal);
+     } catch {
+@@ -131,6 +142,45 @@
+     fs.closeSync(descriptor);
+   }
+   fs.renameSync(temporary, path.join(out, "runner.partial.json"));
++  // Preserve creation checkpoints independently of the overwritten latest state.
++  // Controlled cases can prove birth/port persistence preceded their stop event.
++  if (
++    [
++      "runtime-directories-created",
++      "owned-process-created",
++      "owned-descendant-observed",
++      "private-display-returned",
++      "private-display-created",
++      "ports-created",
++      "child-launched",
++      "cleanup-entered",
++      "cleanup-complete",
++    ].includes(phase)
++  ) {
++    const journal = path.join(out, "ownership-events.jsonl");
++    const row =
++      JSON.stringify({
++        phase,
++        atUtc: new Date().toISOString(),
++        monotonicNs: process.hrtime.bigint().toString(),
++        ownedBirths: receipt.ownedBirths,
++        createdPorts: receipt.createdPorts,
++        privateDisplay: receipt.privateDisplay,
++        runtimeRoot: receipt.runtimeRoot,
++        shortAlias: receipt.shortAlias,
++        stop: receipt.stop,
++      }) + "\n";
++    const bytes = fs.existsSync(journal) ? fs.statSync(journal).size : 0;
++    if (bytes + Buffer.byteLength(row) > 512 * 1024)
++      throw new Error("Owned creation journal budget exceeded");
++    const file = fs.openSync(journal, "a", 0o600);
++    try {
++      fs.writeFileSync(file, row);
++      fs.fsyncSync(file);
++    } finally {
++      fs.closeSync(file);
++    }
++  }
+ }
+ /** Preserve actual port allocation as soon as the existing runner publishes it.
+  * That runner already writes runtime-context before launching daemon/Electron.
+@@ -220,22 +270,14 @@
+   receipt.immutableDependencyPolicy =
+     "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately";
+   fs.mkdirSync(out, { recursive: true });
+-  let shortRoot: string | undefined;
+-  let display: any;
+-  let child: ChildProcess | undefined;
+-  let wm: ChildProcess | undefined;
+-  let observer: ReturnType<typeof setInterval> | undefined;
+-  let monitor: ReturnType<typeof setInterval> | undefined;
+-  let watchdog: ReturnType<typeof setTimeout> | undefined;
+-  let injection: ReturnType<typeof setTimeout> | undefined;
+-  let diagnosticServer: net.Server | undefined;
+-  let authorityDirectory: string | undefined;
+-  const descriptors: number[] = [];
+-  const cleanup: { name: string; error?: string }[] = [];
+   const sample = () => {
+     if (diagnostic === "sampler-throw")
+       throw new Error("Controlled sampler failure, no browser/display launched");
+-    const total = allocated([root, out, ...(authorityDirectory ? [authorityDirectory] : [])]);
++    const total = allocated([
++      root,
++      out,
++      ...(resources.authorityDirectory ? [resources.authorityDirectory] : []),
++    ]);
+     const growth = Math.max(0, total - baseline);
+     const evidence = artifacts(out);
+     receipt.measurements.push({
+@@ -256,29 +298,32 @@
+     if (growth >= 384 * 1024 * 1024) receipt.hardBudgetExceeded = true;
+     persist("sample-complete");
+   };
+-  async function attempt(name: string, operation: () => unknown) {
+-    try {
+-      await operation();
+-      cleanup.push({ name });
+-    } catch (error) {
+-      cleanup.push({ name, error: String(error) });
+-      control.requestStop("cleanup-error", error);
+-    }
+-  }
+   const cancel = () => {
+     receipt.cancelled = true;
+     process.exitCode = 1;
+     control.requestStop("cancelled");
+   };
++  const context: RuntimeContext = {
++    root,
++    out,
++    helper,
++    toolRoot,
++    xlib,
++    receipt,
++    resources,
++    control,
++    remember,
++    persist,
++  };
+   process.on("SIGTERM", cancel);
+   process.on("SIGINT", cancel);
+   try {
+     fs.mkdirSync(runtimeRoot, { recursive: true });
+-    shortRoot = fs.mkdtempSync("/tmp/pnm-");
+-    fs.rmdirSync(shortRoot);
+-    fs.symlinkSync(runtimeRoot, shortRoot, "dir");
++    resources.shortRoot = fs.mkdtempSync("/tmp/pnm-");
++    fs.rmdirSync(resources.shortRoot);
++    fs.symlinkSync(runtimeRoot, resources.shortRoot, "dir");
+     receipt.runtimeRoot = runtimeRoot;
+-    receipt.shortAlias = shortRoot;
++    receipt.shortAlias = resources.shortRoot;
+     receipt.diagnostic = diagnostic ?? null;
+     receipt.budgetTelemetryValid = true;
+     persist("runtime-directories-created");
+@@ -291,139 +336,28 @@
+         recordCreatedPorts,
+         remember,
+         retainServer: (server) => {
+-          diagnosticServer = server;
++          resources.diagnosticServer = server;
+         },
+       });
+-      child = probe.child;
+-      injection = probe.injection;
++      resources.child = probe.child;
++      resources.injection = probe.injection;
+     } else {
+-      // Existing helper owns fresh authentication, TCP denial and virtual-display teardown.
+-      const { createPrivateVirtualDisplay } = await import(helper);
+-      display = await createPrivateVirtualDisplay();
+-      if (!display) throw new Error("Private display unavailable");
+-      const auth = display.launchEnvironment.XAUTHORITY;
+-      authorityDirectory = path.dirname(auth);
+-      receipt.privateDisplay = { ...display.launchEnvironment, authorityDirectory };
+-      persist("private-display-returned");
+-      const stat = fs.statSync(auth);
+-      if ((stat.mode & 0o777) !== 0o600 || !stat.size)
+-        throw new Error("Invalid private authority metadata");
+-      const displayChildren = fs
+-        .readFileSync(`/proc/self/task/${process.pid}/children`, "utf8")
+-        .trim()
+-        .split(/\s+/)
+-        .filter(Boolean)
+-        .map(Number)
+-        .filter((pid) => {
+-          try {
+-            return fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").split("\0").includes(auth);
+-          } catch {
+-            return false;
+-          }
+-        });
+-      if (displayChildren.length !== 1) throw new Error("Exact owned Xvfb identity unavailable");
+-      displayPid = displayChildren[0];
+-      remember(displayPid);
+-      receipt.privateDisplay = {
+-        ...display.launchEnvironment,
+-        authorityMode: stat.mode & 0o777,
+-        authorityBytes: stat.size,
+-        executable: fs.readlinkSync(`/proc/${displayChildren[0]}/exe`),
+-      };
+-      persist("private-display-created");
+-      control.throwIfStopped();
+-      display.assertAvailable();
+-      const env = {
+-        ...process.env,
+-        ...display.launchEnvironment,
+-        PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY: "1",
+-        PASEO_DESKTOP_NATIVE_PANE_ONLY: "1",
+-        PASEO_DESKTOP_NATIVE_MENU_ONLY: "1",
+-        PASEO_WEB_PLATFORM: "electron",
+-        PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR: out,
+-        PASEO_DESKTOP_BROWSER_E2E_RUNTIME_ROOT: shortRoot,
+-        PASEO_METRO_REUSED_DEPENDENCY_ROOTS: [
+-          ...new Set([
+-            path.dirname(fs.realpathSync(root + "/node_modules/expo")),
+-            path.dirname(fs.realpathSync(root + "/packages/app/node_modules/expo-clipboard")),
+-            fs.realpathSync(root + "/node_modules/react-native-draggable-flatlist"),
+-          ]),
+-        ].join(path.delimiter),
+-        XDG_CONFIG_HOME: shortRoot + "/config",
+-        XDG_CACHE_HOME: shortRoot + "/cache",
+-        TMPDIR: shortRoot,
+-        LD_LIBRARY_PATH: toolRoot + "/usr/lib/aarch64-linux-gnu",
+-        XDG_DATA_DIRS: toolRoot + "/usr/share:/usr/share",
+-        npm_config_cache: shortRoot + "/npm-cache",
+-        npm_config_offline: "true",
+-        CI: "1",
+-        TSX_DISABLE_CACHE: "1",
+-      };
+-      delete env.ELECTRON_RUN_AS_NODE;
+-      delete env.GIT_CEILING_DIRECTORIES;
+-      receipt.authenticatedXlibAdmission = execFileSync(xlib, ["wm", "0"], {
+-        env,
+-        encoding: "utf8",
+-        timeout: 2000,
+-      }).trim();
+-      if (receipt.authenticatedXlibAdmission !== "0")
+-        throw new Error("Unexpected WM before owned Openbox");
+-      control.throwIfStopped();
+-      const wmLog = fs.openSync(out + "/window-manager.txt", "wx");
+-      descriptors.push(wmLog);
+-      wm = spawn(
+-        toolRoot + "/usr/bin/openbox",
+-        [
+-          "--sm-disable",
+-          "--config-file",
+-          root + "/packages/desktop/native-embedding-prototype/openbox.xml",
+-        ],
+-        { env, detached: true, stdio: ["ignore", wmLog, wmLog] },
+-      );
+-      wm.once("error", (error) => control.requestStop("wm-error", error));
+-      remember(wm.pid);
+-      const readyDeadline = Date.now() + 5000;
+-      while (
+-        execFileSync(xlib, ["wm", "0"], { env, encoding: "utf8", timeout: 1000 }).trim() !== "1"
+-      ) {
+-        control.throwIfStopped();
+-        if (Date.now() > readyDeadline || wm.exitCode !== null)
+-          throw new Error("Owned WM admission failed");
+-        await new Promise((resolve) => setTimeout(resolve, 30));
+-      }
+-      const log = fs.openSync(out + "/runtime.txt", "wx");
+-      descriptors.push(log);
+-      watchdog = setTimeout(
+-        () => {
+-          receipt.deadlineStopped = true;
+-          control.requestStop("deadline");
+-        },
+-        Math.max(1, 300000 - (Date.now() - Date.parse(receipt.startedAtUtc))),
+-      );
+-      control.throwIfStopped();
+-      child = spawn(process.execPath, [root + "/packages/desktop/e2e/browser-tabs.e2e.mjs"], {
+-        cwd: root,
+-        env,
+-        detached: true,
+-        stdio: ["ignore", log, log],
+-      });
+-      child.once("error", (error) => control.requestStop("child-error", error));
+-      remember(child.pid);
++      await launchNativeFixture(context);
+     }
+     const observeResources = () => {
+       observe();
+       recordCreatedPorts();
+     };
+-    observer = setInterval(control.guard("observer-error", observeResources), 100);
++    resources.observer = setInterval(control.guard("observer-error", observeResources), 100);
+     const sampleNow = control.guard("sampler-error", sample);
+-    monitor = setInterval(sampleNow, diagnostic ? 25 : 1000);
+-    watchdog ??= setTimeout(() => control.requestStop("deadline"), 1500);
++    resources.monitor = setInterval(sampleNow, diagnostic ? 25 : 1000);
++    resources.watchdog ??= setTimeout(() => control.requestStop("deadline"), 1500);
+     persist("child-launched");
+     if (!diagnostic) {
+       sampleNow();
+       control.throwIfStopped();
+     }
+-    const result = await control.waitForChild(child!);
++    const result = await control.waitForChild(resources.child!);
+     receipt.exitCode = result.code;
+     recordCreatedPorts();
+     if (!diagnostic) {
+@@ -438,111 +372,16 @@
+     );
+     process.exitCode = 1;
+   } finally {
+-    if (observer) clearInterval(observer);
+-    if (monitor) clearInterval(monitor);
+-    if (watchdog) clearTimeout(watchdog);
+-    if (injection) clearTimeout(injection);
+-    await attempt("checkpoint-before-cleanup", () => {
+-      persist("cleanup-entered");
+-    });
+-    await attempt("birth-fenced-process-teardown", async () => {
+-      signalOwned("SIGTERM");
+-      const deadline = Date.now() + 3000;
+-      while (alive().some((entry) => entry!.pid !== displayPid) && Date.now() < deadline)
+-        await new Promise((resolve) => setTimeout(resolve, 25));
+-      signalOwned("SIGKILL");
+-      const end = Date.now() + 2000;
+-      while (alive().some((entry) => entry!.pid !== displayPid) && Date.now() < end)
+-        await new Promise((resolve) => setTimeout(resolve, 25));
+-      receipt.ownedBirths = [...owned.values()];
+-      receipt.survivors = alive().filter((entry) => entry!.pid !== displayPid);
+-      if (receipt.survivors.length) throw new Error("Owned process survivors");
+-    });
+-    await attempt("display-stop", async () => {
+-      await display?.stop();
+-      receipt.survivors = alive();
+-      if (receipt.survivors.length)
+-        throw new Error("Owned process survivors after display teardown");
+-    });
+-    await attempt("close-diagnostic-listener", async () => {
+-      if (diagnosticServer)
+-        await new Promise<void>((resolve, reject) =>
+-          diagnosticServer!.close((error) => (error ? reject(error) : resolve())),
+-        );
+-    });
+-    await attempt("named-ports-closed", async () => {
+-      const contextPath = out + "/runtime-context.json";
+-      const context = fs.existsSync(contextPath)
+-        ? JSON.parse(fs.readFileSync(contextPath, "utf8"))
+-        : {};
+-      const named = Object.entries(context).filter(
+-        ([name, port]) => name.endsWith("Port") && Number.isInteger(port),
+-      );
+-      if (context.targetUrl) named.push(["targetPort", Number(new URL(context.targetUrl).port)]);
+-      receipt.ports = await Promise.all(
+-        named.map(async ([name, port]) => ({ name, port, refused: await refused(Number(port)) })),
+-      );
+-      if (receipt.ports.some((entry: any) => !entry.refused))
+-        throw new Error("Named fixture TCP port remains open or unknown");
+-    });
+-    await attempt("display-auth-and-socket-gone", () => {
+-      receipt.authorityRemoved = !authorityDirectory || !fs.existsSync(authorityDirectory);
+-      const displayName = display?.launchEnvironment.DISPLAY;
+-      receipt.displaySocketRemoved =
+-        !displayName || !fs.existsSync("/tmp/.X11-unix/X" + displayName.slice(1));
+-      if (!receipt.authorityRemoved || !receipt.displaySocketRemoved)
+-        throw new Error("Private display residue");
+-    });
+-    await attempt("remove-short-alias-and-private-profile", () => {
+-      if (shortRoot) {
+-        try {
+-          if (
+-            !fs.lstatSync(shortRoot).isSymbolicLink() ||
+-            fs.readlinkSync(shortRoot) !== runtimeRoot
+-          )
+-            throw new Error("Owned short-alias identity changed");
+-          fs.unlinkSync(shortRoot);
+-        } catch (error) {
+-          if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+-        }
+-      }
+-      fs.rmSync(runtimeRoot, { recursive: true, force: true });
+-      receipt.aliasRemoved = !shortRoot || !fs.existsSync(shortRoot);
+-      receipt.profileRemoved = !fs.existsSync(runtimeRoot);
+-    });
+-    await attempt("close-owned-logs", () => {
+-      for (const fd of descriptors) fs.closeSync(fd);
+-    });
+-    await attempt("frozen-inputs-after", () => {
+-      receipt.inputsAfter = verifyInputs();
+-    });
+-    receipt.measurementScope =
+-      "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.";
+-    receipt.cleanup = cleanup;
+-    receipt.finishedAtUtc = new Date().toISOString();
+-    receipt.budgetQualification =
+-      receipt.measurements.length > 0 &&
+-      receipt.budgetTelemetryValid &&
+-      !receipt.budgetStopped &&
+-      !receipt.hardBudgetExceeded
+-        ? "observed samples only; finite coverage"
+-        : "UNQUALIFIED measurement failure or stop";
+-    await attempt("final-ownership-checkpoint", () => {
+-      persist("cleanup-complete");
+-    });
+-    if (diagnostic) {
+-      const expected = diagnostic === "sampler-throw" ? "sampler-error" : "cancelled";
+-      receipt.diagnosticPassed =
+-        control.reason?.kind === expected &&
+-        !cleanup.some((entry) => entry.error) &&
+-        !alive().length;
+-    }
+-    fs.writeFileSync(out + "/runner.json", JSON.stringify(receipt, null, 2) + "\n");
+-    if (receipt.exitCode !== 0 || receipt.budgetStopped || cleanup.some((entry) => entry.error))
+-      process.exitCode = 1;
+-    if (diagnostic && receipt.diagnosticPassed) process.exitCode = 0;
+-    process.removeListener("SIGTERM", cancel);
+-    process.removeListener("SIGINT", cancel);
++    await finalizeOwnedRuntime({
++      ...context,
++      signalOwned,
++      alive,
++      identities: () => [...owned.values()],
++      verifyInputs,
++      refused,
++      cancel,
++      diagnostic,
++    });
+   }
+ }
+ void run().catch((error) => {
+--- /dev/null
++++ b/docs/qa-evidence/native-next/menu-runtime/prepared/runtime-finalize.ts
+@@ -0,0 +1,159 @@
++import fs from "node:fs";
++import type { FinalizationContext, CleanupReceipt } from "./runtime-types.ts";
++
++/** Run all owned cleanup steps after exit, failure or cancellation.
++ * Every step is awaited even if an earlier step fails. Signaling remains with
++ * the birth-fenced owner; this helper never discovers or kills arbitrary hosts.
++ */
++export async function finalizeOwnedRuntime(context: FinalizationContext) {
++  const {
++    out,
++    receipt,
++    resources,
++    control,
++    persist,
++    signalOwned,
++    alive,
++    identities,
++    verifyInputs,
++    refused,
++    cancel,
++    diagnostic,
++  } = context;
++  const cleanup: CleanupReceipt[] = [];
++  async function attempt(name: string, operation: () => unknown) {
++    try {
++      await operation();
++      cleanup.push({ name });
++    } catch (error) {
++      cleanup.push({ name, error: String(error) });
++      control.requestStop("cleanup-error", error);
++    }
++  }
++  if (resources.observer) clearInterval(resources.observer);
++  if (resources.monitor) clearInterval(resources.monitor);
++  if (resources.watchdog) clearTimeout(resources.watchdog);
++  if (resources.injection) clearTimeout(resources.injection);
++  await attempt("checkpoint-before-cleanup", () => {
++    persist("cleanup-entered");
++  });
++  await attempt("birth-fenced-process-teardown", async () => {
++    signalOwned("SIGTERM");
++    const deadline = Date.now() + 3000;
++    while (alive().some((entry) => entry!.pid !== resources.displayPid) && Date.now() < deadline)
++      await new Promise((resolve) => setTimeout(resolve, 25));
++    signalOwned("SIGKILL");
++    const end = Date.now() + 2000;
++    while (alive().some((entry) => entry!.pid !== resources.displayPid) && Date.now() < end)
++      await new Promise((resolve) => setTimeout(resolve, 25));
++    receipt.ownedBirths = identities();
++    receipt.survivors = alive().filter((entry) => entry!.pid !== resources.displayPid);
++    if (receipt.survivors.length) throw new Error("Owned process survivors");
++  });
++  await attempt("display-stop", async () => {
++    await resources.display?.stop();
++    receipt.survivors = alive();
++    if (receipt.survivors.length) throw new Error("Owned process survivors after display teardown");
++  });
++  await attempt("close-diagnostic-listener", async () => {
++    if (resources.diagnosticServer)
++      await new Promise<void>((resolve, reject) =>
++        resources.diagnosticServer!.close((error) => {
++          if (error) {
++            reject(error);
++            return;
++          }
++          resolve();
++        }),
++      );
++  });
++  await attempt("named-ports-closed", async () => {
++    const named = readPublishedPorts(out + "/runtime-context.json");
++    receipt.ports = await Promise.all(
++      named.map(async ({ name, port }) => ({ name, port, refused: await refused(port) })),
++    );
++    if (receipt.ports.some((port) => !port.refused))
++      throw new Error("Named fixture TCP port remains open or unknown");
++  });
++  await attempt("display-auth-and-socket-gone", () => {
++    receipt.authorityRemoved =
++      !resources.authorityDirectory || !fs.existsSync(resources.authorityDirectory);
++    const displayName = resources.display?.launchEnvironment.DISPLAY;
++    receipt.displaySocketRemoved =
++      !displayName || !fs.existsSync("/tmp/.X11-unix/X" + displayName.slice(1));
++    if (!receipt.authorityRemoved || !receipt.displaySocketRemoved)
++      throw new Error("Private display residue");
++  });
++  await attempt("remove-short-alias-and-private-profile", () => {
++    if (resources.shortRoot) {
++      try {
++        if (
++          !fs.lstatSync(resources.shortRoot).isSymbolicLink() ||
++          fs.readlinkSync(resources.shortRoot) !== resources.runtimeRoot
++        )
++          throw new Error("Owned short-alias identity changed");
++        fs.unlinkSync(resources.shortRoot);
++      } catch (error) {
++        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
++      }
++    }
++    fs.rmSync(resources.runtimeRoot, { recursive: true, force: true });
++    receipt.aliasRemoved = !resources.shortRoot || !fs.existsSync(resources.shortRoot);
++    receipt.profileRemoved = !fs.existsSync(resources.runtimeRoot);
++  });
++  await attempt("close-owned-logs", () => {
++    for (const fd of resources.descriptors) fs.closeSync(fd);
++  });
++  await attempt("frozen-inputs-after", () => {
++    receipt.inputsAfter = verifyInputs();
++  });
++  receipt.measurementScope =
++    "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.";
++  receipt.cleanup = cleanup;
++  receipt.finishedAtUtc = new Date().toISOString();
++  receipt.budgetQualification =
++    receipt.measurements.length > 0 &&
++    receipt.budgetTelemetryValid &&
++    !receipt.budgetStopped &&
++    !receipt.hardBudgetExceeded
++      ? "observed samples only; finite coverage"
++      : "UNQUALIFIED measurement failure or stop";
++  await attempt("final-ownership-checkpoint", () => {
++    persist("cleanup-complete");
++  });
++  if (diagnostic) {
++    const expected = diagnostic === "sampler-throw" ? "sampler-error" : "cancelled";
++    receipt.diagnosticPassed =
++      control.reason?.kind === expected && !cleanup.some((entry) => entry.error) && !alive().length;
++  }
++  fs.writeFileSync(out + "/runner.json", JSON.stringify(receipt, null, 2) + "\n");
++  if (receipt.exitCode !== 0 || receipt.budgetStopped || cleanup.some((entry) => entry.error))
++    process.exitCode = 1;
++  if (diagnostic && receipt.diagnosticPassed) process.exitCode = 0;
++  process.removeListener("SIGTERM", cancel);
++  process.removeListener("SIGINT", cancel);
++}
++
++/** Validate only the fixture-created port inventory; malformed metadata fails cleanup. */
++function readPublishedPorts(file: string): { name: string; port: number }[] {
++  if (!fs.existsSync(file)) return [];
++  const value: unknown = JSON.parse(fs.readFileSync(file, "utf8"));
++  if (!value || typeof value !== "object" || Array.isArray(value))
++    throw new Error("Malformed runtime context");
++  const published = value as Record<string, unknown>;
++  const result: { name: string; port: number }[] = [];
++  function add(name: string, port: unknown) {
++    if (typeof port !== "number" || !Number.isInteger(port) || port <= 0 || port > 65535)
++      throw new Error(`Invalid owned port: ${name}`);
++    result.push({ name, port });
++  }
++  for (const [name, port] of Object.entries(published)) {
++    if (name.endsWith("Port")) add(name, port);
++  }
++  if (published.targetUrl !== undefined) {
++    if (typeof published.targetUrl !== "string")
++      throw new Error("Invalid owned target URL metadata");
++    add("targetPort", Number(new URL(published.targetUrl).port));
++  }
++  return result;
++}
+--- /dev/null
++++ b/docs/qa-evidence/native-next/menu-runtime/prepared/runtime-native.ts
+@@ -0,0 +1,129 @@
++import { spawn, execFileSync } from "node:child_process";
++import fs from "node:fs";
++import path from "node:path";
++import type { RuntimeContext } from "./runtime-types.ts";
++
++/** Admit the owned display, checkpoint its identity, then launch the existing fixture.
++ * A pending cancellation is checked only after the helper's returned handles are
++ * recoverable. No foreground/focus change or additional rendering pulse is added.
++ */
++export async function launchNativeFixture(context: RuntimeContext) {
++  const { root, out, helper, toolRoot, xlib, receipt, resources, control, remember, persist } =
++    context;
++  // Existing helper owns fresh authentication, TCP denial and virtual-display teardown.
++  const displayModule: typeof import("/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts") =
++    await import(helper);
++  const { createPrivateVirtualDisplay } = displayModule;
++  resources.display = await createPrivateVirtualDisplay();
++  if (!resources.display) throw new Error("Private display unavailable");
++  const auth = resources.display.launchEnvironment.XAUTHORITY;
++  resources.authorityDirectory = path.dirname(auth);
++  receipt.privateDisplay = {
++    ...resources.display.launchEnvironment,
++    authorityDirectory: resources.authorityDirectory,
++  };
++  persist("private-display-returned");
++  const stat = fs.statSync(auth);
++  if ((stat.mode & 0o777) !== 0o600 || !stat.size)
++    throw new Error("Invalid private authority metadata");
++  const displayChildren = fs
++    .readFileSync(`/proc/self/task/${process.pid}/children`, "utf8")
++    .trim()
++    .split(/\s+/)
++    .filter(Boolean)
++    .map(Number)
++    .filter((pid) => {
++      try {
++        return fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").split("\0").includes(auth);
++      } catch {
++        return false;
++      }
++    });
++  if (displayChildren.length !== 1) throw new Error("Exact owned Xvfb identity unavailable");
++  resources.displayPid = displayChildren[0];
++  remember(resources.displayPid);
++  receipt.privateDisplay = {
++    ...resources.display.launchEnvironment,
++    authorityDirectory: resources.authorityDirectory,
++    authorityMode: stat.mode & 0o777,
++    authorityBytes: stat.size,
++    executable: fs.readlinkSync(`/proc/${displayChildren[0]}/exe`),
++  };
++  persist("private-display-created");
++  control.throwIfStopped();
++  resources.display.assertAvailable();
++  const env: NodeJS.ProcessEnv = {
++    ...process.env,
++    ...resources.display.launchEnvironment,
++    PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY: "1",
++    PASEO_DESKTOP_NATIVE_PANE_ONLY: "1",
++    PASEO_DESKTOP_NATIVE_MENU_ONLY: "1",
++    PASEO_WEB_PLATFORM: "electron",
++    PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR: out,
++    PASEO_DESKTOP_BROWSER_E2E_RUNTIME_ROOT: resources.shortRoot,
++    PASEO_METRO_REUSED_DEPENDENCY_ROOTS: [
++      ...new Set([
++        path.dirname(fs.realpathSync(root + "/node_modules/expo")),
++        path.dirname(fs.realpathSync(root + "/packages/app/node_modules/expo-clipboard")),
++        fs.realpathSync(root + "/node_modules/react-native-draggable-flatlist"),
++      ]),
++    ].join(path.delimiter),
++    XDG_CONFIG_HOME: resources.shortRoot + "/config",
++    XDG_CACHE_HOME: resources.shortRoot + "/cache",
++    TMPDIR: resources.shortRoot,
++    LD_LIBRARY_PATH: toolRoot + "/usr/lib/aarch64-linux-gnu",
++    XDG_DATA_DIRS: toolRoot + "/usr/share:/usr/share",
++    npm_config_cache: resources.shortRoot + "/npm-cache",
++    npm_config_offline: "true",
++    CI: "1",
++    TSX_DISABLE_CACHE: "1",
++  };
++  delete env.ELECTRON_RUN_AS_NODE;
++  delete env.GIT_CEILING_DIRECTORIES;
++  receipt.authenticatedXlibAdmission = execFileSync(xlib, ["wm", "0"], {
++    env,
++    encoding: "utf8",
++    timeout: 2000,
++  }).trim();
++  if (receipt.authenticatedXlibAdmission !== "0")
++    throw new Error("Unexpected WM before owned Openbox");
++  control.throwIfStopped();
++  const wmLog = fs.openSync(out + "/window-manager.txt", "wx");
++  resources.descriptors.push(wmLog);
++  resources.wm = spawn(
++    toolRoot + "/usr/bin/openbox",
++    [
++      "--sm-disable",
++      "--config-file",
++      root + "/packages/desktop/native-embedding-prototype/openbox.xml",
++    ],
++    { env, detached: true, stdio: ["ignore", wmLog, wmLog] },
++  );
++  resources.wm.once("error", (error) => control.requestStop("wm-error", error));
++  remember(resources.wm.pid);
++  const readyDeadline = Date.now() + 5000;
++  while (execFileSync(xlib, ["wm", "0"], { env, encoding: "utf8", timeout: 1000 }).trim() !== "1") {
++    control.throwIfStopped();
++    if (Date.now() > readyDeadline || resources.wm.exitCode !== null)
++      throw new Error("Owned WM admission failed");
++    await new Promise((resolve) => setTimeout(resolve, 30));
++  }
++  const log = fs.openSync(out + "/runtime.txt", "wx");
++  resources.descriptors.push(log);
++  resources.watchdog = setTimeout(
++    () => {
++      receipt.deadlineStopped = true;
++      control.requestStop("deadline");
++    },
++    Math.max(1, 300000 - (Date.now() - Date.parse(receipt.startedAtUtc))),
++  );
++  control.throwIfStopped();
++  resources.child = spawn(process.execPath, [root + "/packages/desktop/e2e/browser-tabs.e2e.mjs"], {
++    cwd: root,
++    env,
++    detached: true,
++    stdio: ["ignore", log, log],
++  });
++  resources.child.once("error", (error) => control.requestStop("child-error", error));
++  remember(resources.child.pid);
++}
+--- /dev/null
++++ b/docs/qa-evidence/native-next/menu-runtime/prepared/runtime-types.ts
+@@ -0,0 +1,102 @@
++import type { ChildProcess } from "node:child_process";
++import type { Server } from "node:net";
++import type { createRuntimeControl } from "./runtime-control.ts";
++
++type PrivateVirtualDisplay =
++  import("/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts").PrivateVirtualDisplay;
++
++export interface ProcessIdentity {
++  pid: number;
++  birth: string;
++  parent: number;
++  group: number;
++  session: number;
++  state: string;
++}
++export interface Measurement {
++  atUtc: string;
++  incrementalAllocatedBytes: number;
++  pngBytes: number;
++  pngCount: number;
++  logBytes: number;
++}
++export interface PortReceipt {
++  name: string;
++  port: number;
++  refused: boolean;
++}
++export interface CleanupReceipt {
++  name: string;
++  error?: string;
++}
++export interface InputVerification {
++  files: number;
++  changed: string[];
++}
++/** Serialized fixture evidence only. Unknown ancillary observations stay untrusted. */
++export interface RuntimeReceipt extends Record<string, unknown> {
++  label: string;
++  startedAtUtc: string;
++  measurements: Measurement[];
++  ownedBirths: ProcessIdentity[];
++  survivors: ProcessIdentity[];
++  ports: PortReceipt[];
++  createdPorts?: [string, unknown][];
++  cleanupObservationErrors?: string[];
++  peakIncrementalBytes?: number;
++  budgetStopped?: boolean;
++  hardBudgetExceeded?: boolean;
++  budgetTelemetryValid?: boolean;
++  budgetQualification?: string;
++  deadlineStopped?: boolean;
++  cancelled?: boolean;
++  exitCode?: number | null;
++  diagnosticPassed?: boolean;
++  inputsBefore?: InputVerification;
++  inputsAfter?: InputVerification;
++  privateDisplay?: {
++    DISPLAY: string;
++    XAUTHORITY: string;
++    authorityDirectory?: string;
++    authorityMode?: number;
++    authorityBytes?: number;
++    executable?: string;
++  };
++}
++/** Handles become owned immediately; every native/diagnostic path shares these. */
++export interface RuntimeResources {
++  runtimeRoot: string;
++  shortRoot?: string;
++  authorityDirectory?: string;
++  display?: PrivateVirtualDisplay | null;
++  displayPid?: number;
++  wm?: ChildProcess;
++  child?: ChildProcess;
++  diagnosticServer?: Server;
++  descriptors: number[];
++  observer?: ReturnType<typeof setInterval>;
++  monitor?: ReturnType<typeof setInterval>;
++  watchdog?: ReturnType<typeof setTimeout>;
++  injection?: ReturnType<typeof setTimeout>;
++}
++export interface RuntimeContext {
++  root: string;
++  out: string;
++  helper: string;
++  toolRoot: string;
++  xlib: string;
++  receipt: RuntimeReceipt;
++  resources: RuntimeResources;
++  control: ReturnType<typeof createRuntimeControl>;
++  remember(pid: number | undefined): void;
++  persist(phase: string): void;
++}
++export interface FinalizationContext extends RuntimeContext {
++  signalOwned(signal: NodeJS.Signals): void;
++  alive(): ProcessIdentity[];
++  identities(): ProcessIdentity[];
++  verifyInputs(): InputVerification;
++  refused(port: number): Promise<boolean>;
++  cancel(): void;
++  diagnostic?: string;
++}

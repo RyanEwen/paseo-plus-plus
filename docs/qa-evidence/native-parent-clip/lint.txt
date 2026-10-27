@@ -1,0 +1,19 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/capture-harness/main.js packages/desktop/capture-harness/native-view-fixture.js packages/desktop/capture-harness/native-parent-clip-fixture.js
+
+
+  x eslint(no-nested-ternary): Do not nest ternary expressions.
+      ,-[packages/desktop/capture-harness/main.js:3919:7]
+ 3918 |         const automationResults =
+ 3919 | ,->       process.env.PASEO_CAPTURE_HARNESS_BROWSER_BACKEND === "native"
+ 3920 | |           ? process.env.PASEO_CAPTURE_HARNESS_NATIVE_GATE === "parent-clip"
+ 3921 | |             ? await require("./native-parent-clip-fixture.js").runNativeParentClipFixture(OUT_DIR)
+ 3922 | |             : await require("./native-view-fixture.js").runNativeViewFixture(OUT_DIR)
+ 3923 | `->         : await runAutomationGroup();
+ 3924 |         await fsp.writeFile(
+      `----
+  help: Refactor nested ternary expressions into if-else statements for better readability.
+
+Found 0 warnings and 1 error.
+Finished in 40ms on 3 files with 177 rules using 2 threads.

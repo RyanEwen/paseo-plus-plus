@@ -1,0 +1,13 @@
+{
+  "result": "setup-failure-before-resize-diagnostic",
+  "cause": "Openbox failed to open private DISPLAY; exact underlying cause unproven",
+  "qaStarted": false,
+  "productSourceHashesMatch": true,
+  "checks": "targeted fixture format/lint/node syntax passed; no product rebuild/unchanged suites",
+  "cleanup": "teardown.json",
+  "display": ":48012",
+  "profileOrSocketsCreated": false,
+  "runtimeReplay": false,
+  "sharedPrivateDisplayModuleSha256": "0c5028cf2dd1a1b8c469f9829aa12b34674fbd36be87c8952b620ea0717191e5",
+  "nextScope": "source-only private display readiness diagnosis; inactive resize causal observations still absent"
+}

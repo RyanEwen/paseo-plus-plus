@@ -1,0 +1,86 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/capture-harness/main.js packages/desktop/capture-harness/native-view-fixture.js packages/desktop/capture-harness/native-parent-clip-fixture.js
+
+
+  x eslint(complexity): function `resolveBrowserProfileGuests` has a complexity of 22. Maximum allowed is 20.
+      ,-[packages/desktop/capture-harness/main.js:2866:1]
+ 2865 |     
+ 2866 | ,-> function resolveBrowserProfileGuests(profileWindow, profileSession) {
+ 2867 | |     if (profileWindow.identities.length !== 2 || profileWindow.guests.length !== 2) {
+ 2868 | |       fail("browser profile harness did not attach exactly two guests");
+ 2869 | |     }
+ 2870 | |     const guestsById = new Map(profileWindow.guests.map((guest) => [guest.id, guest]));
+ 2871 | |     const [firstIdentity, secondIdentity] = profileWindow.identities;
+ 2872 | |     const expectedBrowserIds = profileWindow.expectedBrowserIds ?? [
+ 2873 | |       "browser-first",
+ 2874 | |       "browser-second",
+ 2875 | |     ];
+ 2876 | |     const firstGuest = guestsById.get(firstIdentity.webContentsId);
+ 2877 | |     const secondGuest = guestsById.get(secondIdentity.webContentsId);
+ 2878 | |     if (!firstGuest || !secondGuest) {
+ 2879 | |       fail("browser profile renderer identities did not map to attached main-process guests");
+ 2880 | |     }
+ 2881 | |     if (
+ 2882 | |       firstIdentity.browserId !== expectedBrowserIds[0] ||
+ 2883 | |       firstIdentity.webContentsId !== firstGuest.id
+ 2884 | |     ) {
+ 2885 | |       fail(
+ 2886 | |         `browser profile first attach mismatch ${JSON.stringify(firstIdentity)} main=${firstGuest.id}`,
+ 2887 | |       );
+ 2888 | |     }
+ 2889 | |     if (
+ 2890 | |       secondIdentity.browserId !== expectedBrowserIds[1] ||
+ 2891 | |       secondIdentity.webContentsId !== secondGuest.id
+ 2892 | |     ) {
+ 2893 | |       fail(
+ 2894 | |         `browser profile second attach mismatch ${JSON.stringify(secondIdentity)} main=${secondGuest.id}`,
+ 2895 | |       );
+ 2896 | |     }
+ 2897 | |     if (profileWindow.nativeOwner) {
+ 2898 | |       const registry =
+ 2899 | |         require("../dist/features/browser-webviews/index.js").getPaseoBrowserWebviewRegistry();
+ 2900 | |       for (const [identity, guest] of [
+ 2901 | |         [firstIdentity, firstGuest],
+ 2902 | |         [secondIdentity, secondGuest],
+ 2903 | |       ]) {
+ 2904 | |         profileWindow.nativeOwner.assertTarget(
+ 2905 | |           profileWindow.handle.win.webContents.id,
+ 2906 | |           identity.browserId,
+ 2907 | |           guest.id,
+ 2908 | |         );
+ 2909 | |         const registration = registry.getRegistrationForWebContents(guest.id);
+ 2910 | |         if (
+ 2911 | |           registration?.hostWebContentsId !== profileWindow.handle.win.webContents.id ||
+ 2912 | |           registration?.browserId !== identity.browserId ||
+ 2913 | |           BrowserWindow.fromWebContents(guest) !== profileWindow.handle.win
+ 2914 | |         ) {
+ 2915 | |           fail("native browser profile identity did not match its actual creator and host");
+ 2916 | |         }
+ 2917 | |         const rendererClaim =
+ 2918 | |           require("../dist/features/browser-webviews/index.js").registerAttachedPaseoBrowser({
+ 2919 | |             browserId: identity.browserId,
+ 2920 | |             workspaceId: identity.workspaceId,
+ 2921 | |             webContentsId: guest.id,
+ 2922 | |             sender: profileWindow.handle.win.webContents,
+ 2923 | |             profileSession,
+ 2924 | |             findWebContents: (id) => require("electron").webContents.fromId(id),
+ 2925 | |           });
+ 2926 | |         if (rendererClaim) fail("renderer registration must not claim a main-created native view");
+ 2927 | |       }
+ 2928 | |     } else if (
+ 2929 | |       firstGuest.hostWebContents !== profileWindow.handle.win.webContents ||
+ 2930 | |       secondGuest.hostWebContents !== profileWindow.handle.win.webContents
+ 2931 | |     ) {
+ 2932 | |       fail("browser profile guests were not owned by their renderer");
+ 2933 | |     }
+ 2934 | |     if (firstGuest.session !== profileSession || secondGuest.session !== profileSession) {
+ 2935 | |       fail("browser profile guests did not share the persistent session");
+ 2936 | |     }
+ 2937 | |     return [firstGuest, secondGuest];
+ 2938 | `-> }
+ 2939 |     
+      `----
+
+Found 0 warnings and 1 error.
+Finished in 25ms on 3 files with 177 rules using 2 threads.

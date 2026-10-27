@@ -1,0 +1,16 @@
+
+> @getpaseo/desktop@0.11.1 typecheck
+> tsgo --noEmit -p tsconfig.json
+
+src/features/browser-views/owner.ts(272,19): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '"did-navigate" | "did-navigate-in-page" | "did-stop-loading" | "page-title-updated"' is not assignable to parameter of type '"zoom-changed"'.
+      Type '"did-navigate"' is not assignable to type '"zoom-changed"'.
+src/main.ts(209,18): error TS2740: Type 'BrowserProfileSession' is missing the following properties from type 'Session': on, off, once, addListener, and 73 more.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop
+npm error workspace @getpaseo/desktop@0.11.1
+npm error location /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop
+npm error command failed
+npm error command sh -c tsgo --noEmit -p tsconfig.json

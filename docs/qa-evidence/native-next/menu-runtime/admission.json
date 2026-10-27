@@ -1,0 +1,296 @@
+{
+  "status": "RUNTIME STARTUP BLOCKED: React alias closure fixed; Markdown transitive resolution failed before UI; wrapper monitor deletion-race also failed",
+  "targetStage": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static",
+  "targetSource": "frozen d102+combined archive d8a... +accepted133 a527... +finalmenu13v7",
+  "menu13Sha256": "84864bdec95c5747c4b89f86396503c72470abe46e01ce6a1c57960f2edf2833",
+  "menu13Bytes": 69347,
+  "qualifiedSourceManifest": ".dev/native-browser-menu-initialization-cause-style-static-evidence/staged-source.json",
+  "qualifiedOutputsManifest": ".dev/native-browser-menu-initialization-cause-style-static-evidence/generated-output-hashes.json",
+  "nativeOwnerDistSha256": "e72546d32b1b2a3a0d8305a4836b28f9a188a5c47b858e897a28b41a9d17e142",
+  "existingInputs": [
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/browser-tabs.e2e.mjs",
+      "exists": true,
+      "bytes": 59058,
+      "sha256": "7fd1b046223e04048474f08f364e211d18f20802e6430ba99abac6d57502fe20"
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/native-pane.electron.mjs",
+      "exists": true,
+      "bytes": 16322,
+      "sha256": "9649300662f9d4de4eb2a0e71532accce05b540e640ba4b3f78b396faf080158"
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/e2e/native-pane-privacy.electron.mjs",
+      "exists": true,
+      "bytes": 11533,
+      "sha256": "20e0c03124962e411b738fc8d1edd09901b24b830278888094295373de0cb1d4"
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/capture-harness/private-display-pointer.py",
+      "exists": true,
+      "bytes": 11162,
+      "sha256": "44c7f75f458883eb395839692d685e3eb90869b49db8421c13998b70293941b9"
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/docs/qa-evidence/browser-focus/private-display-keys.py",
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/desktop/scripts/dev-runner.mjs",
+      "exists": true,
+      "bytes": 4279,
+      "sha256": "298621e6766964c3fa2691f7e6d00f6e44d3fb0f08774c76d5722c3f4c8a202f"
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/metro.config.cjs",
+      "exists": true,
+      "bytes": 5643,
+      "sha256": "2a4a73abd8ce4e4a96083434fdc8caa79513da0e6daeda61ce541af1c411f0f6"
+    }
+  ],
+  "tools": [
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/x11-surface",
+      "exists": true,
+      "bytes": 71648,
+      "sha256": "5d26ffa80a6acdf878541fe5c3a7aace3e2274ab2604a2261ea21fcf1fe7c98b"
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-embed-tools/root/usr/bin/openbox",
+      "exists": true,
+      "bytes": 462544,
+      "sha256": "74d025c092520c931a28735d218e796a801358b6d4b311a0ecf9e286e2547d4b"
+    },
+    {
+      "path": "/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts",
+      "exists": true,
+      "bytes": 8790,
+      "sha256": "0c5028cf2dd1a1b8c469f9829aa12b34674fbd36be87c8952b620ea0717191e5"
+    }
+  ],
+  "actualSourcePrerequisites": [
+    "SIX fixture paths prepared and staged only in owning qualified menu stage: three existing fixture changes and three focused helpers. Existing browser-tabs/native-pane journey remains only test entrypoint.",
+    "Existing private-display-pointer.py now owns bounded lowercase text/named XTest keys and read-only OS focus; absent ad-hoc key script no longer required.",
+    "All13 qualified product files and3087 producer/desktop outputs verified unchanged. Full11616 source/dist/dependency-link/tool/helper inputs frozen.",
+    "Wrapper uses staged d102 sources and local aliases, fresh profile/caches and exact existing tools; TSX_DISABLE_CACHE=1 avoids outer-loader cache reuse. Read-only dependency watches explicitly derive qualified root/app leaves plus FlatList.",
+    "Runtime launch remains unexecuted: private Xlib/WM/auth, cold combined Metro startup and menu behavior are future admission predicates, not missing installed dependencies."
+  ],
+  "fixtureSourceDeltaPlanned": [
+    {
+      "path": "packages/desktop/capture-harness/private-display-pointer.py",
+      "bytes": 12583,
+      "afterSha256": "e0e292ab64af79d0b0a0ae67a12fc65a162bceecf0a20fc4ad54f4c9bcbcd7bf"
+    },
+    {
+      "path": "packages/desktop/e2e/browser-tabs.e2e.mjs",
+      "bytes": 59396,
+      "afterSha256": "7c5eca578c3f6757e76d661853e9b6d3e396b208d76fe0bbe6db2c92cde1ab3c"
+    },
+    {
+      "path": "packages/desktop/e2e/native-pane-menu-fixture.electron.mjs",
+      "bytes": 4620,
+      "afterSha256": "14df82e649d37cfad3cb8bcfc1b30269772806ce8485d2ab2982d401f1031827"
+    },
+    {
+      "path": "packages/desktop/e2e/native-pane-menu-probe.electron.mjs",
+      "bytes": 8872,
+      "afterSha256": "bb52216f985f6f0fb98c8970db0ff5edd0f5d5affcaa4fb35f8a7bd0c9b8faa0"
+    },
+    {
+      "path": "packages/desktop/e2e/native-pane-menus.electron.mjs",
+      "bytes": 14191,
+      "afterSha256": "90940b394ca4c4b0ba0effa846d4058897aa3dec0a36030ed5d3754eb4d83cb2"
+    },
+    {
+      "path": "packages/desktop/e2e/native-pane.electron.mjs",
+      "bytes": 16915,
+      "afterSha256": "dfb92c6c077abcf98391acddee7b4a8213199bfac6b4aa86d288bbf33912257f"
+    }
+  ],
+  "actualUiSelectors": {
+    "normalRoot": "Browser toolbar DeviceSizeMenu, translation workspace.browser.devices.label, actual DropdownMenu",
+    "flyoutRoot": "testID sidebar-display-preferences-menu",
+    "flyout": "testID sidebar-display-grouping, actual MenuSubTrigger id grouping",
+    "scope": "Canonical full-window MenuOverlay, content/flyouts same registration",
+    "still": "Direct document.body img with data:image/png src, aria-hidden true, pointer-events none; no production test attribute needed"
+  },
+  "stages": [
+    {
+      "name": "admit real source/display/app",
+      "gate": "Frozen source/dist/dependencies; authenticated private Xlib, WM ownership; existing Metro document/bundle warmup125s before unchanged90sSettings gate. Host zoom1,guest zoom read1,DPR read1. No focus repair."
+    },
+    {
+      "name": "actual pane/draft",
+      "gate": "Production owner creator/profile/session/browserId/WebContentsId, real React anchor/presentation, actual native pixels. Existing private XTest click +text creates unsaved draft and cookie. Record expected selected workspace/window and focus."
+    },
+    {
+      "name": "normal still/menu",
+      "gate": "Fresh distinct page marker pixels immediately before private XTest menu-trigger click. Main begin ACK hides native view before menu content/focus admission. Exactly one native current-crop capture, visible DOM still expected dimensions/crop and current root-composited pixels, menu above it. No webview/continuous streaming."
+    },
+    {
+      "name": "backdrop/trusted keys",
+      "gate": "Actual private XTest ArrowDown/Escape/backdrop click. Record trusted host target/menu receiver and guest event absence, host/native/OS focus identities. Backdrop click inside browser footprint outside popup must reach app and dismiss; same native view/draft/cookie/geometry returns, no guest click-through."
+    },
+    {
+      "name": "real flyout",
+      "gate": "Open actual sidebar display root then grouping flyout with private input. One begin/end token for actual root registration; flyout changes keep token. Current still, menu/flyout root pixels and actual dismissal."
+    },
+    {
+      "name": "independent nested registrations",
+      "gate": "Coordinator explicitly accepted fixture-only second EXISTING React MenuOverlay opened via programmatic trigger click. Real XTest closes top and parent separately; canonical token/refcount coverage only, not an ordinary nested product workflow."
+    },
+    {
+      "name": "capture failure blank",
+      "gate": "Only owned fixture surface.capture wrapper throws once; production owner/IPC/renderer still run. Restore wrapper in finally. Menu must open over actual blank browser area, no stale image/native paint or guest input; close restores SAME page/profile/draft and requested geometry."
+    },
+    {
+      "name": "timeout/late reply/lifetime",
+      "gate": "Owned capture wrapper calls original real capture, then holds its real image reply beyond existing250ms deadline. Menu opens blank; workspace unmount or explicit close occurs before held reply released. No image/native-view resurrection after release. Only fixture receiver affected; wrapper always restored."
+    },
+    {
+      "name": "navigation invalidation",
+      "gate": "After a successful still, navigate only owned fixture to new document and assert old image disappears/never resurfaces; same WebContents/session, cookie retained. Draft retention asserted for menu/workspace lifetimes, not across intentional document navigation."
+    },
+    {
+      "name": "cleanup",
+      "gate": "Restore all in-memory fault wrappers before closing owned targets. Born-PID/group-checked tree cleanup, all named dynamic TCP/debug servers refused, private display/WM/auth/short-TMP alias removed. Freeze source/dist after. No human/live controls."
+    }
+  ],
+  "instrumentation": "Use existing inspector of owned fixture process for readonly owner/native state and strictly addressed capture fault wrapper on getNativeBrowserSurface(ownedId). Save method/call/timestamp receipts; restore original in finally. No arbitrary guest attachment, rendering emulation or capture-lifecycle replacement.",
+  "focusScope": "Owned private WM/XTest only. Real product menu focus is expected; compare background/foreign target routes and native guest event absence. No live Ryan focus or exhaustive transient-layer guarantee.",
+  "resourcesProposal": {
+    "cpus": [
+      0,
+      1
+    ],
+    "workers": 1,
+    "retries": 0,
+    "outerSeconds": 300,
+    "bundleAdmissionSeconds": 125,
+    "uiReadySeconds": 90,
+    "namedStageSeconds": 25,
+    "incrementalHardBytes": 402653184,
+    "incrementalStopBytes": 367001600,
+    "maxPngBytes": 67108864,
+    "maxPngCount": 8,
+    "maxLogBytes": 4194304,
+    "reason": "384MiB hard/350MiB stop accepted for one FUTURE300s runtime after fixture review. Runtime is not granted. Read-only staged source and qualified dependency provenance are baseline; every fresh cache/profile/artifact byte contributes to incremental allocation samples."
+  },
+  "commandAfterFixtureQualification": [
+    "taskset",
+    "-c",
+    "0,1",
+    "env",
+    "TSX_DISABLE_CACHE=1",
+    "node",
+    "--import",
+    "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/node_modules/tsx/dist/loader.mjs",
+    "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runner-source.ts",
+    "menu-first"
+  ],
+  "environmentAfterFixtureQualification": {
+    "cwd": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static",
+    "PASEO_DESKTOP_NATIVE_PANE_ONLY": "1",
+    "PASEO_DESKTOP_NATIVE_MENU_ONLY": "1",
+    "PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY": "1",
+    "PASEO_WEB_PLATFORM": "electron",
+    "PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR": "own fresh menu runtime evidence",
+    "PASEO_DESKTOP_BROWSER_E2E_RUNTIME_ROOT": "own fresh runtime dir via short TMP alias",
+    "PASEO_METRO_CACHE_ROOT": "own fresh runtime Metro cache",
+    "PASEO_METRO_MAX_WORKERS": "1",
+    "PASEO_METRO_REUSED_DEPENDENCY_ROOTS": "explicit real immutable root/app third-party leaves, no live workspace producers",
+    "DISPLAY/XAUTHORITY": "only helper-owned fresh authenticated values; never log cookies"
+  },
+  "beforeRuntimeChecks": "PASS: changed5 existing/helper JS files targeted npm lint/format; five node syntax checks; Python AST; wrapper TS syntax. No unit/profile/desktop/app checks, product rebuild, browser/display/daemon or input launched. Runtime wrapper rechecks all11616 frozen inputs before/after. Product13 menu SHA and owner dist remain unchanged.",
+  "independentLimits": [
+    "Synthetic/programmatic independent nested registration is not ordinary UI workflow proof",
+    "Plain web/Android cannot exercise native WCV",
+    "No Windows x64/nativeARM64/macOS, nonunit zoom/DPR, third-party extension/update or full browser workflow qualification inferred"
+  ],
+  "fixturePacket": {
+    "fixturePatchSha256": "6200fb84121273cc70395c445aef2ec3743a73893d84e3dfae666cffbb6421d9",
+    "fixturePatchBytes": 35872,
+    "fixtureFiles": [
+      {
+        "path": "packages/desktop/capture-harness/private-display-pointer.py",
+        "beforeSha256": "44c7f75f458883eb395839692d685e3eb90869b49db8421c13998b70293941b9",
+        "afterSha256": "e0e292ab64af79d0b0a0ae67a12fc65a162bceecf0a20fc4ad54f4c9bcbcd7bf",
+        "bytes": 12583
+      },
+      {
+        "path": "packages/desktop/e2e/browser-tabs.e2e.mjs",
+        "beforeSha256": "7fd1b046223e04048474f08f364e211d18f20802e6430ba99abac6d57502fe20",
+        "afterSha256": "7c5eca578c3f6757e76d661853e9b6d3e396b208d76fe0bbe6db2c92cde1ab3c",
+        "bytes": 59396
+      },
+      {
+        "path": "packages/desktop/e2e/native-pane-menu-fixture.electron.mjs",
+        "beforeSha256": null,
+        "afterSha256": "14df82e649d37cfad3cb8bcfc1b30269772806ce8485d2ab2982d401f1031827",
+        "bytes": 4620
+      },
+      {
+        "path": "packages/desktop/e2e/native-pane-menu-probe.electron.mjs",
+        "beforeSha256": null,
+        "afterSha256": "bb52216f985f6f0fb98c8970db0ff5edd0f5d5affcaa4fb35f8a7bd0c9b8faa0",
+        "bytes": 8872
+      },
+      {
+        "path": "packages/desktop/e2e/native-pane-menus.electron.mjs",
+        "beforeSha256": null,
+        "afterSha256": "90940b394ca4c4b0ba0effa846d4058897aa3dec0a36030ed5d3754eb4d83cb2",
+        "bytes": 14191
+      },
+      {
+        "path": "packages/desktop/e2e/native-pane.electron.mjs",
+        "beforeSha256": "9649300662f9d4de4eb2a0e71532accce05b540e640ba4b3f78b396faf080158",
+        "afterSha256": "dfb92c6c077abcf98391acddee7b4a8213199bfac6b4aa86d288bbf33912257f",
+        "bytes": 16915
+      }
+    ],
+    "runtimeInputCount": 11616,
+    "runtimeInputsSha256": "779898eaa85f58a9be8d0bc0dce6e5338a8142da88ba791e962453fc4f4039e5",
+    "wrapperSha256": "00828da49365f3733447770f10cecece123f981f7d9bc6e6ae6f8879da9302ae",
+    "patch": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-runtime-fixture/source.patch",
+    "manifest": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-runtime-fixture/source-files.json",
+    "qualification": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-runtime-fixture/qualification.json",
+    "beforeFiles": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-runtime-fixture/base",
+    "inputManifest": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runtime-inputs.json",
+    "wrapper": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/prepared/runner-source.ts"
+  },
+  "missingExternalPrerequisitesObserved": [],
+  "preparedRuntimeNotYetObserved": [
+    "Private Xlib/WM authenticated admission",
+    "Cold combined Metro bundle/startup",
+    "Actual canonical menu paint/input/capture restoration"
+  ],
+  "provenanceAndCleanup": {
+    "sourceArchiveSha256": "d8a1437764cfe0a05020878a816f85a3c70a3c0aeee190f94f409d54bee6886b",
+    "qualified133Sha256": "a5279983762a40d9f29d4f727cce18e6dbc32127326b6e7edc9a9e0bcf13036c",
+    "menu13Sha256": "84864bdec95c5747c4b89f86396503c72470abe46e01ce6a1c57960f2edf2833",
+    "sourceLabel": "Owning Git branch label remains feat/bundled-chromium-browser; runtime source identity is frozen d102+combined archive plus133+13v7, not owningca7 HEAD.",
+    "boundedRestoration": "Exact fixture capture wrapper releases held real image and restores original methods in finally. Independent cleanup attempts preserve original failure. Outer wrapper birth-fences owned descendants/session members, handles cancellation, closes named ports, stops owned display/WM and removes auth/profile/short alias.",
+    "measurementScope": "Finite one-second allocated-disk and100ms process samples; unobserved short-lived births/subinterval peak limits explicit, not zero-peak or exhaustive OS-focus proof."
+  },
+  "runtimeAttempts": [
+    {
+      "label": "menu-first",
+      "outcome": "spawnSync du EPERM before runtime allocation",
+      "report": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/menu-first/preflight-failure.json"
+    },
+    {
+      "label": "menu-first-escalated",
+      "outcome": "SETUP FAILED at cold Metro bundle; menu/product behavior UNRUN",
+      "report": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/menu-first-escalated/qualification.json"
+    },
+    {
+      "label": "menu-alias-closure",
+      "outcome": "STARTUP FAIL before UI; menu/product assertions UNRUN",
+      "report": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/menu-alias-closure/qualification.json"
+    }
+  ],
+  "nextSourceOnlyPlan": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/alias-correction/admission.json"
+}

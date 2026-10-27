@@ -1,0 +1,27 @@
+{
+  "audit": "metadata/source only, no extension archive downloaded or installed",
+  "publisher": "darkreader/darkreader",
+  "tag": "v4.9.133",
+  "stable": true,
+  "releaseUrl": "https://github.com/darkreader/darkreader/releases/tag/v4.9.133",
+  "metadataUrl": "https://api.github.com/repos/darkreader/darkreader/releases/latest",
+  "asset": {
+    "name": "darkreader-chrome-mv3.zip",
+    "size": 843097,
+    "digest": "sha256:a5a1a9c78d377fafd8c9190ce9d57b96f89bc95d21f077888601e4c445b20ebf",
+    "browser_download_url": "https://github.com/darkreader/darkreader/releases/download/v4.9.133/darkreader-chrome-mv3.zip"
+  },
+  "unpackedFootprint": "UNKNOWN, no archive downloaded",
+  "license": "MIT, Copyright 2026 Dark Reader Ltd. Retain notice if redistributed.",
+  "sourceManifests": "https://raw.githubusercontent.com/darkreader/darkreader/v4.9.133/src/manifest-chrome-mv3.json",
+  "buildMerge": "https://raw.githubusercontent.com/darkreader/darkreader/v4.9.133/tasks/bundle-manifest.js",
+  "metadataBytesRetrieved": 51193,
+  "futureArtifactProposal": {
+    "archiveMaxBytes": 2097152,
+    "uncompressedMaxBytes": 16777216,
+    "maxEntries": 4096,
+    "withinExistingQA256MiB": true,
+    "authorized": false
+  },
+  "qualification": "UNRUN, storage.sync is a source-predicted startup compatibility risk; no shim or extension patch authorized by this metadata proposal"
+}

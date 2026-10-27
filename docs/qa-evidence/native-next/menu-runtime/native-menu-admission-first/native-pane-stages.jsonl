@@ -1,0 +1,4 @@
+{"name":"metro-document-and-bundles-ready","state":"started","recordedAtUtc":"2026-10-15T00:50:28.857Z"}
+{"name":"metro-document-and-bundles-ready","state":"passed","recordedAtUtc":"2026-10-15T00:52:10.189Z","elapsedMs":101332}
+{"name":"paseo-settings-ui-ready","state":"started","recordedAtUtc":"2026-10-15T00:52:15.240Z"}
+{"name":"paseo-settings-ui-ready","state":"passed","recordedAtUtc":"2026-10-15T00:52:18.555Z","elapsedMs":3315}

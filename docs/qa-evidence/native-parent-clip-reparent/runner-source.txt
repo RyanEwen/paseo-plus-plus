@@ -1,0 +1,22 @@
+import {createPrivateVirtualDisplay} from '/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts';
+import {spawn,execFileSync,type ChildProcess} from 'node:child_process';
+import fs from 'node:fs';
+const root=process.cwd();
+const out=root+'/docs/qa-evidence/native-parent-clip-reparent';
+async function stop(child: ChildProcess|undefined){if(!child || child.exitCode!==null || child.signalCode!==null)return;const exited=new Promise<void>(resolve=>child.once('exit',()=>resolve()));child.kill('SIGTERM');const timer=setTimeout(()=>child.kill('SIGKILL'),2000);await exited;clearTimeout(timer);}
+(async()=>{
+ const display=await createPrivateVirtualDisplay();if(!display)throw new Error('Private display unavailable');
+ let wm:ChildProcess|undefined;let child:ChildProcess|undefined;
+ const receipt:any={display:display.launchEnvironment.DISPLAY,startedAtUtc:new Date().toISOString()};
+ const env={...process.env,...display.launchEnvironment,PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY:'1',PASEO_CAPTURE_HARNESS_GROUP:'automation',PASEO_CAPTURE_HARNESS_BROWSER_BACKEND:'native',PASEO_CAPTURE_HARNESS_NATIVE_GATE:'parent-clip',PASEO_CAPTURE_HARNESS_OUT_DIR:out,XDG_CONFIG_HOME:out+'/config',XDG_CACHE_HOME:out+'/cache',LD_LIBRARY_PATH:root+'/.dev/native-embed-tools/root/usr/lib/aarch64-linux-gnu',XDG_DATA_DIRS:root+'/.dev/native-embed-tools/root/usr/share:/usr/share'};
+ delete env.ELECTRON_RUN_AS_NODE;
+ try{
+  const wmLog=fs.openSync(out+'/window-manager.txt','w');wm=spawn(root+'/.dev/native-embed-tools/root/usr/bin/openbox',['--sm-disable','--config-file',root+'/packages/desktop/native-embedding-prototype/openbox.xml'],{env,stdio:['ignore',wmLog,wmLog]});receipt.wmPid=wm.pid;receipt.wmBirth=fs.readFileSync('/proc/'+wm.pid+'/stat','utf8');
+  const deadline=Date.now()+5000;
+  while(execFileSync(root+'/.dev/x11-surface',['wm','0'],{env,encoding:'utf8',timeout:1000}).trim()!=='1'){if(Date.now()>deadline || wm.exitCode!==null)throw new Error('Private window manager not ready');await new Promise(r=>setTimeout(r,30));}
+  const log=fs.openSync(out+'/runtime.txt','w');child=spawn(root+'/node_modules/electron/dist/electron',[root+'/packages/desktop/capture-harness/main.js'],{env,stdio:['ignore',log,log]});receipt.pid=child.pid;receipt.birthStat=fs.readFileSync('/proc/'+child.pid+'/stat','utf8');
+  const timer=setTimeout(()=>{if(child?.exitCode===null && child?.signalCode===null)child.kill('SIGKILL')},45000);
+  receipt.exitCode=await new Promise((resolve,reject)=>{child!.once('exit',resolve);child!.once('error',reject)});clearTimeout(timer);fs.closeSync(log);fs.closeSync(wmLog);
+ }finally{await stop(child);await stop(wm);await display.stop();receipt.displayStopped=true;receipt.finishedAtUtc=new Date().toISOString();fs.writeFileSync(out+'/runner.json',JSON.stringify(receipt,null,2)+'\n');}
+ if(receipt.exitCode!==0)process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1});

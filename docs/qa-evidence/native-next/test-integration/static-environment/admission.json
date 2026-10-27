@@ -1,0 +1,220 @@
+{
+  "status": "ADMISSION PLAN ONLY, stage not extracted/materialized and commands not run",
+  "sourceArchive": {
+    "path": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/.dev/user-test-delivery/source-freeze/source.tar.gz",
+    "sha256": "d8a1437764cfe0a05020878a816f85a3c70a3c0aeee190f94f409d54bee6886b",
+    "compressedBytes": 35656186,
+    "entries": 5962,
+    "unpackedLogicalBytes": 77562727,
+    "hasGeneratedWorkspaceDist": false
+  },
+  "port": {
+    "patch": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-d102-port/source.patch",
+    "sha256": "a5279983762a40d9f29d4f727cce18e6dbc32127326b6e7edc9a9e0bcf13036c",
+    "paths": 133,
+    "all133BeforeHashesMatchArchive": true,
+    "manifest": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-d102-port/source-files.json"
+  },
+  "stage": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-d102-static",
+  "stageIsSeparateWorkspaceOrBranch": false,
+  "stageIsDisposableSourceSnapshotWithinSameOwner": true,
+  "preparationAfterGrant": [
+    "Reverify archive/patch/source manifest hashes. Validate tar member paths and internal symlinks, reject absolute/traversal/external links. Extract data-only into fresh owned stage. No copy of archive itself.",
+    "Verify133before hashes in extracted tree. Apply patch ONLY in staged source, with Git ceiling at owning .dev to avoid parent repository discovery; no --index and no root apply. Verify133after hashes.",
+    "Create private real node_modules directories, including package-local overrides and scoped namespace directories. Link existing prepared third-party package leaves read-only by provenance. Exclude .vite/.vite-temp/.cache and other generated/native build output entries. Do not use a bare shared node_modules symlink.",
+    "Override every frozen package workspace alias to its staged source directory. Root and package-local @getpaseo scopes must all resolve inside stage. No ca7 aliases, live-root workspace symlinks or shared dist/build symlinks.",
+    "Keep source archive config files unchanged. Make writable .tmp, .cache/npm, .cache/xdg, local .vite/.vite-temp and workspace dist/build folders inside stage. No setup/postinstall/prepare/npm install or lifecycle device commands.",
+    "Audit package-local .bin symlinks against their real target before linking tools; relative targets need absolute immutable executable links. Record compiler/tool versions/hashes and selected patched inputs before and after.",
+    "Build the enumerated staged producers serially, then assert every emitted workspace declaration/build path and every resolved @getpaseo import stays inside stage. A missing/unexpected producer is a precondition failure to report, not permission to alias live outputs."
+  ],
+  "workspaceAliases": {
+    "@getpaseo/app": "packages/app",
+    "@getpaseo/cli": "packages/cli",
+    "@getpaseo/client": "packages/client",
+    "@getpaseo/desktop": "packages/desktop",
+    "@getpaseo/expo-two-way-audio": "packages/expo-two-way-audio",
+    "@getpaseo/highlight": "packages/highlight",
+    "@getpaseo/plugin": "packages/plugin",
+    "@getpaseo/protocol": "packages/protocol",
+    "@getpaseo/relay": "packages/relay",
+    "@getpaseo/server": "packages/server",
+    "@getpaseo/website": "packages/website",
+    "@getpaseo/plugin-example-modal-ui": "plugin-examples/modal-ui",
+    "@getpaseo/builtin-plugins": "plugins"
+  },
+  "thirdPartyInputs": {
+    "rootLeafMapFrom": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/node_modules",
+    "packageOverridesFrom": [
+      "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/packages/app/node_modules",
+      "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/packages/desktop/node_modules"
+    ],
+    "extensionClosureManifest": "immutable-extension-inputs.json",
+    "extensionClosureFiles": 122,
+    "extensionClosureBytes": 1282809,
+    "storeSelected": "/home/rewen/development/paseo/node_modules/electron-chrome-web-store",
+    "preparedStorePreloadSha256": "49a46725dc679988c8a9a5b618c9349628dfccf7844680ed012516ff36ec9c85",
+    "storePatchSha256": "0e92dabb439bcac667bdd2f920ea5ca05938ae9f5c6677c668076a8f49c49976",
+    "reversePatchDryCheck": "PASS, no mutation",
+    "ownerStoreRejectedForReuse": "Same0.13.0 but currently unpatched; no inference about historical profile fixture dependency state",
+    "FlatListDeclarations": "All3 prepared declaration files contain dragGestureHostPresented; hashes separately recorded below"
+  },
+  "toolchainMetadata": {
+    "typescript": {
+      "version": "5.9.3",
+      "packagePath": "/home/rewen/development/paseo/node_modules/typescript/package.json",
+      "packageSha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    },
+    "@typescript/native-preview": {
+      "version": "7.0.0-dev.20260423.1",
+      "packagePath": "/home/rewen/development/paseo/node_modules/@typescript/native-preview/package.json",
+      "packageSha256": "ec90202ce2c90c0b488c6e89e1f215b3893bf55b52b381ff67c48b06a7167a97"
+    },
+    "@typescript/native-preview-linux-arm64": {
+      "version": "7.0.0-dev.20260423.1",
+      "packagePath": "/home/rewen/development/paseo/node_modules/@typescript/native-preview-linux-arm64/package.json",
+      "packageSha256": "99a309e0c188e20b0373d879d0435c9426da3f9d48935f394503994b4b586826"
+    },
+    "vitest": {
+      "version": "4.1.7",
+      "packagePath": "/home/rewen/development/paseo/node_modules/vitest/package.json",
+      "packageSha256": "7cd821c11d3dcf6b9f2a53bf06d8ba645d7dd0f6be846764917ee694cf3eafee"
+    },
+    "oxlint": {
+      "version": "1.61.0",
+      "packagePath": "/home/rewen/development/paseo/node_modules/oxlint/package.json",
+      "packageSha256": "eaa844fd657583f1dd6879bf5640c174e0bff568a19110a1af0d8049a6383c59"
+    },
+    "oxfmt": {
+      "version": "0.46.0",
+      "packagePath": "/home/rewen/development/paseo/node_modules/oxfmt/package.json",
+      "packageSha256": "13e3cc8e1a35f5ae43c7867fa278568b416f16217e557c67f31ebac6ac470680"
+    },
+    "react": {
+      "version": "19.1.0",
+      "packagePath": "/home/rewen/development/paseo/node_modules/react/package.json",
+      "packageSha256": "8f3eb41d5562d73fd0b367319a8b7f03b36740f2dbd58214581307e0b5aa7a04"
+    },
+    "react-dom": {
+      "version": "19.1.0",
+      "packagePath": "/home/rewen/development/paseo/node_modules/react-dom/package.json",
+      "packageSha256": "adf6bb7b4bf078406a677e0bb0123d002a5b706945c213e7abba2381fa1e991c"
+    },
+    "react-native-draggable-flatlist": {
+      "version": "4.0.3",
+      "packagePath": "/home/rewen/development/paseo/.dev/worktrees/preview-distribution/node_modules/react-native-draggable-flatlist/package.json",
+      "packageSha256": "1576430ed01e6f79f57044a31c2af804cb58d83e9c1217fc9c1c67a3ff5ca0ad"
+    }
+  },
+  "flatListDeclarations": {
+    "lib/typescript/types.d.ts": "12985d743ce6087fa8a27cd620c4f9134bc5fde109f2a3ccfd05d2a2ffdf81e6",
+    "lib/typescript/components/DraggableFlatList.d.ts": "492199ad699d362add86722ed3d0be2b00459d17f53b6820d8b982409fe7f747",
+    "lib/typescript/components/NestableDraggableFlatList.d.ts": "2ea1049865297c5ef71708e5909cbd6a063520891f624e3cef07e2176cfb35f7"
+  },
+  "requiredBuildPrerequisite": "Archive has no generated workspace outputs. Fresh local client/protocol/relay, highlight, plugin, audio and server declarations must be built before TC. This is necessary source admission, not a stale-ca7 error repair. Desktop requires server/daemon-control and server/process; app requires client/protocol/highlight/plugin/audio. CLI/site producers are not imported by the changed app/desktop graph and stay unbuilt unless an actual resolution requires them.",
+  "missingExternalPrerequisitesObserved": [],
+  "environment": {
+    "TMPDIR": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-d102-static/.tmp",
+    "npm_config_cache": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-d102-static/.cache/npm",
+    "XDG_CACHE_HOME": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-d102-static/.cache/xdg",
+    "npm_config_offline": "true",
+    "npm_config_audit": "false",
+    "npm_config_fund": "false",
+    "npm_config_update_notifier": "false"
+  },
+  "commands": [
+    {
+      "purpose": "Fresh staged workspace declarations, existing npm scripts only; serial, no live producer reuse",
+      "argv": ["taskset", "-c", "0,1", "npm", "run", "build:client"]
+    },
+    {
+      "purpose": "Fresh staged workspace declarations, existing npm scripts only; serial, no live producer reuse",
+      "argv": ["taskset", "-c", "0,1", "npm", "run", "build:highlight"]
+    },
+    {
+      "purpose": "Fresh staged workspace declarations, existing npm scripts only; serial, no live producer reuse",
+      "argv": ["taskset", "-c", "0,1", "npm", "run", "build:plugin"]
+    },
+    {
+      "purpose": "Fresh staged workspace declarations, existing npm scripts only; serial, no live producer reuse",
+      "argv": [
+        "taskset",
+        "-c",
+        "0,1",
+        "npm",
+        "run",
+        "build",
+        "--workspace=@getpaseo/expo-two-way-audio"
+      ]
+    },
+    {
+      "purpose": "Fresh staged workspace declarations, existing npm scripts only; serial, no live producer reuse",
+      "argv": ["taskset", "-c", "0,1", "npm", "run", "build", "--workspace=@getpaseo/server"]
+    },
+    {
+      "purpose": "Only new native/extension lifecycle integration case, existing suite/config, no browser",
+      "argv": [
+        "taskset",
+        "-c",
+        "0,1",
+        "npm",
+        "exec",
+        "--no",
+        "--",
+        "vitest",
+        "run",
+        "packages/desktop/src/features/browser-webviews/index.test.ts",
+        "--config=vitest.config.ts",
+        "--bail=1",
+        "--maxWorkers=1",
+        "--fileParallelism=false",
+        "--retry=0",
+        "--testTimeout=10000",
+        "-t",
+        "native admission commits extension identity and selection events through destruction"
+      ]
+    },
+    {
+      "purpose": "Required desktop TypeScript check against staged declarations",
+      "argv": ["taskset", "-c", "0,1", "npm", "run", "typecheck", "--workspace=@getpaseo/desktop"]
+    },
+    {
+      "purpose": "Required app TypeScript check against staged source and declarations",
+      "argv": ["taskset", "-c", "0,1", "npm", "run", "typecheck", "--workspace=@getpaseo/app"]
+    },
+    {
+      "purpose": "Required targeted lint, exact changed executable paths, not whole repo",
+      "argvPrefix": ["taskset", "-c", "0,1", "npm", "run", "lint", "--"],
+      "pathsFrom": "source-files.json paths ending .ts/.tsx/.js/.mjs/.cjs, relative to staged root; pass structured argv"
+    },
+    {
+      "purpose": "Own desktop producer only, no packaged build or Electron execution",
+      "argv": ["taskset", "-c", "0,1", "npm", "run", "build:main", "--workspace=@getpaseo/desktop"]
+    }
+  ],
+  "commandCwd": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-d102-static",
+  "commandsExecuted": false,
+  "resources": {
+    "cpus": [0, 1],
+    "workers": 1,
+    "retries": 0,
+    "proposedOuterSeconds": 600,
+    "sourceAfterPatchLogicalBytes": 78113257,
+    "existingComparableProducerLogicalBytesApprox": 39274580,
+    "expectedAllocatedMiBRange": [150, 200],
+    "sourceArchiveOutsideStageNotCopied": true,
+    "dependencyPayloadCopiedBytes": 0,
+    "hardMiB": 256,
+    "stopMiB": 220,
+    "logMiB": 4,
+    "enforcement": "Measure stage allocated+logical bytes before/after every step and bounded monitor. Stop before220MiB, do not enlarge silently. Allocated prediction includes per-file/link overhead and caches, not a measured peak."
+  },
+  "prohibited": [
+    "Root preview/APK/source mutation",
+    "Any live root or ca7 workspace declarations/aliases",
+    "Install or dependency payload copies",
+    "Native runtime/Electron/browser/display/daemon launch",
+    "Unchanged green profile/19/22 suites or full suite",
+    "Silent producer fallback, dependency repair or retry"
+  ],
+  "currentQualification": "No typecheck/lint/unit/build/runtime run in this turn; source admission remains pending coordinator grant"
+}

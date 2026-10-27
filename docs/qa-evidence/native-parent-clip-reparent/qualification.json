@@ -1,0 +1,68 @@
+{
+  "result": "passed-native-parent-composition-and-os-hit-containment",
+  "proofScope": "synthetic renderer anchor, geometry primitive only",
+  "platform": "LinuxARM64 Electron44.5.1 Chromium152.0.7977.130",
+  "hostZoom": 1,
+  "devicePixelRatio": 1,
+  "nativeViewportCSSAndPhysical": [
+    1920,
+    1080
+  ],
+  "nativeParentClip": [
+    200,
+    150,
+    600,
+    480
+  ],
+  "nativeChildBounds": [
+    -100,
+    -50,
+    1920,
+    1080
+  ],
+  "sameContentsIdentityPreserved": true,
+  "freshFullViewportTopBottomMarkersPassed": true,
+  "nativeCompositorInsideOutsidePixelsPassed": true,
+  "directAndNestedFirstPixelObservationPassed": true,
+  "realOSInput": {
+    "mechanism": "private X11 XTest",
+    "outsideClickHostTrusted": true,
+    "outsideClickPageHits": 0,
+    "insideClickPageTrusted": true,
+    "insideClickPageXY": [
+      250,
+      200
+    ]
+  },
+  "captureFocus": "host and page unfocused through composition, before deliberate private clicks",
+  "causalLimit": "attachment ordering and direct composition precondition changed together; pass does not isolate attachment ordering alone as prior failure cause",
+  "static": {
+    "changedOwnershipTestsPassed": 21,
+    "targetedLint": "pass3files",
+    "desktopTypecheck": "pass",
+    "ownDesktopBuild": "pass",
+    "syntax": "pass JS/Python",
+    "sourceHashes": "match"
+  },
+  "cleanup": {
+    "fixturePid": 175982,
+    "windowManagerPid": 175975,
+    "birthsRecorded": true,
+    "bothPidsAbsent": true,
+    "display": ":40631",
+    "displayStopped": true,
+    "displaySocketAbsent": true,
+    "hostDestroyed": true,
+    "serverClosed": true
+  },
+  "incrementalEvidenceBytes": 4526790,
+  "unverified": [
+    "actual React pane",
+    "menu still-frame/capture failure policy",
+    "non-unit host zoom/DPR",
+    "minimized",
+    "native Windows ARM64/x64/macOS",
+    "keyboard/IME/accessibility",
+    "extensions/profile restart/crash recovery"
+  ]
+}

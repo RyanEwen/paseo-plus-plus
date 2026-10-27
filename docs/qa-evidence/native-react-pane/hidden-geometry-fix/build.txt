@@ -1,0 +1,4 @@
+
+> @getpaseo/desktop@0.11.1 build:main
+> tsc -p tsconfig.json
+

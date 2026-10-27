@@ -1,0 +1,36 @@
+{
+  "status": "STATIC QUALIFIED; native zoom runtime unqualified",
+  "checks": {
+    "npmFormatter": "PASS, format.txt +format-correction.txt +doc-format.txt",
+    "targetedLint": "PASS lint-correction.txt, initial three complexity errors preserved in lint.txt",
+    "existingOwnershipSuite": "14 PASS /13 skipped, changed native creator/presentation describe only",
+    "existingRendererSuite": "5 PASS /3 skipped, changed native geometry/lifetime describe only",
+    "desktopTypecheck": "PASS desktop-typecheck.txt",
+    "appTypecheck": "PASS app-typecheck.txt",
+    "owningMainProducer": "PASS build-main.txt",
+    "syntax": "PASS syntax-final.txt, no fixture execution",
+    "gitDiffCheck": "PASS diff-check.txt",
+    "runtime": "UNRUN, no implicit native grant"
+  },
+  "sourceDeltaSha256": "acc162ee5cf75c2874643aac116e14c82caff44b0ae73340f02357475c5ea6a9",
+  "sourceDeltaBytes": 56133,
+  "sourceManifest": "source-manifest.json",
+  "commands": "static/commands.json",
+  "frozenSourceDistTests": "static/final-source-dist.json",
+  "historicalBasicAndProfilePackets": "unchanged",
+  "oldHost125Failure": "preserved at ../zoom/qualification.json",
+  "unchangedProfileAndUnrelatedGreenSuitesRepeated": false,
+  "noDepsDownloadInstallLiveControlsCommitOrRuntime": true,
+  "menuIntegration": "approved canonical plan only, next separate source slice",
+  "nextCommand": "taskset -c 0,1 node --import tsx docs/qa-evidence/native-next/prepared-runtime.ts zoom independent-page-zoom",
+  "nextBudget": {
+    "cpus": 2,
+    "watchdogSeconds": 45,
+    "hardMiB": 256,
+    "stopMiB": 220,
+    "pngCount": 4,
+    "pngMiB": 64,
+    "logMiB": 4
+  },
+  "nextGates": "ONE synthetic native zoom counterfactual after separate grant; actual React frame/centering, minimized and DPR1.5 each separate"
+}

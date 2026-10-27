@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/desktop/e2e/browser-tabs.e2e.mjs packages/desktop/e2e/native-pane.electron.mjs packages/app/metro.config.cjs
+
+Finished in 25ms on 3 files using 2 threads.

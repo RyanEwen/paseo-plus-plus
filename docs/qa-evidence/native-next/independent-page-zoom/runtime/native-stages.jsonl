@@ -1,0 +1,23 @@
+{"stage":"server-listen","status":"started","recordedAtUtc":"2026-10-14T20:53:51.806Z","timeoutMs":8000}
+{"stage":"server-listen","status":"completed","recordedAtUtc":"2026-10-14T20:53:51.810Z"}
+{"stage":"server-port","status":"listening","recordedAtUtc":"2026-10-14T20:53:51.810Z","host":"127.0.0.1","port":46075}
+{"stage":"host-load","status":"started","recordedAtUtc":"2026-10-14T20:53:51.844Z","timeoutMs":8000}
+{"stage":"host-load","status":"completed","recordedAtUtc":"2026-10-14T20:53:51.907Z"}
+{"stage":"page-navigation","status":"started","recordedAtUtc":"2026-10-14T20:53:51.915Z","timeoutMs":8000}
+{"stage":"page-navigation","status":"completed","recordedAtUtc":"2026-10-14T20:53:51.956Z"}
+{"stage":"renderer-anchor","status":"started","recordedAtUtc":"2026-10-14T20:53:51.956Z","timeoutMs":8000}
+{"stage":"renderer-anchor","status":"completed","recordedAtUtc":"2026-10-14T20:53:51.958Z"}
+{"stage":"zoom-contract","status":"observed","recordedAtUtc":"2026-10-14T20:53:51.958Z","requestedCss":{"x":100,"y":100,"width":672,"height":1497},"hostZoom":1.25,"guestZoom":1,"nativeViewport":{"width":672,"height":1497}}
+{"stage":"direct-after-show","status":"observed","recordedAtUtc":"2026-10-14T20:53:51.976Z","nativeWindowId":2097155,"nativeWindow":{"window":2097155,"root":543,"parent":4194675,"width":1000,"height":700,"mapState":2,"focus":4194591,"rootX":120,"rootY":120,"topPixel":16184820},"hostWindowId":1,"nativeOwnerWindowId":1,"hostContentsId":1,"pageContentsId":2,"rootBounds":{"x":0,"y":0,"width":1000,"height":700},"rootVisible":true,"childBounds":{"x":125,"y":125,"width":672,"height":1497},"childVisible":true,"directAttached":true,"nestedAttached":false,"hostBounds":{"x":100,"y":100,"width":1000,"height":700},"hostVisible":true,"hostMinimized":false,"hostFocused":false,"pageFocused":false,"hostZoom":1.25,"guestZoom":1}
+{"stage":"direct:root-pixel-observation","status":"started","recordedAtUtc":"2026-10-14T20:53:51.976Z","timeoutMs":3000}
+{"stage":"direct:root-pixel-observation","status":"completed","recordedAtUtc":"2026-10-14T20:53:52.038Z"}
+{"stage":"direct:root-pixel-observations","status":"observed","recordedAtUtc":"2026-10-14T20:53:52.038Z","first":{"mechanism":"XGetImage root composition","pixels":[[34,153,102],[34,153,102],[153,34,85],[34,153,102]]},"final":{"mechanism":"XGetImage root composition","pixels":[[34,153,102],[34,153,102],[153,34,85],[34,153,102]]},"count":1,"matched":true}
+{"stage":"direct:root-composition","status":"started","recordedAtUtc":"2026-10-14T20:53:52.038Z","timeoutMs":8000}
+{"stage":"direct:root-composition","status":"completed","recordedAtUtc":"2026-10-14T20:53:52.244Z"}
+{"stage":"direct-after-composition","status":"observed","recordedAtUtc":"2026-10-14T20:53:52.256Z","nativeWindowId":2097155,"nativeWindow":{"window":2097155,"root":543,"parent":4194675,"width":1000,"height":700,"mapState":2,"focus":4194591,"rootX":120,"rootY":120,"topPixel":10035797},"hostWindowId":1,"nativeOwnerWindowId":1,"hostContentsId":1,"pageContentsId":2,"rootBounds":{"x":0,"y":0,"width":1000,"height":700},"rootVisible":true,"childBounds":{"x":125,"y":125,"width":672,"height":1497},"childVisible":true,"directAttached":true,"nestedAttached":false,"hostBounds":{"x":100,"y":100,"width":1000,"height":700},"hostVisible":true,"hostMinimized":false,"hostFocused":false,"pageFocused":false,"hostZoom":1.25,"guestZoom":1}
+{"stage":"nested-after-attachment","status":"observed","recordedAtUtc":"2026-10-14T20:53:52.264Z","nativeWindowId":2097155,"nativeWindow":{"window":2097155,"root":543,"parent":4194675,"width":1000,"height":700,"mapState":2,"focus":4194591,"rootX":120,"rootY":120,"topPixel":10035797},"hostWindowId":1,"nativeOwnerWindowId":1,"hostContentsId":1,"pageContentsId":2,"rootBounds":{"x":0,"y":0,"width":1000,"height":700},"rootVisible":true,"parentBounds":{"x":250,"y":188,"width":500,"height":399},"parentVisible":true,"childBounds":{"x":-125,"y":-63,"width":672,"height":1497},"childVisible":true,"directAttached":false,"nestedAttached":true,"hostBounds":{"x":100,"y":100,"width":1000,"height":700},"hostVisible":true,"hostMinimized":false,"hostFocused":false,"pageFocused":false,"hostZoom":1.25,"guestZoom":1}
+{"stage":"cleanup","status":"started","recordedAtUtc":"2026-10-14T20:53:52.265Z"}
+{"stage":"server-close","status":"started","recordedAtUtc":"2026-10-14T20:53:52.268Z","timeoutMs":2000}
+{"stage":"server-close","status":"completed","recordedAtUtc":"2026-10-14T20:53:52.268Z"}
+{"stage":"server-port","status":"closed","recordedAtUtc":"2026-10-14T20:53:52.268Z","host":"127.0.0.1","port":46075}
+{"stage":"cleanup","status":"completed","recordedAtUtc":"2026-10-14T20:53:52.268Z"}

@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt docs/qa-evidence/native-next/prepared-runtime.ts
+
+Finished in 47ms on 1 files using 2 threads.

@@ -1,0 +1,617 @@
+{
+  "label": "private-output-first",
+  "startedAtUtc": "2026-10-15T03:48:38.628Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T03:48:39.328Z",
+      "incrementalAllocatedBytes": 28672,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 2374
+    },
+    {
+      "atUtc": "2026-10-15T03:48:39.392Z",
+      "incrementalAllocatedBytes": 180224,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 2672
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 2201845,
+      "birth": "4198116",
+      "parent": 2201821,
+      "group": 2201845,
+      "session": 2201845,
+      "state": "R"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "controlled-node",
+      "identity": {
+        "pid": 2201845,
+        "birth": "4198116",
+        "parent": 2201821,
+        "group": 2201845,
+        "session": 2201845,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "41981186841285",
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "41981323555251"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "41981328362268"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 38583,
+      "refused": true,
+      "listenerBefore": {
+        "port": 38583,
+        "atMonotonicNs": "41981366756901",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:38583",
+        "startedMonotonicNs": "41981366812562",
+        "endedMonotonicNs": "41981367442984"
+      },
+      "listenerAfter": {
+        "port": 38583,
+        "atMonotonicNs": "41981369369542",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    }
+  ],
+  "inputsBefore": {
+    "files": 14537,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160591872,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "runtimeRoot": "/tmp/pnm-hB8RDE",
+  "shortAlias": null,
+  "runtimeLayout": "physical-short-directory",
+  "runtimeDirectoryIdentity": {
+    "dev": 2096,
+    "ino": 5452645
+  },
+  "diagnostic": null,
+  "budgetTelemetryValid": true,
+  "mode": "private-output",
+  "phase": "cleanup-complete",
+  "createdPorts": [
+    [
+      "diagnosticPort",
+      38583
+    ]
+  ],
+  "portOwnerAdmissions": [
+    {
+      "name": "diagnosticPort",
+      "port": 38583,
+      "identity": {
+        "pid": 2201821,
+        "birth": "4198021",
+        "parent": 2201820,
+        "group": 2201820,
+        "session": 2201819,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "49",
+          "inode": "7605262"
+        }
+      ],
+      "admittedMonotonicNs": "41981159039792"
+    }
+  ],
+  "diagnosticConnectionBeforeStop": {
+    "outcome": "connected",
+    "startedMonotonicNs": "41981163667657",
+    "endedMonotonicNs": "41981165668415"
+  },
+  "peakIncrementalBytes": 180224,
+  "privateOutputProbe": {
+    "root": "/tmp/pnm-hB8RDE",
+    "identity": {
+      "version": 1,
+      "dev": 2096,
+      "ino": 5452645,
+      "uid": 1000,
+      "mode": 448
+    },
+    "outputVariables": [
+      "PASEO_METRO_CACHE_ROOT",
+      "NODE_COMPILE_CACHE",
+      "__UNSAFE_EXPO_HOME_DIRECTORY",
+      "TMPDIR",
+      "TMP",
+      "TEMP",
+      "XDG_CACHE_HOME",
+      "XDG_CONFIG_HOME",
+      "XDG_DATA_HOME",
+      "XDG_STATE_HOME",
+      "XDG_RUNTIME_DIR",
+      "npm_config_cache",
+      "NPM_CONFIG_CACHE",
+      "PASEO_HOME",
+      "PASEO_ELECTRON_USER_DATA_DIR"
+    ],
+    "derivedMetroDirectories": [
+      "/tmp/pnm-hB8RDE/metro-cache/file-map",
+      "/tmp/pnm-hB8RDE/metro-cache/transform"
+    ],
+    "rejections": [
+      {
+        "name": "missing-PASEO_METRO_CACHE_ROOT",
+        "error": "Explicit canonical private output required: PASEO_METRO_CACHE_ROOT"
+      },
+      {
+        "name": "outside-PASEO_METRO_CACHE_ROOT",
+        "error": "Private output escapes its one physical root: PASEO_METRO_CACHE_ROOT"
+      },
+      {
+        "name": "missing-NODE_COMPILE_CACHE",
+        "error": "Explicit canonical private output required: NODE_COMPILE_CACHE"
+      },
+      {
+        "name": "outside-NODE_COMPILE_CACHE",
+        "error": "Private output escapes its one physical root: NODE_COMPILE_CACHE"
+      },
+      {
+        "name": "missing-__UNSAFE_EXPO_HOME_DIRECTORY",
+        "error": "Explicit canonical private output required: __UNSAFE_EXPO_HOME_DIRECTORY"
+      },
+      {
+        "name": "outside-__UNSAFE_EXPO_HOME_DIRECTORY",
+        "error": "Private output escapes its one physical root: __UNSAFE_EXPO_HOME_DIRECTORY"
+      },
+      {
+        "name": "missing-TMPDIR",
+        "error": "Explicit canonical private output required: TMPDIR"
+      },
+      {
+        "name": "outside-TMPDIR",
+        "error": "Private output escapes its one physical root: TMPDIR"
+      },
+      {
+        "name": "missing-TMP",
+        "error": "Explicit canonical private output required: TMP"
+      },
+      {
+        "name": "outside-TMP",
+        "error": "Private output escapes its one physical root: TMP"
+      },
+      {
+        "name": "missing-TEMP",
+        "error": "Explicit canonical private output required: TEMP"
+      },
+      {
+        "name": "outside-TEMP",
+        "error": "Private output escapes its one physical root: TEMP"
+      },
+      {
+        "name": "missing-XDG_CACHE_HOME",
+        "error": "Explicit canonical private output required: XDG_CACHE_HOME"
+      },
+      {
+        "name": "outside-XDG_CACHE_HOME",
+        "error": "Private output escapes its one physical root: XDG_CACHE_HOME"
+      },
+      {
+        "name": "missing-XDG_CONFIG_HOME",
+        "error": "Explicit canonical private output required: XDG_CONFIG_HOME"
+      },
+      {
+        "name": "outside-XDG_CONFIG_HOME",
+        "error": "Private output escapes its one physical root: XDG_CONFIG_HOME"
+      },
+      {
+        "name": "missing-XDG_DATA_HOME",
+        "error": "Explicit canonical private output required: XDG_DATA_HOME"
+      },
+      {
+        "name": "outside-XDG_DATA_HOME",
+        "error": "Private output escapes its one physical root: XDG_DATA_HOME"
+      },
+      {
+        "name": "missing-XDG_STATE_HOME",
+        "error": "Explicit canonical private output required: XDG_STATE_HOME"
+      },
+      {
+        "name": "outside-XDG_STATE_HOME",
+        "error": "Private output escapes its one physical root: XDG_STATE_HOME"
+      },
+      {
+        "name": "missing-XDG_RUNTIME_DIR",
+        "error": "Explicit canonical private output required: XDG_RUNTIME_DIR"
+      },
+      {
+        "name": "outside-XDG_RUNTIME_DIR",
+        "error": "Private output escapes its one physical root: XDG_RUNTIME_DIR"
+      },
+      {
+        "name": "missing-npm_config_cache",
+        "error": "Explicit canonical private output required: npm_config_cache"
+      },
+      {
+        "name": "outside-npm_config_cache",
+        "error": "Private output escapes its one physical root: npm_config_cache"
+      },
+      {
+        "name": "missing-NPM_CONFIG_CACHE",
+        "error": "Explicit canonical private output required: NPM_CONFIG_CACHE"
+      },
+      {
+        "name": "outside-NPM_CONFIG_CACHE",
+        "error": "Private output escapes its one physical root: NPM_CONFIG_CACHE"
+      },
+      {
+        "name": "missing-PASEO_HOME",
+        "error": "Explicit canonical private output required: PASEO_HOME"
+      },
+      {
+        "name": "outside-PASEO_HOME",
+        "error": "Private output escapes its one physical root: PASEO_HOME"
+      },
+      {
+        "name": "missing-PASEO_ELECTRON_USER_DATA_DIR",
+        "error": "Explicit canonical private output required: PASEO_ELECTRON_USER_DATA_DIR"
+      },
+      {
+        "name": "outside-PASEO_ELECTRON_USER_DATA_DIR",
+        "error": "Private output escapes its one physical root: PASEO_ELECTRON_USER_DATA_DIR"
+      },
+      {
+        "name": "missing-recipe-CI",
+        "error": "Private output recipe prerequisites changed"
+      },
+      {
+        "name": "missing-recipe-EXPO_OFFLINE",
+        "error": "Private output recipe prerequisites changed"
+      },
+      {
+        "name": "missing-recipe-EXPO_NO_TYPESCRIPT_SETUP",
+        "error": "Private output recipe prerequisites changed"
+      },
+      {
+        "name": "root-is-not-child",
+        "error": "Private output escapes its one physical root: TMPDIR"
+      },
+      {
+        "name": "noncanonical-child",
+        "error": "Explicit canonical private output required: TMPDIR"
+      },
+      {
+        "name": "missing-root-metadata",
+        "error": "Wrapper private output identity required"
+      },
+      {
+        "name": "changed-ino",
+        "error": "Private output root identity changed"
+      },
+      {
+        "name": "changed-uid",
+        "error": "Private output root identity changed"
+      },
+      {
+        "name": "changed-mode",
+        "error": "Private output root identity changed"
+      },
+      {
+        "name": "unknown-metadata-version",
+        "error": "Invalid private output identity"
+      },
+      {
+        "name": "different-runtime-root",
+        "error": "Private runtime/output roots differ"
+      },
+      {
+        "name": "root-alias",
+        "error": "Private output root must be physical with no alias"
+      },
+      {
+        "name": "child-alias",
+        "error": "Private output has an unowned directory or alias: PASEO_METRO_CACHE_ROOT"
+      },
+      {
+        "name": "file-as-directory",
+        "error": "Private output has an unowned directory or alias: TMPDIR"
+      },
+      {
+        "name": "replaced-root",
+        "error": "Private output root identity changed"
+      },
+      {
+        "name": "actual-mode-change",
+        "error": "Private output root UID or mode mismatch"
+      }
+    ],
+    "actualOwnedMarkerWrites": 17,
+    "scope": "New owned filesystem data only; no Metro/daemon/display/Electron/shared cache/config load or arbitrary-command sandbox claim"
+  },
+  "exitCode": 0,
+  "cleanupWindow": {
+    "startedMonotonicNs": "41981302597149",
+    "maxMs": 5000,
+    "endedMonotonicNs": "41981917649170",
+    "elapsedMs": 615.0795559999999,
+    "exceeded": false
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "41981310888025",
+      "ports": [
+        {
+          "port": 38583,
+          "atMonotonicNs": "41981310670120",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "7605262",
+              "ownedBy": [
+                {
+                  "pid": 2201821,
+                  "birth": "4198021",
+                  "parent": 2201820,
+                  "group": 2201820,
+                  "session": 2201819,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2201821,
+                "birth": "4198021",
+                "parent": 2201820,
+                "group": 2201820,
+                "session": 2201819,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2201821,
+                "birth": "4198021",
+                "parent": 2201820,
+                "group": 2201820,
+                "session": 2201819,
+                "state": "R"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2201821,
+                "birth": "4198021",
+                "parent": 2201820,
+                "group": 2201820,
+                "session": 2201819,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2201821,
+                "birth": "4198021",
+                "parent": 2201820,
+                "group": 2201820,
+                "session": 2201819,
+                "state": "R"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "49",
+              "inode": "7605262",
+              "target": "socket:[7605262]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "41981349756583",
+      "ports": [
+        {
+          "port": 38583,
+          "atMonotonicNs": "41981349706367",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "7605262",
+              "ownedBy": [
+                {
+                  "pid": 2201821,
+                  "birth": "4198021",
+                  "parent": 2201820,
+                  "group": 2201820,
+                  "session": 2201819,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 2201821,
+                "birth": "4198021",
+                "parent": 2201820,
+                "group": 2201820,
+                "session": 2201819,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2201821,
+                "birth": "4198021",
+                "parent": 2201820,
+                "group": 2201820,
+                "session": 2201819,
+                "state": "R"
+              }
+            },
+            {
+              "expected": {
+                "pid": 2201821,
+                "birth": "4198021",
+                "parent": 2201820,
+                "group": 2201820,
+                "session": 2201819,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 2201821,
+                "birth": "4198021",
+                "parent": 2201820,
+                "group": 2201820,
+                "session": 2201819,
+                "state": "R"
+              }
+            }
+          ],
+          "ownership": "owned",
+          "issues": [],
+          "descriptorChecks": [
+            {
+              "fd": "49",
+              "inode": "7605262",
+              "target": "socket:[7605262]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "41981375646032",
+      "ports": [
+        {
+          "port": 38583,
+          "atMonotonicNs": "41981375626167",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 14537,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "41981302678120",
+      "endedMonotonicNs": "41981308277703"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "41981308288089",
+      "endedMonotonicNs": "41981316257300"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "41981316261031",
+      "endedMonotonicNs": "41981347309917"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "41981347313748",
+      "endedMonotonicNs": "41981347410349"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "41981347411559",
+      "endedMonotonicNs": "41981347421138"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "41981347422146",
+      "endedMonotonicNs": "41981362683056"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "41981362691728",
+      "endedMonotonicNs": "41981362888659"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "41981362890172",
+      "endedMonotonicNs": "41981363105455"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "41981363106867",
+      "endedMonotonicNs": "41981369389104"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "41981369395154",
+      "endedMonotonicNs": "41981390124965"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "41981390138880",
+      "endedMonotonicNs": "41981390287007"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "41981390288419",
+      "endedMonotonicNs": "41981391418378"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "41981391480795",
+      "endedMonotonicNs": "41981391597159"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "41981391598470",
+      "endedMonotonicNs": "41981899733885"
+    },
+    {
+      "name": "final-ownership-checkpoint",
+      "startedMonotonicNs": "41981899770085",
+      "endedMonotonicNs": "41981917639486"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T03:48:39.994Z",
+  "budgetQualification": "observed samples only; finite coverage"
+}

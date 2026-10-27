@@ -1,0 +1,6 @@
+{"scopeId":"2:menu-local-cleanup","id":"2:menu-local-cleanup/1:outer-mcp-client-close","state":"started","mutating":false,"monotonicNs":"42383701996961"}
+{"scopeId":"2:menu-local-cleanup","id":"2:menu-local-cleanup/1:outer-mcp-client-close","state":"completed","mutating":false,"monotonicNs":"42383711785689"}
+{"scopeId":"2:menu-local-cleanup","id":"2:menu-local-cleanup/2:outer-playwright-disconnect","state":"started","mutating":false,"monotonicNs":"42383714443138"}
+{"scopeId":"2:menu-local-cleanup","id":"2:menu-local-cleanup/2:outer-playwright-disconnect","state":"completed","mutating":false,"monotonicNs":"42383717292939"}
+{"scopeId":"2:menu-local-cleanup","id":"2:menu-local-cleanup/3:outer-target-server-close","state":"started","mutating":false,"monotonicNs":"42383719982170"}
+{"scopeId":"2:menu-local-cleanup","id":"2:menu-local-cleanup/3:outer-target-server-close","state":"completed","mutating":false,"monotonicNs":"42383728389723"}

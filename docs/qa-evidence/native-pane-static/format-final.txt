@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/app/src/desktop/browser/native-page.electron.ts packages/app/src/desktop/browser/native-session.electron.ts packages/app/src/desktop/browser/resident-native-pages.electron.ts packages/app/src/desktop/browser/pane/element-selector.electron.test.ts packages/app/src/desktop/browser/automation/handler.ts packages/app/src/desktop/browser/automation/handler.test.ts packages/app/src/screens/workspace/workspace-screen.tsx packages/desktop/src/features/browser-webviews/index.test.ts
+
+Finished in 59ms on 8 files using 2 threads.

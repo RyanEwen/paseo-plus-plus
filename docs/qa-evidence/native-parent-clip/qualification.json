@@ -1,0 +1,56 @@
+{
+  "result": "failed-native-parent-composition",
+  "proofScope": "synthetic renderer anchor, geometry primitive only",
+  "platform": "LinuxARM64 Electron44.5.1 Chromium152.0.7977.130",
+  "hostZoom": 1,
+  "nativeViewportCSSAndPhysical": [
+    1920,
+    1080
+  ],
+  "nativeParentClip": [
+    200,
+    150,
+    600,
+    480
+  ],
+  "nativeChildBounds": [
+    -100,
+    -50,
+    1920,
+    1080
+  ],
+  "freshFullViewportTopBottomMarkersPassed": true,
+  "composedInsidePixel": [
+    153,
+    34,
+    85
+  ],
+  "expectedInsideBrowserPixel": [
+    34,
+    153,
+    102
+  ],
+  "outsideHostPixelsPreserved": true,
+  "imagesVisuallyInspected": true,
+  "realOSInput": "not reached because composition assertion failed",
+  "focusCheckAfterCapture": "not reached; no XTest clicks sent",
+  "static": {
+    "lint": "pass3changedfixturefiles",
+    "ownDesktopBuild": "pass",
+    "syntax": "pass JS/Python",
+    "sourceHashes": "match"
+  },
+  "cleanup": {
+    "fixturePid": 148307,
+    "windowManagerPid": 148288,
+    "birthsRecorded": true,
+    "bothPidsAbsent": true,
+    "display": ":40543",
+    "displayStopped": true,
+    "displaySocketAbsent": true,
+    "hostDestroyed": true,
+    "serverClosed": true
+  },
+  "incrementalEvidenceBytes": 4509866,
+  "next": "Source-only assess native parent composition/visibility versus compositor readiness; no extra run authorized"
+}

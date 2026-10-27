@@ -1,0 +1,23 @@
+{
+  "result": "setup-failure-before-QA",
+  "cause": "Chromium SingletonSocket UNIX path too long under long worktree TMPDIR",
+  "qaStarted": false,
+  "cleanup": {
+    "recordedPidsAbsent": [
+      231200,
+      231193,
+      231248,
+      231629
+    ],
+    "portsClosed": [
+      37791,
+      39741,
+      44309,
+      37311,
+      33965
+    ],
+    "privateDisplayStopped": ":40531"
+  },
+  "peakGrowthBytes": 12434456,
+  "documentedFix": "shared PAPERCUTS.md1028 short owned filesystem alias"
+}

@@ -1,0 +1,662 @@
+diff --git a/packages/desktop/capture-harness/main.js b/packages/desktop/capture-harness/main.js
+index 41aca2037..12de598c4 100644
+--- a/packages/desktop/capture-harness/main.js
++++ b/packages/desktop/capture-harness/main.js
+@@ -40,6 +40,7 @@ const FRESH_REPEAT_COUNT = 3;
+ const SOAK_MS = Number(process.env.PASEO_CAPTURE_HARNESS_SOAK_MS || 75000);
+ const HARNESS_GROUP = process.env.PASEO_CAPTURE_HARNESS_GROUP || "permanent-parking";
+ const BROWSER_PROFILE_PHASE = process.env.PASEO_CAPTURE_HARNESS_PHASE || "";
++const NATIVE_BROWSER_BACKEND = process.env.PASEO_CAPTURE_HARNESS_BROWSER_BACKEND === "native";
+ const BROWSER_PROFILE_ORIGIN_FILE = path.join(OUT_DIR, "browser-profile-origin.txt");
+ const BROWSER_PROFILE_VALUE_FILE = path.join(OUT_DIR, "browser-profile-value.txt");
+ const PERMANENT_STATE_FILTER = new Set(
+@@ -2770,7 +2771,43 @@ function assertAutomationSnapshot(snapshot) {
+   }
+ }
+ 
+-async function createBrowserProfileHarnessWindow(partition, sourceUrl) {
++async function createBrowserProfileHarnessWindow(partition, sourceUrl, nativeOptions = {}) {
++  if (NATIVE_BROWSER_BACKEND) {
++    if (process.env.PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY !== "1") {
++      fail("native profile fixtures require an authenticated private display");
++    }
++    const handle = createInactiveHarnessWindow({
++      width: 640,
++      height: 480,
++      webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
++    });
++    try {
++      await withTimeout(
++        handle.win.loadURL("data:text/html,<title>Owned native profile host</title>"),
++        "native browser profile host load",
++      );
++      await waitForInactiveReveal(handle, "native browser profile host");
++      const { createNativeBrowserProfileFixture } = require("./native-view-fixture.js");
++      const fixture = await withTimeout(
++        createNativeBrowserProfileFixture(
++          handle.win,
++          session.fromPartition(partition),
++          sourceUrl,
++          nativeOptions,
++        ),
++        "native browser profile creation",
++        BROWSER_PROFILE_TIMEOUT_MS,
++      );
++      return {
++        handle,
++        ...fixture,
++        expectedBrowserIds: nativeOptions.browserIds ?? ["browser-first", "browser-second"],
++      };
++    } catch (error) {
++      await closeHarnessWindow(handle.win);
++      throw error;
++    }
++  }
+   const handle = createInactiveHarnessWindow({
+     width: 640,
+     height: 480,
+@@ -2832,13 +2869,17 @@ function resolveBrowserProfileGuests(profileWindow, profileSession) {
+   }
+   const guestsById = new Map(profileWindow.guests.map((guest) => [guest.id, guest]));
+   const [firstIdentity, secondIdentity] = profileWindow.identities;
++  const expectedBrowserIds = profileWindow.expectedBrowserIds ?? [
++    "browser-first",
++    "browser-second",
++  ];
+   const firstGuest = guestsById.get(firstIdentity.webContentsId);
+   const secondGuest = guestsById.get(secondIdentity.webContentsId);
+   if (!firstGuest || !secondGuest) {
+     fail("browser profile renderer identities did not map to attached main-process guests");
+   }
+   if (
+-    firstIdentity.browserId !== "browser-first" ||
++    firstIdentity.browserId !== expectedBrowserIds[0] ||
+     firstIdentity.webContentsId !== firstGuest.id
+   ) {
+     fail(
+@@ -2846,14 +2887,17 @@ function resolveBrowserProfileGuests(profileWindow, profileSession) {
+     );
+   }
+   if (
+-    secondIdentity.browserId !== "browser-second" ||
++    secondIdentity.browserId !== expectedBrowserIds[1] ||
+     secondIdentity.webContentsId !== secondGuest.id
+   ) {
+     fail(
+       `browser profile second attach mismatch ${JSON.stringify(secondIdentity)} main=${secondGuest.id}`,
+     );
+   }
+-  if (
++  if (profileWindow.nativeOwner) {
++    const { assertNativeBrowserProfileIdentity } = require("./native-view-fixture.js");
++    assertNativeBrowserProfileIdentity(profileWindow, profileSession);
++  } else if (
+     firstGuest.hostWebContents !== profileWindow.handle.win.webContents ||
+     secondGuest.hostWebContents !== profileWindow.handle.win.webContents
+   ) {
+@@ -3175,10 +3219,11 @@ async function assertBrowserExtensionTabEvents({
+     extraFixture = await createBrowserProfileHarnessWindow(
+       "persist:paseo-browser-profile-harness-restart",
+       firstGuest.getURL(),
++      { browserIds: ["tab-event-0", "tab-event-1"], workspaceId: "tab-event-workspace" },
+     );
+     const extraOwner = extraFixture.handle.win;
+     const extraGuests = resolveBrowserProfileGuests(extraFixture, profile);
+-    for (const [index, guest] of extraGuests.entries()) {
++    for (const [index, guest] of NATIVE_BROWSER_BACKEND ? [] : extraGuests.entries()) {
+       if (
+         !browserWebviews.registerAttachedPaseoBrowser({
+           browserId: `tab-event-${index}`,
+@@ -3485,12 +3530,15 @@ async function assertBrowserExtensionResourceFrames({ profile, popup, guest, ext
+   );
+ }
+ 
+-/** Hold real renderer identity until a document-start content sender has already requested its tab. */
++/** Check document-start sender identity using each backend's real admission boundary.
++ * Webviews wait for renderer assignment; native views register before navigation.
++ */
+ async function assertBrowserExtensionEarlyRegistration({ profile, popup, sourceUrl }) {
+   const browserWebviews = require("../dist/features/browser-webviews/index.js");
+   const fixture = await createBrowserProfileHarnessWindow(
+     "persist:paseo-browser-profile-harness-restart",
+     sourceUrl,
++    { workspaceId: "early-registration-workspace" },
+   );
+   const owner = fixture.handle.win;
+   const [first, second] = resolveBrowserProfileGuests(fixture, profile);
+@@ -3503,7 +3551,7 @@ async function assertBrowserExtensionEarlyRegistration({ profile, popup, sourceU
+         `chrome.storage.local.get(${JSON.stringify(key)})`,
+       );
+       if (values[key]?.started) {
+-        if (values[key].tab) {
++        if (!NATIVE_BROWSER_BACKEND && values[key].tab) {
+           fail(
+             "document-start tab lookup resolved before the actual renderer identity was assigned",
+           );
+@@ -3516,10 +3564,12 @@ async function assertBrowserExtensionEarlyRegistration({ profile, popup, sourceU
+     if (!started) {
+       fail("the document-start content script did not issue its native sender tab lookup");
+     }
+-    for (const [guest, browserId] of [
+-      [first, "browser-first"],
+-      [second, "browser-second"],
+-    ]) {
++    for (const [guest, browserId] of NATIVE_BROWSER_BACKEND
++      ? []
++      : [
++          [first, "browser-first"],
++          [second, "browser-second"],
++        ]) {
+       const registered = browserWebviews.registerAttachedPaseoBrowser({
+         browserId,
+         workspaceId: "early-registration-workspace",
+@@ -3554,7 +3604,9 @@ async function assertBrowserExtensionEarlyRegistration({ profile, popup, sourceU
+       fail("document-start tab lookup did not resume when its actual renderer identity arrived");
+     }
+     pass(
+-      "document-start native content sender waits for real browser identity and receives its actual app window",
++      NATIVE_BROWSER_BACKEND
++        ? "document-start content sender receives its main-owned identity without renderer reassignment"
++        : "document-start native content sender waits for real browser identity and receives its actual app window",
+     );
+   } finally {
+     browserWebviews.unregisterPaseoBrowserHost(owner.webContents.id);
+@@ -3581,10 +3633,12 @@ async function assertBrowserExtensionCompatibility(
+   secondGuest,
+ ) {
+   const browserWebviews = require("../dist/features/browser-webviews/index.js");
+-  for (const [guest, browserId] of [
+-    [firstGuest, "browser-first"],
+-    [secondGuest, "browser-second"],
+-  ]) {
++  for (const [guest, browserId] of NATIVE_BROWSER_BACKEND
++    ? []
++    : [
++        [firstGuest, "browser-first"],
++        [secondGuest, "browser-second"],
++      ]) {
+     browserWebviews.preparePaseoBrowserWebContents(guest);
+     const registered = browserWebviews.registerAttachedPaseoBrowser({
+       browserId,
+@@ -3780,6 +3834,29 @@ async function runBrowserProfileGroup() {
+     const profileWindow = await createBrowserProfileHarnessWindow(partition, fixture.origin);
+     windows.push(profileWindow.handle);
+     const [firstGuest, secondGuest] = resolveBrowserProfileGuests(profileWindow, profileSession);
++    if (NATIVE_BROWSER_BACKEND) {
++      await fsp.writeFile(
++        path.join(OUT_DIR, `browser-profile-native-${BROWSER_PROFILE_PHASE}.json`),
++        `${JSON.stringify(
++          {
++            backend: profileWindow.backend,
++            phase: BROWSER_PROFILE_PHASE,
++            userDataPath: app.getPath("userData"),
++            hostWindowId: profileWindow.handle.win.id,
++            hostContentsId: profileWindow.handle.win.webContents.id,
++            identities: profileWindow.identities,
++            guests: profileWindow.guests.map((guest) => ({
++              contentsId: guest.id,
++              type: guest.getType(),
++              profileMatches: guest.session === profileSession,
++              ownerWindowId: BrowserWindow.fromWebContents(guest)?.id,
++            })),
++          },
++          null,
++          2,
++        )}\n`,
++      );
++    }
+     await Promise.all([waitForGuestLoad(firstGuest), waitForGuestLoad(secondGuest)]);
+     const extensionMarker = "document.documentElement.dataset.paseoExtensionFixture ?? null";
+     for (const guest of [firstGuest, secondGuest]) {
+@@ -3788,7 +3865,7 @@ async function runBrowserProfileGroup() {
+         fail(`extension content script missing from browser profile tab: ${marker}`);
+       }
+     }
+-    pass("browser profile extension content scripts execute in both resident webviews");
++    pass("browser profile extension content scripts execute in both resident browser pages");
+     const [extension] = await extensions.list();
+     await extensions.setEnabled(extension.id, false);
+     firstGuest.reload();
+@@ -3837,14 +3914,22 @@ async function runBrowserProfileGroup() {
+     assertBrowserProfileFixture(firstState, profileValue, "browser profile first tab");
+     assertBrowserProfileFixture(secondState, profileValue, "browser profile second tab");
+ 
+-    pass("browser profile renderer dom-ready identities match their main-process guests");
++    pass(
++      NATIVE_BROWSER_BACKEND
++        ? "browser profile native identities match their trusted main creator"
++        : "browser profile renderer dom-ready identities match their main-process guests",
++    );
+     pass("browser profile tabs share cookies, localStorage, and one persistent session");
+     if (BROWSER_PROFILE_PHASE === "read") {
+       pass("browser profile cookies and localStorage survived an Electron process restart");
+     }
+     const results = [
+       { group: "browser-profile", check: "store-install-notification", pass: true },
+-      { group: "browser-profile", check: "renderer-main-identity", pass: true },
++      {
++        group: "browser-profile",
++        check: NATIVE_BROWSER_BACKEND ? "trusted-main-created-identity" : "renderer-main-identity",
++        pass: true,
++      },
+       { group: "browser-profile", check: "shared-profile-data", pass: true },
+       { group: "browser-profile", check: "extension-content-scripts", pass: true },
+       { group: "browser-profile", check: "extension-enable-disable", pass: true },
+@@ -3878,6 +3963,33 @@ async function runBrowserProfileGroup() {
+   }
+ }
+ 
++/** Keep restart-phase receipts and native deadlines with the existing profile journey. */
++async function runBrowserProfileHarness() {
++  const browserProfileResults = NATIVE_BROWSER_BACKEND
++    ? await require("./native-view-fixture.js")
++        .createNativeFixtureDiagnostics(OUT_DIR)
++        .step(
++          `browser-profile:${BROWSER_PROFILE_PHASE}`,
++          runBrowserProfileGroup,
++          BROWSER_PROFILE_PHASE === "write" ? 180000 : 60000,
++        )
++    : await runBrowserProfileGroup();
++  const result = `${JSON.stringify(
++    {
++      generatedAt: new Date().toISOString(),
++      browserBackend: NATIVE_BROWSER_BACKEND ? "production-native-owner" : "webview",
++      browserProfileResults,
++    },
++    null,
++    2,
++  )}\n`;
++  await fsp.writeFile(path.join(OUT_DIR, "results.json"), result);
++  if (NATIVE_BROWSER_BACKEND) {
++    await fsp.writeFile(path.join(OUT_DIR, `results-${BROWSER_PROFILE_PHASE}.json`), result);
++  }
++  pass(`capture harness browser-profile complete output=${OUT_DIR}`);
++}
++
+ async function main() {
+   ensureDirSync(OUT_DIR);
+   if (
+@@ -3901,16 +4013,7 @@ async function main() {
+   }
+ 
+   if (HARNESS_GROUP === "browser-profile") {
+-    const browserProfileResults = await runBrowserProfileGroup();
+-    await fsp.writeFile(
+-      path.join(OUT_DIR, "results.json"),
+-      `${JSON.stringify(
+-        { generatedAt: new Date().toISOString(), browserProfileResults },
+-        null,
+-        2,
+-      )}\n`,
+-    );
+-    pass(`capture harness browser-profile complete output=${OUT_DIR}`);
++    await runBrowserProfileHarness();
+     return;
+   }
+ 
+@@ -3918,9 +4021,16 @@ async function main() {
+     let automationResults;
+     if (process.env.PASEO_CAPTURE_HARNESS_BROWSER_BACKEND !== "native") {
+       automationResults = await runAutomationGroup();
+-    } else if (process.env.PASEO_CAPTURE_HARNESS_NATIVE_GATE === "parent-clip") {
++    } else if (
++      ["parent-clip", "parent-clip-host-zoom"].includes(
++        process.env.PASEO_CAPTURE_HARNESS_NATIVE_GATE,
++      )
++    ) {
+       automationResults =
+-        await require("./native-parent-clip-fixture.js").runNativeParentClipFixture(OUT_DIR);
++        await require("./native-parent-clip-fixture.js").runNativeParentClipFixture(OUT_DIR, {
++          hostZoom:
++            process.env.PASEO_CAPTURE_HARNESS_NATIVE_GATE === "parent-clip-host-zoom" ? 1.25 : 1,
++        });
+     } else {
+       automationResults = await require("./native-view-fixture.js").runNativeViewFixture(OUT_DIR);
+     }
+diff --git a/packages/desktop/capture-harness/native-view-fixture.js b/packages/desktop/capture-harness/native-view-fixture.js
+index 6f5f69db2..a57917812 100644
+--- a/packages/desktop/capture-harness/native-view-fixture.js
++++ b/packages/desktop/capture-harness/native-view-fixture.js
+@@ -10,6 +10,82 @@ const { getNativeBrowserSurface } = require("../dist/features/browser-views/surf
+ const { BrowserKeyboard } = require("../dist/features/browser-keyboard/index.js");
+ const { getPaseoBrowserWebviewRegistry } = require("../dist/features/browser-webviews/index.js");
+ 
++/** Create persistent-profile fixture pages through the actual production owner.
++ * Identity is admitted before page navigation, including document-start senders.
++ * Host shutdown owns cleanup; no renderer registration or live profile is used.
++ */
++async function createNativeBrowserProfileFixture(host, profile, sourceUrl, options = {}) {
++  const {
++    registerBrowserWebviewNavigationGuards,
++  } = require("../dist/features/browser-webviews/index.js");
++  const keyboard = new BrowserKeyboard(getPaseoBrowserWebviewRegistry());
++  const owner = new NativeBrowserViewOwner({
++    profile: () => profile,
++    preloadPath: () =>
++      path.resolve(__dirname, "../dist/features/browser-keyboard/guest-preload.js"),
++    prepare(contents, window) {
++      keyboard.attach({ contents, hostContents: window.webContents });
++      registerBrowserWebviewNavigationGuards(contents, { profileSession: profile });
++    },
++  });
++  owner.registerHost(host);
++  const identities = [];
++  const guests = [];
++  try {
++    for (const browserId of options.browserIds ?? ["browser-first", "browser-second"]) {
++      const identity = owner.create(host.webContents.id, {
++        browserId,
++        workspaceId: options.workspaceId ?? "compatibility-workspace",
++        url: "about:blank",
++      });
++      identities.push(identity);
++      const contents = webContents.fromId(identity.webContentsId);
++      assert.equal(contents.session, profile);
++      owner.present(host.webContents.id, {
++        browserId,
++        visible: false,
++        bounds: { x: 0, y: 0, width: 640, height: 480 },
++      });
++      await owner.navigate(host.webContents.id, browserId, sourceUrl);
++      guests.push(contents);
++    }
++    return { guests, identities, nativeOwner: owner, backend: "production-native-owner" };
++  } catch (error) {
++    for (const identity of identities) {
++      owner.close(host.webContents.id, identity.browserId);
++    }
++    throw error;
++  }
++}
++
++/** Verify creator/profile/host identity and rejection of renderer claims for each page. */
++function assertNativeBrowserProfileIdentity(fixture, profile) {
++  const browserWebviews = require("../dist/features/browser-webviews/index.js");
++  const registry = browserWebviews.getPaseoBrowserWebviewRegistry();
++  const host = fixture.handle.win;
++  for (const identity of fixture.identities) {
++    const guest = webContents.fromId(identity.webContentsId);
++    fixture.nativeOwner.assertTarget(host.webContents.id, identity.browserId, guest.id);
++    const registration = registry.getRegistrationForWebContents(guest.id);
++    assert.equal(registration?.hostWebContentsId, host.webContents.id);
++    assert.equal(registration?.browserId, identity.browserId);
++    assert.equal(BrowserWindow.fromWebContents(guest), host);
++    assert.equal(guest.session, profile);
++    assert.equal(
++      browserWebviews.registerAttachedPaseoBrowser({
++        browserId: identity.browserId,
++        workspaceId: identity.workspaceId,
++        webContentsId: guest.id,
++        sender: host.webContents,
++        profileSession: profile,
++        findWebContents: (id) => webContents.fromId(id),
++      }),
++      false,
++      "Renderer registration cannot claim a main-created native page",
++    );
++  }
++}
++
+ /** Share flushed causal receipts and deadlines across the native harness gates. */
+ function createNativeFixtureDiagnostics(outDir) {
+   const stagePath = path.join(outDir, "native-stages.jsonl");
+@@ -226,4 +302,9 @@ async function runNativeViewFixture(outDir) {
+   }
+ }
+ 
+-module.exports = { runNativeViewFixture, createNativeFixtureDiagnostics };
++module.exports = {
++  runNativeViewFixture,
++  createNativeFixtureDiagnostics,
++  createNativeBrowserProfileFixture,
++  assertNativeBrowserProfileIdentity,
++};
+diff --git a/packages/desktop/capture-harness/native-parent-clip-fixture.js b/packages/desktop/capture-harness/native-parent-clip-fixture.js
+index d54da64bb..a0a94e6ab 100644
+--- a/packages/desktop/capture-harness/native-parent-clip-fixture.js
++++ b/packages/desktop/capture-harness/native-parent-clip-fixture.js
+@@ -15,7 +15,9 @@ const execFileAsync = promisify(execFile);
+  * The host anchor is deliberately synthetic, not the React Paseo pane. Only owned
+  * windows on an authenticated private display are presented or receive OS input.
+  */
+-async function runNativeParentClipFixture(outDir) {
++async function runNativeParentClipFixture(outDir, { hostZoom = 1 } = {}) {
++  assert.ok(hostZoom === 1 || hostZoom === 1.25, "Only the admitted diagnostic zooms are allowed");
++  const zoomDiagnostic = hostZoom === 1.25;
+   assert.equal(process.env.PASEO_BROWSER_FIXTURE_PRIVATE_DISPLAY, "1");
+   const { record, step } = createNativeFixtureDiagnostics(outDir);
+   const server = http.createServer((_request, response) => {
+@@ -25,8 +27,20 @@ async function runNativeParentClipFixture(outDir) {
+       <div id=top></div><div id=bottom></div><script>window.hits=[];addEventListener('click',e=>hits.push({x:e.clientX,y:e.clientY,trusted:e.isTrusted}));</script>`);
+   });
+   let host;
+-  const bounds = { x: 100, y: 100, width: 1920, height: 1080 };
+-  const clip = { x: 200, y: 150, width: 600, height: 480 };
++  const bounds = {
++    x: 100,
++    y: 100,
++    width: zoomDiagnostic ? 672 : 1920,
++    height: zoomDiagnostic ? 1497 : 1080,
++  };
++  const clip = {
++    x: 200,
++    y: 150,
++    width: zoomDiagnostic ? 400 : 600,
++    height: zoomDiagnostic ? 320 : 480,
++  };
++  const inHostDip = (value) => Math.round(value * hostZoom);
++  const nativeViewport = { width: inHostDip(bounds.width), height: inHostDip(bounds.height) };
+   const pointer = path.join(__dirname, "private-display-pointer.py");
+   try {
+     await step(
+@@ -50,10 +64,12 @@ async function runNativeParentClipFixture(outDir) {
+       host.loadURL(
+         "data:text/html," +
+           encodeURIComponent(
+-            `<!doctype html><style>html,body{margin:0;width:100%;height:100%;background:rgb(153,34,85)}</style><div id=anchor style="position:absolute;left:200px;top:150px;width:600px;height:480px"></div><script>window.hits=[];addEventListener('click',e=>hits.push({x:e.clientX,y:e.clientY,trusted:e.isTrusted}));</script>`,
++            `<!doctype html><style>html,body{margin:0;width:100%;height:100%;background:rgb(153,34,85)}</style><div id=anchor style="position:absolute;left:200px;top:150px;width:${clip.width}px;height:${clip.height}px"></div><script>window.hits=[];addEventListener('click',e=>hits.push({x:e.clientX,y:e.clientY,trusted:e.isTrusted}));</script>`,
+           ),
+       ),
+     );
++    // Only the owned host changes zoom. The guest factor is observed, never set.
++    if (zoomDiagnostic) host.webContents.setZoomFactor(hostZoom);
+     const profile = session.fromPartition(`native-clip-${randomUUID()}`);
+     const owner = new NativeBrowserViewOwner({
+       profile: () => profile,
+@@ -81,7 +97,14 @@ async function runNativeParentClipFixture(outDir) {
+       ),
+     );
+     assert.deepEqual(anchor, clip);
+-    assert.equal(host.webContents.getZoomFactor(), 1);
++    assert.equal(host.webContents.getZoomFactor(), hostZoom);
++    const guestZoom = contents.getZoomFactor();
++    record("zoom-contract", "observed", {
++      requestedCss: bounds,
++      hostZoom,
++      guestZoom,
++      nativeViewport,
++    });
+     const nativeWindowId = host.getNativeWindowHandle().readUInt32LE(0);
+     async function geometry(name) {
+       const parent = host.contentView.children.find((view) =>
+@@ -118,6 +141,8 @@ async function runNativeParentClipFixture(outDir) {
+         hostMinimized: host.isMinimized(),
+         hostFocused: host.isFocused(),
+         pageFocused: contents.isFocused(),
++        hostZoom: host.webContents.getZoomFactor(),
++        guestZoom: contents.getZoomFactor(),
+       };
+       record(name, "observed", snapshot);
+       assert.equal(snapshot.nativeOwnerWindowId, host.id);
+@@ -129,10 +154,10 @@ async function runNativeParentClipFixture(outDir) {
+     const hostArea = host.getContentBounds();
+     async function rootComposition(name, nested) {
+       const points = [
+-        [350, 300],
+-        [150, 250],
+-        [850, 250],
+-        [350, 650],
++        [inHostDip(350), inHostDip(300)],
++        [inHostDip(150), inHostDip(250)],
++        [inHostDip(clip.x + clip.width + 50), inHostDip(250)],
++        [inHostDip(350), inHostDip(clip.y + clip.height + 20)],
+       ];
+       const expected = nested
+         ? [
+@@ -207,13 +232,21 @@ async function runNativeParentClipFixture(outDir) {
+     });
+     const { parent, child } = await geometry("nested-after-attachment");
+     assert.ok(parent && child, "Actual native parent owns the same native page");
+-    assert.deepEqual(parent.getBounds(), clip);
+-    assert.deepEqual(child.getBounds(), { x: -100, y: -50, width: 1920, height: 1080 });
++    assert.deepEqual(
++      parent.getBounds(),
++      Object.fromEntries(Object.entries(clip).map(([key, value]) => [key, inHostDip(value)])),
++    );
++    assert.deepEqual(child.getBounds(), {
++      x: inHostDip(-100),
++      y: inHostDip(-50),
++      ...nativeViewport,
++    });
+     await step("fresh-pixels", () =>
+       contents.executeJavaScript(
+         "document.querySelector('#top').style.background='rgb(170,51,85)';document.querySelector('#bottom').style.background='rgb(119,136,153)'",
+       ),
+     );
++    const captureFocus = { host: host.isFocused(), guest: contents.isFocused() };
+     const image = await step(
+       "full-native-capture",
+       () => getNativeBrowserSurface(contents.id).capture(AbortSignal.timeout(10000)),
+@@ -224,23 +257,54 @@ async function runNativeParentClipFixture(outDir) {
+       contents.executeJavaScript("({width:innerWidth,height:innerHeight,scale:devicePixelRatio})"),
+     );
+     record("css-geometry", "observed", metrics);
+-    assert.deepEqual(metrics, { width: 1920, height: 1080, scale: 1 });
+-    assert.deepEqual(image.getSize(), { width: 1920, height: 1080 });
++    const imageSize = image.getSize();
++    record("capture-contract", "observed", {
++      metrics,
++      imageSize,
++      nativeViewport,
++      guestZoom: contents.getZoomFactor(),
++      captureFocus,
++      afterFocus: { host: host.isFocused(), guest: contents.isFocused() },
++    });
++    assert.equal(contents.getZoomFactor(), guestZoom);
++    assert.deepEqual({ host: host.isFocused(), guest: contents.isFocused() }, captureFocus);
++    // Exact requested CSS is gated after crop and OS-hit observations, so a zoom
++    // mismatch still leaves evidence distinguishing geometry, paint and input.
++    assert.deepEqual(imageSize, nativeViewport);
+     function pixel(bitmapImage, x, y) {
+       const bitmap = bitmapImage.toBitmap();
+       const offset = (y * bitmapImage.getSize().width + x) * 4;
+       return [bitmap[offset + 2], bitmap[offset + 1], bitmap[offset]];
+     }
+-    assert.deepEqual(pixel(image, 960, 8), [170, 51, 85]);
+-    assert.deepEqual(pixel(image, 960, 1072), [119, 136, 153]);
++    assert.deepEqual(pixel(image, Math.floor(imageSize.width / 2), 8), [170, 51, 85]);
++    assert.deepEqual(
++      pixel(image, Math.floor(imageSize.width / 2), imageSize.height - 8),
++      [119, 136, 153],
++    );
++    if (zoomDiagnostic) {
++      const cropRect = { x: 0, y: 0, width: 64, height: 16 };
++      const cropped = await step(
++        "native-dip-crop",
++        () => getNativeBrowserSurface(contents.id).capture(AbortSignal.timeout(10000), cropRect),
++        12000,
++      );
++      await fs.writeFile(path.join(outDir, "native-dip-crop.png"), cropped.toPNG());
++      record("native-dip-crop", "observed", {
++        cropRect,
++        size: cropped.getSize(),
++        pixel: pixel(cropped, 32, 8),
++      });
++      assert.deepEqual(cropped.getSize(), { width: 64, height: 16 });
++      assert.deepEqual(pixel(cropped, 32, 8), [170, 51, 85]);
++    }
+     await geometry("nested-after-full-capture");
+     const composition = await rootComposition("nested", true);
+     await geometry("nested-after-composition");
+     const painted = {
+-      inside: pixel(composition, 350, 300),
+-      outsideLeft: pixel(composition, 150, 250),
+-      outsideRight: pixel(composition, 850, 250),
+-      outsideBottom: pixel(composition, 350, 650),
++      inside: pixel(composition, inHostDip(350), inHostDip(300)),
++      outsideLeft: pixel(composition, inHostDip(150), inHostDip(250)),
++      outsideRight: pixel(composition, inHostDip(clip.x + clip.width + 50), inHostDip(250)),
++      outsideBottom: pixel(composition, inHostDip(350), inHostDip(clip.y + clip.height + 20)),
+     };
+     record("native-painted-clip", "observed", painted);
+     assert.deepEqual(painted.inside, [34, 153, 102]);
+@@ -257,7 +321,7 @@ async function runNativeParentClipFixture(outDir) {
+       await step(name, () =>
+         execFileAsync(
+           "python3",
+-          [pointer, "click", String(hostArea.x + x), String(hostArea.y + y)],
++          [pointer, "click", String(hostArea.x + inHostDip(x)), String(hostArea.y + inHostDip(y))],
+           { timeout: 3000 },
+         ),
+       );
+@@ -288,7 +352,29 @@ async function runNativeParentClipFixture(outDir) {
+     record("inside-hit-result", "observed", { insideHits });
+     assert.equal(insideHits.length, 1);
+     assert.equal(insideHits[0].trusted, true);
+-    assert.deepEqual({ x: insideHits[0].x, y: insideHits[0].y }, { x: 250, y: 200 });
++    const expectedHit = { x: inHostDip(250) / guestZoom, y: inHostDip(200) / guestZoom };
++    record("input-contract", "observed", {
++      hostZoom,
++      guestZoom,
++      expectedHit,
++      actual: insideHits[0],
++    });
++    assert.ok(
++      Math.abs(insideHits[0].x - expectedHit.x) <= 1 &&
++        Math.abs(insideHits[0].y - expectedHit.y) <= 1,
++      "Trusted guest coordinates match native DIP and the observed guest zoom",
++    );
++    const exactRequestedCss = metrics.width === bounds.width && metrics.height === bounds.height;
++    record("requested-css-gate", "observed", {
++      exactRequestedCss,
++      requested: { width: bounds.width, height: bounds.height },
++      actual: metrics,
++    });
++    assert.deepEqual(
++      metrics,
++      { width: bounds.width, height: bounds.height, scale: 1 },
++      "Requested CSS viewport remains exact without guest zoom repair",
++    );
+     owner.close(host.webContents.id, identity.browserId);
+     assert.equal(getNativeBrowserSurface(contents.id), undefined);
+     return {
+@@ -299,6 +385,8 @@ async function runNativeParentClipFixture(outDir) {
+       versions: process.versions,
+       bounds,
+       clip,
++      hostZoom,
++      guestZoom,
+       metrics,
+       painted,
+       beforeInput,
+diff --git a/packages/desktop/capture-harness/run.sh b/packages/desktop/capture-harness/run.sh
+old mode 100644
+new mode 100755
+index f668ffc15..c29c7de82
+--- a/packages/desktop/capture-harness/run.sh
++++ b/packages/desktop/capture-harness/run.sh
+@@ -6,11 +6,11 @@ REPO_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/../../.." && pwd)
+ ELECTRON="$REPO_ROOT/node_modules/.bin/electron"
+ 
+ if [ "${PASEO_CAPTURE_HARNESS_GROUP:-}" = "browser-profile" ] && [ -z "${PASEO_CAPTURE_HARNESS_PHASE:-}" ]; then
+-  PASEO_CAPTURE_HARNESS_PHASE=write "$ELECTRON" "$SCRIPT_DIR/main.js"
++  PASEO_CAPTURE_HARNESS_PHASE=write "$ELECTRON" "$SCRIPT_DIR/main.js" "$@"
+   # Give Chromium's profile helpers time to release the persistent session before reopening it.
+   sleep 1
+-  PASEO_CAPTURE_HARNESS_PHASE=read "$ELECTRON" "$SCRIPT_DIR/main.js"
++  PASEO_CAPTURE_HARNESS_PHASE=read "$ELECTRON" "$SCRIPT_DIR/main.js" "$@"
+   exit
+ fi
+ 
+-exec "$ELECTRON" "$SCRIPT_DIR/main.js"
++exec "$ELECTRON" "$SCRIPT_DIR/main.js" "$@"

@@ -1,0 +1,6 @@
+{
+  "actualSavedOrigin": "http://127.0.0.1:37629",
+  "port": 37629,
+  "source": "Existing browser-profile-origin.txt written by startBrowserProfileServer before nativecreation",
+  "priorReportCorrection": "Exact profile fixture port was already recorded. Earlier claim that its number was absent was incorrect. No new runtime performed."
+}

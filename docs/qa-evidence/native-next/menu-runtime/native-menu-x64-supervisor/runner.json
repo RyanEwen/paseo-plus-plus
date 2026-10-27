@@ -1,0 +1,489 @@
+{
+  "label": "native-menu-x64-supervisor",
+  "startedAtUtc": "2026-10-16T15:26:03.421Z",
+  "measurements": [],
+  "ownedBirths": [
+    {
+      "pid": 4069710,
+      "birth": "17690431",
+      "parent": 4069453,
+      "group": 4069710,
+      "session": 4069710,
+      "state": "R"
+    },
+    {
+      "pid": 4069724,
+      "birth": "17690437",
+      "parent": 4069453,
+      "group": 4069448,
+      "session": 4069448,
+      "state": "R"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "disk-collector",
+      "identity": {
+        "pid": 4069710,
+        "birth": "17690431",
+        "parent": 4069453,
+        "group": 4069710,
+        "session": 4069710,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "176904319330417",
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "176904354223690"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "176904355016698"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [],
+  "monitorTimings": {
+    "snapshot": {
+      "count": 10,
+      "totalMs": 11.761312,
+      "maxMs": 1.70333,
+      "recent": [
+        {
+          "startedMonotonicNs": "176904311689783",
+          "endedMonotonicNs": "176904312711256",
+          "elapsedMs": 1.021473
+        },
+        {
+          "startedMonotonicNs": "176904356026980",
+          "endedMonotonicNs": "176904356848182",
+          "elapsedMs": 0.821202
+        },
+        {
+          "startedMonotonicNs": "176904357581557",
+          "endedMonotonicNs": "176904358646844",
+          "elapsedMs": 1.065287
+        },
+        {
+          "startedMonotonicNs": "176904583726445",
+          "endedMonotonicNs": "176904585429775",
+          "elapsedMs": 1.70333
+        },
+        {
+          "startedMonotonicNs": "176904587131191",
+          "endedMonotonicNs": "176904587999473",
+          "elapsedMs": 0.868282
+        },
+        {
+          "startedMonotonicNs": "176904590838183",
+          "endedMonotonicNs": "176904591925421",
+          "elapsedMs": 1.087238
+        },
+        {
+          "startedMonotonicNs": "176904596740500",
+          "endedMonotonicNs": "176904598271562",
+          "elapsedMs": 1.531062
+        },
+        {
+          "startedMonotonicNs": "176904644735515",
+          "endedMonotonicNs": "176904645881635",
+          "elapsedMs": 1.14612
+        },
+        {
+          "startedMonotonicNs": "176904671635494",
+          "endedMonotonicNs": "176904672849753",
+          "elapsedMs": 1.214259
+        },
+        {
+          "startedMonotonicNs": "176906437560083",
+          "endedMonotonicNs": "176906438863142",
+          "elapsedMs": 1.303059
+        }
+      ]
+    },
+    "journal-append": {
+      "count": 15,
+      "totalMs": 7.565101,
+      "maxMs": 0.557199,
+      "recent": [
+        {
+          "startedMonotonicNs": "176904312786769",
+          "endedMonotonicNs": "176904313331105",
+          "elapsedMs": 0.544336
+        },
+        {
+          "startedMonotonicNs": "176904318741427",
+          "endedMonotonicNs": "176904319236007",
+          "elapsedMs": 0.49458
+        },
+        {
+          "startedMonotonicNs": "176904319485953",
+          "endedMonotonicNs": "176904319945016",
+          "elapsedMs": 0.459063
+        },
+        {
+          "startedMonotonicNs": "176904354358045",
+          "endedMonotonicNs": "176904354885208",
+          "elapsedMs": 0.527163
+        },
+        {
+          "startedMonotonicNs": "176904355100859",
+          "endedMonotonicNs": "176904355569901",
+          "elapsedMs": 0.469042
+        },
+        {
+          "startedMonotonicNs": "176904356854154",
+          "endedMonotonicNs": "176904357341120",
+          "elapsedMs": 0.486966
+        },
+        {
+          "startedMonotonicNs": "176904358654147",
+          "endedMonotonicNs": "176904359202000",
+          "elapsedMs": 0.547853
+        },
+        {
+          "startedMonotonicNs": "176904585439614",
+          "endedMonotonicNs": "176904585996813",
+          "elapsedMs": 0.557199
+        },
+        {
+          "startedMonotonicNs": "176904586551839",
+          "endedMonotonicNs": "176904587022324",
+          "elapsedMs": 0.470485
+        },
+        {
+          "startedMonotonicNs": "176904588012928",
+          "endedMonotonicNs": "176904588497941",
+          "elapsedMs": 0.485013
+        },
+        {
+          "startedMonotonicNs": "176904591932845",
+          "endedMonotonicNs": "176904592420713",
+          "elapsedMs": 0.487868
+        },
+        {
+          "startedMonotonicNs": "176904598279217",
+          "endedMonotonicNs": "176904598775691",
+          "elapsedMs": 0.496474
+        },
+        {
+          "startedMonotonicNs": "176904645891333",
+          "endedMonotonicNs": "176904646387127",
+          "elapsedMs": 0.495794
+        },
+        {
+          "startedMonotonicNs": "176904672864110",
+          "endedMonotonicNs": "176904673395782",
+          "elapsedMs": 0.531672
+        },
+        {
+          "startedMonotonicNs": "176906438870646",
+          "endedMonotonicNs": "176906439382239",
+          "elapsedMs": 0.511593
+        }
+      ]
+    },
+    "checkpoint": {
+      "count": 15,
+      "totalMs": 21.527670999999998,
+      "maxMs": 2.517539,
+      "recent": [
+        {
+          "startedMonotonicNs": "176904311380996",
+          "endedMonotonicNs": "176904313341946",
+          "elapsedMs": 1.96095
+        },
+        {
+          "startedMonotonicNs": "176904318631127",
+          "endedMonotonicNs": "176904319244754",
+          "elapsedMs": 0.613627
+        },
+        {
+          "startedMonotonicNs": "176904319354633",
+          "endedMonotonicNs": "176904319951488",
+          "elapsedMs": 0.596855
+        },
+        {
+          "startedMonotonicNs": "176904354233839",
+          "endedMonotonicNs": "176904354893885",
+          "elapsedMs": 0.660046
+        },
+        {
+          "startedMonotonicNs": "176904355024624",
+          "endedMonotonicNs": "176904355581433",
+          "elapsedMs": 0.556809
+        },
+        {
+          "startedMonotonicNs": "176904355958229",
+          "endedMonotonicNs": "176904357344076",
+          "elapsedMs": 1.385847
+        },
+        {
+          "startedMonotonicNs": "176904357487158",
+          "endedMonotonicNs": "176904359204104",
+          "elapsedMs": 1.716946
+        },
+        {
+          "startedMonotonicNs": "176904583588422",
+          "endedMonotonicNs": "176904586105961",
+          "elapsedMs": 2.517539
+        },
+        {
+          "startedMonotonicNs": "176904586355265",
+          "endedMonotonicNs": "176904587025140",
+          "elapsedMs": 0.669875
+        },
+        {
+          "startedMonotonicNs": "176904587060868",
+          "endedMonotonicNs": "176904588499795",
+          "elapsedMs": 1.438927
+        },
+        {
+          "startedMonotonicNs": "176904590765785",
+          "endedMonotonicNs": "176904592422797",
+          "elapsedMs": 1.657012
+        },
+        {
+          "startedMonotonicNs": "176904596630110",
+          "endedMonotonicNs": "176904598778076",
+          "elapsedMs": 2.147966
+        },
+        {
+          "startedMonotonicNs": "176904644626558",
+          "endedMonotonicNs": "176904646390072",
+          "elapsedMs": 1.763514
+        },
+        {
+          "startedMonotonicNs": "176904671544250",
+          "endedMonotonicNs": "176904673402094",
+          "elapsedMs": 1.857844
+        },
+        {
+          "startedMonotonicNs": "176906437400229",
+          "endedMonotonicNs": "176906439384143",
+          "elapsedMs": 1.983914
+        }
+      ]
+    },
+    "collector": {
+      "count": 1,
+      "totalMs": 42.007866,
+      "maxMs": 42.007866,
+      "recent": [
+        {
+          "startedMonotonicNs": "176904313922410",
+          "endedMonotonicNs": "176904355930276",
+          "elapsedMs": 42.007866
+        }
+      ]
+    }
+  },
+  "budgetTelemetryValid": true,
+  "inputVerificationWorkers": [
+    {
+      "threadId": 4,
+      "createdMonotonicNs": "176902544877731",
+      "files": 7642,
+      "startedMonotonicNs": "176902586819452",
+      "affinity": "0-1",
+      "bytesRead": 844301080,
+      "maxChunkBytes": 262144,
+      "exitCode": 0,
+      "exitedMonotonicNs": "176904310970996"
+    },
+    {
+      "threadId": 5,
+      "createdMonotonicNs": "176902547955415",
+      "files": 7642,
+      "startedMonotonicNs": "176902585461869",
+      "affinity": "0-1",
+      "bytesRead": 393167983,
+      "maxChunkBytes": 262144,
+      "exitCode": 0,
+      "exitedMonotonicNs": "176904052085910"
+    },
+    {
+      "threadId": 6,
+      "createdMonotonicNs": "176904710771717",
+      "files": 7642,
+      "startedMonotonicNs": "176904751449073",
+      "affinity": "0-1",
+      "bytesRead": 844301080,
+      "maxChunkBytes": 262144,
+      "exitCode": 0,
+      "exitedMonotonicNs": "176906437234123"
+    },
+    {
+      "threadId": 7,
+      "createdMonotonicNs": "176904718551075",
+      "files": 7642,
+      "startedMonotonicNs": "176904760806082",
+      "affinity": "0-1",
+      "bytesRead": 393167983,
+      "maxChunkBytes": 262144,
+      "exitCode": 0,
+      "exitedMonotonicNs": "176906248889959"
+    }
+  ],
+  "inputsBefore": {
+    "files": 15284,
+    "changed": []
+  },
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "phase": "cleanup-complete",
+  "sampling": {
+    "launched": 1,
+    "coalescedTicks": 0,
+    "pending": false,
+    "closed": true,
+    "lastOutcome": "completed"
+  },
+  "readOnlySourceAllocatedBaselineBytes": 620630016,
+  "fixedInputAccounting": {
+    "stagedSource": "/development/paseo.worktrees/bundled-chromium-browser/.dev/native-browser-menu-static",
+    "fixedRuntime": "/development/paseo.worktrees/bundled-chromium-browser/.dev/native-browser-x64-runtime",
+    "scope": "Both roots included in baseline and every sample"
+  },
+  "runtimeRoot": "/tmp/pnm-A1nBG2",
+  "shortAlias": null,
+  "runtimeLayout": "physical-short-directory",
+  "runtimeDirectoryIdentity": {
+    "dev": 66308,
+    "ino": 6947405
+  },
+  "diagnostic": null,
+  "mode": "native",
+  "privateDisplay": {
+    "DISPLAY": ":43764",
+    "XAUTHORITY": "/tmp/paseo-browser-display-TnxnXT/authority",
+    "authorityDirectory": "/tmp/paseo-browser-display-TnxnXT",
+    "authorityMode": 384,
+    "authorityBytes": 49,
+    "executable": "/development/paseo.worktrees/bundled-chromium-browser/.dev/native-browser-x64-runtime/tools/usr/bin/Xvfb"
+  },
+  "error": "Error: Git fixture runtime has a repository ancestor",
+  "cleanupWindow": {
+    "startedMonotonicNs": "176904590560254",
+    "maxMs": 5000,
+    "endedMonotonicNs": "176906439390284",
+    "elapsedMs": 1848.8446280000003,
+    "exceeded": false
+  },
+  "stop": {
+    "kind": "setup-error",
+    "error": "Git fixture runtime has a repository ancestor"
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "176904596613669",
+      "ports": []
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "176904644617541",
+      "ports": []
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "176904671537828",
+      "ports": []
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 15284,
+    "changed": []
+  },
+  "measurementScope": "One-second sample ticks, single-flight allocated-disk collection and100ms process observations. Coalesced ticks and actual collector timings are recorded; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "176904590748903",
+      "endedMonotonicNs": "176904592435962"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "176904592443536",
+      "endedMonotonicNs": "176904598786782"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "176904598789277",
+      "endedMonotonicNs": "176904640402022"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "176904640405679",
+      "endedMonotonicNs": "176904640509657"
+    },
+    {
+      "name": "settle-owned-disk-collection",
+      "startedMonotonicNs": "176904640511240",
+      "endedMonotonicNs": "176904640532290"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "176904640533452",
+      "endedMonotonicNs": "176904640543501"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "176904640547368",
+      "endedMonotonicNs": "176904646401574"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "176904646404389",
+      "endedMonotonicNs": "176904660807216"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "176904660810713",
+      "endedMonotonicNs": "176904660842744"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "176904660861199",
+      "endedMonotonicNs": "176904668152939"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "176904668155053",
+      "endedMonotonicNs": "176904673411271"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "176904673412604",
+      "endedMonotonicNs": "176904673673971"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "176904673675253",
+      "endedMonotonicNs": "176904673901554"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "176904673902816",
+      "endedMonotonicNs": "176904673933475"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "176904673934176",
+      "endedMonotonicNs": "176906437353420"
+    },
+    {
+      "name": "final-ownership-checkpoint",
+      "startedMonotonicNs": "176906437372326",
+      "endedMonotonicNs": "176906439387860"
+    }
+  ],
+  "finishedAtUtc": "2026-10-16T15:26:07.375Z",
+  "budgetQualification": "UNQUALIFIED measurement failure or stop"
+}

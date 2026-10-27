@@ -1,0 +1,42 @@
+
+> paseo@0.11.1 lint
+> oxlint docs/qa-evidence/native-react-pane/xlib-admission/runner-source.ts
+
+
+  x eslint-plugin-import(no-absolute-path): Do not import modules using an absolute path
+   ,-[docs/qa-evidence/native-react-pane/xlib-admission/runner-source.ts:1:45]
+ 1 | import { createPrivateVirtualDisplay } from "/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts";
+   :                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 2 | import { spawn, execFileSync, type ChildProcess } from "node:child_process";
+   `----
+  help: Replace the absolute path with a relative path or a module alias.
+
+  x eslint(no-nested-ternary): Do not nest ternary expressions.
+    ,-[docs/qa-evidence/native-react-pane/xlib-admission/runner-source.ts:14:16]
+ 13 |       return (
+ 14 |         sum + (entry.isSymbolicLink() ? 0 : entry.isDirectory() ? storage(p) : fs.statSync(p).size)
+    :                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 15 |       );
+    `----
+  help: Refactor nested ternary expressions into if-else statements for better readability.
+
+  x eslint(preserve-caught-error): There is no cause error attached to this new thrown error.
+     ,-[docs/qa-evidence/native-react-pane/xlib-admission/runner-source.ts:111:7]
+ 110 |       receipt.authenticatedXlibAdmission = { passed: false, error: String(error) };
+ 111 |       throw new Error("Private Xlib admission failed before WM spawn");
+     :       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ 112 |     }
+     `----
+  help: Preserve the original error by using the `cause` property when re-throwing errors.
+
+  x typescript-eslint(no-explicit-any): Unexpected `any`. Specify a different type.
+    ,-[docs/qa-evidence/native-react-pane/xlib-admission/runner-source.ts:40:18]
+ 39 |   let monitor: ReturnType<typeof setInterval> | undefined;
+ 40 |   const receipt: any = {
+    :                  ^^^
+ 41 |     display: display.launchEnvironment.DISPLAY,
+    `----
+  help: Use `unknown` instead, this will force you to explicitly, and safely, assert the type is correct.
+
+Found 0 warnings and 4 errors.
+Finished in 35ms on 1 file with 177 rules using 2 threads.

@@ -1,0 +1,470 @@
+{
+  "label": "harness-journal-sampler",
+  "startedAtUtc": "2026-10-15T01:18:23.063Z",
+  "measurements": [],
+  "ownedBirths": [
+    {
+      "pid": 1627690,
+      "birth": "3293392",
+      "parent": 1627660,
+      "group": 1627690,
+      "session": 1627690,
+      "state": "R"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "controlled-node",
+      "identity": {
+        "pid": 1627690,
+        "birth": "3293392",
+        "parent": 1627660,
+        "group": 1627690,
+        "session": 1627690,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "32933933731569",
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "32933985536561"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "32933990086735"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 45823,
+      "refused": true,
+      "listenerBefore": {
+        "port": 45823,
+        "atMonotonicNs": "32934019356977",
+        "listeners": [],
+        "processes": [
+          {
+            "expected": {
+              "pid": 1627690,
+              "birth": "3293392",
+              "parent": 1627660,
+              "group": 1627690,
+              "session": 1627690,
+              "state": "R"
+            },
+            "readError": {
+              "code": "ENOENT",
+              "message": "Error: ENOENT: no such file or directory, open '/proc/1627690/stat'"
+            }
+          },
+          {
+            "expected": {
+              "pid": 1627660,
+              "birth": "3293149",
+              "parent": 1627659,
+              "group": 1627659,
+              "session": 1627658,
+              "state": "R"
+            },
+            "actual": {
+              "pid": 1627660,
+              "birth": "3293149",
+              "parent": 1627659,
+              "group": 1627659,
+              "session": 1627658,
+              "state": "R"
+            }
+          }
+        ]
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:45823",
+        "startedMonotonicNs": "32934019413630",
+        "endedMonotonicNs": "32934020393645"
+      },
+      "listenerAfter": {
+        "port": 45823,
+        "atMonotonicNs": "32934022594145",
+        "listeners": [],
+        "processes": [
+          {
+            "expected": {
+              "pid": 1627690,
+              "birth": "3293392",
+              "parent": 1627660,
+              "group": 1627690,
+              "session": 1627690,
+              "state": "R"
+            },
+            "readError": {
+              "code": "ENOENT",
+              "message": "Error: ENOENT: no such file or directory, open '/proc/1627690/stat'"
+            }
+          },
+          {
+            "expected": {
+              "pid": 1627660,
+              "birth": "3293149",
+              "parent": 1627659,
+              "group": 1627659,
+              "session": 1627658,
+              "state": "R"
+            },
+            "actual": {
+              "pid": 1627660,
+              "birth": "3293149",
+              "parent": 1627659,
+              "group": 1627659,
+              "session": 1627658,
+              "state": "R"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "inputsBefore": {
+    "files": 14403,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160448512,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "runtimeRoot": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/.dev/menu-runtime-harness-journal-sampler",
+  "shortAlias": "/tmp/pnm-7zGbnh",
+  "diagnostic": "sampler-throw",
+  "budgetTelemetryValid": false,
+  "mode": "sampler-throw",
+  "phase": "cleanup-complete",
+  "journalVolumeProbe": {
+    "elapsedMs": 1589.237224,
+    "historicalBirths": 74,
+    "trackedLifecycles": 74,
+    "events": 401,
+    "journalBytes": 192689,
+    "snapshotBytes": 508942,
+    "repeatedCheckpoints": 10,
+    "overflowThrowsWithLatestRetained": true,
+    "scope": "Inert serialization regression; none of these historical PIDs are cleanup targets"
+  },
+  "failurePaintProbe": {
+    "cases": [
+      {
+        "name": "missing",
+        "captures": 1,
+        "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/missing/failure.png",
+        "innerPreserved": true
+      },
+      {
+        "name": "empty",
+        "captures": 1,
+        "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/empty/failure.png",
+        "innerPreserved": true
+      },
+      {
+        "name": "truncated",
+        "captures": 1,
+        "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/truncated/failure.png",
+        "innerPreserved": true
+      },
+      {
+        "name": "valid",
+        "captures": 0,
+        "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/valid/menu-failure-before-cleanup.png",
+        "innerPreserved": true
+      },
+      {
+        "name": "opt-out",
+        "captures": 1,
+        "selected": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/harness-journal-sampler/failure-paint-guard/opt-out/failure.png",
+        "innerPreserved": true
+      }
+    ],
+    "original": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/native-menu-admission-first/failure.png",
+    "originalHash": "5dd9892956f77457451e8ca16d42b641abbba01abcad3d7bbbadadf1ca0aaf1f",
+    "originalPreserved": true,
+    "captureErrorPropagates": true,
+    "scope": "Filesystem guard regression with historical PNG data and injected screenshot callback; no browser/paint proof"
+  },
+  "createdPorts": [
+    [
+      "diagnosticPort",
+      45823
+    ]
+  ],
+  "diagnosticConnectionBeforeStop": {
+    "outcome": "connected",
+    "startedMonotonicNs": "32933920249887",
+    "endedMonotonicNs": "32933922190456"
+  },
+  "error": "Error: Owned runtime stopped: sampler-error",
+  "cleanupWindow": {
+    "startedMonotonicNs": "32933965970184",
+    "maxMs": 5000
+  },
+  "stop": {
+    "kind": "sampler-error",
+    "error": "Controlled sampler failure, no browser/display launched"
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "32933973839041",
+      "ports": [
+        {
+          "port": 45823,
+          "atMonotonicNs": "32933973833641",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "5663133",
+              "ownedBy": [
+                {
+                  "pid": 1627660,
+                  "birth": "3293149",
+                  "parent": 1627659,
+                  "group": 1627659,
+                  "session": 1627658,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 1627690,
+                "birth": "3293392",
+                "parent": 1627660,
+                "group": 1627690,
+                "session": 1627690,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 1627690,
+                "birth": "3293392",
+                "parent": 1627660,
+                "group": 1627690,
+                "session": 1627690,
+                "state": "S"
+              }
+            },
+            {
+              "expected": {
+                "pid": 1627660,
+                "birth": "3293149",
+                "parent": 1627659,
+                "group": 1627659,
+                "session": 1627658,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 1627660,
+                "birth": "3293149",
+                "parent": 1627659,
+                "group": 1627659,
+                "session": 1627658,
+                "state": "R"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "32934013031302",
+      "ports": [
+        {
+          "port": 45823,
+          "atMonotonicNs": "32934013028551",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "5663133",
+              "ownedBy": [
+                {
+                  "pid": 1627660,
+                  "birth": "3293149",
+                  "parent": 1627659,
+                  "group": 1627659,
+                  "session": 1627658,
+                  "state": "R"
+                }
+              ]
+            }
+          ],
+          "processes": [
+            {
+              "expected": {
+                "pid": 1627690,
+                "birth": "3293392",
+                "parent": 1627660,
+                "group": 1627690,
+                "session": 1627690,
+                "state": "R"
+              },
+              "readError": {
+                "code": "ENOENT",
+                "message": "Error: ENOENT: no such file or directory, open '/proc/1627690/stat'"
+              }
+            },
+            {
+              "expected": {
+                "pid": 1627660,
+                "birth": "3293149",
+                "parent": 1627659,
+                "group": 1627659,
+                "session": 1627658,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 1627660,
+                "birth": "3293149",
+                "parent": 1627659,
+                "group": 1627659,
+                "session": 1627658,
+                "state": "R"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "32934029462914",
+      "ports": [
+        {
+          "port": 45823,
+          "atMonotonicNs": "32934029436524",
+          "listeners": [],
+          "processes": [
+            {
+              "expected": {
+                "pid": 1627690,
+                "birth": "3293392",
+                "parent": 1627660,
+                "group": 1627690,
+                "session": 1627690,
+                "state": "R"
+              },
+              "readError": {
+                "code": "ENOENT",
+                "message": "Error: ENOENT: no such file or directory, open '/proc/1627690/stat'"
+              }
+            },
+            {
+              "expected": {
+                "pid": 1627660,
+                "birth": "3293149",
+                "parent": 1627659,
+                "group": 1627659,
+                "session": 1627658,
+                "state": "R"
+              },
+              "actual": {
+                "pid": 1627660,
+                "birth": "3293149",
+                "parent": 1627659,
+                "group": 1627659,
+                "session": 1627658,
+                "state": "R"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 14403,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "32933966021437",
+      "endedMonotonicNs": "32933970982650"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "32933970988254",
+      "endedMonotonicNs": "32933978774170"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "32933978777328",
+      "endedMonotonicNs": "32934010739912"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "32934010744090",
+      "endedMonotonicNs": "32934010882156"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "32934010883583",
+      "endedMonotonicNs": "32934010894893"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "32934010896014",
+      "endedMonotonicNs": "32934016699074"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "32934016702845",
+      "endedMonotonicNs": "32934016790270"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "32934016818392",
+      "endedMonotonicNs": "32934016979996"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "32934016981422",
+      "endedMonotonicNs": "32934022643054"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "32934022653448",
+      "endedMonotonicNs": "32934037563274"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "32934037569592",
+      "endedMonotonicNs": "32934037665270"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "32934037666391",
+      "endedMonotonicNs": "32934038190431"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "32934038200926",
+      "endedMonotonicNs": "32934038309036"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "32934038310360",
+      "endedMonotonicNs": "32934463869364"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T01:18:25.768Z",
+  "budgetQualification": "UNQUALIFIED measurement failure or stop"
+}

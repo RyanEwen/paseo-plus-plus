@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "journalCreationBeforeStop": true,
+    "journalBirthMatches": true,
+    "expectedReason": true,
+    "partialAndFinal": true,
+    "journalBounded": true,
+    "birthGone1368919": true,
+    "portRefused35987": true,
+    "profileGone": true,
+    "aliasGone": true,
+    "noNativeFields": true,
+    "noCleanupErrors": true,
+    "allInputsUnchanged": true
+  },
+  "births": [
+    {
+      "pid": 1368919,
+      "expectedBirth": "2827936",
+      "actualBirth": null
+    }
+  ],
+  "ports": [
+    {
+      "port": 35987,
+      "connectErrno": 111
+    }
+  ],
+  "passed": true,
+  "budgetScope": "observed samples only; finite coverage",
+  "actualSampleCount": 2,
+  "observedPeakBytes": 24576,
+  "subsamplePeakUnmeasured": true
+}

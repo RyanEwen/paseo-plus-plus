@@ -1,0 +1,48 @@
+[
+  {
+    "cwd": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/workspaces/workspace-1",
+    "kind": "git",
+    "top": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/workspaces/workspace-1",
+    "gitDir": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/workspaces/workspace-1/.git",
+    "commonDir": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/workspaces/workspace-1/.git",
+    "worktreesContained": true
+  },
+  {
+    "cwd": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/workspaces/workspace-2",
+    "kind": "non_git",
+    "nestedDiscoveryRejected": true
+  },
+  {
+    "cwd": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/workspaces/workspace-3",
+    "kind": "non_git",
+    "nestedDiscoveryRejected": true
+  },
+  {
+    "cwd": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/workspaces/workspace-4",
+    "kind": "non_git",
+    "nestedDiscoveryRejected": true
+  },
+  {
+    "cwd": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/remote-workspaces/workspace-1",
+    "kind": "git",
+    "top": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/remote-workspaces/workspace-1",
+    "gitDir": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/remote-workspaces/workspace-1/.git",
+    "commonDir": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/remote-workspaces/workspace-1/.git",
+    "worktreesContained": true
+  },
+  {
+    "cwd": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/remote-workspaces/workspace-2",
+    "kind": "non_git",
+    "nestedDiscoveryRejected": true
+  },
+  {
+    "cwd": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/remote-workspaces/workspace-3",
+    "kind": "non_git",
+    "nestedDiscoveryRejected": true
+  },
+  {
+    "cwd": "/tmp/pnm-iyFlk5/paseo-desktop-browser-e2e-727NSz/remote-workspaces/workspace-4",
+    "kind": "non_git",
+    "nestedDiscoveryRejected": true
+  }
+]

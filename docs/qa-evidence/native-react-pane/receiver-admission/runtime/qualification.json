@@ -1,0 +1,52 @@
+{
+  "result": "baseline-click-received-key-not-delivered-before-capture",
+  "platform": "LinuxARM64 Electron44.5.1 Chromium152.0.7977.130",
+  "runtimeAttempts": 1,
+  "failedStage": [
+    {
+      "name": "inactive-native-painted-frame-with-privacy-observer",
+      "state": "failed",
+      "recordedAtUtc": "2026-10-14T18:47:25.626Z",
+      "elapsedMs": 3053,
+      "error": "Error: Selected receiver did not receive trusted a within its delivery bound"
+    }
+  ],
+  "capturePhaseAttempted": false,
+  "observed": {
+    "osFocusWindowThroughout": 4194307,
+    "hostNativeWindowId": 4194307,
+    "pointerWindowPath": [
+      543,
+      2097523,
+      4194307
+    ],
+    "pointerTargetClientXY": [
+      160,
+      195
+    ],
+    "trustedHostPointerAndMouseEvents": true,
+    "mainContentsFocusedBefore": false,
+    "mainContentsFocusedAfter": true,
+    "hostKeyEvents": 0,
+    "selectedInputValue": "",
+    "instrumentedGuest2Events": [],
+    "guestDraft": "unsaveddraft",
+    "backgroundGuest3Instrumented": false
+  },
+  "causeLimit": "The fixture batches click and key before Chromium handles click focus. Ordering is a supported candidate, not a proved cause; actual key receiver is unknown. No capture attribution.",
+  "prior412x915ViewportPass": "preserved, not repeated in baseline-only run",
+  "finitePixelObservation": {
+    "sampleCycles": 35857,
+    "windowNs": 2336519073,
+    "largestGapNs": 10775507,
+    "changes": []
+  },
+  "static": "targeted changed fixtures format/lint/JS/Python syntax passed; no product builds or green ownership repeat",
+  "resources": {
+    "peakIncrementalBytes": 193559055,
+    "remainingEvidenceBytes": 665546
+  },
+  "teardown": "teardown.json",
+  "frozenRuntimeSource": "source-manifest.json",
+  "productFocusPolicyChanged": false
+}

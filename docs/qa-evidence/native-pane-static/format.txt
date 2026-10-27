@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/app/src/desktop/browser packages/app/src/desktop/host.ts packages/app/src/screens/workspace/workspace-screen.tsx packages/desktop/src/features/browser-views packages/desktop/src/features/browser-webviews/index.test.ts packages/desktop/src/main.ts packages/desktop/src/preload.ts
+
+Finished in 54ms on 34 files using 2 threads.

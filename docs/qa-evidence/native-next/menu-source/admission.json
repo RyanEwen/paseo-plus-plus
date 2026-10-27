@@ -1,0 +1,185 @@
+{
+  "status": "SOURCE PREPARED ONLY; targeted static grant requested; no runtime grant",
+  "ownerBranch": "feat/bundled-chromium-browser",
+  "owningBase": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "targetBase": "frozen d102+combined UI archive + qualified133 port",
+  "sourceArchiveSha256": "d8a1437764cfe0a05020878a816f85a3c70a3c0aeee190f94f409d54bee6886b",
+  "qualified133PatchSha256": "a5279983762a40d9f29d4f727cce18e6dbc32127326b6e7edc9a9e0bcf13036c",
+  "menuPatch": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-port/source.patch",
+  "menuPatchSha256": "72ca0be7661c9983b8e631a86983722812e2b4d2369b94b22b255a4bb07b9832",
+  "menuPatchBytes": 61975,
+  "menuPaths": 13,
+  "beforeAfterManifest": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-port/source-files.json",
+  "readOnlyApplyCheck": "PASS against immutable qualified stage",
+  "baseImmutability": {
+    "qualifiedStageSource": {
+      "checked": 6049,
+      "failures": []
+    },
+    "qualifiedStageOutputs": {
+      "checked": 3103,
+      "failures": []
+    },
+    "qualified133PatchSha256": "a5279983762a40d9f29d4f727cce18e6dbc32127326b6e7edc9a9e0bcf13036c"
+  },
+  "format": "PASS13files; no TC/lint/test/build/runtime run",
+  "sourceBehavior": [
+    "Canonical full-window MenuOverlay/backdrop owns one token. Root/flyouts share it; independent nested scopes get separate tokens.",
+    "Main hides requested-presented native pages synchronously before begin acknowledgement. Inactive requested-hidden pages are untouched. Suppression also covers future layout/window resize while token remains.",
+    "One fresh native visible-crop attempt per actual scope through existing surface queue, bounded250ms. Failure/timeout/empty/over8MiB PNG admits blank, no stale fallback or resampling.",
+    "Menu content/autofocus mount after admission. Late first-native guard installation re-admits an already-open menu before native create.",
+    "Final token release reapplies current requested presentation to same surviving page/view/profile/draft, no selection/focus/recreation.",
+    "Navigation/layout/local hide/close invalidates active frames and pending replies. UI reload/crash clears tokens with pages kept hidden.",
+    "Transient pointer-inert/aria-hidden DOM still below overlay plane. No disk snapshots, image cache or streaming."
+  ],
+  "failureBoundary": "Hide-ACK failure holds interactive admission closed. Any capture/frame failure AFTER hide-ACK admits blank. No new toast/cancel policy.",
+  "nextStaticStage": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static",
+  "stagePreparation": "Safely extract frozen source archive, apply133+13patch, reuse qualified immutable third-party leaf links/Store/FlatList/tool provenance. ALL13workspace aliases and generated declarations local to NEW stage. Previous133stage/source/dist remain immutable. No dependency payload copies/installs.",
+  "resourceProposal": {
+    "cpus": [0, 1],
+    "workers": 1,
+    "testRetries": 0,
+    "outerSeconds": 600,
+    "hardBytes": 268435456,
+    "stopBytes": 230686720,
+    "maxLogBytes": 4194304,
+    "priorStaticSampledPeakBytes": 161353728,
+    "anticipatedAllocatedBytesUpperBeforeMonitor": 209715200,
+    "dependencyPayloadCopies": 0
+  },
+  "commandsSerial": [
+    {
+      "purpose": "Fresh contained declarations for NEW menu stage, preserving previous stage/dist",
+      "argv": ["npm", "run", "build:client"]
+    },
+    {
+      "purpose": "Same staged closure",
+      "argv": ["npm", "run", "build:highlight"]
+    },
+    {
+      "purpose": "Same staged closure",
+      "argv": ["npm", "run", "build:plugin"]
+    },
+    {
+      "purpose": "Same staged closure",
+      "argv": ["npm", "run", "build", "--workspace=@getpaseo/expo-two-way-audio"]
+    },
+    {
+      "purpose": "Same staged closure",
+      "argv": ["npm", "run", "build", "--workspace=@getpaseo/server"]
+    },
+    {
+      "purpose": "Existing actual workspace declaration resolution audit, redirected to new stage",
+      "argv": ["node", "<own-menu-evidence>/audit-declarations.cjs"]
+    },
+    {
+      "purpose": "Only nine new native menu cases; old native/profile cases skipped",
+      "argv": [
+        "npm",
+        "exec",
+        "--no",
+        "--",
+        "vitest",
+        "run",
+        "packages/desktop/src/features/browser-webviews/index.test.ts",
+        "--config=vitest.config.ts",
+        "--bail=1",
+        "--maxWorkers=1",
+        "--fileParallelism=false",
+        "--retry=0",
+        "--testTimeout=10000",
+        "-t",
+        "native menu overlap ownership"
+      ]
+    },
+    {
+      "purpose": "Existing overlay suite, four old focus/IME cases affected by changed registration scheduling plus six new admission/adapter cases",
+      "argv": [
+        "npm",
+        "exec",
+        "--no",
+        "--",
+        "vitest",
+        "run",
+        "packages/app/src/lib/overlay-root.test.tsx",
+        "--config=vitest.config.ts",
+        "--bail=1",
+        "--maxWorkers=1",
+        "--fileParallelism=false",
+        "--retry=0",
+        "--testTimeout=10000"
+      ]
+    },
+    {
+      "purpose": "Required desktop TC",
+      "argv": ["npm", "run", "typecheck", "--workspace=@getpaseo/desktop"]
+    },
+    {
+      "purpose": "Required app/fallback TC",
+      "argv": ["npm", "run", "typecheck", "--workspace=@getpaseo/app"]
+    },
+    {
+      "purpose": "Only 13 changed paths",
+      "argv": [
+        "npm",
+        "run",
+        "lint",
+        "--",
+        "packages/app/src/components/ui/menu/menu-overlay.tsx",
+        "packages/app/src/desktop/browser/native-overlays.electron.ts",
+        "packages/app/src/desktop/browser/resident-native-pages.electron.ts",
+        "packages/app/src/desktop/host.ts",
+        "packages/app/src/lib/overlay-presentation.ts",
+        "packages/app/src/lib/overlay-root.test.tsx",
+        "packages/app/src/lib/overlay-root.ts",
+        "packages/desktop/src/features/browser-views/contracts.ts",
+        "packages/desktop/src/features/browser-views/ipc.ts",
+        "packages/desktop/src/features/browser-views/overlays.ts",
+        "packages/desktop/src/features/browser-views/owner.ts",
+        "packages/desktop/src/features/browser-webviews/index.test.ts",
+        "packages/desktop/src/preload.ts"
+      ]
+    },
+    {
+      "purpose": "Frozen source formatting check only",
+      "argv": [
+        "npm",
+        "run",
+        "format:check:files",
+        "--",
+        "packages/app/src/components/ui/menu/menu-overlay.tsx",
+        "packages/app/src/desktop/browser/native-overlays.electron.ts",
+        "packages/app/src/desktop/browser/resident-native-pages.electron.ts",
+        "packages/app/src/desktop/host.ts",
+        "packages/app/src/lib/overlay-presentation.ts",
+        "packages/app/src/lib/overlay-root.test.tsx",
+        "packages/app/src/lib/overlay-root.ts",
+        "packages/desktop/src/features/browser-views/contracts.ts",
+        "packages/desktop/src/features/browser-views/ipc.ts",
+        "packages/desktop/src/features/browser-views/overlays.ts",
+        "packages/desktop/src/features/browser-views/owner.ts",
+        "packages/desktop/src/features/browser-webviews/index.test.ts",
+        "packages/desktop/src/preload.ts"
+      ]
+    },
+    {
+      "purpose": "Changed owner/preload/IPC build, future runtime separately granted",
+      "argv": ["npm", "run", "build:main", "--workspace=@getpaseo/desktop"]
+    }
+  ],
+  "guardrails": [
+    "No runtime/browser/display/daemon/native input",
+    "No root apply/preview/APK/shared cache/dist changes, installs/downloads or source commits",
+    "No unchanged native/profile suites",
+    "Stop on missing or unlisted producer/environment prerequisite, retain first error before narrow correction",
+    "Freeze source/dependency/output hashes before/after; monitor storage/logs and reap owned births/groups"
+  ],
+  "independentUnverified": [
+    "Actual React menu/backdrop/flyout/nested focus/geometry and fresh native pixels",
+    "Actual blank failure/timeout and same draft/profile restoration",
+    "Combined d102 Electron runtime",
+    "Restore focus causation",
+    "DPR1.5/nonunit guest zoom/actual React device frame",
+    "Native Windows x64/ARM64/macOS, packaging, third-party and other pending workflows"
+  ]
+}

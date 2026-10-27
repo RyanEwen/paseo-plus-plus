@@ -1,0 +1,9 @@
+
+> paseo@0.11.1 lint
+> oxlint /tmp/paseo-native-react-runtime.ts
+
+
+thread 'tokio-rt-worker' (218) panicked at /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ignore-0.4.25/src/gitignore.rs:232:9:
+path is expected to be under the root
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Aborted (core dumped)

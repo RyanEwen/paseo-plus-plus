@@ -1,0 +1,31 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/capture-harness/main.js packages/desktop/capture-harness/native-input-fixture.js
+
+
+  x eslint(no-shadow): 'params' is already declared in the upper scope.
+      ,-[packages/desktop/capture-harness/main.js:3352:9]
+ 3351 |     }
+ 3352 |     let params;
+      :         ^^^|^^
+      :            `-- shadowed declaration is here
+ 3353 |     if (nativeOwner) {
+ 3354 |       const { requestPresentedNativeContextMenu } = require("./native-input-fixture.js");
+ 3355 |       params = await requestPresentedNativeContextMenu({
+ 3356 |         nativeOwner,
+ 3357 |         host: owner,
+ 3358 |         guest,
+ 3359 |         profile,
+ 3360 |         outDir: OUT_DIR,
+ 3361 |       });
+ 3362 |     } else {
+ 3363 |       const requested = new Promise((resolve) =>
+ 3364 |         guest.once("context-menu", (_event, params) => resolve(params)),
+      :                                             ^^^|^^
+      :                                                `-- 'params' is declared here
+ 3365 |       );
+      `----
+  help: Consider renaming 'params' to avoid shadowing the variable from the outer scope.
+
+Found 0 warnings and 1 error.
+Finished in 30ms on 2 files with 177 rules using 2 threads.

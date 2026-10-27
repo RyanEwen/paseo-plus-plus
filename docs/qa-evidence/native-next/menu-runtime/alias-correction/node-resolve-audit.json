@@ -1,0 +1,37 @@
+{
+  "scope": "Read-only require.resolve only, no module execution, no Metro/browser run",
+  "rows": [
+    {
+      "name": "react",
+      "actualNodeAppResolve": "/home/rewen/development/paseo/node_modules/react/index.js",
+      "actualNodeRootResolve": "/home/rewen/development/paseo/node_modules/react/index.js",
+      "configuredMetroTarget": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react",
+      "configuredMetroTargetExists": false,
+      "sameNodeInstance": true
+    },
+    {
+      "name": "react-dom",
+      "actualNodeAppResolve": "/home/rewen/development/paseo/node_modules/react-dom/index.js",
+      "actualNodeRootResolve": "/home/rewen/development/paseo/node_modules/react-dom/index.js",
+      "configuredMetroTarget": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react-dom",
+      "configuredMetroTargetExists": false,
+      "sameNodeInstance": true
+    },
+    {
+      "name": "react/jsx-runtime",
+      "actualNodeAppResolve": "/home/rewen/development/paseo/node_modules/react/jsx-runtime.js",
+      "actualNodeRootResolve": "/home/rewen/development/paseo/node_modules/react/jsx-runtime.js",
+      "configuredMetroTarget": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react/jsx-runtime",
+      "configuredMetroTargetExists": false,
+      "sameNodeInstance": true
+    },
+    {
+      "name": "react/jsx-dev-runtime",
+      "actualNodeAppResolve": "/home/rewen/development/paseo/node_modules/react/jsx-dev-runtime.js",
+      "actualNodeRootResolve": "/home/rewen/development/paseo/node_modules/react/jsx-dev-runtime.js",
+      "configuredMetroTarget": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react/jsx-dev-runtime",
+      "configuredMetroTargetExists": false,
+      "sameNodeInstance": true
+    }
+  ]
+}

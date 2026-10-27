@@ -1,0 +1,79 @@
+{
+  "display": ":51455",
+  "shortRoot": "/tmp/pnc-wtnpfL",
+  "startedAtUtc": "2026-10-14T20:58:06.641Z",
+  "beforeBytes": 8173,
+  "gate": "zoom",
+  "evidenceLabel": "independent-page-zoom-oracle",
+  "fixtureScaleFlag": null,
+  "watchdogMs": 45000,
+  "peakIncrementalBytes": 4516748,
+  "privateDisplayEnvironment": {
+    "DISPLAY": ":51455",
+    "XAUTHORITY": "/tmp/paseo-browser-display-k2Pq81/authority",
+    "authorityMode": 384,
+    "authorityBytes": 49
+  },
+  "displayChildBirths": [
+    {
+      "pid": 825912,
+      "birthStat": "825912 (Xvfb) R 825900 825899 825899 0 -1 4194304 35064 1289 0 0 1 8 1 1 20 0 1 0 1702913 260755456 29536 18446744073709551615 205160289206272 205160291321972 281474411625488 0 0 0 0 4096 1098933487 0 0 0 17 1 0 0 0 0 0 205160291418864 205160291469152 205160291713024 281474411628639 281474411628783 281474411628783 281474411630570 0\n",
+      "executable": "/usr/bin/Xvfb"
+    }
+  ],
+  "authenticatedXlibAdmission": {
+    "passed": true,
+    "wmAlreadyPresent": false
+  },
+  "wmPid": 825920,
+  "wmBirth": "825920 (openbox) R 825900 825899 825899 0 -1 4194304 258 0 0 0 0 0 0 0 20 0 1 0 1702932 24690688 676 18446744073709551615 193535451004928 193535451421648 281474762466768 0 0 0 0 0 0 0 0 0 17 0 0 0 0 0 0 193535451524576 193535451530892 193535451533312 281474762470548 281474762470822 281474762470822 281474762473346 0\n",
+  "pid": 825927,
+  "birthStat": "825927 (electron) R 825900 825927 825927 0 -1 4194304 100 0 0 0 0 0 0 0 20 0 1 0 1702940 226480128 100 18446744073709551615 197939733856256 197939893566256 281474591495568 0 0 0 0 0 0 0 0 0 17 1 0 0 0 0 0 197939900055552 197939901300737 197939902533632 281474591499432 281474591499695 281474591499695 281474591502219 0\n",
+  "exitCode": 0,
+  "ownedProcessBirths": [
+    {
+      "pid": 825927,
+      "birth": "1702940"
+    },
+    {
+      "pid": 825930,
+      "birth": "1702944"
+    },
+    {
+      "pid": 825931,
+      "birth": "1702944"
+    },
+    {
+      "pid": 825933,
+      "birth": "1702946"
+    },
+    {
+      "pid": 825959,
+      "birth": "1702961"
+    },
+    {
+      "pid": 825960,
+      "birth": "1702962"
+    },
+    {
+      "pid": 825977,
+      "birth": "1702970"
+    },
+    {
+      "pid": 825997,
+      "birth": "1702980"
+    },
+    {
+      "pid": 826043,
+      "birth": "1703028"
+    }
+  ],
+  "ownedProcessesStillPresent": [],
+  "displayStopped": true,
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "shortAliasRemoved": true,
+  "runtimeProfileRemoved": true,
+  "finishedAtUtc": "2026-10-14T20:58:08.166Z",
+  "afterBytes": 41619
+}

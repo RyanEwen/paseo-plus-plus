@@ -1,0 +1,65 @@
+{
+  "status": "STATIC MENU MILESTONE PASS, runtime/init-robustness delta still pending",
+  "menu13Patch": ".dev/native-browser-menu-port-v3/source.patch",
+  "menu13Sha256": "f72b3915746f34fee1b2b344f292cb7d3c3a2502657299c93b2b97ee3ccefdb1",
+  "menu13Bytes": 62397,
+  "manifest": ".dev/native-browser-menu-port-v3/source-files.json",
+  "base133Sha256": "a5279983762a40d9f29d4f727cce18e6dbc32127326b6e7edc9a9e0bcf13036c",
+  "initialEvidence": ".dev/native-browser-menu-static-evidence",
+  "optionalMethodCorrectionEvidence": ".dev/native-browser-menu-correction-static-evidence",
+  "finalEvidence": ".dev/native-browser-menu-lint-static-evidence",
+  "tests": {
+    "nativeMenu": "9 PASS,28 prior cases skipped in initial stage",
+    "overlayRoot": "10 affected cases PASS in initial stage",
+    "rerunPolicy": "Not repeated after optional-method narrowing and lint-only helper/return correction, per explicit coordinator grant"
+  },
+  "checks": {
+    "stagedProducers": "Five enumerated serial targets PASS, not repeated",
+    "workspaceContainment": "61 import resolutions and130workspace alias links LOCAL",
+    "desktopTC": "PASS initial stage, desktop source unchanged afterwards",
+    "appTC": "PASS corrected source",
+    "lint": "13paths,0warnings/errors",
+    "formatcheck": "13paths PASS",
+    "desktopMainBuild": "PASS corrected stage"
+  },
+  "sourceDependencyBaseHashesAfter": "PASS",
+  "correctedStageSourceHashesAfter": "PASS",
+  "outputsManifest": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-lint-static-evidence/generated-output-hashes.json",
+  "outputFiles": 3087,
+  "outputBytes": 40599818,
+  "nativeOwnerDistPath": "packages/desktop/dist/features/browser-views/owner.js",
+  "nativeOwnerDistSha256": "e72546d32b1b2a3a0d8305a4836b28f9a188a5c47b858e897a28b41a9d17e142",
+  "resources": {
+    "lastRunElapsedSeconds": 17.454621408000094,
+    "sampledPeakAllocatedBytes": 165687296,
+    "allPhaseLogsBytes": 11787,
+    "cpus": [
+      0,
+      1
+    ],
+    "noDependencyPayloadCopies": true
+  },
+  "cleanup": {
+    "recordedBirths": 9,
+    "matches": [],
+    "groups": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "slot": "RELEASED",
+  "nativeRuntimeLaunched": false,
+  "rootApplied": false,
+  "sourceNext": "Separately requested transactional initialization robustness, prepare only. Preserve this milestone immutable.",
+  "independentLimits": [
+    "Actual React menu/still/blank/backdrop/flyout/nested pixels and trusted input",
+    "Same-page/draft/cookie restoration after real overlapping menus",
+    "Combined d102 Electron runtime",
+    "Restore focus causation",
+    "DPR/nonunit guest zoom/actual React device frame",
+    "Native Windows x64/ARM64/macOS and packaging/third-party workflows"
+  ]
+}

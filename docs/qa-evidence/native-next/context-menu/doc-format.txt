@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt docs/native-browser-feasibility.md docs/qa-evidence/native-next/context-menu/admission.md
+
+Finished in 171ms on 2 files using 2 threads.

@@ -1,0 +1,31 @@
+diff --git a/docs/qa-evidence/native-next/zoom-oracle-correction/before-native-parent-clip-fixture.js b/packages/desktop/capture-harness/native-parent-clip-fixture.js
+index dc1a58745..0bd0c5178 100644
+--- a/docs/qa-evidence/native-next/zoom-oracle-correction/before-native-parent-clip-fixture.js
++++ b/packages/desktop/capture-harness/native-parent-clip-fixture.js
+@@ -241,13 +241,20 @@ async function runNativeParentClipFixture(outDir, { hostZoom = 1 } = {}) {
+     });
+     const { parent, child } = await geometry("nested-after-attachment");
+     assert.ok(parent && child, "Actual native parent owns the same native page");
+-    assert.deepEqual(
+-      parent.getBounds(),
+-      Object.fromEntries(Object.entries(clip).map(([key, value]) => [key, inHostDip(value)])),
+-    );
++    // Independent oracle: convert host CSS clip edges before rounding inward.
++    // The child position subtracts the integer clip origin from the rounded
++    // absolute page origin. Rounding a relative delta loses a DIP at half edges.
++    const nearClipX = Math.ceil(clip.x * hostZoom);
++    const nearClipY = Math.ceil(clip.y * hostZoom);
++    assert.deepEqual(parent.getBounds(), {
++      x: nearClipX,
++      y: nearClipY,
++      width: Math.floor((clip.x + clip.width) * hostZoom) - nearClipX,
++      height: Math.floor((clip.y + clip.height) * hostZoom) - nearClipY,
++    });
+     assert.deepEqual(child.getBounds(), {
+-      x: inHostDip(-100),
+-      y: inHostDip(-50),
++      x: Math.round(bounds.x * hostZoom) - nearClipX,
++      y: Math.round(bounds.y * hostZoom) - nearClipY,
+       ...nativeViewport,
+     });
+     await step("fresh-pixels", () =>

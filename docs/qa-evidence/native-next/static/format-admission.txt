@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt docs/qa-evidence/native-next/admission.md packages/desktop/capture-harness/run.sh
+
+Finished in 96ms on 1 files using 2 threads.

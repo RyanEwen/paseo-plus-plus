@@ -1,0 +1,42 @@
+{
+  "result": "passed-hidden-baseline",
+  "platform": "linux-arm64",
+  "electron": "44.5.1",
+  "chrome": "152.0.7977.130",
+  "cssAndPhysicalViewports": [
+    [
+      672,
+      1497
+    ],
+    [
+      1008,
+      2246
+    ]
+  ],
+  "devicePixelRatio": 1,
+  "freshTopAndBottomPixels": true,
+  "savedImagesVisuallyInspected": true,
+  "hostAndViewHiddenAndUnfocused": true,
+  "draftAndCookieRetainedWithinSession": true,
+  "productionOwnerUnchanged": true,
+  "sourceHashesVerified": true,
+  "cleanup": {
+    "pid": 81114,
+    "birthStatRecorded": true,
+    "pidAbsent": true,
+    "display": ":46838",
+    "displayStopped": true,
+    "socketAbsent": true,
+    "serverClosed": true
+  },
+  "incrementalBytes": 4515714,
+  "unverified": [
+    "DPR1.5 CSS672x1497 physical1008x2246",
+    "minimized host",
+    "native Windows ARM64/x64/macOS",
+    "trusted keyboard input/external application focus",
+    "real inactive workspace and overlays",
+    "profile restart/crash recovery/extensions",
+    "hardware GPU composition"
+  ]
+}

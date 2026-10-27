@@ -1,0 +1,6 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/e2e/native-pane.electron.mjs packages/desktop/e2e/native-pane-privacy.electron.mjs
+
+Found 0 warnings and 0 errors.
+Finished in 26ms on 2 files with 177 rules using 2 threads.

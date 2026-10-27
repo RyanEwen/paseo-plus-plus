@@ -1,0 +1,66 @@
+{
+  "hashesUnchanged": true,
+  "recordedOwnedPids": [
+    825912,
+    825920,
+    825927,
+    825930,
+    825931,
+    825933,
+    825959,
+    825960,
+    825977,
+    825997,
+    826043
+  ],
+  "remainingRecordedPids": [],
+  "originalDetachedGroup": 825927,
+  "remainingGroupMembers": [],
+  "serverPortReceipts": [
+    {
+      "stage": "server-port",
+      "status": "listening",
+      "recordedAtUtc": "2026-10-14T20:58:07.046Z",
+      "host": "127.0.0.1",
+      "port": 43509
+    },
+    {
+      "stage": "server-port",
+      "status": "closed",
+      "recordedAtUtc": "2026-10-14T20:58:08.004Z",
+      "host": "127.0.0.1",
+      "port": 43509
+    }
+  ],
+  "displaySocketRemoved": true,
+  "authorityRemoved": true,
+  "shortAliasRemoved": true,
+  "runtimeProfileRemoved": true,
+  "periodicSamplerLimit": "One-second process/disk sampling misses startup and between-sample peaks; reported peak is sampled, not an exhaustive maximum.",
+  "sampledPeakIncrementalBytes": 4516748,
+  "retainedRunnerFinishBytes": 41619,
+  "pngFiles": [
+    {
+      "path": "nested-host-composition.png",
+      "bytes": 6379
+    },
+    {
+      "path": "direct-host-composition.png",
+      "bytes": 7253
+    },
+    {
+      "path": "native-full-viewport.png",
+      "bytes": 6116
+    },
+    {
+      "path": "native-dip-crop.png",
+      "bytes": 123
+    }
+  ],
+  "logBytes": 11351,
+  "namedPortTcpVerification": {
+    "command": "ss -ltnp 'sport = :43509'",
+    "exitCode": 0,
+    "listeners": []
+  }
+}

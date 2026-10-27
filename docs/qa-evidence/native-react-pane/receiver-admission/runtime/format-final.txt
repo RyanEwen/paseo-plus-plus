@@ -1,0 +1,5 @@
+
+> paseo@0.11.1 format:files
+> oxfmt packages/desktop/e2e/native-pane-privacy.electron.mjs
+
+Finished in 15ms on 1 files using 2 threads.

@@ -1,0 +1,9 @@
+{
+  "url": "http://localhost:35829/",
+  "title": "Paseo Debug",
+  "readyState": "interactive",
+  "text": "",
+  "scripts": [
+    "http://localhost:35829/packages/app/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=src%2Fapp&transform.reactCompiler=true&unstable_transformProfile=hermes-stable"
+  ]
+}

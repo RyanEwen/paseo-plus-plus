@@ -1,0 +1,238 @@
+{
+  "status": "OVERALL FAIL: final cleanup port assertion; no retry",
+  "programAttempts": 1,
+  "wrapperProcessExitCode": 1,
+  "warmupChildExitCode": 0,
+  "independentAcceptance": {
+    "actualOwnedLoopbackBeforeHTTP": "PASS, port41773, FDinode4927892, exactExpoPIDbirth and ordered preload acknowledgements",
+    "existingHTMLAndScriptsWarmup": "PASS unchanged warmMetro returned0 and Metro completed5561modules in99756ms; response.ok gates passed",
+    "exactIndividualHTTPStatusCodes": "UNRECORDED: unchanged helper checks successful2xx but does not persist each URL/status. Do not claim independent raw200 receipts.",
+    "actualNestedEntities": "PASS actual Metro selected importer-local2.0.3 map payload",
+    "observedReactIdentity": "PASS all4 explicit entries plus2 subpaths retain qualified19.1.0 trees",
+    "observedWorkspaceIdentity": "PASS five observed package roots remain staged",
+    "unusedWorkspaceRuntimeCoverage": "UNOBSERVED eight names, listed separately",
+    "sampler": "PASS106 finite one-second observations, no sampler errors; subinterval peaks unmeasured",
+    "budget": "Observed maximum180.4765625MiB, maxcountedlogs37755B,0PNG; no stop/hard-limit observation. No continuous or universal peak claim.",
+    "frozenInputs": "PASS14393 before/after no changes",
+    "originalFinalPortCheck": "FAIL port41773refused=false; boolean helper omitted actual error/outcome, cause not determined",
+    "independentPostRunCleanup": "PASS exacttwo births/groups gone, port41773ECONNREFUSED111/noTCProws, profile+alias removed",
+    "nativeMenuJourney": "UNRUN",
+    "ElectronBrowserDaemonDisplayInput": "NOT STARTED"
+  },
+  "metroResult": {
+    "status": "warmup-complete",
+    "reusedDependencyEnvironment": "unset",
+    "override": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-qa-override/candidate/metro.cjs",
+    "port": 41773,
+    "resolutionRecords": 59,
+    "observedRoutes": {
+      "react-explicit": [
+        "react/jsx-dev-runtime",
+        "react",
+        "react/jsx-runtime",
+        "react-dom"
+      ],
+      "react-subpath": [
+        "react/compiler-runtime",
+        "react-dom/client"
+      ],
+      "staged-workspace": [
+        "@getpaseo/highlight",
+        "@getpaseo/protocol/messages",
+        "@getpaseo/protocol/agent-attention-notification",
+        "@getpaseo/client/internal/daemon-client",
+        "@getpaseo/protocol/connection-offer",
+        "@getpaseo/protocol/client-capabilities",
+        "@getpaseo/protocol/browser-automation/rpc-schemas",
+        "@getpaseo/protocol/agent-deep-link",
+        "@getpaseo/protocol/agent-labels",
+        "@getpaseo/protocol/terminal-profiles",
+        "@getpaseo/protocol/agent-lifecycle",
+        "@getpaseo/protocol/search/text-match",
+        "@getpaseo/protocol/workspace-labels",
+        "@getpaseo/client",
+        "@getpaseo/protocol/plugin-requirements",
+        "@getpaseo/protocol/daemon-endpoints",
+        "@getpaseo/protocol/host-connection-schema",
+        "@getpaseo/protocol/ssh-transport",
+        "@getpaseo/protocol/validation/ws-outbound",
+        "@getpaseo/protocol/binary-frames/index",
+        "@getpaseo/protocol/provider-manifest",
+        "@getpaseo/client/internal/daemon-client-websocket-transport",
+        "@getpaseo/protocol/timeline-identity",
+        "@getpaseo/plugin/client/host",
+        "@getpaseo/protocol/app-settings-values",
+        "@getpaseo/protocol/app-settings",
+        "@getpaseo/protocol/plugin-source-reference",
+        "@getpaseo/protocol/agent-state-bucket",
+        "@getpaseo/protocol/forge-manifest",
+        "@getpaseo/protocol/git-remote",
+        "@getpaseo/plugin",
+        "@getpaseo/plugin/client",
+        "@getpaseo/protocol/agent-types",
+        "@getpaseo/protocol/provider-snapshot-codec",
+        "@getpaseo/protocol/branch-slug",
+        "@getpaseo/protocol/schedule/cron-expression",
+        "@getpaseo/protocol/browser-automation/capabilities",
+        "@getpaseo/relay/e2ee",
+        "@getpaseo/protocol/provider-icon-names",
+        "@getpaseo/protocol/terminal-activity",
+        "@getpaseo/protocol/check-traits",
+        "@getpaseo/protocol/gitea-status",
+        "@getpaseo/protocol/gitlab-pipeline",
+        "@getpaseo/protocol/terminal-input-mode",
+        "@getpaseo/protocol/paseo-tool-call-detail",
+        "@getpaseo/protocol/terminal-key-input",
+        "@getpaseo/protocol/tool-call-activity",
+        "@getpaseo/protocol/agent-message-display",
+        "@getpaseo/protocol/tool-name-normalization",
+        "@getpaseo/protocol/path-utils",
+        "@getpaseo/protocol/tool-call-display",
+        "@getpaseo/protocol/terminal-snapshot"
+      ],
+      "markdown-nested-entities": [
+        "entities/lib/maps/entities.json"
+      ]
+    },
+    "unobservedReactEntries": [],
+    "unobservedWorkspaceNames": [
+      "@getpaseo/builtin-plugins",
+      "@getpaseo/expo-two-way-audio",
+      "@getpaseo/server",
+      "@getpaseo/app",
+      "@getpaseo/website",
+      "@getpaseo/desktop",
+      "@getpaseo/cli",
+      "@getpaseo/plugin-example-modal-ui"
+    ]
+  },
+  "actualLegacyDecision": [
+    {
+      "route": "markdown-nested-entities",
+      "moduleName": "entities/lib/maps/entities.json",
+      "origin": "/home/rewen/development/paseo/node_modules/markdown-it/lib/common/entities.js",
+      "platform": "web",
+      "type": "sourceFile",
+      "resolved": [
+        "/home/rewen/development/paseo/node_modules/markdown-it/node_modules/entities/lib/maps/entities.json"
+      ],
+      "expectedRoot": "/home/rewen/development/paseo/node_modules/markdown-it/node_modules/entities/lib/maps"
+    }
+  ],
+  "observedWorkspaceNames": [
+    "@getpaseo/client",
+    "@getpaseo/highlight",
+    "@getpaseo/plugin",
+    "@getpaseo/protocol",
+    "@getpaseo/relay"
+  ],
+  "unobservedWorkspaceNames": [
+    "@getpaseo/builtin-plugins",
+    "@getpaseo/expo-two-way-audio",
+    "@getpaseo/server",
+    "@getpaseo/app",
+    "@getpaseo/website",
+    "@getpaseo/desktop",
+    "@getpaseo/cli",
+    "@getpaseo/plugin-example-modal-ui"
+  ],
+  "unobservedReactEntries": [],
+  "measurementCount": 106,
+  "observedPeakBytes": 189243392,
+  "maxObservedLogBytes": 37755,
+  "originalCleanup": [
+    {
+      "name": "checkpoint-before-cleanup"
+    },
+    {
+      "name": "birth-fenced-process-teardown"
+    },
+    {
+      "name": "display-stop"
+    },
+    {
+      "name": "close-diagnostic-listener"
+    },
+    {
+      "name": "named-ports-closed",
+      "error": "Error: Named fixture TCP port remains open or unknown"
+    },
+    {
+      "name": "display-auth-and-socket-gone"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile"
+    },
+    {
+      "name": "close-owned-logs"
+    },
+    {
+      "name": "frozen-inputs-after"
+    },
+    {
+      "name": "final-ownership-checkpoint"
+    }
+  ],
+  "originalStop": {
+    "kind": "cleanup-error",
+    "error": "Named fixture TCP port remains open or unknown"
+  },
+  "independentCleanup": {
+    "births": [
+      {
+        "pid": 1418084,
+        "expectedBirth": "2931490",
+        "actual": null,
+        "birthGone": true
+      },
+      {
+        "pid": 1418195,
+        "expectedBirth": "2931725",
+        "actual": null,
+        "birthGone": true
+      }
+    ],
+    "ports": [
+      {
+        "port": 41773,
+        "connectErrno": 111,
+        "errorName": "ECONNREFUSED",
+        "rows": [],
+        "refused": true
+      }
+    ],
+    "ownedGroupMembers": [],
+    "profileRemoved": true,
+    "aliasRemoved": true,
+    "journalCreationBeforeCleanup": true,
+    "journalBytes": 2760,
+    "frozenInputsBeforeAfterUnchanged": true,
+    "originalRunnerPortCheck": [
+      {
+        "name": "metroPort",
+        "port": 41773,
+        "refused": false
+      }
+    ],
+    "originalRunnerOverallOutcome": "FAIL cleanup port check",
+    "actualReadOnlyCheckAfterward": true,
+    "currentCleanupComplete": true
+  },
+  "sourceHashesAfter": {
+    "wrapper": "b2e391e5df49b729119aead7de5ae5eb5434d8cabed37d220e7cfba1298df1fa",
+    "override": "bfc1be93713e418829b42c1f86a76b04263ce46508a04ffeac0b3212898cd2dd",
+    "preload": "6b1880b7ca2e00ce383c7a5721b18d71bb3584ec4633a455089ba4efa45d2e8c",
+    "controller": "1f985bfc5b842c86a23e46f1d07330fbc73b081eb61ac02d9a0889572ad033da",
+    "resolverVerifier": "659a2b342dc99121974b5eecbcd2ae15b2055f89043398e4f045e27abf24c94e",
+    "inputManifest": "6fce54481c66d3d43172c69a0409851803dcafdd5d4807e8c31741aa40e727bc"
+  },
+  "frozenSourceBeforeAfter": "unchanged via wrapper full14393 record verification",
+  "nextPrerequisites": [
+    "Before native runtime, source-audit the existing boolean refusal helper and capture actual socket errno/outcome plus monotonic start/end timestamps for failed cleanup checks. Preserve original false result and independent later refusal; do not infer a leak or resolved cause.",
+    "If exact per-request HTTP200 receipts remain a required gate, prepare a nonmutating fetch observation in the existing warmup child before another authorized program; do not refetch now or alter warmMetro assertions.",
+    "Any future native journey needs separately reviewed environment wiring to this override and scoped Metro preload. Current native helper still sets the optional reused dependency roots and does not use the new Metro-only launcher.",
+    "Menu pixels/backdrop/blank fallback/samepage restoration, nativeplatforms/DPR/nonunitpagezoom andrestorefocus remain separate pending gates."
+  ],
+  "slot": "RELEASED",
+  "rootPreviewAPKAndLiveProfiles": "Untouched"
+}

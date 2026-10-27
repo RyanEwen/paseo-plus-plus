@@ -1,0 +1,4 @@
+Error: native browser context menu timed out after 15000ms
+    at Timeout.<anonymous> (/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/main.js:247:14)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)

@@ -1,0 +1,438 @@
+{
+  "electron-chrome-web-store": {
+    "path": "/home/rewen/development/paseo/node_modules/electron-chrome-web-store",
+    "version": "0.13.0",
+    "files": 16,
+    "bytes": 113726,
+    "fileManifestSha256": "ca4f96ccd67c7710bb1c88b87358a83ea83d0fd11bd4f81cf38ff1e9a6843369",
+    "fileHashes": [
+      ["README.md", 5201, "8f1debc125bde121c47556b3209ca2090640c99407c09559a0d7e469fa63cd85"],
+      [
+        "dist/chrome-web-store.preload.js",
+        12816,
+        "49a46725dc679988c8a9a5b618c9349628dfccf7844680ed012516ff36ec9c85"
+      ],
+      [
+        "dist/cjs/browser/index.js",
+        54111,
+        "1067d84b8bd8010cae96239b188dcbc77265fd37cf6f7dd7bcd8814d94471b27"
+      ],
+      [
+        "dist/esm/browser/index.mjs",
+        33119,
+        "553bb4edfa2d2e5dd197e928c0730fcc23f8cc3db7ebb582a98500be503eb48d"
+      ],
+      [
+        "dist/types/browser/api.d.ts",
+        122,
+        "5371a67ba4d4371ad4a5a5e57cdcb0b11fecd56bcf91d161826fcc052e05fc42"
+      ],
+      [
+        "dist/types/browser/crx3.d.ts",
+        587,
+        "d978437b0c8ca45c16434333ca962bdb748a7e0b227af8ff346291a71220d321"
+      ],
+      [
+        "dist/types/browser/id.d.ts",
+        458,
+        "95e62dca47c4c3f2bc2260473b5d2e3571ad007d54dbfe38dbce6858b14f91d5"
+      ],
+      [
+        "dist/types/browser/index.d.ts",
+        1893,
+        "014117030328e446e490f8631490a5894cfb2ab020417eec664d517194049942"
+      ],
+      [
+        "dist/types/browser/installer.d.ts",
+        1197,
+        "0318f7cd6bfb4ebadf28cad9381689ff8af2e65d6c9fd65e6f0ad7bc8f6a3ec9"
+      ],
+      [
+        "dist/types/browser/loader.d.ts",
+        583,
+        "536201d2efcb4f2847eb53f3da93370c7d6d00171a0bba97fde4f0b8c0449611"
+      ],
+      [
+        "dist/types/browser/types.d.ts",
+        665,
+        "ab25ef8cfd7f8f3c14349744b3d9854cff0f0e6407820fa70d98437dcff00026"
+      ],
+      [
+        "dist/types/browser/updater.d.ts",
+        287,
+        "50086915b91b645e6c319149e762dbf9429b552bf1c3a5f0ca3adcf5e247c67e"
+      ],
+      [
+        "dist/types/browser/utils.d.ts",
+        256,
+        "aa9804f9b8558d746d5f47a21a25cad2574ff6d92e944dc18085ecc3f7d31688"
+      ],
+      [
+        "dist/types/common/constants.d.ts",
+        1227,
+        "778af0a869a6cc4e14eb7c1950b86fc3265e108906de6092955005d721e381e2"
+      ],
+      [
+        "dist/types/renderer/chrome-web-store.preload.d.ts",
+        11,
+        "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+      ],
+      ["package.json", 1193, "57314cee45a91ba11ad3eb7efddd4c155bbb4c625e551982fca7ee4027f2495a"]
+    ]
+  },
+  "@types/chrome": {
+    "path": "/home/rewen/development/paseo/node_modules/@types/chrome",
+    "version": "0.0.287",
+    "files": 6,
+    "bytes": 773297,
+    "fileManifestSha256": "5f6852f3fbad2cccd1d0644f2df1df61de6da88777493dcf9e71a2babff03ded",
+    "fileHashes": [
+      ["LICENSE", 1141, "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"],
+      ["README.md", 1221, "204269c1fc0456f16309064b79b43dd222621a8c63c5861c47db5c8fcf052072"],
+      [
+        "chrome-cast/index.d.ts",
+        38847,
+        "ebec11f90118b8a0d84c7d29ed4d7367af6e066b7f475c452b725b106497411a"
+      ],
+      [
+        "har-format/index.d.ts",
+        137,
+        "5f877dfc985d1fd3ac8bf4a75cd77b06c42ca608809b324c44b4151758de7189"
+      ],
+      ["index.d.ts", 728994, "2f1c827f75748f56c7845195cd91fcb2c276934e9e9eb95e378d878181c854d5"],
+      ["package.json", 2957, "6207aa540213b206db2292a6d7da6b101b7d2e1fcd0d5d5e4f94937a9ffa3d0f"]
+    ]
+  },
+  "@types/filesystem": {
+    "path": "/home/rewen/development/paseo/node_modules/@types/filesystem",
+    "version": "0.0.36",
+    "files": 4,
+    "bytes": 24907,
+    "fileManifestSha256": "4892033f8bf3df2a9df5455f81a3edf2d71f78d109e6194c132af850131e8587",
+    "fileHashes": [
+      ["LICENSE", 1141, "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"],
+      ["README.md", 520, "2ab7c0c9a1f68e56dd2df8bf8083a6ca4e2309088ec2aa34810a88f13f036494"],
+      ["index.d.ts", 22468, "4f29c38739500cd35a2ce41d15a35e34445ca755ebb991915b5f170985a49d21"],
+      ["package.json", 778, "0dc3d01d35f25b3e8fe222277d1a692d91b205ce37704eff41801a9774c09f7d"]
+    ]
+  },
+  "@types/filewriter": {
+    "path": "/home/rewen/development/paseo/node_modules/@types/filewriter",
+    "version": "0.0.33",
+    "files": 4,
+    "bytes": 8341,
+    "fileManifestSha256": "cb0466556a7f733bbf64005f336ca0565961dfc5f068504c2f8fb4a54d55a439",
+    "fileHashes": [
+      ["LICENSE", 1141, "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"],
+      ["README.md", 460, "bd6fcc86f3a4ff9fde3b7393dbc76fbcfedf3e63a4197d516011ecefce0fbf28"],
+      ["index.d.ts", 5980, "14c2fd6220654a41c53836a62ba96d4b515ae1413b0ccb31c2445fb1ae1de5de"],
+      ["package.json", 760, "4d32a6d02f69ebfb9207e9a7f74f19fa8b83f8ce0a6f79e18329f5a1c023a2c8"]
+    ]
+  },
+  "@types/har-format": {
+    "path": "/home/rewen/development/paseo/node_modules/@types/har-format",
+    "version": "1.2.16",
+    "files": 4,
+    "bytes": 33538,
+    "fileManifestSha256": "f7fdd037d993c7a5c61955ead0077e0699a0b107fa496a1fe250ce3c7d45d3c8",
+    "fileHashes": [
+      ["LICENSE", 1141, "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"],
+      ["README.md", 554, "9fea10802bdc362993d05906fc52e7a59ff23d037d74f8f24876ea56b7ac3a8e"],
+      ["index.d.ts", 30871, "5574d520dabc450de6be799f1791d86d71da4fb236f16e6ca21b953788bb5154"],
+      ["package.json", 972, "9d0480764b49f4bc37f6cb3c262064555f64044d238145ab776be191e74fba8e"]
+    ]
+  },
+  "adm-zip": {
+    "path": "/home/rewen/development/paseo/node_modules/adm-zip",
+    "version": "0.5.18",
+    "files": 19,
+    "bytes": 125500,
+    "fileManifestSha256": "3593efde4b2d5b26daf6dd9a0376be50a703fa47082824dcd6516ba3611c74c2",
+    "fileHashes": [
+      ["LICENSE", 1106, "6bb5b2d4c07d793ca928daa63a8899c6914fafb5ac3aa04ec10cae07f3d57dca"],
+      ["README.md", 2894, "9d05e156889b1475cdee97a13ed84a4abee0d752b2aaa28ded5359fcf45df901"],
+      ["adm-zip.js", 38352, "ddc2c82e58df0054ab2f55153c09435ede4ff593b29747e850d3d22fb6eaba97"],
+      [
+        "headers/entryHeader.js",
+        12717,
+        "6ed1ec82e6124d71dbfb4ee6e5dd4c975657854354cf74741427a1862010a664"
+      ],
+      ["headers/index.js", 94, "536e4b5bf009a3d9f6eccfbbc4157cb6de663d889e0826ea5f6e5fa17aaeb8bf"],
+      [
+        "headers/mainHeader.js",
+        7141,
+        "ed5a2b3fc7c8a6937e07447eb3e55e08a0655d2f24fe04039e7008845d221a25"
+      ],
+      [
+        "methods/deflater.js",
+        1021,
+        "6dc41b2460594cfa5136b797653c166b2f7403820a40f2fca17cca35a5de1b5f"
+      ],
+      ["methods/index.js", 128, "d67714f1a04be942f90be77069af3ff4214aa8ee84b26edeff3a87eb0d8e2dc0"],
+      [
+        "methods/inflater.js",
+        1146,
+        "7b62c190669eeefd6b2810a3339d9109ecb219f845fcd12ae93518beec35dc49"
+      ],
+      [
+        "methods/zipcrypto.js",
+        5806,
+        "23365c7eda0ea098385dc7ec649517fc110ce2764d2e707c37bf6b528604e25a"
+      ],
+      ["package.json", 1345, "6fd3269ff43d7d95244725c6e80e00478a0022b87a2cf22a97441a3c8164af25"],
+      [
+        "util/constants.js",
+        6374,
+        "208e943a2e5faad056047f3c7991cce3cde637d8e272a564f2546210ebdf2069"
+      ],
+      ["util/decoder.js", 130, "73a0ebb00c4dce2124f07acf0b34374cb03a4384cccd1cd6f58aee27c35953d9"],
+      ["util/errors.js", 2868, "d2d243647737c795c2db8aeba2e1f3841d5f76370b521d436cf465322dd4aab7"],
+      ["util/fattr.js", 1892, "31c93eb386a2bfbf19ad92a6bf20d510a8f1e7e90cc71d33dd888f89da12362d"],
+      ["util/index.js", 226, "dc5b230ed853947ea55c0bf69f0e525fbeffefff09aa3da296d541bb8898314e"],
+      ["util/utils.js", 10830, "f29e31d27e9227320f340fcfb48c1a131e493e1e66139e018a232e6c943f73f0"],
+      ["zipEntry.js", 15625, "61b6fcc1675725efbd7f0bc7c17529806bd3819b43e3794ffd067eeb7bb88e5c"],
+      ["zipFile.js", 15805, "902be71d948e9daa6823f3df7df7254826c15fec9f03d46b92ef35e54e87cb86"]
+    ]
+  },
+  "pbf": {
+    "path": "/home/rewen/development/paseo/node_modules/pbf",
+    "version": "4.0.2",
+    "files": 9,
+    "bytes": 86576,
+    "fileManifestSha256": "272c0616958b8b68db3576e20c85223fcb86b4b53d6ae6847a55d27479016f44",
+    "fileHashes": [
+      ["LICENSE", 1467, "85a46bda3ddc8bb2fe2a6c361ed8ab75898c81b5d054a57a0722f1fa364c0136"],
+      ["README.md", 7742, "b3b17e29b297de0ff872a7c412aae7d995c672adb4b93d74ea16549ef544ecbd"],
+      ["bin/pbf", 494, "1eb561295bcfd9cc41e0dd35cdfb2192f2d3cf93e2ce9ac22ba59239b3c5ff47"],
+      ["compile.js", 13311, "f18957728a8531b1a7623174e2f5f48cb661e9fb9942774bf80e8d31ee21da4d"],
+      [
+        "dist/pbf-dev.js",
+        23625,
+        "fb8041dead5635a86cda369b5b34d525b6a695aaf0300893dee4735adce6646e"
+      ],
+      ["dist/pbf.js", 9183, "8b6bdec3134ad0e66d5621299ff80d593b56c7519f3fdd08b46090af49222a63"],
+      ["index.d.ts", 5999, "ca67172160fc1901e8c0b3e9f3f0d7e8d3ab9ec36b774fb3bcbe078086a841e3"],
+      ["index.js", 23300, "2ed4c1b4184b61946771788c6c6691bf4e683b751f9d9189236e3e5b7ac329fd"],
+      ["package.json", 1455, "cdea6abeb4109c3670d97a76c3ec19232db1e68254b854c371b809136ba31cad"]
+    ]
+  },
+  "protocol-buffers-schema": {
+    "path": "/home/rewen/development/paseo/node_modules/protocol-buffers-schema",
+    "version": "3.6.1",
+    "files": 44,
+    "bytes": 68888,
+    "fileManifestSha256": "f831eee09da11264051f749480f92f08771ab1643ef557731b4fe0f6f19d2681",
+    "fileHashes": [
+      [".travis.yml", 76, "b4fcd1b7406e613f11f0ab2a069b0d7ec81530d613812c39cac1ec58dee144e1"],
+      ["LICENSE", 1078, "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6"],
+      ["README.md", 2206, "3eb367fc62790b86ec9254d14cf89eb9dba70e0732d642a62f4d3fde0210f1f1"],
+      ["example.js", 268, "c759ba665856e673e910fda1c151655b678d3324edef4b3fb6a7e9bff34997d4"],
+      ["example.proto", 208, "f723a868fbc417873aee0f09b595caae2d78ef3a2b863badb7e796f8c33798f1"],
+      ["index.js", 160, "426023290fde684e8f85b471015c0f8f100ed6d8c6c4ee081e86f16b19b939f4"],
+      ["package.json", 730, "4cd543983eb347c6f24d9df3ccc6070034bbbdd9ffbb594567c4bdaabda326ee"],
+      ["parse.js", 19595, "064dc4b638eb65ee49b964de73181dae6d497067adbfc5be156d90393beed88f"],
+      ["stringify.js", 4824, "aa68046c13bcd80d30ba6343cdbe79b7845f0b2c1fa98a1d66a1249a321a9c9e"],
+      [
+        "test/fixtures/basic.json",
+        1799,
+        "b97b3edc4b283886969b3eb5e3509043576048dc272727c6373b7c2d0780d240"
+      ],
+      [
+        "test/fixtures/basic.proto",
+        196,
+        "e646912f662473c9e333d83c44384841d0531447af32fc21d3e4dc3b1f0b8c2e"
+      ],
+      [
+        "test/fixtures/comments.json",
+        1959,
+        "58147873d9eb1c8c7e8102f19ffcc1d4f6d57a0bb258dadb048b95e9100b7e06"
+      ],
+      [
+        "test/fixtures/comments.proto",
+        337,
+        "ecae120345367dbd87db5e73e7467db46f8548ab1f472ff2bc0d00cd0d6381cc"
+      ],
+      [
+        "test/fixtures/complex.json",
+        2507,
+        "f96daae3153ac8b34d4a39812c9781860ad1d3122ca216509589411eb756cab2"
+      ],
+      [
+        "test/fixtures/complex.proto",
+        647,
+        "42aed782123c847ed4c96fbb388caebf5b530068d0ee3f25437218bb67cc004a"
+      ],
+      [
+        "test/fixtures/enum.json",
+        849,
+        "4871be290375bb8950769a8cdcb9bd67a197db59c024f6a9da69c64db4e09599"
+      ],
+      [
+        "test/fixtures/enum.proto",
+        288,
+        "0117327dc494ae364e91c0abfb2b6e28ca0518b84fbfea11f29dfa124470d567"
+      ],
+      [
+        "test/fixtures/escaped-quotes.json",
+        669,
+        "a720c3c4a47c1cc85df4265107b30e2ef78a05a69960f42edcd0a6a55796b687"
+      ],
+      [
+        "test/fixtures/escaped-quotes.proto",
+        100,
+        "69aaa427a07abba1314d867e46840a4f1a8b3136dc2c0bb50697ee7d6dc9aaaf"
+      ],
+      [
+        "test/fixtures/extend.json",
+        3538,
+        "804508b0d27e02e80699ac590b766e50c0d50fb711c65542376b441855ea64a6"
+      ],
+      [
+        "test/fixtures/extend.proto",
+        390,
+        "8217548b9106fd391cf75aa0bec1367ae34a67a2cd0f06fa42ec641039c37053"
+      ],
+      [
+        "test/fixtures/import.json",
+        567,
+        "5455f0fb282b066476445c9398fd2fac97635206cb5337b2860ede7260f223b0"
+      ],
+      [
+        "test/fixtures/import.proto",
+        114,
+        "92717d07011e7accebf862fa1a0d46001e9cfa45bee2995022a193475d48ecc7"
+      ],
+      [
+        "test/fixtures/map.json",
+        579,
+        "99d641d120d5ccc64a10f613b504d070dc9bca8e0cf81df015f8e4092ceb1931"
+      ],
+      [
+        "test/fixtures/map.proto",
+        46,
+        "0677bb03cc894cf708f8254a6393a074ec3cb0e5874772c1fe34584aaf2d8860"
+      ],
+      [
+        "test/fixtures/no-tags.proto",
+        118,
+        "80c26eeee3ae3cb91db97201412a8137c4c216b3c0cd6a7117337cce88049dfd"
+      ],
+      [
+        "test/fixtures/oneof.json",
+        779,
+        "93449bee075a011fe4f2d9650d328e78a0cdc699ed2ecffcec8a98d4d5c61a84"
+      ],
+      [
+        "test/fixtures/oneof.proto",
+        105,
+        "ee9ae5ab5d6442150ddb15610d44d5127ce58aa5e72e3945c47f03d84fb616e3"
+      ],
+      [
+        "test/fixtures/option.json",
+        7955,
+        "aa03e2d5feb6414bf130c99c339efb56f306b309b9078a1a46c65edc5afab6f6"
+      ],
+      [
+        "test/fixtures/option.proto",
+        1755,
+        "ba5736bab9cc514ed92fc98c65c371cc626179d86945558b66d564de6868688c"
+      ],
+      [
+        "test/fixtures/options.json",
+        888,
+        "c6816b99eedf4a3613d9ce8c4c0d8d4f7bf93b1273e51e28b6a1b510c2653546"
+      ],
+      [
+        "test/fixtures/options.proto",
+        183,
+        "cc01441d9fbfb62017197fdaf3d189768d10a7de8ef98147dc630b38cc46a986"
+      ],
+      [
+        "test/fixtures/pheromon-trajectories.proto",
+        212,
+        "573c48704c98dae06f0a42cd6a3ac5f163da963da965a91a78c49fd7ed577233"
+      ],
+      [
+        "test/fixtures/reserved.json",
+        977,
+        "a46c5f45d6450a505d852697903a54f3798c06c04bc416892ea75d71668f3fb8"
+      ],
+      [
+        "test/fixtures/reserved.proto",
+        238,
+        "2dd9891e25cc296bab21dace6cd66fc74d0da30f1ef932be6a1f0f807620cf66"
+      ],
+      [
+        "test/fixtures/search.json",
+        459,
+        "30425dd208a515ce1a9c9dce43abd6e6e684be21ca475cb59b36bca8828a8a25"
+      ],
+      [
+        "test/fixtures/search.proto",
+        83,
+        "fca0d2b074d60436468a86b5f1c72c2f7c01e563640a033d655be4a3234d0c72"
+      ],
+      [
+        "test/fixtures/service.json",
+        2250,
+        "317a0b5e13d42532c082f3195bcd1468a9b6fbe06a4eed0bf484ac412b4aa61c"
+      ],
+      [
+        "test/fixtures/service.proto",
+        737,
+        "9014c241cb5afe8bd5df6e900c1c300a46abfa0a8086c92affda1885fadaf1ea"
+      ],
+      [
+        "test/fixtures/valid-packed.proto",
+        866,
+        "e859a6035087f664faaf700891161b8ff8e081316aedfc8aeb1c7717f9952b96"
+      ],
+      [
+        "test/fixtures/version.json",
+        1799,
+        "ebc2f1e9db68e7cf2dc3d18db9d4a5745c2b4f563f1a926d55adbf31e03ae2f7"
+      ],
+      [
+        "test/fixtures/version.proto",
+        216,
+        "7a3aa66eb2cf0136600b7d8fc2bc225017d22e408dabc6b2ac6948af8cbb0897"
+      ],
+      ["test/index.js", 4303, "eb2d586425c2dedbe2d21ea8089cd44b762d9655e3a49b348371eda5ba733c23"],
+      ["tokenize.js", 1235, "470cd729c4ddd43ea4564e58c964678c1adbebd79fc77bf2da36c8e38c46bc35"]
+    ]
+  },
+  "resolve-protobuf-schema": {
+    "path": "/home/rewen/development/paseo/node_modules/resolve-protobuf-schema",
+    "version": "2.1.0",
+    "files": 9,
+    "bytes": 5243,
+    "fileManifestSha256": "622df7c378b19f2ee7cb6bc368755bb03c6ffd114ca59189fede641541ba0305",
+    "fileHashes": [
+      [".travis.yml", 37, "08f9fa3c1681ac3408151b6a60c55604c0009ab5098a77776309db0027c500c6"],
+      ["LICENSE", 1079, "c0993ca46cd47c09710a977d3a3d51602cff96f19e8d2eb8d5887aa20a7beead"],
+      ["README.md", 907, "64e011bad09b185d84a86492c729469fab9b52e1f330b8110de04fb312b6ac16"],
+      ["index.js", 1238, "a4d508ea1815325212dc2241cca781cdd060f46b190f2b4f14099c363d0d1d74"],
+      ["package.json", 675, "21a70a55218c8b4bccc2196822179a3a26a98b6d5e53dfb58a39569402dbbd70"],
+      ["test/a.proto", 59, "a69da1445a119922d458188af78cba51886cd83576c89f9ed37118f09e4cc989"],
+      ["test/b.proto", 59, "c7fbdc7255c64371a79b00e8b0e7bbba087fd3c11edc21458aa279ac33b735b3"],
+      ["test/c.proto", 38, "1afdcfe7dac391482222fff1472a4ebc61863d0f396449652689ac5fa623daea"],
+      ["test/index.js", 1151, "f13f2001eed7bf2256e9b31af39b64861e54f2dac28c11e9392bab8925b3fa14"]
+    ]
+  },
+  "debug": {
+    "path": "/home/rewen/development/paseo/node_modules/debug",
+    "version": "4.4.3",
+    "files": 7,
+    "bytes": 42793,
+    "fileManifestSha256": "46bdc6e6a82a1eb2bee43b810de72827131645093cb05b934a847340af3b6513",
+    "fileHashes": [
+      ["LICENSE", 1139, "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95"],
+      ["README.md", 22115, "486cb669048bd5014adf9ea117e27a45c4e61b0e668f464c724273beb8170797"],
+      ["package.json", 1479, "ea8e33d63fe5f3a4c36609b6c3df8e2ef1f8b8ba2fc3a2e1e53cb27291f384af"],
+      ["src/browser.js", 6103, "19920671f5902f64ad8ea11767fa50ea9d7a71ae0b7dff7ba5693c0075afc763"],
+      ["src/common.js", 6915, "dbe83d2bb5837f3c4d7fe537b8004c585987270eceed5b06b8e078deb0ae214a"],
+      ["src/index.js", 314, "aa127ff1752b7d9c7415c5c7bb6994d9aa722b81bcbcab4bd48316b013d23bf3"],
+      ["src/node.js", 4728, "d7b26d7c92f8ea7794b77ce11f3c11cd18c9084df7c357e3c7025344fa28aac6"]
+    ]
+  }
+}

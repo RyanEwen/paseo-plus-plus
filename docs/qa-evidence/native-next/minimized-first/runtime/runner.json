@@ -1,0 +1,51 @@
+{
+  "display": ":56203",
+  "shortRoot": "/tmp/pnc-H4OCHR",
+  "startedAtUtc": "2026-10-14T21:08:42.566Z",
+  "beforeBytes": 8193,
+  "gate": "minimized",
+  "evidenceLabel": "minimized-first",
+  "fixtureScaleFlag": null,
+  "watchdogMs": 45000,
+  "peakIncrementalBytes": 0,
+  "privateDisplayEnvironment": {
+    "DISPLAY": ":56203",
+    "XAUTHORITY": "/tmp/paseo-browser-display-50JJC9/authority",
+    "authorityMode": 384,
+    "authorityBytes": 49
+  },
+  "displayChildBirths": [
+    {
+      "pid": 856017,
+      "birthStat": "856017 (Xvfb) R 856005 856004 856004 0 -1 4194304 35050 1281 0 0 3 6 0 1 20 0 1 0 1767825 260755456 29535 18446744073709551615 192825709559808 192825711675508 281474431493344 0 0 0 0 4096 1098933487 0 0 0 17 1 0 0 0 0 0 192825711772400 192825711822688 192825712066560 281474431494239 281474431494383 281474431494383 281474431496170 0\n",
+      "executable": "/usr/bin/Xvfb"
+    }
+  ],
+  "authenticatedXlibAdmission": {
+    "passed": true,
+    "wmAlreadyPresent": false
+  },
+  "wmPid": 856025,
+  "wmBirth": "856025 (openbox) R 856005 856004 856004 0 -1 4194304 83 0 0 0 0 0 0 0 20 0 1 0 1767842 765952 0 18446744073709551615 192290301739008 192290302155728 281474131363824 0 0 0 0 0 0 0 0 0 17 0 0 0 0 0 0 192290302258656 192290302264972 192290302267392 281474131367085 281474131367359 281474131367359 281474131369858 0\n",
+  "pid": 856032,
+  "birthStat": "856032 (electron) R 856005 856032 856032 0 -1 4194304 105 0 0 0 0 0 0 0 20 0 1 0 1767850 226480128 149 18446744073709551615 189400579637248 189400739347248 281474165036304 0 0 0 0 0 0 0 0 0 17 1 0 0 0 0 0 189400745836544 189400747081729 189400748314624 281474165040321 281474165040584 281474165040584 281474165043083 0\n",
+  "exitCode": 1,
+  "ownedProcessBirths": [
+    {
+      "pid": 856032,
+      "birth": "1767850"
+    },
+    {
+      "pid": 856036,
+      "birth": "1767853"
+    }
+  ],
+  "ownedProcessesStillPresent": [],
+  "displayStopped": true,
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "shortAliasRemoved": true,
+  "runtimeProfileRemoved": true,
+  "finishedAtUtc": "2026-10-14T21:08:43.464Z",
+  "afterBytes": 40502
+}

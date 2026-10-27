@@ -1,0 +1,6 @@
+
+> paseo@0.11.1 lint
+> oxlint packages/desktop/capture-harness/main.js packages/desktop/capture-harness/native-view-fixture.js packages/desktop/capture-harness/native-parent-clip-fixture.js
+
+Found 0 warnings and 0 errors.
+Finished in 21ms on 3 files with 177 rules using 2 threads.

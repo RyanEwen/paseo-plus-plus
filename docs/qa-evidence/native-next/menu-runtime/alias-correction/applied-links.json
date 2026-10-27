@@ -1,0 +1,20 @@
+{
+  "oldManifestPreservedSha256": "779898eaa85f58a9be8d0bc0dce6e5338a8142da88ba791e962453fc4f4039e5",
+  "newManifestSha256": "46df412b3056de80d8985174800b15a9ab6407ee7b38528a10fef530d0df6692",
+  "allRecordsVerified": 11686,
+  "workspaceLinksVerified": 130,
+  "links": [
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react",
+      "target": "../../../node_modules/react",
+      "immutableRealTarget": "/home/rewen/development/paseo/node_modules/react"
+    },
+    {
+      "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-browser-menu-static/packages/app/node_modules/react-dom",
+      "target": "../../../node_modules/react-dom",
+      "immutableRealTarget": "/home/rewen/development/paseo/node_modules/react-dom"
+    }
+  ],
+  "dependencyPayloadCopiedBytes": 0,
+  "productAndFixtureChanged": false
+}

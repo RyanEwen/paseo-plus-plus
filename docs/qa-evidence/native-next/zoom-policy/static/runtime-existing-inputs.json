@@ -1,0 +1,32 @@
+{
+  "nativeSourceDistFreeze": "final-source-dist.json",
+  "nativeSourceDistFreezeVerified": true,
+  "inputs": {
+    "packages/desktop/capture-harness/private-display-pointer.py": {
+      "sha256": "44c7f75f458883eb395839692d685e3eb90869b49db8421c13998b70293941b9",
+      "bytes": 11162,
+      "resolvedPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/private-display-pointer.py"
+    },
+    "packages/desktop/native-embedding-prototype/openbox.xml": {
+      "sha256": "6b7bac1d74b5eb607345bc60c5d1c88d3572159e2f545039151aceeb63faa42a",
+      "bytes": 190,
+      "resolvedPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/native-embedding-prototype/openbox.xml"
+    },
+    ".dev/x11-surface": {
+      "sha256": "5d26ffa80a6acdf878541fe5c3a7aace3e2274ab2604a2261ea21fcf1fe7c98b",
+      "bytes": 71648,
+      "resolvedPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/x11-surface"
+    },
+    ".dev/native-embed-tools/root/usr/bin/openbox": {
+      "sha256": "74d025c092520c931a28735d218e796a801358b6d4b311a0ecf9e286e2547d4b",
+      "bytes": 462544,
+      "resolvedPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-embed-tools/root/usr/bin/openbox"
+    },
+    "/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts": {
+      "sha256": "0c5028cf2dd1a1b8c469f9829aa12b34674fbd36be87c8952b620ea0717191e5",
+      "bytes": 8790,
+      "resolvedPath": "/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts"
+    }
+  },
+  "scope": "Read/hash only, no executable/display/input/runtime launch; existing fixture/dependency inputs only"
+}

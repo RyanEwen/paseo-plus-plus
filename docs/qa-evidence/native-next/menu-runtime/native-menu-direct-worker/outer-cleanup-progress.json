@@ -1,0 +1,11 @@
+[
+  {
+    "name": "outer-mcp-client-close"
+  },
+  {
+    "name": "outer-playwright-disconnect"
+  },
+  {
+    "name": "outer-target-server-close"
+  }
+]

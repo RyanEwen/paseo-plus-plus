@@ -1,0 +1,74 @@
+{
+  "status": "Independent final resource-state audit; does not rewrite original cleanup FAIL/UNKNOWN",
+  "observedKnownBirths": 15,
+  "sameBirthsStillPresent": [],
+  "ownedGroupMembersStillPresent": [],
+  "currentNamedListeners": [],
+  "physicalRuntimeGone": true,
+  "authorityDirectoryGone": true,
+  "displaySocketGone": true,
+  "trackedChildEvents": [
+    {
+      "role": "private-window-manager",
+      "identity": {
+        "pid": 2223349,
+        "birth": "4224651",
+        "parent": 2223153,
+        "group": 2223349,
+        "session": 2223349,
+        "state": "R"
+      },
+      "exit": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "42384116433881"
+      },
+      "close": {
+        "code": 0,
+        "signal": null,
+        "atMonotonicNs": "42384125483747"
+      }
+    },
+    {
+      "role": "native-journey",
+      "identity": {
+        "pid": 2223363,
+        "birth": "4224672",
+        "parent": 2223153,
+        "group": 2223363,
+        "session": 2223363,
+        "state": "R"
+      },
+      "exit": {
+        "code": 1,
+        "signal": null,
+        "atMonotonicNs": "42383870033748"
+      },
+      "close": {
+        "code": 1,
+        "signal": null,
+        "atMonotonicNs": "42383906073288"
+      }
+    }
+  ],
+  "frozenInputs": {
+    "records": 14537,
+    "changed": []
+  },
+  "wrapperRawRefusedNames": [
+    "daemonPort",
+    "targetPort"
+  ],
+  "originalUnknownNames": [
+    "expoPort",
+    "cdpPort",
+    "inspectorPort"
+  ],
+  "networkAudit": "No additional connects/signals. Never-admitted CDP/inspector remain UNKNOWN; Metro original EACCES/unknown retained even if current tables are empty.",
+  "artifactBytes": {
+    "ownership-events.jsonl": 32976,
+    "runner.partial.json": 84296,
+    "runner.json": 49988
+  },
+  "actualPNGCount": 0
+}

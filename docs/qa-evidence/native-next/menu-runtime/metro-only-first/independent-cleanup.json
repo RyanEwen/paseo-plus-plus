@@ -1,0 +1,41 @@
+{
+  "births": [
+    {
+      "pid": 1418084,
+      "expectedBirth": "2931490",
+      "actual": null,
+      "birthGone": true
+    },
+    {
+      "pid": 1418195,
+      "expectedBirth": "2931725",
+      "actual": null,
+      "birthGone": true
+    }
+  ],
+  "ports": [
+    {
+      "port": 41773,
+      "connectErrno": 111,
+      "errorName": "ECONNREFUSED",
+      "rows": [],
+      "refused": true
+    }
+  ],
+  "ownedGroupMembers": [],
+  "profileRemoved": true,
+  "aliasRemoved": true,
+  "journalCreationBeforeCleanup": true,
+  "journalBytes": 2760,
+  "frozenInputsBeforeAfterUnchanged": true,
+  "originalRunnerPortCheck": [
+    {
+      "name": "metroPort",
+      "port": 41773,
+      "refused": false
+    }
+  ],
+  "originalRunnerOverallOutcome": "FAIL cleanup port check",
+  "actualReadOnlyCheckAfterward": true,
+  "currentCleanupComplete": true
+}

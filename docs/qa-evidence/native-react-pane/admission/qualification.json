@@ -1,0 +1,95 @@
+{
+  "result": "partial-real-React-pass-inactive-resize-failure",
+  "branch": "feat/bundled-chromium-browser",
+  "base": "ca7b208057bf90fe85b7eaee6df867358ed99905",
+  "platform": "LinuxARM64 Electron44.5.1 Chromium152.0.7977.130",
+  "hostZoom": 1,
+  "devicePixelRatio": 1,
+  "stagesPassed": [
+    "metro-document-and-bundles-ready",
+    "paseo-settings-ui-ready",
+    "select-real-workspace",
+    "background-native-new-tab",
+    "select-real-browser-tab",
+    "actual-native-pane-presentation",
+    "native-pane-url-navigation",
+    "real-fixed-viewport-store-update",
+    "real-fixed-viewport-presentation",
+    "full-native-viewport-pixels",
+    "painted-real-React-pane",
+    "private-native-draft-input",
+    "select-other-real-workspace",
+    "inactive-native-view-hidden",
+    "new-tab-while-other-workspace-selected",
+    "inactive-native-resize"
+  ],
+  "failingStage": [
+    {
+      "name": "inactive-native-painted-frame",
+      "state": "failed",
+      "recordedAtUtc": "2026-10-14T18:07:20.293Z",
+      "elapsedMs": 181,
+      "error": "Error: Native CSS viewport mismatch: {\"width\":1920,\"height\":1080,\"scale\":1,\"draft\":\"unsaveddraft\"}"
+    }
+  ],
+  "independentQualification": {
+    "actualReactNativeViewPresentation": "pass, contents2; real host XGetImage image inspected",
+    "navigationUrlTitleLoading": "pass",
+    "nativeFullViewport1920x1080": "pass exactCSS/physical fresh top and bottom RGB markers",
+    "nativeOSMouseAndLowercaseKeys": "pass private X11 XTest unsaveddraft",
+    "selectedOtherWorkspaceAndNativeHidden": "pass",
+    "backgroundNewTabFocusGuard": "pass workspace route, renderer activeElement, host focus/visibility unchanged",
+    "inactiveResize412x915": "fail ACK requested size; captured renderer remains1920x1080",
+    "draftRetentionAtFailure": "pass unsaveddraft after inactive capture",
+    "workspaceReturnAndExplicitClose": "not run",
+    "menusNonunitZoomDPRMinimizedNativeWindowsMacOSExtensionsRestartCrash": "unverified"
+  },
+  "causalLimits": [
+    "Native parent/child bounds were recorded before inactive resize but not immediately before/after failing capture. Command overwrite and native renderer propagation cannot yet be distinguished.",
+    "OS input evidence is the owned XTest seam only; no claim for IME/accessibility or keyboard containment against all global shortcuts.",
+    "Capture and real host composition are separate artifacts; no streaming pane was used."
+  ],
+  "artifacts": [
+    "real-pane-full-viewport.png",
+    "real-react-native-pane.png",
+    "inactive-real-native-pane.png",
+    "failure.png"
+  ],
+  "resource": {
+    "peakIncrementalBytes": 192818560,
+    "remainingEvidenceBytes": 524604,
+    "outerDeadlineStopped": false,
+    "budgetStopped": false
+  },
+  "cleanup": {
+    "checkedAtUtc": "2026-10-14T18:07:56Z",
+    "processesAbsent": {
+      "280377": true,
+      "280349": true,
+      "280447": true,
+      "280996": true,
+      "280428": true,
+      "280635": true
+    },
+    "portsClosed": {
+      "39919": true,
+      "33495": true,
+      "38469": true,
+      "37489": true,
+      "34543": true
+    },
+    "displaySocketAbsent": true,
+    "shortAliasAbsent": true,
+    "runtimeDirectoryAbsent": true,
+    "remainingOwnCommandPids": [],
+    "sourceHashesMatch": true
+  },
+  "checks": {
+    "npmFormat": "pass",
+    "targetedNpmLint": "0warnings0errors2files",
+    "nodeSyntax": "pass2fixtures",
+    "productBuildAndUnchangedTests": "not repeated; frozenqualifiedproducthashesmatch"
+  },
+  "source": "source-manifest.json",
+  "nextPreparation": "capture-adjacent native root/parent/child bounds and visibility receipts, source only, not run"
+}

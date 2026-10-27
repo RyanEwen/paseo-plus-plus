@@ -1,0 +1,30 @@
+{
+  "result": "failed-before-capture",
+  "failure": "Native browser registration rejected",
+  "frozenSourceHashesMatch": true,
+  "platform": "linux",
+  "architecture": "arm64",
+  "commands": [
+    "taskset -c 0,1 npm run build:main --workspace=@getpaseo/desktop",
+    "taskset -c 0,1 node --import tsx /tmp/paseo-native-runtime.ts (authorized sandbox escalation)"
+  ],
+  "resourceBytes": {
+    "desktopDistBefore": 1223548,
+    "desktopDistAfter": 1276229,
+    "runtimeEvidenceAfter": 1471,
+    "accountedIncremental": 54152,
+    "maximum": 268435456
+  },
+  "cleanup": {
+    "fixturePid": 2078501,
+    "pidAbsent": true,
+    "privateDisplay": ":34958",
+    "displaySocketAbsent": true,
+    "privateDisplayStopped": true,
+    "serverCloseFinally": true
+  },
+  "paintedCapture": "not reached",
+  "nativeInput": "not run",
+  "liveState": "no live host/profile/tab interaction",
+  "next": "Inspect actual Electron native contents type/admission boundary, then qualify corrected source before native rerun"
+}

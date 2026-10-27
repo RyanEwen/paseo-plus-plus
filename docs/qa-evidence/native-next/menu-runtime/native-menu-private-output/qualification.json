@@ -1,0 +1,68 @@
+{
+  "status": "OVERALL FAIL before Electron; menu acceptance UNRUN; no retry authorized",
+  "label": "native-menu-private-output",
+  "frozenSourcePatchSha256": "aeaf7db6e12eea2f6d5faea4ae5d48c2c620a0d1dcaa759c7543697c381ff926",
+  "manifestSha256": "1ece83a1e02c5737d5fe8b9f273cdd8c965403487c1086323fee3811ff098a44",
+  "inputRecords": 14537,
+  "inputsBefore": {
+    "files": 14537,
+    "changed": []
+  },
+  "inputsAfter": {
+    "files": 14537,
+    "changed": []
+  },
+  "primaryFailure": {
+    "stage": "metro-document-and-bundles-ready",
+    "elapsedMs": 122490,
+    "error": "TimeoutError: The operation was aborted due to timeout",
+    "lastLog": "93.5% (5006/5201); no Bundled completion",
+    "interpretation": "Warmup request aborted before the outer125s stage deadline. Exact pending request is unrecorded; progress does not prove remaining duration or root cause."
+  },
+  "independentAcceptance": {
+    "physicalOutputGuardAndActualMetroConfig": "PASS for this recipe",
+    "privateXlibWM": "PASS",
+    "targetDaemonExpoActualFDAdmissions": [
+      "targetPort",
+      "daemonPort",
+      "expoPort"
+    ],
+    "bundleAdmission": "FAIL",
+    "ElectronUIAndAllMenus": "UNRUN",
+    "genuineMenuPNGInspection": "UNRUN,0PNGs",
+    "cleanupQualification": "FAIL; retain MetroUNKNOWN/EACCES, two never-admitted browser ports and5076.17ms deadline exceeded",
+    "independentFinalResourceState": "All15 exactbirths/groups gone; allnamedtables empty; physicalprofile/auth/Xsocket removed. Does not rewrite original cleanup verdict."
+  },
+  "cleanup": {
+    "elapsedMs": 5076.171386000002,
+    "actualResourceRetirement": {
+      "ownedProcessTeardownFinishedMs": 1371.583207,
+      "displayStopFinishedMs": 1484.820641,
+      "physicalRootRemovalFinishedMs": 1628.461422
+    },
+    "frozenInputVerificationMs": 3416.119177,
+    "originalUnknownPorts": [
+      "expoPort",
+      "cdpPort",
+      "inspectorPort"
+    ],
+    "wrapperRawRefusedPorts": [
+      "daemonPort",
+      "targetPort"
+    ]
+  },
+  "sampling": {
+    "samples": 137,
+    "observedPeakIncrementalBytes": 147230720,
+    "scope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference."
+  },
+  "evidenceBytes": {
+    "ownership-events.jsonl": 32976,
+    "runner.partial.json": 84296,
+    "runner.json": 49988
+  },
+  "PNG": 0,
+  "fullRunnerElapsedSeconds": 143.84,
+  "localSlot": "RELEASED",
+  "nativeRetry": "NOT GRANTED"
+}

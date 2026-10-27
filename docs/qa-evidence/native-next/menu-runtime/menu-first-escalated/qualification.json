@@ -1,0 +1,91 @@
+{
+  "status": "SETUP FAILED at cold Metro bundle; menu/product behavior UNRUN",
+  "actualFailingStage": "metro-document-and-bundles-ready",
+  "actualError": "HTTP500 UnableToResolveError react/jsx-dev-runtime; configured app-local React leaf absent",
+  "privateDisplayAuthenticatedXlibAndWm": "PASS",
+  "frozenInputsBeforeAfter": {
+    "files": 11616,
+    "changed": []
+  },
+  "productCodeDistFixturesWrapperChanged": false,
+  "runtimeStages": {
+    "MetroWarmup": "FAIL",
+    "SettingsUiReady": "UNRUN",
+    "actualNativePane": "UNRUN",
+    "normalMenuStill": "UNRUN",
+    "backdropTrustedKeyboard": "UNRUN",
+    "flyout": "UNRUN",
+    "syntheticIndependentScope": "UNRUN",
+    "blankCaptureFailure": "UNRUN",
+    "heldReplyTimeout": "UNRUN",
+    "workspaceDraftRetention": "UNRUN",
+    "navigationInvalidation": "UNRUN",
+    "closeLateReply": "UNRUN"
+  },
+  "paintedEvidence": {
+    "path": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/menu-runtime/menu-first-escalated/failure.png",
+    "scope": "Existing Playwright host failure screenshot visually inspected, white startup frame. Not native menu/full-browser paint evidence.",
+    "bytes": 4513
+  },
+  "ownedBirthsRecorded": 47,
+  "survivorsAtCleanup": [],
+  "matchingLiveBirthsNow": [],
+  "namedPorts": [
+    {
+      "name": "daemonPort",
+      "port": 34989,
+      "refused": true
+    },
+    {
+      "name": "expoPort",
+      "port": 43729,
+      "refused": true
+    },
+    {
+      "name": "cdpPort",
+      "port": 35495,
+      "refused": true
+    },
+    {
+      "name": "inspectorPort",
+      "port": 45123,
+      "refused": true
+    },
+    {
+      "name": "targetPort",
+      "port": 36435,
+      "refused": true
+    }
+  ],
+  "cleanup": [
+    {
+      "name": "birth-fenced-process-teardown"
+    },
+    {
+      "name": "display-stop"
+    },
+    {
+      "name": "named-ports-closed"
+    },
+    {
+      "name": "display-auth-and-socket-gone"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile"
+    },
+    {
+      "name": "close-owned-logs"
+    },
+    {
+      "name": "frozen-inputs-after"
+    }
+  ],
+  "displayAuthAliasProfileRemoved": true,
+  "peakIncrementalBytes": 19886080,
+  "measurementCount": 17,
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "durationSeconds": 17.403,
+  "runtimeRetryPerformed": false,
+  "nextSourcePlan": "../alias-correction/admission.json",
+  "priorFailurePreserved": "../menu-first/preflight-failure.json"
+}

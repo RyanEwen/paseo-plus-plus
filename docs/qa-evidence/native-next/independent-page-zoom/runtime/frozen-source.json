@@ -1,0 +1,193 @@
+{
+  "sourceDistTests": {
+    "docs/native-browser-feasibility.md": {
+      "sha256": "1618ec28d6359d4d81a403850ac7fabe48b7a1736336bae754cbc82bdc173914",
+      "bytes": 41132
+    },
+    "docs/qa-evidence/native-next/menu-overlap/source-plan.md": {
+      "sha256": "0144fb0167772e266454bc76dfb854a3b89f3e28b5919120d1a4c76ae4820a89",
+      "bytes": 4235
+    },
+    "docs/qa-evidence/native-next/minimized-scale/admission.md": {
+      "sha256": "a7c68cca856c135360ca3ecbb6c4806ac5aefb24ad3938bd697edae04510373d",
+      "bytes": 3182
+    },
+    "docs/qa-evidence/native-next/prepared-runtime.ts": {
+      "sha256": "6a55a6f71a010110f61cebf827234495b755edd18b54c31b979e3c70c1379218",
+      "bytes": 12225
+    },
+    "docs/qa-evidence/native-next/third-party/proposal.md": {
+      "sha256": "c2e4c50ddc639912481aaeb6cebdf4ecdc786f0a017ee3a752a041091d8d35ff",
+      "bytes": 3776
+    },
+    "docs/qa-evidence/native-next/third-party/publisher-metadata.json": {
+      "sha256": "c5906117be86049010671f3c17fd6b7db355a291c3402f4e9554645d9ea83452",
+      "bytes": 1373
+    },
+    "docs/qa-evidence/native-next/zoom-policy/admission.md": {
+      "sha256": "ecba4386bf1a0c4c14f7347b5fe716673474021c85cf3c3521a89cecd3784e45",
+      "bytes": 5705
+    },
+    "packages/app/src/desktop/browser/automation/handler.test.ts": {
+      "sha256": "175ab0e78684fda97709c1f6c04410d350e85723d433ea76c1e66c02a7e539eb",
+      "bytes": 19293
+    },
+    "packages/app/src/desktop/browser/automation/handler.ts": {
+      "sha256": "7409876bb2d82b24ce3829dffe20556096b8e5bc7a7899b53ec961068c62424f",
+      "bytes": 16803
+    },
+    "packages/app/src/desktop/browser/native-page.electron.ts": {
+      "sha256": "cdd03b60cbb476739686acf4d30aad3ca61b614db02e2c55985b6dd8183a94df",
+      "bytes": 5232
+    },
+    "packages/app/src/desktop/browser/native-session.electron.ts": {
+      "sha256": "eb873171e7490aa596eca6333faac20f1f34ac0660f4dbac854784f27ae6637b",
+      "bytes": 4607
+    },
+    "packages/app/src/desktop/browser/pane/element-selector.electron.test.ts": {
+      "sha256": "317a13d692cf6a3ad653c5ea8c1b10b43b88cc02a5ec35254ecad16792cb78f0",
+      "bytes": 8962
+    },
+    "packages/app/src/desktop/browser/pane/element-selector.electron.ts": {
+      "sha256": "be2c379d8c36f1fdb2ab68ef7913a1fc3610cb5e5621d6f4c0ca9bcaccda51e7",
+      "bytes": 19753
+    },
+    "packages/app/src/desktop/browser/pane/index.electron.tsx": {
+      "sha256": "b83b4a66d27ed17e0ecea17e216e717fb92a7ead61a0b64c0c34a81f1b97ac7e",
+      "bytes": 61103
+    },
+    "packages/app/src/desktop/browser/resident-native-pages.electron.ts": {
+      "sha256": "5862c77dc24f90ec5f192d8e03ef33ac9459dce8ca4a3c47fb0d4506cfc4d966",
+      "bytes": 4889
+    },
+    "packages/app/src/desktop/host.ts": {
+      "sha256": "3f2b2663e3cee03b210e52a2f55904061694f5c24aaff161afabcc7930795ac5",
+      "bytes": 9560
+    },
+    "packages/app/src/screens/workspace/workspace-screen.tsx": {
+      "sha256": "7416e1c34e65c31b03ae19e4df2646b1a437c6ede3b709510ea63b2fb6b0cfe6",
+      "bytes": 140756
+    },
+    "packages/desktop/capture-harness/main.js": {
+      "sha256": "1fe041512bcab0768a00ad8384401746aac4f2419aa62c8f128d357bc877d561",
+      "bytes": 152699
+    },
+    "packages/desktop/capture-harness/native-input-fixture.js": {
+      "sha256": "3e39604192ab493ef17fb652c27b102112cea584c679bac27815e992e4c69f28",
+      "bytes": 10709
+    },
+    "packages/desktop/capture-harness/native-parent-clip-fixture.js": {
+      "sha256": "aa1cf207046811817cb05d97af83a1c4c2aa1343bd4ce1623692507f266c8e13",
+      "bytes": 17280
+    },
+    "packages/desktop/capture-harness/native-view-fixture.js": {
+      "sha256": "030e8e3bb1a7f480800629240ccc6a9eb95c21545254ed75ebfa81e062a22a71",
+      "bytes": 21319
+    },
+    "packages/desktop/dist/features/browser-views/capture.js": {
+      "sha256": "3b29f746e6384ab3afd5d5180ac42321be271f34e4895d2189d21cc4c23487ce",
+      "bytes": 1817
+    },
+    "packages/desktop/dist/features/browser-views/contracts.js": {
+      "sha256": "0e7d43f13f8c5d591fc9acb404c7ae7d8c117306aa4fecbc2b6dd17e0a072fce",
+      "bytes": 2112
+    },
+    "packages/desktop/dist/features/browser-views/ipc.js": {
+      "sha256": "ed889aeeb26216d6ca2cf27995f0c02bf6ce27bb65a88a16e2e6f4079541adcb",
+      "bytes": 2940
+    },
+    "packages/desktop/dist/features/browser-views/owner.js": {
+      "sha256": "94e2bb587173ff4089b465f4cf77db3f9c047066888d5a7c16627bfe5d17ec0d",
+      "bytes": 14353
+    },
+    "packages/desktop/dist/features/browser-views/surfaces.js": {
+      "sha256": "8a083c97b2285556cf85dc0bfdcfac21f8999b00a9812573fed5fe567f48a587",
+      "bytes": 698
+    },
+    "packages/desktop/dist/main.js": {
+      "sha256": "10227cb2e0995eb397a56edb54f00d747791f412e47130240a69c2b7edd52bb9",
+      "bytes": 43324
+    },
+    "packages/desktop/dist/preload.js": {
+      "sha256": "209668daefa076b5a351945efce56891d2150e372115626f72371aa10a2fcb19",
+      "bytes": 7850
+    },
+    "packages/desktop/src/features/browser-views/MICROSOFT-LICENSE.txt": {
+      "sha256": "a86220b08695d45b4016390dec8090d8ba02ea95bf1406c395698bed9d1d30cf",
+      "bytes": 1086
+    },
+    "packages/desktop/src/features/browser-views/capture.ts": {
+      "sha256": "998b2ac6aa047aeaec683007f0d356dc24be7a047d9356f9c744778849bcb6db",
+      "bytes": 1788
+    },
+    "packages/desktop/src/features/browser-views/contracts.ts": {
+      "sha256": "72e6a6f2a173a8090ae58157ff912839a161a96597659b87a743618af6112945",
+      "bytes": 2026
+    },
+    "packages/desktop/src/features/browser-views/ipc.ts": {
+      "sha256": "22252c11cfa7de1bf39f7894dae5af57f2b59fb5ccbbdac819a09824ff7b9d5f",
+      "bytes": 2772
+    },
+    "packages/desktop/src/features/browser-views/owner.ts": {
+      "sha256": "6825844f46b0ebdfc185b151fbe3f7a52efe512bfd95a5be9f28cd417a5f3cd3",
+      "bytes": 14655
+    },
+    "packages/desktop/src/features/browser-views/surfaces.ts": {
+      "sha256": "6d0c1580c6b9ec5e0460215ca0e86b0a325f899139c84b16ecaaf000074752de",
+      "bytes": 755
+    },
+    "packages/desktop/src/features/browser-webviews/index.test.ts": {
+      "sha256": "111ea8b7e4d35b0ac51f0e2a36dfea746780fc20ee249e88dac21534a98de475",
+      "bytes": 25665
+    },
+    "packages/desktop/src/main.ts": {
+      "sha256": "06a3ef463595585d9948542732121176f5f8798ed465b0769070e6303ef92091",
+      "bytes": 39880
+    },
+    "packages/desktop/src/preload.ts": {
+      "sha256": "7c2262b2f639b46dda51f44cc7f8fa5623067ade9a291d1485aa064f6b93ffd6",
+      "bytes": 8841
+    }
+  },
+  "existingRuntimeInputs": {
+    "packages/desktop/capture-harness/private-display-pointer.py": {
+      "sha256": "44c7f75f458883eb395839692d685e3eb90869b49db8421c13998b70293941b9",
+      "bytes": 11162,
+      "resolvedPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/capture-harness/private-display-pointer.py"
+    },
+    "packages/desktop/native-embedding-prototype/openbox.xml": {
+      "sha256": "6b7bac1d74b5eb607345bc60c5d1c88d3572159e2f545039151aceeb63faa42a",
+      "bytes": 190,
+      "resolvedPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/native-embedding-prototype/openbox.xml"
+    },
+    ".dev/x11-surface": {
+      "sha256": "5d26ffa80a6acdf878541fe5c3a7aace3e2274ab2604a2261ea21fcf1fe7c98b",
+      "bytes": 71648,
+      "resolvedPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/x11-surface"
+    },
+    ".dev/native-embed-tools/root/usr/bin/openbox": {
+      "sha256": "74d025c092520c931a28735d218e796a801358b6d4b311a0ecf9e286e2547d4b",
+      "bytes": 462544,
+      "resolvedPath": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/.dev/native-embed-tools/root/usr/bin/openbox"
+    },
+    "/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts": {
+      "sha256": "0c5028cf2dd1a1b8c469f9829aa12b34674fbd36be87c8952b620ea0717191e5",
+      "bytes": 8790,
+      "resolvedPath": "/home/rewen/development/paseo-plugins/paseo-shared-browser/server/virtual-display.ts"
+    }
+  },
+  "beforeVerified": true,
+  "allowedCpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "scope": "ONE admitted native zoom primitive, no draft field in frozen fixture; actualReact draft gate remains separate"
+}

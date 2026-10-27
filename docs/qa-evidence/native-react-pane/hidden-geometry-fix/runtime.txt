@@ -1,0 +1,21 @@
+Browser desktop browser E2E failed. Artifacts: /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-react-pane/hidden-geometry-fix
+Error: Observed hidden browser spill or native input interception; see privacy-observation.json
+    at observeHiddenNativeCapture (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane-privacy.electron.mjs:158:11)
+    at async recordStage (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:21:20)
+    at async stage (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:95:20)
+    at async runNativePaneRegression (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:333:23)
+    at async main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1414:22)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1529:1
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: Observed hidden browser spill or native input interception; see privacy-observation.json
+    at observeHiddenNativeCapture (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane-privacy.electron.mjs:158:11)
+    at async recordStage (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:21:20)
+    at async stage (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:95:20)
+    at async runNativePaneRegression (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/native-pane.electron.mjs:333:23)
+    at async main (file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1414:22)
+    at async file:///home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/desktop/e2e/browser-tabs.e2e.mjs:1529:1
+
+Node.js v24.18.0

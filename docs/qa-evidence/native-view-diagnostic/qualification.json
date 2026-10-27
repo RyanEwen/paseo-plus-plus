@@ -1,0 +1,24 @@
+{
+  "result": "failed-hidden-css-viewport",
+  "actualWidth": 1280,
+  "requestedWidth": 672,
+  "passedStages": [
+    "server listen",
+    "native create",
+    "admission: window type, same profile, live host/contents",
+    "background navigation",
+    "draft/cookie assignment",
+    "native setBounds call",
+    "paint-change evaluation",
+    "metrics evaluation"
+  ],
+  "captureReached": false,
+  "paintedPixelsQualified": false,
+  "backend": "production NativeBrowserViewOwner/WebContentsView Electron44.5.1 LinuxARM64",
+  "unchangedSourceHashesVerified": true,
+  "targetedFixtureLint": "pass 0 warnings/errors",
+  "cleanup": "stage receipts confirm host destruction/server close; runner confirms private display stop; exact fixture PID/display socket absent; no signal sent to reused PID",
+  "birthCheckLimitation": "launch did not persist /proc starttime; absent PID verification used, no further PID-directed control",
+  "additionalEvidenceBytes": 5693,
+  "next": "Source diagnosis of asynchronous hidden native geometry propagation; no further fixture rerun authorized"
+}

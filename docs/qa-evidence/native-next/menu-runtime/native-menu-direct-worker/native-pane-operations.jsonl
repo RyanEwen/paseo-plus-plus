@@ -1,0 +1,6 @@
+{"scopeId":"1:menu-local-cleanup","id":"1:menu-local-cleanup/1:outer-mcp-client-close","state":"started","mutating":false,"monotonicNs":"40330149996028"}
+{"scopeId":"1:menu-local-cleanup","id":"1:menu-local-cleanup/1:outer-mcp-client-close","state":"completed","mutating":false,"monotonicNs":"40330159089718"}
+{"scopeId":"1:menu-local-cleanup","id":"1:menu-local-cleanup/2:outer-playwright-disconnect","state":"started","mutating":false,"monotonicNs":"40330161824333"}
+{"scopeId":"1:menu-local-cleanup","id":"1:menu-local-cleanup/2:outer-playwright-disconnect","state":"completed","mutating":false,"monotonicNs":"40330165749947"}
+{"scopeId":"1:menu-local-cleanup","id":"1:menu-local-cleanup/3:outer-target-server-close","state":"started","mutating":false,"monotonicNs":"40330167980870"}
+{"scopeId":"1:menu-local-cleanup","id":"1:menu-local-cleanup/3:outer-target-server-close","state":"completed","mutating":false,"monotonicNs":"40330174804592"}

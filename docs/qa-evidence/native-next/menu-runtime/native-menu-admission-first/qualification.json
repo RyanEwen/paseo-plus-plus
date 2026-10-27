@@ -1,0 +1,87 @@
+{
+  "status": "FAIL; browser/menu assertions UNRUN",
+  "label": "native-menu-admission-first",
+  "primaryFailure": {
+    "stage": "createCallerAgent before native pane journey",
+    "error": "ERR_INVALID_URL: http://127.0.0.1:undefined/mcp/agents",
+    "sourceProof": "createCallerAgent destructures {daemonPort,...}; native branch calls createCallerAgent(daemonPort). Other three calls pass objects."
+  },
+  "secondaryFailure": {
+    "stage": "owned creation journal append",
+    "error": "Owned creation journal budget exceeded",
+    "retainedBytes": 467060,
+    "limitBytes": 524288,
+    "cleanupCheckpointErrors": [
+      "child-event-receipts",
+      "snapshot-after-child-close",
+      "snapshot-after-port-check",
+      "final-ownership-checkpoint"
+    ]
+  },
+  "passed": [
+    "Private authenticated Xlib and WM admission",
+    "External Metro actual loopback socket, PID birth, FD inode and ordered listen ACK before HTTP/Electron",
+    "Cold bundle readiness",
+    "Real app Settings-ready and painted landing UI",
+    "All 14397 frozen inputs unchanged before/after",
+    "Independent final resource cleanup"
+  ],
+  "unrun": [
+    "Actual native browser pane in combined staged app",
+    "Fresh menu still and blank fallback",
+    "Backdrop/flyout/keyboard routing",
+    "Synthetic second canonical scope/refcount",
+    "Menu same-view/draft restoration",
+    "Late reply/navigation/unmount/close guards"
+  ],
+  "measurements": {
+    "finiteSamples": 127,
+    "observedPeakIncrementalBytes": 213639168,
+    "scope": "Finite one-second samples only; no subinterval peak guarantee. Journal checkpoint failure prevents overall admission qualification.",
+    "cleanupElapsedMs": 883.7150669999974,
+    "independentCleanupPassed": true,
+    "exactOwnedBirths": 74,
+    "namedPorts": [
+      {
+        "name": "daemonPort",
+        "port": 45995,
+        "errnoName": "ECONNREFUSED"
+      },
+      {
+        "name": "expoPort",
+        "port": 41747,
+        "errnoName": "ECONNREFUSED"
+      },
+      {
+        "name": "cdpPort",
+        "port": 39253,
+        "errnoName": "ECONNREFUSED"
+      },
+      {
+        "name": "inspectorPort",
+        "port": 41117,
+        "errnoName": "ECONNREFUSED"
+      },
+      {
+        "name": "targetPort",
+        "port": 35253,
+        "errnoName": "ECONNREFUSED"
+      }
+    ]
+  },
+  "imageInspection": "failure.png inspected: actual app landing screen, no browser pane/menu; startup paint only",
+  "inputs": {
+    "before": {
+      "files": 14397,
+      "changed": []
+    },
+    "after": {
+      "files": 14397,
+      "changed": []
+    },
+    "menu13PatchSha256": "84864bdec95c5747c4b89f86396503c72470abe46e01ce6a1c57960f2edf2833",
+    "desktopDistManifestSha256": "e72546d32b1b2a3a0d8305a4836b28f9a188a5c47b858e897a28b41a9d17e142"
+  },
+  "runtimeRetry": "NOT AUTHORIZED; none performed",
+  "slot": "RELEASED after independent cleanup"
+}

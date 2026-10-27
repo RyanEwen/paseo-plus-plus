@@ -1,0 +1,2 @@
+{"stage":"browser-profile:write","status":"started","recordedAtUtc":"2026-10-14T19:25:34.880Z","timeoutMs":180000}
+{"stage":"browser-profile:write","status":"failed","recordedAtUtc":"2026-10-14T19:25:37.785Z","error":"Error: extension tabs.get did not share the selected browser's actual window identity"}

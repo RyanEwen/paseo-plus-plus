@@ -1,0 +1,511 @@
+{
+  "label": "receipt-ownership-first",
+  "startedAtUtc": "2026-10-15T03:07:26.780Z",
+  "measurements": [
+    {
+      "atUtc": "2026-10-15T03:07:27.410Z",
+      "incrementalAllocatedBytes": 28672,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 2374
+    },
+    {
+      "atUtc": "2026-10-15T03:07:28.896Z",
+      "incrementalAllocatedBytes": 2416640,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 813462
+    },
+    {
+      "atUtc": "2026-10-15T03:07:28.953Z",
+      "incrementalAllocatedBytes": 2420736,
+      "pngBytes": 0,
+      "pngCount": 0,
+      "logBytes": 813621
+    }
+  ],
+  "ownedBirths": [
+    {
+      "pid": 2035103,
+      "birth": "3950926",
+      "parent": 2034975,
+      "group": 2035103,
+      "session": 2035103,
+      "state": "R"
+    }
+  ],
+  "childLifecycles": [
+    {
+      "role": "controlled-node",
+      "identity": {
+        "pid": 2035103,
+        "birth": "3950926",
+        "parent": 2034975,
+        "group": 2035103,
+        "session": 2035103,
+        "state": "R"
+      },
+      "registeredMonotonicNs": "39509274828646",
+      "exit": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "39510877575954"
+      },
+      "close": {
+        "code": null,
+        "signal": "SIGTERM",
+        "atMonotonicNs": "39510883693910"
+      }
+    }
+  ],
+  "survivors": [],
+  "ports": [
+    {
+      "name": "diagnosticPort",
+      "port": 46257,
+      "refused": true,
+      "listenerBefore": {
+        "port": 46257,
+        "atMonotonicNs": "39510915889063",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      },
+      "observation": {
+        "outcome": "error",
+        "code": "ECONNREFUSED",
+        "errno": -111,
+        "syscall": "connect",
+        "message": "connect ECONNREFUSED 127.0.0.1:46257",
+        "startedMonotonicNs": "39510915938616",
+        "endedMonotonicNs": "39510916529526"
+      },
+      "listenerAfter": {
+        "port": 46257,
+        "atMonotonicNs": "39510918361679",
+        "listeners": [],
+        "processes": [],
+        "ownership": "absent",
+        "issues": [],
+        "descriptorChecks": []
+      }
+    }
+  ],
+  "inputsBefore": {
+    "files": 14499,
+    "changed": []
+  },
+  "readOnlySourceAllocatedBaselineBytes": 160559104,
+  "immutableDependencyPolicy": "Symlinked leaves are not copied or counted as new growth; exact inputs are frozen separately",
+  "runtimeRoot": "/tmp/pnm-TBulVL",
+  "shortAlias": null,
+  "runtimeLayout": "physical-short-directory",
+  "runtimeDirectoryIdentity": {
+    "dev": 2096,
+    "ino": 5450563
+  },
+  "diagnostic": null,
+  "budgetTelemetryValid": true,
+  "mode": "receipt-ownership",
+  "phase": "cleanup-complete",
+  "createdPorts": [
+    [
+      "diagnosticPort",
+      46257
+    ]
+  ],
+  "portOwnerAdmissions": [
+    {
+      "name": "diagnosticPort",
+      "port": 46257,
+      "identity": {
+        "pid": 2034975,
+        "birth": "3950831",
+        "parent": 2034974,
+        "group": 2034974,
+        "session": 2034973,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "57",
+          "inode": "7036720"
+        }
+      ],
+      "admittedMonotonicNs": "39509254368692"
+    }
+  ],
+  "diagnosticConnectionBeforeStop": {
+    "outcome": "connected",
+    "startedMonotonicNs": "39509258354946",
+    "endedMonotonicNs": "39509260564027"
+  },
+  "peakIncrementalBytes": 2420736,
+  "historicalReceiptProbe": {
+    "historicalBirths": 444,
+    "membersPerSnapshot": 445,
+    "snapshots": 20,
+    "oldJournalSnapshots": 5,
+    "journalBytes": 286512,
+    "snapshotBytes": 559189,
+    "repeatedCheckpoints": 10,
+    "scope": "Historical JSON only; no old PID is live process authority"
+  },
+  "portOwnershipPreRebind": {
+    "admitted": {
+      "name": "diagnosticPort",
+      "port": 46257,
+      "identity": {
+        "pid": 2034975,
+        "birth": "3950831",
+        "parent": 2034974,
+        "group": 2034974,
+        "session": 2034973,
+        "state": "R"
+      },
+      "descriptors": [
+        {
+          "fd": "57",
+          "inode": "7036720"
+        }
+      ],
+      "admittedMonotonicNs": "39509254368692"
+    },
+    "actual": {
+      "port": 46257,
+      "atMonotonicNs": "39510752885192",
+      "listeners": [
+        {
+          "address": "0100007F",
+          "inode": "7036720",
+          "ownedBy": [
+            {
+              "pid": 2034975,
+              "birth": "3950831",
+              "parent": 2034974,
+              "group": 2034974,
+              "session": 2034973,
+              "state": "R"
+            }
+          ]
+        }
+      ],
+      "processes": [
+        {
+          "expected": {
+            "pid": 2034975,
+            "birth": "3950831",
+            "parent": 2034974,
+            "group": 2034974,
+            "session": 2034973,
+            "state": "R"
+          },
+          "actual": {
+            "pid": 2034975,
+            "birth": "3950831",
+            "parent": 2034974,
+            "group": 2034974,
+            "session": 2034973,
+            "state": "R"
+          }
+        },
+        {
+          "expected": {
+            "pid": 2034975,
+            "birth": "3950831",
+            "parent": 2034974,
+            "group": 2034974,
+            "session": 2034973,
+            "state": "R"
+          },
+          "actual": {
+            "pid": 2034975,
+            "birth": "3950831",
+            "parent": 2034974,
+            "group": 2034974,
+            "session": 2034973,
+            "state": "R"
+          }
+        }
+      ],
+      "ownership": "owned",
+      "issues": [],
+      "descriptorChecks": [
+        {
+          "fd": "57",
+          "inode": "7036720",
+          "target": "socket:[7036720]"
+        }
+      ]
+    },
+    "denied": {
+      "port": 46257,
+      "atMonotonicNs": "39510752783374",
+      "listeners": [
+        {
+          "address": "0100007F",
+          "inode": "7036720",
+          "ownedBy": []
+        }
+      ],
+      "processes": [
+        {
+          "expected": {
+            "pid": 2034975,
+            "birth": "3950831",
+            "parent": 2034974,
+            "group": 2034974,
+            "session": 2034973,
+            "state": "R"
+          },
+          "actual": {
+            "pid": 2034975,
+            "birth": "3950831",
+            "parent": 2034974,
+            "group": 2034974,
+            "session": 2034973,
+            "state": "R"
+          }
+        },
+        {
+          "expected": {
+            "pid": 2034975,
+            "birth": "3950831",
+            "parent": 2034974,
+            "group": 2034974,
+            "session": 2034973,
+            "state": "R"
+          },
+          "actual": {
+            "pid": 2034975,
+            "birth": "3950831",
+            "parent": 2034974,
+            "group": 2034974,
+            "session": 2034973,
+            "state": "R"
+          }
+        }
+      ],
+      "ownership": "unknown",
+      "issues": [
+        {
+          "code": "EACCES",
+          "message": "Error: controlled descriptor read denied",
+          "path": "/proc/2034975/fd/57"
+        }
+      ],
+      "descriptorChecks": [
+        {
+          "fd": "57",
+          "inode": "7036720",
+          "error": {
+            "code": "EACCES",
+            "message": "Error: controlled descriptor read denied",
+            "path": "/proc/2034975/fd/57"
+          }
+        }
+      ]
+    },
+    "descriptorReads": 1
+  },
+  "portOwnershipRebind": {
+    "snapshot": {
+      "port": 46257,
+      "atMonotonicNs": "39510816185106",
+      "listeners": [
+        {
+          "address": "0100007F",
+          "inode": "7036820",
+          "ownedBy": []
+        }
+      ],
+      "processes": [],
+      "ownership": "unknown",
+      "issues": [
+        {
+          "message": "Listener inode differs from its admitted owner; foreign/rebound is unverified"
+        }
+      ],
+      "descriptorChecks": []
+    },
+    "forbiddenDescriptorReads": 0,
+    "connectionAttempted": false,
+    "signalAttempted": false,
+    "scope": "Actual fixture-owned same-process rebind; not a foreign host process"
+  },
+  "portOwnershipProbe": {
+    "actualOwnedBaseline": true,
+    "missingAdmissionUnknown": true,
+    "changedBirthUnknown": true,
+    "malformedDescriptorUnknown": true,
+    "injectedEaccesUnknown": true,
+    "reboundUnknown": true,
+    "descriptorReads": 1,
+    "forbiddenDescriptorReads": 0
+  },
+  "exitCode": 0,
+  "cleanupWindow": {
+    "startedMonotonicNs": "39510862130100",
+    "maxMs": 5000,
+    "endedMonotonicNs": "39511395201231",
+    "elapsedMs": 533.091073,
+    "exceeded": false
+  },
+  "finalizationSnapshots": [
+    {
+      "phase": "before-signals",
+      "atMonotonicNs": "39510869377825",
+      "ports": [
+        {
+          "port": 46257,
+          "atMonotonicNs": "39510869357683",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "7036820",
+              "ownedBy": []
+            }
+          ],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Listener inode differs from its admitted owner; foreign/rebound is unverified"
+            }
+          ],
+          "descriptorChecks": []
+        }
+      ]
+    },
+    {
+      "phase": "after-child-close",
+      "atMonotonicNs": "39510906651551",
+      "ports": [
+        {
+          "port": 46257,
+          "atMonotonicNs": "39510906634632",
+          "listeners": [
+            {
+              "address": "0100007F",
+              "inode": "7036820",
+              "ownedBy": []
+            }
+          ],
+          "processes": [],
+          "ownership": "unknown",
+          "issues": [
+            {
+              "message": "Listener inode differs from its admitted owner; foreign/rebound is unverified"
+            }
+          ],
+          "descriptorChecks": []
+        }
+      ]
+    },
+    {
+      "phase": "after-port-check",
+      "atMonotonicNs": "39510920262925",
+      "ports": [
+        {
+          "port": 46257,
+          "atMonotonicNs": "39510920257990",
+          "listeners": [],
+          "processes": [],
+          "ownership": "absent",
+          "issues": [],
+          "descriptorChecks": []
+        }
+      ]
+    }
+  ],
+  "authorityRemoved": true,
+  "displaySocketRemoved": true,
+  "aliasRemoved": true,
+  "profileRemoved": true,
+  "inputsAfter": {
+    "files": 14499,
+    "changed": []
+  },
+  "measurementScope": "One-second allocated-disk samples, 100ms process observations; subinterval peaks and short-lived births can be unobserved. No zero-peak inference.",
+  "cleanup": [
+    {
+      "name": "checkpoint-before-cleanup",
+      "startedMonotonicNs": "39510862180354",
+      "endedMonotonicNs": "39510867385068"
+    },
+    {
+      "name": "snapshot-before-signals",
+      "startedMonotonicNs": "39510867389902",
+      "endedMonotonicNs": "39510873122540"
+    },
+    {
+      "name": "birth-fenced-process-teardown",
+      "startedMonotonicNs": "39510873124655",
+      "endedMonotonicNs": "39510904585175"
+    },
+    {
+      "name": "actual-child-close-events",
+      "startedMonotonicNs": "39510904589707",
+      "endedMonotonicNs": "39510904703711"
+    },
+    {
+      "name": "child-event-receipts",
+      "startedMonotonicNs": "39510904705121",
+      "endedMonotonicNs": "39510904716300"
+    },
+    {
+      "name": "snapshot-after-child-close",
+      "startedMonotonicNs": "39510904717509",
+      "endedMonotonicNs": "39510912242885"
+    },
+    {
+      "name": "display-stop",
+      "startedMonotonicNs": "39510912246208",
+      "endedMonotonicNs": "39510912334840"
+    },
+    {
+      "name": "close-diagnostic-listener",
+      "startedMonotonicNs": "39510912336250",
+      "endedMonotonicNs": "39510912443111"
+    },
+    {
+      "name": "named-ports-closed",
+      "startedMonotonicNs": "39510912444320",
+      "endedMonotonicNs": "39510918379103"
+    },
+    {
+      "name": "snapshot-after-port-check",
+      "startedMonotonicNs": "39510918384039",
+      "endedMonotonicNs": "39510924224450"
+    },
+    {
+      "name": "display-auth-and-socket-gone",
+      "startedMonotonicNs": "39510924227371",
+      "endedMonotonicNs": "39510924287096"
+    },
+    {
+      "name": "remove-short-alias-and-private-profile",
+      "startedMonotonicNs": "39510924288305",
+      "endedMonotonicNs": "39510924460129"
+    },
+    {
+      "name": "close-owned-logs",
+      "startedMonotonicNs": "39510924461338",
+      "endedMonotonicNs": "39510924481884"
+    },
+    {
+      "name": "frozen-inputs-after",
+      "startedMonotonicNs": "39510924482589",
+      "endedMonotonicNs": "39511388042527"
+    },
+    {
+      "name": "final-ownership-checkpoint",
+      "startedMonotonicNs": "39511388076569",
+      "endedMonotonicNs": "39511395195087"
+    }
+  ],
+  "finishedAtUtc": "2026-10-15T03:07:29.482Z",
+  "budgetQualification": "observed samples only; finite coverage"
+}

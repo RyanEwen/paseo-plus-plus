@@ -1,0 +1,12 @@
+[
+  {
+    "alias": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/app/node_modules/react",
+    "target": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/node_modules/react",
+    "packageSha256": "8f3eb41d5562d73fd0b367319a8b7f03b36740f2dbd58214581307e0b5aa7a04"
+  },
+  {
+    "alias": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/app/node_modules/react-dom",
+    "target": "/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/node_modules/react-dom",
+    "packageSha256": "adf6bb7b4bf078406a677e0bb0123d002a5b706945c213e7abba2381fa1e991c"
+  }
+]

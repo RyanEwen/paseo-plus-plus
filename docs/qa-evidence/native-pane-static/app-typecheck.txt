@@ -1,0 +1,13 @@
+
+> @getpaseo/app@0.11.1 typecheck
+> tsgo --noEmit
+
+src/components/draggable-list.native.tsx(122,7): error TS2322: Type '{ testID: string | undefined; data: T[]; keyExtractor: (item: T, index: number) => string; renderItem: ({ item, drag, isActive, getIndex }: RenderItemParams<T>) => ReactElement<unknown, string | JSXElementConstructor<any>>; ... 16 more ...; refreshControl: Element | undefined; }' is not assignable to type 'IntrinsicAttributes & Omit<FlatListProps<T>, "activationDistance" | "animationConfig" | "autoscrollSpeed" | "autoscrollThreshold" | ... 22 more ... | "simultaneousHandlers"> & { ...; } & Partial<...> & { ...; }'.
+  Property 'dragGestureHostPresented' does not exist on type 'IntrinsicAttributes & Omit<FlatListProps<T>, "activationDistance" | "animationConfig" | "autoscrollSpeed" | "autoscrollThreshold" | ... 22 more ... | "simultaneousHandlers"> & { ...; } & Partial<...> & { ...; }'.
+npm error Lifecycle script `typecheck` failed with error:
+npm error code 2
+npm error path /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/app
+npm error workspace @getpaseo/app@0.11.1
+npm error location /home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/packages/app
+npm error command failed
+npm error command sh -c tsgo --noEmit

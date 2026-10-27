@@ -1,0 +1,1 @@
+PASS capture harness automation complete output=/home/rewen/.paseo-plus-plus/worktrees/3m44i0ag/bundled-chromium-browser/docs/qa-evidence/native-next/independent-page-zoom-oracle/runtime
