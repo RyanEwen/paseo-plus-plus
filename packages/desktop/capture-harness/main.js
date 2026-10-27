@@ -4,7 +4,17 @@ const http = require("node:http");
 const path = require("node:path");
 const { isDeepStrictEqual } = require("node:util");
 const { app, BrowserWindow, ipcMain, Menu, nativeImage, screen, session } = require("electron");
-const { adaptWebContents } = require("../dist/features/browser-automation/ipc.js");
+// The selected account-free probe admits fresh userData before production imports or partitions.
+let primitiveProbe = null;
+if (process.env.PASEO_CAPTURE_HARNESS_PROBE === "partner-center-compatibility") {
+  primitiveProbe = require("./partner-center-compatibility.js");
+} else if (process.env.PASEO_CAPTURE_HARNESS_PROBE) {
+  primitiveProbe = require("./extension-auth-primitives.js");
+}
+const primitiveAdmission = primitiveProbe?.admitOrExit(app);
+const adaptWebContents = primitiveProbe
+  ? null
+  : require("../dist/features/browser-automation/ipc.js").adaptWebContents;
 
 const ROOT = __dirname;
 const OUT_DIR = process.env.PASEO_CAPTURE_HARNESS_OUT_DIR || path.join(ROOT, "out");
@@ -4276,11 +4286,23 @@ app
   })
   .whenReady()
   .then(() => {
+    if (primitiveProbe) {
+      return primitiveProbe.run(primitiveAdmission, {
+        createInactiveHarnessWindow,
+        installHarnessWebviewGuards,
+        trackAttachedGuests,
+      });
+    }
     applyMacHarnessActivationPolicyBeforeWindows();
     return main();
   })
   .then(() => app.quit())
   .catch(async (error) => {
+    if (primitiveProbe) {
+      primitiveProbe.reportFatal();
+      app.exit(1);
+      return;
+    }
     console.error(error);
     try {
       await fsp.writeFile(

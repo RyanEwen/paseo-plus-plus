@@ -2,6 +2,7 @@
 import React, { useEffect, useRef } from "react";
 import { act, cleanup, render, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { DesktopNativeBrowserBridge } from "@/desktop/host";
 import { useWebOverlayPresentationLifetime } from "./overlay-presentation-lifetime";
 import { installWebOverlayPresentationGuard } from "./overlay-presentation";
 import { dispatchTopWebOverlayKeyDown, useWebOverlayRegistration } from "./overlay-root";
@@ -497,7 +498,10 @@ describe("native menu still lifetime", () => {
     const views = {
       prepareOverlay: vi.fn(async (_token: string) => [target]),
       commitOverlay: vi.fn(async (_input: { token: string; frames: (typeof target)[] }) => true),
-      captureOverlay: vi.fn(async () => frame as typeof frame | null),
+      captureOverlay: vi.fn(
+        async (_input: Parameters<DesktopNativeBrowserBridge["captureOverlay"]>[0]) =>
+          frame as typeof frame | null,
+      ),
       endOverlay: vi.fn(async (_token: string) => {}),
     };
     let receive!: (payload: unknown) => void;
@@ -777,6 +781,212 @@ describe("native menu still lifetime", () => {
       native.clearNativeBrowserOverlayFrames(target.browserId);
       finish(frame);
       expect(await second.ready).toBe(true);
+      expect(document.querySelector("img")).toBeNull();
+    } finally {
+      first.release();
+      second?.release();
+    }
+  });
+
+  it.each(["capture", "decode", "display"] as const)(
+    "ignores stale, equal and foreign invalidations during %s without poisoning the still",
+    async (phase) => {
+      const { presentation, views, frame, target, scope, decode, invalidate } =
+        await adapterFixture();
+      let finishCapture!: (value: typeof frame) => void;
+      let finishDecode!: () => void;
+      if (phase === "capture") {
+        views.captureOverlay.mockImplementationOnce(
+          () =>
+            new Promise((resolve) => {
+              finishCapture = resolve;
+            }),
+        );
+      }
+      if (phase === "decode") {
+        decode.mockImplementationOnce(
+          () =>
+            new Promise((resolve) => {
+              finishDecode = resolve;
+            }),
+        );
+      }
+      const lease = presentation.prepareWebOverlayPresentation(scope)!;
+      try {
+        if (phase === "capture") {
+          await vi.waitFor(() => expect(views.captureOverlay).toHaveBeenCalledOnce());
+        } else if (phase === "decode") {
+          await vi.waitFor(() => expect(decode).toHaveBeenCalledOnce());
+        } else {
+          expect(await lease.ready).toBe(true);
+        }
+        const staged = document.querySelector("img");
+        for (const event of [
+          { ...target, revision: target.revision - 1 },
+          { ...target },
+          { ...target, webContentsId: target.webContentsId + 1, revision: 100 },
+          { ...target, browserId: "another-browser", revision: 100 },
+        ]) {
+          invalidate(event);
+          expect(document.querySelector("img")).toBe(staged);
+        }
+        if (phase === "capture") finishCapture(frame);
+        if (phase === "decode") finishDecode();
+        expect(await lease.ready).toBe(true);
+        expect(document.querySelector("img")).not.toBeNull();
+        expect(views.commitOverlay.mock.calls[0]![0].frames).toEqual([target]);
+        expect(views.endOverlay).not.toHaveBeenCalled();
+      } finally {
+        lease.release();
+      }
+    },
+  );
+
+  it.each(["capture", "decode", "display"] as const)(
+    "retains genuine invalidation during %s after subsequent ignored events without releasing the lease",
+    async (phase) => {
+      const { presentation, views, frame, target, scope, decode, invalidate } =
+        await adapterFixture();
+      let finishCapture!: (value: typeof frame) => void;
+      let finishDecode!: () => void;
+      if (phase === "capture") {
+        views.captureOverlay.mockImplementationOnce(
+          () =>
+            new Promise((resolve) => {
+              finishCapture = resolve;
+            }),
+        );
+      }
+      if (phase === "decode") {
+        decode.mockImplementationOnce(
+          () =>
+            new Promise((resolve) => {
+              finishDecode = resolve;
+            }),
+        );
+      }
+      const lease = presentation.prepareWebOverlayPresentation(scope)!;
+      try {
+        if (phase === "capture") {
+          await vi.waitFor(() => expect(views.captureOverlay).toHaveBeenCalledOnce());
+        } else if (phase === "decode") {
+          await vi.waitFor(() => expect(decode).toHaveBeenCalledOnce());
+        } else {
+          expect(await lease.ready).toBe(true);
+        }
+        invalidate({ ...target, revision: target.revision + 1 });
+        invalidate({ ...target, revision: target.revision - 1 });
+        invalidate(target);
+        invalidate({ ...target, webContentsId: target.webContentsId + 1, revision: 100 });
+        expect(document.querySelector("img")).toBeNull();
+        if (phase === "capture") finishCapture(frame);
+        if (phase === "decode") finishDecode();
+        expect(await lease.ready).toBe(true);
+        expect(document.querySelector("img")).toBeNull();
+        if (phase !== "display") {
+          expect(views.commitOverlay.mock.calls[0]![0].frames).toEqual([]);
+        }
+        expect(views.endOverlay).not.toHaveBeenCalled();
+      } finally {
+        lease.release();
+      }
+    },
+  );
+
+  it("keeps local invalidation before prepare targets arrive despite ignored remote events", async () => {
+    const { presentation, native, views, target, scope, invalidate } = await adapterFixture();
+    let complete!: (targets: (typeof target)[]) => void;
+    views.prepareOverlay.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          complete = resolve;
+        }),
+    );
+    const lease = presentation.prepareWebOverlayPresentation(scope)!;
+    try {
+      native.clearNativeBrowserOverlayFrames(target.browserId);
+      invalidate(target);
+      complete([target]);
+      expect(await lease.ready).toBe(true);
+      expect(document.querySelector("img")).toBeNull();
+      expect(views.commitOverlay.mock.calls[0]![0].frames).toEqual([]);
+      expect(views.endOverlay).not.toHaveBeenCalled();
+    } finally {
+      lease.release();
+    }
+  });
+
+  it("records all targets before a capture can invalidate a different browser", async () => {
+    const { presentation, views, frame, target, scope, invalidate } = await adapterFixture();
+    const otherTarget = { browserId: "second-page", webContentsId: 456, revision: 7 };
+    const otherFrame = { ...frame, ...otherTarget };
+    views.prepareOverlay.mockResolvedValueOnce([target, otherTarget]);
+    views.captureOverlay.mockImplementation(async (input) => {
+      if (input.browserId === target.browserId) {
+        invalidate({ ...otherTarget, revision: otherTarget.revision + 1 });
+        return frame;
+      }
+      return otherFrame;
+    });
+    const lease = presentation.prepareWebOverlayPresentation(scope)!;
+    try {
+      expect(await lease.ready).toBe(true);
+      expect(views.captureOverlay).toHaveBeenCalledTimes(2);
+      expect(document.querySelectorAll("img")).toHaveLength(1);
+      expect(views.commitOverlay.mock.calls[0]![0].frames).toEqual([target]);
+      invalidate({ ...otherTarget, revision: otherTarget.revision + 2 });
+      expect(document.querySelectorAll("img")).toHaveLength(1);
+      invalidate({ ...target, revision: target.revision + 1 });
+      expect(document.querySelector("img")).toBeNull();
+      expect(views.endOverlay).not.toHaveBeenCalled();
+    } finally {
+      lease.release();
+    }
+  });
+
+  it("does not replace original target revisions with a nested prepare response", async () => {
+    const { presentation, views, target, scope, invalidate } = await adapterFixture();
+    const first = presentation.prepareWebOverlayPresentation(scope)!;
+    const nestedScope = document.createElement("div");
+    document.body.append(nestedScope);
+    let second: typeof first | undefined;
+    try {
+      expect(await first.ready).toBe(true);
+      views.prepareOverlay.mockResolvedValueOnce([{ ...target, revision: 99 }]);
+      second = presentation.prepareWebOverlayPresentation(nestedScope)!;
+      expect(await second.ready).toBe(true);
+      expect(views.captureOverlay).toHaveBeenCalledOnce();
+      invalidate({ ...target, revision: target.revision + 1 });
+      expect(document.querySelector("img")).toBeNull();
+      expect(views.endOverlay).not.toHaveBeenCalled();
+      first.release();
+      expect(views.endOverlay).not.toHaveBeenCalled();
+    } finally {
+      first.release();
+      second?.release();
+    }
+  });
+
+  it("isolates a fresh overlap from old poison and an old contents identity", async () => {
+    const { presentation, views, frame, target, scope, invalidate } = await adapterFixture();
+    const first = presentation.prepareWebOverlayPresentation(scope)!;
+    let second: typeof first | undefined;
+    try {
+      expect(await first.ready).toBe(true);
+      invalidate({ ...target, revision: target.revision + 1 });
+      first.release();
+      const replacement = { ...target, webContentsId: 456, revision: 0 };
+      views.prepareOverlay.mockResolvedValueOnce([replacement]);
+      views.captureOverlay.mockResolvedValueOnce({ ...frame, ...replacement });
+      second = presentation.prepareWebOverlayPresentation(scope)!;
+      expect(await second.ready).toBe(true);
+      const currentImage = document.querySelector("img");
+      expect(currentImage).not.toBeNull();
+      invalidate({ ...target, revision: 100 });
+      invalidate(replacement);
+      expect(document.querySelector("img")).toBe(currentImage);
+      expect(views.commitOverlay.mock.calls[1]![0].frames).toEqual([replacement]);
+      invalidate({ ...replacement, revision: 1 });
       expect(document.querySelector("img")).toBeNull();
     } finally {
       first.release();
