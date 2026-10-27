@@ -1,3 +1,4 @@
+import { WorkspaceNotificationReceipts } from "./notifications/workspace-receipts.js";
 import type { AttachmentStore } from "./attachments/store.js";
 import { AppSettingsStore } from "./app-settings/index.js";
 import {
@@ -570,6 +571,7 @@ export class VoiceAssistantWebSocketServer {
   private readonly creationService: CreationService;
   private readonly projectRegistry: ProjectRegistry;
   private readonly workspaceRegistry: WorkspaceRegistry;
+  private readonly notificationReceipts: WorkspaceNotificationReceipts;
   private readonly workspaceLabelService: WorkspaceLabelService | null;
   private readonly scheduleService: ScheduleService;
   private readonly checkoutDiffManager: CheckoutDiffManager;
@@ -750,6 +752,24 @@ export class VoiceAssistantWebSocketServer {
     );
     this.projectRegistry = projectRegistry ?? createNoopProjectRegistry();
     this.workspaceRegistry = workspaceRegistry ?? createNoopWorkspaceRegistry();
+    this.notificationReceipts = new WorkspaceNotificationReceipts(
+      this.workspaceRegistry,
+      async (workspaceId) => {
+        await Promise.all(
+          this.listSessions().map(async (session) => {
+            try {
+              await session.emitWorkspaceUpdatesForExternalWorkspaceIds([workspaceId]);
+            } catch (error) {
+              // The receipt is already durable. A failed subscriber catches up from its next snapshot.
+              this.logger.warn(
+                { error, workspaceId },
+                "Could not publish notification receipts to a session",
+              );
+            }
+          }),
+        );
+      },
+    );
     this.workspaceLabelService = workspaceLabelService ?? null;
     const requiredServices = requireWebSocketServices({
       scheduleService,
@@ -1608,6 +1628,20 @@ export class VoiceAssistantWebSocketServer {
         );
       },
       publishScriptStatusUpdate: (message) => this.publishScriptStatusUpdate(message),
+      publishStoredAgentAttentionCleared: async (record, workspaceId) => {
+        await Promise.all(
+          this.listSessions().map(async (session) => {
+            try {
+              await session.forwardStoredAgentAttentionCleared(record, workspaceId);
+            } catch (error) {
+              this.logger.warn(
+                { error, workspaceId },
+                "Could not publish stored attention clear to a session",
+              );
+            }
+          }),
+        );
+      },
       downloadTokenStore: this.downloadTokenStore,
       pushNotifications: this.pushNotifications,
       paseoHome: this.paseoHome,
@@ -1628,6 +1662,7 @@ export class VoiceAssistantWebSocketServer {
       workspaceAutoName: this.workspaceAutoName,
       daemonConfigStore: this.daemonConfigStore,
       appSettingsStore: this.appSettingsStore,
+      notificationReceipts: this.notificationReceipts,
       pluginRuntime: this.pluginRuntime,
       orchestrationSkills: this.orchestrationSkills,
       mcpBaseUrl: this.mcpBaseUrl,
@@ -2096,6 +2131,8 @@ export class VoiceAssistantWebSocketServer {
         // COMPAT(workspacePinning): added in v0.1.107, remove gate after 2027-01-12.
         workspacePinning: true,
         projectWorkspacePinning: true,
+        // COMPAT(workspaceNotificationReceipts): added after v0.12.0-beta.3; retain advertisement after removing the client gate.
+        workspaceNotificationReceipts: true,
         // COMPAT(workspaceMarkUnread): added in v0.5.0, remove after 2027-08-20.
         workspaceMarkUnread: true,
         // COMPAT(hubRelationship): added in v0.1.X, drop the gate when floor >= v0.1.X.
@@ -2819,6 +2856,14 @@ export class VoiceAssistantWebSocketServer {
     if (!agent?.workspaceId) {
       return;
     }
+    const observedAttention = agent.attention.requiresAttention
+      ? { agentId: agent.id, timestamp: agent.attention.attentionTimestamp.toISOString() }
+      : undefined;
+    // Reserve in callback order before message preparation can let a later event overtake this one.
+    const notificationSequence = await this.notificationReceipts.issue(
+      agent.workspaceId,
+      observedAttention,
+    );
     const clientEntries: Array<{
       ws: WebSocketLike;
       state: ClientPresenceState;
@@ -2853,6 +2898,11 @@ export class VoiceAssistantWebSocketServer {
       assistantMessage,
       permissionRequest: findLatestPermissionRequest(agent.pendingPermissions),
     });
+
+    if (notificationSequence !== undefined) {
+      notification.data.notificationSequence = notificationSequence;
+      if (observedAttention) notification.data.attentionTimestamp = observedAttention.timestamp;
+    }
 
     const plan = computeNotificationPlan({
       allStates,
@@ -2961,6 +3011,9 @@ export class VoiceAssistantWebSocketServer {
     const allStates = notificationEntries.map((e) => e.state);
     const nowMs = Date.now();
     const workspaceId = params.workspaceId;
+    const notificationSequence = workspaceId
+      ? await this.notificationReceipts.issue(workspaceId)
+      : undefined;
 
     const plan = computeNotificationPlan({
       allStates,
@@ -2986,6 +3039,7 @@ export class VoiceAssistantWebSocketServer {
           data: {
             serverId: this.serverId,
             terminalId: params.terminalId,
+            ...(notificationSequence !== undefined ? { notificationSequence } : {}),
             cwd: params.cwd,
             ...(workspaceId ? { workspaceId } : {}),
           },
@@ -3007,6 +3061,7 @@ export class VoiceAssistantWebSocketServer {
         payload: {
           serverId: this.serverId,
           terminalId: params.terminalId,
+          ...(notificationSequence !== undefined ? { notificationSequence } : {}),
           cwd: params.cwd,
           ...(workspaceId ? { workspaceId } : {}),
           reason: params.reason,

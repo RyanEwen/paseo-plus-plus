@@ -1,5 +1,6 @@
-import { createAgentMessageDeliveryStub } from "./test-utils/session-stubs.js";
+import { WorkspaceNotificationReceipts } from "./notifications/workspace-receipts.js";
 import {
+  createAgentMessageDeliveryStub,
   createMessageReceiptsStub,
   createTestCreationService,
 } from "./test-utils/session-stubs.js";
@@ -108,6 +109,7 @@ afterEach(async () => {
 });
 
 interface SessionTestAccess {
+  forwardStoredAgentAttentionCleared(record: StoredAgentRecord, workspaceId: string): Promise<void>;
   projectRegistry: {
     list(...args: unknown[]): Promise<unknown[]>;
     archive(projectId: string, archivedAt: string): Promise<void>;
@@ -559,6 +561,8 @@ function createSessionForWorkspaceTests(
     appVersion?: string | null;
     onMessage?: (message: SessionOutboundMessage) => void;
     onWorkspaceRecovered?: SessionOptions["onWorkspaceRecovered"];
+    publishStoredAgentAttentionCleared?: SessionOptions["publishStoredAgentAttentionCleared"];
+    notificationReceipts?: SessionOptions["notificationReceipts"];
     workspaceGitService?: ReturnType<typeof createNoopWorkspaceGitService>;
     terminalManager?: TerminalManager | null;
     agentManager?: { [K in keyof SessionOptions["agentManager"]]?: unknown };
@@ -655,6 +659,8 @@ function createSessionForWorkspaceTests(
       appVersion: options.appVersion ?? null,
       onMessage: options.onMessage ?? vi.fn(),
       onWorkspaceRecovered: options.onWorkspaceRecovered,
+      publishStoredAgentAttentionCleared: options.publishStoredAgentAttentionCleared,
+      notificationReceipts: options.notificationReceipts,
       logger: asSessionLogger(logger),
       downloadTokenStore: asDownloadTokenStore(),
       pushNotifications: asPushNotifications(),
@@ -1702,7 +1708,7 @@ test("archive emits an authoritative agent_update upsert for subscribed clients"
   });
 });
 
-test("workspace clear attention clears stored-only agents and responds", async () => {
+test("workspace clear attention broadcasts stored-only agents to a sibling session", async () => {
   const emitted: SessionOutboundMessage[] = [];
   const workspace = createPersistedWorkspaceRecord({
     workspaceId: REPO_CWD,
@@ -1723,12 +1729,23 @@ test("workspace clear attention clears stored-only agents and responds", async (
   });
   let storedRecord = makeStoredAgent({
     id: "stored-agent-1",
+    workspaceId: workspace.workspaceId,
     cwd: REPO_CWD,
     updatedAt: "2026-03-30T15:00:00.000Z",
     requiresAttention: true,
     attentionReason: "finished",
   });
-  const session = createSessionForWorkspaceTests({ onMessage: (message) => emitted.push(message) });
+  const peerMessages: SessionOutboundMessage[] = [];
+  const peer = createSessionForWorkspaceTests({
+    onMessage: (message) => peerMessages.push(message),
+  });
+  const session = createSessionForWorkspaceTests({
+    onMessage: (message) => emitted.push(message),
+    publishStoredAgentAttentionCleared: async (record, workspaceId) => {
+      await session.forwardStoredAgentAttentionCleared(record, workspaceId);
+      await peer.forwardStoredAgentAttentionCleared(record, workspaceId);
+    },
+  });
 
   session.workspaceRegistry.list = async () => [workspace];
   session.workspaceRegistry.get = async (id: string) =>
@@ -1752,6 +1769,14 @@ test("workspace clear attention clears stored-only agents and responds", async (
     }),
   ];
 
+  peer.workspaceRegistry.get = session.workspaceRegistry.get;
+  peer.workspaceRegistry.list = session.workspaceRegistry.list;
+  peer.projectRegistry.get = session.projectRegistry.get;
+  peer.projectRegistry.list = session.projectRegistry.list;
+  peer.agentStorage.get = session.agentStorage.get;
+  await activateAgentUpdatesSubscription(session, "clear-attention-subscription", {});
+  await activateAgentUpdatesSubscription(peer, "peer-clear-attention-subscription", {});
+
   await session.handleMessage({
     type: "workspace.clear_attention.request",
     workspaceId: workspace.workspaceId,
@@ -1768,6 +1793,11 @@ test("workspace clear attention clears stored-only agents and responds", async (
     success: true,
     error: null,
   });
+  const peerUpdate = findByType(peerMessages, "agent_update");
+  expect(peerUpdate.payload.kind).toBe("upsert");
+  if (peerUpdate.payload.kind === "upsert") {
+    expect(peerUpdate.payload.agent.requiresAttention).toBe(false);
+  }
   const agentUpdate = findByType(emitted, "agent_update");
   expect(agentUpdate.payload.kind).toBe("upsert");
   if (agentUpdate.payload.kind === "upsert") {
@@ -9769,3 +9799,129 @@ test.each(["failed", "blocked"] as const)(
     expect(findByType(emitted, "fetch_workspaces_response")!.payload.entries).toEqual([]);
   },
 );
+
+test("workspace notification receipts persist event frontiers and publish committed snapshots", async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), "paseo-workspace-receipts-"));
+  try {
+    const file = path.join(directory, "workspaces.json");
+    const registry = new FileBackedWorkspaceRegistry(file, createTestLogger());
+    await registry.upsert(
+      createPersistedWorkspaceRecord({
+        workspaceId: "receipt-workspace",
+        projectId: "project",
+        cwd: directory,
+        kind: "directory",
+        displayName: "Receipts",
+        createdAt: "2026-10-21T12:00:00.000Z",
+        updatedAt: "2026-10-21T12:00:00.000Z",
+      }),
+    );
+    const published: number[] = [];
+    const receipts = new WorkspaceNotificationReceipts(registry, async (id) => {
+      published.push((await registry.get(id))!.notificationReceipts!.latestSequence);
+    });
+    expect(
+      await receipts.issue("receipt-workspace", { agentId: "agent", timestamp: "observed" }),
+    ).toBe(1);
+    expect(await receipts.issue("receipt-workspace")).toBe(2);
+    await receipts.acknowledge("receipt-workspace", {
+      kind: "event",
+      acknowledgementId: "swipe",
+      sequence: 2,
+      attention: [],
+    });
+    const restarted = new FileBackedWorkspaceRegistry(file, createTestLogger());
+    expect((await restarted.get("receipt-workspace"))?.notificationReceipts).toMatchObject({
+      latestSequence: 2,
+      acknowledgedThrough: 0,
+      dismissedSequences: [2],
+    });
+    await receipts.acknowledge("receipt-workspace", {
+      kind: "workspace",
+      acknowledgementId: "open",
+      throughSequence: 1,
+      attention: [],
+    });
+    expect((await registry.get("receipt-workspace"))?.notificationReceipts).toMatchObject({
+      latestSequence: 2,
+      acknowledgedThrough: 2,
+      dismissedSequences: [],
+      lastWorkspaceReadId: "open",
+    });
+    await expect(
+      receipts.acknowledge("receipt-workspace", {
+        kind: "event",
+        acknowledgementId: "future",
+        sequence: 3,
+        attention: [],
+      }),
+    ).rejects.toThrow("Unknown notification sequence");
+    expect(published).toEqual([1, 2, 2, 2]);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("workspace notification acknowledgement rejects a future boundary before clearing attention", async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), "paseo-workspace-receipt-boundary-"));
+  try {
+    const registry = new FileBackedWorkspaceRegistry(
+      path.join(directory, "workspaces.json"),
+      createTestLogger(),
+    );
+    await registry.upsert(
+      createPersistedWorkspaceRecord({
+        workspaceId: "receipt-workspace",
+        projectId: "project",
+        cwd: directory,
+        kind: "directory",
+        displayName: "Receipts",
+        createdAt: "2026-10-21T12:00:00.000Z",
+        updatedAt: "2026-10-21T12:00:00.000Z",
+      }),
+    );
+    const receipts = new WorkspaceNotificationReceipts(registry, async () => {});
+    await receipts.issue("receipt-workspace");
+    const messages: SessionOutboundMessage[] = [];
+    const clearAgentAttention = vi.fn(async () => {});
+    const session = createSessionForWorkspaceTests({
+      workspaceRegistry: registry,
+      notificationReceipts: receipts,
+      onMessage: (message) => messages.push(message),
+      agentManager: { clearAgentAttention },
+    });
+    session.listAgentPayloads = async () => [
+      makeAgent({
+        id: "new-attention",
+        cwd: directory,
+        workspaceId: "receipt-workspace",
+        status: "idle",
+        updatedAt: "2026-10-21T12:00:00.000Z",
+        requiresAttention: true,
+        attentionReason: "finished",
+        attentionTimestamp: "2026-10-21T12:00:00.000Z",
+      }),
+    ];
+    await session.handleMessage({
+      type: "workspace.clear_attention.request",
+      workspaceId: "receipt-workspace",
+      requestId: "future",
+      notification: {
+        kind: "workspace",
+        acknowledgementId: "future-open",
+        throughSequence: 2,
+        attention: [],
+      },
+    });
+    expect(clearAgentAttention).not.toHaveBeenCalled();
+    expect(findByType(messages, "workspace.clear_attention.response").payload).toMatchObject({
+      success: false,
+      error: "Unknown notification sequence",
+    });
+    expect(
+      (await registry.get("receipt-workspace"))?.notificationReceipts?.acknowledgedThrough,
+    ).toBe(0);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

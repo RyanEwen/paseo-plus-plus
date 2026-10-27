@@ -155,6 +155,35 @@ export class AgentStorage {
     await this.queueRecordWrite(record);
   }
 
+  /** Clear only the observed attention event inside the existing per-agent write queue. */
+  async clearAttentionIfUnchanged(
+    agentId: string,
+    timestamp: string,
+  ): Promise<StoredAgentRecord | null> {
+    await this.load();
+    let changed: StoredAgentRecord | null = null;
+    await this.queueRecordMutation(agentId, (current) => {
+      if (!current) throw new Error(`Agent not found: ${agentId}`);
+      if (
+        !current.requiresAttention ||
+        current.attentionTimestamp !== timestamp ||
+        current.attentionReason === "permission" ||
+        current.archivedAt ||
+        current.internal
+      )
+        return current;
+      changed = {
+        ...current,
+        updatedAt: new Date().toISOString(),
+        requiresAttention: false,
+        attentionReason: null,
+        attentionTimestamp: null,
+      };
+      return changed;
+    });
+    return changed;
+  }
+
   private queueRecordWrite(record: StoredAgentRecord): Promise<void> {
     return this.queueRecordMutation(record.id, () => record);
   }

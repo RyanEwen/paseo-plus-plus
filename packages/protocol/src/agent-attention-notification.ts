@@ -6,6 +6,8 @@ export interface AgentAttentionNotificationData {
   [key: string]: unknown;
   serverId: string;
   workspaceId?: string;
+  notificationSequence?: number;
+  attentionTimestamp?: string;
   agentId: string;
   reason: AgentAttentionReason;
 }

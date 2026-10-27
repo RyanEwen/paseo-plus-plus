@@ -148,6 +148,66 @@ describe("AgentStorage", () => {
     rmSync(tmpDir, { recursive: true, force: true });
   });
 
+  test("clearAttentionIfUnchanged preserves a newer event and permission attention", async () => {
+    const oldTimestamp = "2026-10-21T12:00:00.000Z";
+    const newTimestamp = "2026-10-21T12:00:01.000Z";
+    await storage.applySnapshot(
+      createManagedAgent({
+        id: "receipt-agent",
+        lifecycle: "idle",
+        attention: {
+          requiresAttention: true,
+          attentionReason: "finished",
+          attentionTimestamp: new Date(newTimestamp),
+        },
+      }),
+    );
+    expect(await storage.clearAttentionIfUnchanged("receipt-agent", oldTimestamp)).toBeNull();
+    expect((await storage.get("receipt-agent"))?.attentionTimestamp).toBe(newTimestamp);
+    await storage.applySnapshot(
+      createManagedAgent({
+        id: "receipt-agent",
+        lifecycle: "idle",
+        attention: {
+          requiresAttention: true,
+          attentionReason: "permission",
+          attentionTimestamp: new Date(newTimestamp),
+        },
+      }),
+    );
+    expect(await storage.clearAttentionIfUnchanged("receipt-agent", newTimestamp)).toBeNull();
+    expect((await storage.get("receipt-agent"))?.requiresAttention).toBe(true);
+  });
+
+  test("clearAttentionIfUnchanged serializes with a newer stored write", async () => {
+    const timestamp = "2026-10-21T12:00:00.000Z";
+    await storage.applySnapshot(
+      createManagedAgent({
+        id: "receipt-agent",
+        lifecycle: "idle",
+        attention: {
+          requiresAttention: true,
+          attentionReason: "finished",
+          attentionTimestamp: new Date(timestamp),
+        },
+      }),
+    );
+    const current = await storage.get("receipt-agent");
+    if (!current) throw new Error("Missing receipt agent");
+    const newerTimestamp = "2026-10-21T12:00:01.000Z";
+    const write = storage.upsert({ ...current, attentionTimestamp: newerTimestamp });
+    const clear = storage.clearAttentionIfUnchanged("receipt-agent", timestamp);
+    await write;
+    expect(await clear).toBeNull();
+    expect((await storage.get("receipt-agent"))?.attentionTimestamp).toBe(newerTimestamp);
+    expect(
+      (await storage.clearAttentionIfUnchanged("receipt-agent", newerTimestamp))?.requiresAttention,
+    ).toBe(false);
+    expect(
+      (await new AgentStorage(storagePath, logger).get("receipt-agent"))?.requiresAttention,
+    ).toBe(false);
+  });
+
   test("applySnapshot persists configs and snapshot metadata", async () => {
     await storage.applySnapshot(
       createManagedAgent({

@@ -1,3 +1,4 @@
+import type { WorkspaceNotificationReceipts } from "@getpaseo/protocol/notification-receipts";
 import equal from "fast-deep-equal";
 import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
@@ -103,6 +104,7 @@ export interface Agent {
 }
 
 export interface WorkspaceDescriptor {
+  notificationReceipts?: WorkspaceNotificationReceipts;
   id: string;
   projectId: string;
   projectDisplayName: string;
@@ -140,6 +142,7 @@ export function normalizeWorkspaceDescriptor(
       ? new Date(statusEnteredAtRaw)
       : null;
   return {
+    notificationReceipts: payload.notificationReceipts,
     id: normalizeWorkspaceOpaqueId(payload.id) ?? payload.id,
     projectId: payload.projectId,
     projectDisplayName: payload.projectDisplayName,

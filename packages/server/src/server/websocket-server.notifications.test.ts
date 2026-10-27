@@ -1,3 +1,5 @@
+import { NotificationReceipts } from "@getpaseo/protocol/notification-receipts";
+import { WorkspaceNotificationReceipts } from "./notifications/workspace-receipts.js";
 import { SessionDelivery } from "./session/owned-subscriptions/index.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Server as HTTPServer } from "http";
@@ -62,6 +64,7 @@ interface WebSocketServerInternals {
     reason: string;
     preview?: string;
     providerId?: string;
+    provider?: string;
     timestamp?: string;
   }): Promise<void>;
 }
@@ -101,7 +104,12 @@ function createServer(
   const agentManager = {
     subscribe: vi.fn(() => () => {}),
     setAgentAttentionCallback: vi.fn(),
-    getAgent: vi.fn(() => ({ workspaceId: WORKSPACE_ID, pendingPermissions: new Map() })),
+    getAgent: vi.fn(() => ({
+      id: "agent-1",
+      workspaceId: WORKSPACE_ID,
+      pendingPermissions: new Map(),
+      attention: { requiresAttention: false },
+    })),
     getLastAssistantMessage: vi.fn(async () => null),
     getMetricsSnapshot: vi.fn(() => ({
       total: 0,
@@ -236,6 +244,112 @@ function readAttentionRequiredMessage(ws: ReturnType<typeof createOpenSocket>) {
 }
 
 describe("VoiceAssistantWebSocketServer notification payloads", () => {
+  it("reserves attention receipts before overlapping message preparation finishes out of order", async () => {
+    const directory = await mkdtemp(join(tmpdir(), "paseo-notification-overlap-"));
+    let releaseFirst!: () => void;
+    let signalFirstRead!: () => void;
+    const firstPreparation = new Promise<void>((resolve) => {
+      releaseFirst = resolve;
+    });
+    const firstReadStarted = new Promise<void>((resolve) => {
+      signalFirstRead = resolve;
+    });
+    try {
+      const logger = createStub<pino.Logger>(createLogger());
+      const projects = new FileBackedProjectRegistry(join(directory, "projects.json"), logger);
+      const workspaces = new FileBackedWorkspaceRegistry(
+        join(directory, "workspaces.json"),
+        logger,
+      );
+      const firstTimestamp = "2026-10-21T12:00:00.000Z";
+      const secondTimestamp = "2026-10-21T12:00:01.000Z";
+      await workspaces.upsert(
+        createPersistedWorkspaceRecord({
+          workspaceId: WORKSPACE_ID,
+          projectId: "project-1",
+          cwd: directory,
+          kind: "directory",
+          displayName: "Overlap",
+          createdAt: firstTimestamp,
+          updatedAt: firstTimestamp,
+        }),
+      );
+      const agent = {
+        id: "agent-1",
+        workspaceId: WORKSPACE_ID,
+        pendingPermissions: new Map(),
+        attention: { requiresAttention: true, attentionTimestamp: new Date(firstTimestamp) },
+      };
+      let messageReads = 0;
+      const { server, pushNotifications } = createServer(
+        {
+          getAgent: () => agent,
+          getLastAssistantMessage: async () => {
+            messageReads++;
+            if (messageReads === 1) {
+              signalFirstRead();
+              await firstPreparation;
+              return "Earlier completion";
+            }
+            return "Later completion";
+          },
+        },
+        { projects, workspaces },
+      );
+      const broadcaster = asInternals<WebSocketServerInternals>(server);
+      const earlier = broadcaster.broadcastAgentAttention({
+        agentId: agent.id,
+        reason: "finished",
+        provider: "codex",
+      });
+      await firstReadStarted;
+      agent.attention = { requiresAttention: true, attentionTimestamp: new Date(secondTimestamp) };
+      await broadcaster.broadcastAgentAttention({
+        agentId: agent.id,
+        reason: "finished",
+        provider: "codex",
+      });
+      releaseFirst();
+      await earlier;
+
+      // Preparation finishes B then A, while receipt identity stays in original callback order.
+      expect(
+        pushNotifications.sent.map((notification) => ({
+          sequence: notification.data?.notificationSequence,
+          timestamp: notification.data?.attentionTimestamp,
+        })),
+      ).toEqual([
+        { sequence: 2, timestamp: secondTimestamp },
+        { sequence: 1, timestamp: firstTimestamp },
+      ]);
+      const stored = await workspaces.get(WORKSPACE_ID);
+      expect(stored?.notificationReceipts?.attentionEvents?.[agent.id]).toEqual({
+        sequence: 2,
+        timestamp: secondTimestamp,
+      });
+      const receipts = new WorkspaceNotificationReceipts(workspaces, async () => {});
+      await receipts.acknowledge(WORKSPACE_ID, {
+        kind: "workspace",
+        acknowledgementId: "opened-before-second",
+        observedReadId: null,
+        throughSequence: 1,
+        attention: [{ agentId: agent.id, timestamp: firstTimestamp }],
+      });
+      const acknowledged = new NotificationReceipts(
+        (await workspaces.get(WORKSPACE_ID))?.notificationReceipts,
+      );
+      expect(acknowledged.includes(1)).toBe(true);
+      expect(acknowledged.includes(2)).toBe(false);
+      expect(acknowledged.snapshot().attentionEvents?.[agent.id]).toEqual({
+        sequence: 2,
+        timestamp: secondTimestamp,
+      });
+    } finally {
+      releaseFirst();
+      await rm(directory, { recursive: true, force: true });
+    }
+  });
+
   it("uses renamed workspace and project records for push and desktop recipients", async () => {
     const directory = await mkdtemp(join(tmpdir(), "paseo-notification-context-"));
     try {
