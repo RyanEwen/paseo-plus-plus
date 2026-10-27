@@ -21,6 +21,7 @@ interface Registration {
 interface Overlap {
   readonly token: string;
   readonly registrations: Set<Registration>;
+  readonly targets: Map<string, DesktopNativeBrowserOverlayTarget>;
   readonly invalidated: Set<string>;
   readonly placeholders: Set<Placeholder>;
   references: number;
@@ -64,6 +65,9 @@ export function createNativeOverlayPresentation(views: DesktopNativeBrowserBridg
       endNative(overlap);
       return;
     }
+    // A capture can synchronously deliver an invalidation for another target.
+    // Fix the entire original target set before starting any captures.
+    for (const target of targets) overlap.targets.set(target.browserId, { ...target });
     await Promise.all(targets.map((target) => prepareFrame(views, overlap, target)));
   }
 
@@ -136,6 +140,7 @@ export function createNativeOverlayPresentation(views: DesktopNativeBrowserBridg
       overlap = {
         token: crypto.randomUUID(),
         registrations: new Set(),
+        targets: new Map(),
         invalidated: new Set(),
         placeholders: new Set(),
         references: 0,
@@ -189,7 +194,16 @@ export function createNativeOverlayPresentation(views: DesktopNativeBrowserBridg
     }
   }
 
-  return { acquire, invalidate };
+  function invalidateTarget(target: DesktopNativeBrowserOverlayTarget): void {
+    if (!isWeb || !current) return;
+    const captured = current.targets.get(target.browserId);
+    if (!captured) return;
+    const sameContents = captured.webContentsId === target.webContentsId;
+    const newerRevision = captured.revision < target.revision;
+    if (sameContents && newerRevision) invalidate(target.browserId);
+  }
+
+  return { acquire, invalidate, invalidateTarget };
 }
 
 /** Hide acknowledgement is separately bounded; rejection never means blank admission. */

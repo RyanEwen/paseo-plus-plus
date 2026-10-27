@@ -37,7 +37,7 @@ export function ensureNativeBrowserOverlayProtection(): void {
           !Number.isInteger(target.revision)
         )
           return;
-        clearNativeBrowserOverlayFrames(target.browserId);
+        presentation?.invalidateTarget(target);
       }),
     );
     const next = createNativeOverlayPresentation(views);
