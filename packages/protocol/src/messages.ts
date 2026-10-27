@@ -1,4 +1,11 @@
 import {
+  DaemonNotificationPreferencesSchema,
+  AgentAttentionObjectivesSchema,
+  AgentAttentionPeerSchema,
+  AgentAttentionRequestQuerySchema,
+  AgentMessageAttentionSchema,
+} from "./agent-attention.js";
+import {
   AttachmentReadCancelRequestSchema,
   AttachmentReadCancelResponseSchema,
   AttachmentListRequestSchema,
@@ -236,6 +243,7 @@ export const MutableDaemonConfigSchema = z
     browserTools: MutableBrowserToolsConfigSchema.default({ enabled: false }),
     providers: z.record(z.string(), MutableDaemonProviderConfigSchema).default({}),
     metadataGeneration: MutableMetadataGenerationConfigSchema.default({ providers: [] }),
+    notifications: DaemonNotificationPreferencesSchema.optional(),
     autoArchiveAfterMerge: z.boolean().default(false),
     enableTerminalAgentHooks: z.boolean().default(false),
     appendSystemPrompt: z.string().default(""),
@@ -257,6 +265,7 @@ export const MutableDaemonConfigPatchSchema = z
       .optional(),
     removeProviders: z.array(z.string().min(1)).optional(),
     metadataGeneration: MutableMetadataGenerationConfigSchema.partial().optional(),
+    notifications: DaemonNotificationPreferencesSchema.optional(),
     autoArchiveAfterMerge: z.boolean().optional(),
     enableTerminalAgentHooks: z.boolean().optional(),
     appendSystemPrompt: z.string().optional(),
@@ -873,6 +882,9 @@ export const AgentSnapshotPayloadSchema = z.object({
   requiresAttention: z.boolean().optional(),
   attentionReason: z.enum(["finished", "error", "permission"]).nullable().optional(),
   attentionTimestamp: z.string().nullable().optional(),
+  humanAttentionRequired: z.boolean().optional(),
+  attentionMessage: z.string().nullable().optional(),
+  attentionObjectives: AgentAttentionObjectivesSchema.optional(),
   archivedAt: z.string().nullable().optional(),
   providerUnavailable: z.boolean().optional(),
   // Private helper marker, retained for exact-ID snapshots and older wire messages.
@@ -898,6 +910,8 @@ export const AgentListItemPayloadSchema = z.object({
   requiresAttention: z.boolean().optional(),
   attentionReason: z.enum(["finished", "error", "permission"]).nullable().optional(),
   attentionTimestamp: z.string().nullable().optional(),
+  humanAttentionRequired: z.boolean().optional(),
+  attentionMessage: z.string().nullable().optional(),
   labels: z.record(z.string(), z.string()).default({}),
   providerUnavailable: z.boolean().optional(),
 });
@@ -1415,6 +1429,7 @@ export const SendAgentMessageRequestSchema = z.object({
   /** Opaque sender identity for agent-originated prompts. */
   sourceAgentId: z.string().min(1).optional(),
   sourceAgentServerId: z.string().min(1).optional(),
+  agentAttention: AgentMessageAttentionSchema.optional(),
   sessionMode: z.string().optional(),
   messageId: z.string().optional(), // Client-provided ID for deduplication
   activeTurnBehavior: ActiveTurnBehaviorSchema.optional(),
@@ -1428,6 +1443,7 @@ export const WaitForFinishRequestSchema = z.object({
   /** Accepts full ID, unique prefix, or exact full title (server resolves). */
   agentId: z.string(),
   timeoutMs: z.number().int().positive().optional(),
+  attentionRequest: AgentAttentionRequestQuerySchema.optional(),
 });
 
 export const DaemonGetStatusRequestSchema = z.object({
@@ -1763,6 +1779,9 @@ export const CreateAgentRequestMessageSchema = z.object({
   // Optional caller context lets managed CLI invocations use the same daemon-owned
   // workspace and parentage policy as agent-scoped MCP creation.
   callerAgentId: z.string().optional(),
+  sourceAgentId: z.string().min(1).optional(),
+  sourceAgentServerId: z.string().min(1).optional(),
+  agentAttention: AgentMessageAttentionSchema.optional(),
   worktreeName: z.string().optional(),
   initialPrompt: z.string().optional(),
   clientMessageId: z.string().optional(),
@@ -3699,6 +3718,10 @@ export const ServerInfoStatusPayloadSchema = z
         // COMPAT(internalWorkspaces): added in v0.9.0; remove gate after 2027-03-17.
         internalWorkspaces: z.boolean().optional(),
         backgroundWorkspaces: z.boolean().optional(),
+        // COMPAT(agentAudienceAttention): added in v0.12.0, remove the client gate after
+        // 2027-04-22 once supported hosts implement objective-aware human attention.
+        agentAudienceAttention: z.boolean().optional(),
+        agentAudienceAttentionSettings: z.boolean().optional(),
         providersSnapshot: z.boolean().optional(),
         connectedHosts: z.boolean().optional(),
         hostMultiplexing: z.boolean().optional(),
@@ -4200,6 +4223,7 @@ export const WorkspaceDescriptorPayloadSchema = z
     background: z.boolean().optional(),
     archivingAt: z.string().nullable().optional().default(null),
     status: WorkspaceStateBucketSchema,
+    humanAttentionRequired: z.boolean().optional(),
     // Best-effort workspace status entry timestamp. Old daemons omit the
     // field; old clients treat missing and null equivalently. The transform
     // coerces a missing field to `null` so downstream code never has to
@@ -5124,6 +5148,18 @@ export const SendAgentMessageResponseMessageSchema = z.object({
   }),
 });
 
+export const AgentAttentionOutcomeSchema = z.object({
+  id: z.string(),
+  requestId: z.string(),
+  requester: AgentAttentionPeerSchema,
+  acceptedTurnId: z.string().nullable(),
+  kind: z.enum(["permission", "finished", "error", "canceled", "rejected"]),
+  lastMessage: z.string().nullable(),
+  error: z.string().nullable(),
+  permission: AgentPermissionRequestPayloadSchema.optional(),
+});
+export type AgentAttentionOutcome = z.infer<typeof AgentAttentionOutcomeSchema>;
+
 export const WaitForFinishResponseMessageSchema = z.object({
   type: z.literal("wait_for_finish_response"),
   payload: z.object({
@@ -5132,6 +5168,7 @@ export const WaitForFinishResponseMessageSchema = z.object({
     final: AgentSnapshotPayloadSchema.nullable(),
     error: z.string().nullable(),
     lastMessage: z.string().nullable(),
+    attentionOutcome: AgentAttentionOutcomeSchema.nullable().optional(),
   }),
 });
 

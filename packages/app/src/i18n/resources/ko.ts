@@ -2660,6 +2660,17 @@ export const ko: TranslationResources = {
     },
     notifications: {
       title: "알림",
+      chooseHost: "설정할 호스트를 선택하여 연결된 모든 기기의 알림을 구성하세요.",
+      hostTitle: "{{host}}의 알림",
+      agentAware: "에이전트를 고려한 알림",
+      agentAwareHint:
+        "에이전트 간의 일반적인 결과는 조용히 처리하고, 조치가 필요할 때 «검토 대기» 배지를 표시합니다. {{host}}에 연결된 모든 기기에 적용됩니다. 이 설정을 꺼도 사람의 개입 요청과 안전 알림은 계속 제공됩니다.",
+      updateHost: "이 알림 설정을 변경하려면 호스트를 업데이트하세요.",
+      readOnly: "이 설정을 변경하려면 해당 호스트의 관리 권한이 필요합니다.",
+      unavailable: "저장하기 전에 관리 권한이 있는 지원 호스트에 연결하세요.",
+      notSaved: "호스트에서 이 알림 설정을 저장하지 않았습니다. 다시 시도하세요.",
+      loadFailed: "호스트의 알림 설정을 불러올 수 없습니다.",
+      saving: "저장 중...",
       permission: "알림 권한",
       refreshAccessibility: "알림 권한 새로 고침",
       playSound: "소리 재생",

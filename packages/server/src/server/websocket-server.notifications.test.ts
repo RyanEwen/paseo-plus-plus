@@ -1,11 +1,13 @@
 import { SessionDelivery } from "./session/owned-subscriptions/index.js";
+import { wrapSessionMessage, type SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import { mkdtempSync, rmSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Server as HTTPServer } from "http";
 import type pino from "pino";
 import type { AgentManager } from "./agent/agent-manager.js";
 import type { AgentStorage } from "./agent/agent-storage.js";
 import type { DownloadTokenStore } from "./file-download/token-store.js";
-import type { DaemonConfigStore } from "./daemon-config-store.js";
+import { DaemonConfigStore } from "./daemon-config-store.js";
 import type { ScheduleService } from "./schedule/service.js";
 import type { CheckoutDiffManager } from "./checkout-diff-manager.js";
 import { asInternals, createStub } from "./test-utils/class-mocks.js";
@@ -96,11 +98,20 @@ class RecordingPushNotificationSender implements PushNotificationSender {
 function createServer(
   agentManagerOverrides?: Record<string, unknown>,
   registries?: { projects: ProjectRegistry; workspaces: WorkspaceRegistry },
+  configStore?: DaemonConfigStore,
 ) {
+  let attentionMode = true;
   const pushNotifications = new RecordingPushNotificationSender();
   const agentManager = {
     subscribe: vi.fn(() => () => {}),
     setAgentAttentionCallback: vi.fn(),
+    setAttentionHost: vi.fn(),
+    setAttentionPresentationEnabled: vi.fn((enabled: boolean) => {
+      attentionMode = enabled;
+    }),
+    get agentAwareAttentionEnabled() {
+      return attentionMode;
+    },
     getAgent: vi.fn(() => ({ workspaceId: WORKSPACE_ID, pendingPermissions: new Map() })),
     getLastAssistantMessage: vi.fn(async () => null),
     getMetricsSnapshot: vi.fn(() => ({
@@ -115,6 +126,7 @@ function createServer(
     ...agentManagerOverrides,
   };
   const daemonConfigStore = {
+    get: () => ({ notifications: { agentAwareAttention: true } }),
     onApply: vi.fn(() => () => {}),
     onChange: vi.fn(() => () => {}),
   };
@@ -127,7 +139,7 @@ function createServer(
     createStub<AgentStorage>({}),
     createStub<DownloadTokenStore>({}),
     "/tmp/paseo-test",
-    createStub<DaemonConfigStore>(daemonConfigStore),
+    configStore ?? createStub<DaemonConfigStore>(daemonConfigStore),
     null,
     { allowedOrigins: new Set() },
     createWorkspaceAutoNameStub(),
@@ -203,7 +215,7 @@ function connectClient(
     appVisible: boolean;
     appVisibilityChangedAt?: Date;
   } | null,
-  options: { subscribed?: boolean } = {},
+  options: { subscribed?: boolean; refreshAttention?: () => Promise<void> } = {},
 ) {
   const ws = createOpenSocket();
   const delivery = new SessionDelivery(() => {});
@@ -213,7 +225,10 @@ function connectClient(
     session: {
       ...createSessionWithActivity(activity, options.subscribed ?? true),
       delivery,
+      publish: (message: SessionOutboundMessage) =>
+        ws.send(JSON.stringify(wrapSessionMessage(message))),
       wantsSourceNotification: () => true,
+      refreshAttentionPresentation: options.refreshAttention ?? (async () => {}),
     },
     clientId: "client-test",
     appVersion: null,
@@ -428,4 +443,53 @@ describe("VoiceAssistantWebSocketServer notification payloads", () => {
     expect(readAttentionRequiredMessage(ws).shouldNotify).toBe(false);
     expect(pushNotifications.sent).toEqual([]);
   });
+});
+
+it("attention preference committed host config refreshes both devices without attention replay", async () => {
+  const home = mkdtempSync(join(tmpdir(), "attention-ws-config-"));
+  try {
+    const store = new DaemonConfigStore(home, {
+      mcp: { injectIntoAgents: false },
+      browserTools: { enabled: false },
+      providers: {},
+      metadataGeneration: { providers: [] },
+      autoArchiveAfterMerge: false,
+      enableTerminalAgentHooks: false,
+      appendSystemPrompt: "",
+    });
+    const { server, agentManager, pushNotifications } = createServer(undefined, undefined, store);
+    const firstRefresh = vi.fn(async () => {});
+    const secondRefresh = vi.fn(async () => {});
+    const first = connectClient(server, null, { refreshAttention: firstRefresh });
+    const second = connectClient(server, null, { refreshAttention: secondRefresh });
+    store.patch({ notifications: { agentAwareAttention: false } });
+    expect(agentManager.agentAwareAttentionEnabled).toBe(false);
+    expect(firstRefresh).toHaveBeenCalledTimes(1);
+    expect(secondRefresh).toHaveBeenCalledTimes(1);
+    for (const ws of [first, second]) {
+      expect(
+        ws.send.mock.calls
+          .map(([frame]) => JSON.parse(String(frame)))
+          .some((frame) => frame.message?.type === "agent_attention_required"),
+      ).toBe(false);
+    }
+    expect(pushNotifications.sent).toEqual([]);
+    const release = store.onApply(() => {
+      throw new Error("Reject next apply");
+    });
+    expect(() => store.patch({ notifications: { agentAwareAttention: true } })).toThrow(
+      "Reject next apply",
+    );
+    expect(agentManager.agentAwareAttentionEnabled).toBe(false);
+    expect(firstRefresh).toHaveBeenCalledTimes(1);
+    expect(secondRefresh).toHaveBeenCalledTimes(1);
+    release();
+    store.patch({ notifications: { agentAwareAttention: true } });
+    expect(agentManager.agentAwareAttentionEnabled).toBe(true);
+    expect(firstRefresh).toHaveBeenCalledTimes(2);
+    expect(secondRefresh).toHaveBeenCalledTimes(2);
+    expect(pushNotifications.sent).toEqual([]);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
 });

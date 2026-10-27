@@ -2710,6 +2710,17 @@ export const en = {
     },
     notifications: {
       title: "Notifications",
+      chooseHost: "Choose a settings host to configure attention across its devices.",
+      hostTitle: "Notifications on {{host}}",
+      agentAware: "Agent-aware attention",
+      agentAwareHint:
+        "Keep routine agent-to-agent results quiet and show Ready badges when you need to act. Applies to every device connected to {{host}}. Human escalation and safety alerts remain available when disabled.",
+      updateHost: "Update this host to change agent-aware attention.",
+      readOnly: "Managing this host is required to change this setting.",
+      unavailable: "Connect to a supported host with management permission before saving.",
+      notSaved: "The host did not save this attention preference. Try again.",
+      loadFailed: "Unable to load the host's notification preference.",
+      saving: "Saving...",
       permission: "Notification permission",
       refreshAccessibility: "Refresh notification permission",
       playSound: "Play sound",

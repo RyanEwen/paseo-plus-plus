@@ -2614,6 +2614,17 @@ export const zhCN: TranslationResources = {
     },
     notifications: {
       title: "通知",
+      chooseHost: "选择设置所用的主机，为其连接的所有设备配置提醒。",
+      hostTitle: "{{host}} 上的通知",
+      agentAware: "智能体感知提醒",
+      agentAwareHint:
+        "智能体之间的常规结果保持静默，需要你处理时显示“待查看”徽章。此设置适用于连接到 {{host}} 的所有设备。关闭后，人工介入请求和安全提醒仍然可用。",
+      updateHost: "请更新此主机以更改智能体感知提醒。",
+      readOnly: "更改此设置需要该主机的管理权限。",
+      unavailable: "保存前，请连接到受支持且具有管理权限的主机。",
+      notSaved: "主机未保存此提醒偏好设置，请重试。",
+      loadFailed: "无法加载主机的通知偏好设置。",
+      saving: "正在保存...",
       permission: "通知权限",
       refreshAccessibility: "刷新通知权限",
       playSound: "播放声音",

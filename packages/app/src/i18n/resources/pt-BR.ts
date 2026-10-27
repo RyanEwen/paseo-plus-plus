@@ -2701,6 +2701,19 @@ export const ptBR: TranslationResources = {
     },
     notifications: {
       title: "Notificações",
+      chooseHost:
+        "Escolha um host de configurações para ajustar os alertas em todos os dispositivos dele.",
+      hostTitle: "Notificações de {{host}}",
+      agentAware: "Alertas conforme o destinatário",
+      agentAwareHint:
+        "Mantenha silenciosos os resultados rotineiros entre agentes e mostre o indicador «Para revisar» quando você precisar agir. Aplica-se a todos os dispositivos conectados a {{host}}. Os pedidos de intervenção humana e os alertas de segurança continuam disponíveis quando desativado.",
+      updateHost: "Atualize este host para alterar os alertas conforme o destinatário.",
+      readOnly: "É necessária permissão para administrar este host para alterar esta configuração.",
+      unavailable:
+        "Conecte-se a um host compatível com permissão de administração antes de salvar.",
+      notSaved: "O host não salvou esta preferência de alertas. Tente novamente.",
+      loadFailed: "Não foi possível carregar a preferência de notificações do host.",
+      saving: "Salvando...",
       permission: "Permissão de notificações",
       refreshAccessibility: "Atualizar permissão de notificações",
       playSound: "Reproduzir som",

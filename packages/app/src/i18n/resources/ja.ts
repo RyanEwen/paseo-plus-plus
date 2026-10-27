@@ -2679,6 +2679,18 @@ export const ja: TranslationResources = {
     },
     notifications: {
       title: "通知",
+      chooseHost:
+        "設定対象のホストを選び、そのホストに接続するすべてのデバイスの通知を設定してください。",
+      hostTitle: "{{host}} の通知",
+      agentAware: "エージェントを考慮した通知",
+      agentAwareHint:
+        "エージェント間の通常の結果は通知せず、対応が必要なときに「レビュー待ち」バッジを表示します。{{host}} に接続するすべてのデバイスに適用されます。無効にしても、人への対応依頼と安全に関する通知は引き続き利用できます。",
+      updateHost: "この設定を変更するには、ホストを更新してください。",
+      readOnly: "この設定を変更するには、このホストの管理権限が必要です。",
+      unavailable: "保存する前に、管理権限のある対応ホストに接続してください。",
+      notSaved: "ホストがこの通知設定を保存しませんでした。もう一度お試しください。",
+      loadFailed: "ホストの通知設定を読み込めません。",
+      saving: "保存中...",
       permission: "通知の権限",
       refreshAccessibility: "通知の権限を更新",
       playSound: "サウンドを再生",

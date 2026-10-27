@@ -65,6 +65,7 @@ For fork development and integration, follow the [worktree guide](docs/worktree-
 
 - [Codex async questions](docs/fork-features/codex-async-questions.md)
 - [Workspace notifications](docs/fork-features/workspace-notifications.md)
+- [Agent-aware attention](docs/fork-features/agent-aware-attention.md)
 
 - [Steadier reading](docs/fork-features/steadier-reading.md)
 - [Mobile navigation](docs/fork-features/mobile-navigation.md)

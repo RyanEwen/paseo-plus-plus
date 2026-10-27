@@ -1686,3 +1686,30 @@ it("retains semantic agent messages across disk-cache reconstruction", async () 
   await writer.flush();
   expect(await createCache(storage).readTimeline(SERVER_ID, "agent-1")).toEqual(value);
 });
+
+it("retains the audience decision across offline agent and workspace restoration", async () => {
+  const storage = new MemoryStorage();
+  const cache = createCache(storage);
+  const baseline = directory();
+  const cachedAgent = agent();
+  cachedAgent.humanAttentionRequired = false;
+  cachedAgent.attentionMessage = "Intervention reason";
+  baseline.agents.set(cachedAgent.id, cachedAgent);
+  const cachedWorkspace = normalizeWorkspaceDescriptor({
+    ...workspacePayload(),
+    status: "failed",
+    humanAttentionRequired: false,
+  });
+  baseline.workspaces.set(cachedWorkspace.id, cachedWorkspace);
+  commitDirectory(cache, SERVER_ID, baseline);
+  await cache.flush();
+  const restored = await createCache(storage).readDirectory(SERVER_ID);
+  expect(restored.agents.get(cachedAgent.id)).toMatchObject({
+    humanAttentionRequired: false,
+    attentionMessage: "Intervention reason",
+  });
+  expect(restored.workspaces.get(cachedWorkspace.id)).toMatchObject({
+    status: "failed",
+    humanAttentionRequired: false,
+  });
+});

@@ -2716,6 +2716,19 @@ export const fr: TranslationResources = {
     },
     notifications: {
       title: "Notifications",
+      chooseHost:
+        "Choisissez un hôte de réglages pour configurer les alertes sur tous ses appareils.",
+      hostTitle: "Notifications sur {{host}}",
+      agentAware: "Alertes adaptées aux agents",
+      agentAwareHint:
+        "Gardez silencieux les résultats courants entre agents et affichez le badge « À relire » quand vous devez intervenir. Ce réglage s’applique à tous les appareils connectés à {{host}}. Les demandes d’intervention humaine et les alertes de sécurité restent disponibles quand il est désactivé.",
+      updateHost: "Mettez cet hôte à jour pour modifier les alertes adaptées aux agents.",
+      readOnly: "Vous devez pouvoir administrer cet hôte pour modifier ce réglage.",
+      unavailable:
+        "Connectez-vous à un hôte compatible avec les droits d’administration avant d’enregistrer.",
+      notSaved: "L’hôte n’a pas enregistré cette préférence d’alertes. Réessayez.",
+      loadFailed: "Impossible de charger la préférence de notifications de l’hôte.",
+      saving: "Enregistrement...",
       permission: "Autorisation des notifications",
       refreshAccessibility: "Actualiser l’autorisation des notifications",
       playSound: "Émettre un son",
