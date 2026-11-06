@@ -1337,7 +1337,7 @@ export class Session {
           !this.onBinaryMessageToSource
         )
           throw new Error("Attachment source is unavailable");
-        this.delivery.authorizeBinaryReply(frame, source);
+        this.delivery.authorizeFileReply(frame, source);
         await this.onBinaryMessageToSource(source, frame);
       },
       supportsOriginals,
