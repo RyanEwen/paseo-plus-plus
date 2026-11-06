@@ -1,4 +1,5 @@
 import { SettingsSyncBootstrap } from "@/settings-sync/bootstrap";
+import { AndroidUpdateCalloutSource } from "@/app-updates/callout-source";
 import { AddHostProvider, AddHostFlowHost } from "@/hosts/add-host";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useActiveWorkspaceSelection } from "@/stores/navigation-active-workspace-store";
@@ -26,7 +27,6 @@ import { GestureDetector, GestureHandlerRootView } from "react-native-gesture-ha
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { AppearanceProvider } from "@/appearance/provider";
-import { AccentSettingsAdapter } from "@/appearance/accent-settings-adapter";
 import { CommandCenter } from "@/command-center/command-center";
 import { CommandCenterRootActions } from "@/command-center/root-registration";
 import { CommandCenterProvider } from "@/command-center/provider";
@@ -490,6 +490,7 @@ function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppCon
         <DownloadToast />
         <RosettaCalloutSource />
         <UpdateCalloutSource />
+        <AndroidUpdateCalloutSource />
         <LegacyAgentSkillsMigration />
         <WorktreeSetupCalloutSource />
         <CommandCenterRootActions />
@@ -856,10 +857,7 @@ function NotificationOpenBridge() {
 function RuntimeProviders({ children }: { children: ReactNode }) {
   return (
     <HostRuntimeBootstrapProvider>
-      <AccentSettingsAdapter />
       <NotificationOpenBridge />
-      {/* Feature settings domain adapters (useSettingsDomainAdapter) mount above this line, so
-          React runs their registration effects before the settings sync bootstrap loads. */}
       <SettingsSyncBootstrap />
       <SidebarCalloutProvider>
         <ProvidersWrapper>{children}</ProvidersWrapper>
