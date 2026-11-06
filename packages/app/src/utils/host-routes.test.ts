@@ -8,6 +8,9 @@ import {
   buildOpenProjectRoute,
   resolveKnownHostRoute,
   buildSessionsRoute,
+  buildDefaultSettingsRoute,
+  buildSettingsRoute,
+  buildSettingsSectionRoute,
   buildProjectSettingsRoute,
   buildProjectsSettingsRoute,
   decodeFilePathFromPathSegment,
@@ -184,6 +187,11 @@ describe("workspace route parsing", () => {
 });
 
 describe("projects settings routes", () => {
+  it("opens fork preferences by default without changing explicit routes or the navigation root", () => {
+    expect(buildDefaultSettingsRoute()).toBe("/settings/paseo-plus-plus");
+    expect(buildSettingsRoute()).toBe("/settings");
+    expect(buildSettingsSectionRoute("general")).toBe("/settings/general");
+  });
   it("buildProjectsSettingsRoute scopes the list to a host", () => {
     expect(buildProjectsSettingsRoute("host a")).toBe("/settings/hosts/host%20a/projects");
   });
