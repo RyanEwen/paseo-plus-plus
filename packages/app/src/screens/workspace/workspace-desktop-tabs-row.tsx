@@ -52,11 +52,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/component
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
 import { WORKSPACE_SECONDARY_HEADER_HEIGHT, useIsCompactFormFactor } from "@/constants/layout";
-<<<<<<< /tmp/tmp.H2cZ0Mad8u/ours
-import { CONTROL_HEIGHTS, buttonControlHeight } from "@/components/ui/control-geometry";
-=======
-import { CONTROL_HEIGHTS } from "@/components/ui/control-geometry";
->>>>>>> /tmp/tmp.H2cZ0Mad8u/theirs
+import { CONTROL_HEIGHTS, controlHeightForLayout } from "@/components/ui/control-geometry";
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import { Shortcut } from "@/components/ui/shortcut";
 import { useWorkspaceTabScroll } from "@/screens/workspace/use-workspace-tab-scroll";
@@ -190,6 +186,8 @@ function ExplorerTabStripContextMenu({
 }
 
 const DROPDOWN_WIDTH = 220;
+/** Compact tab chips and the compact new-tab button keep the full touch-target height. */
+const COMPACT_TAB_CONTROL_HEIGHT = controlHeightForLayout("md", true);
 const DEFAULT_INLINE_ADD_BUTTON_RESERVED_WIDTH = 36;
 const PANE_SPLIT_ACTIONS_HORIZONTAL_PADDING = 2;
 const PANE_SPLIT_ACTIONS_OUTER_MARGIN =
@@ -1305,7 +1303,7 @@ function ResolvedWorkspaceDesktopTabsRow({
     let actionsReservedWidth = 0;
     if (!fillAvailableWidth) {
       const newTabWidth = isCompact
-        ? CONTROL_HEIGHTS.field
+        ? controlHeightForLayout("md", isCompact)
         : DEFAULT_INLINE_ADD_BUTTON_RESERVED_WIDTH;
       actionsReservedWidth = Math.max(
         0,
@@ -1458,8 +1456,9 @@ function ResolvedWorkspaceDesktopTabsRow({
     });
   }, [tabLabels, tabs, trackSnapshot]);
 
+  // Icon-only tabs match the adjacent new-tab control: 28 on desktop, the 44 touch height on compact.
   const iconOnlyTabWidth = useMemo(
-    () => (isCompact ? CONTROL_HEIGHTS.field : buttonControlHeight.xs),
+    () => controlHeightForLayout(isCompact ? "md" : "sm", isCompact),
     [isCompact],
   );
   const { layout } = useMeasuredWorkspaceTabLayout({
@@ -1902,21 +1901,21 @@ function ResolvedWorkspaceTabChip({
 
 const styles = StyleSheet.create((theme) => ({
   compactTabsContainer: {
-    height: CONTROL_HEIGHTS.field + 8,
+    height: COMPACT_TAB_CONTROL_HEIGHT + 8,
     borderBottomWidth: 0,
     borderTopWidth: 1,
     borderTopColor: theme.colors.border,
   },
   compactTab: {
-    height: CONTROL_HEIGHTS.field,
+    height: COMPACT_TAB_CONTROL_HEIGHT,
   },
   compactTabFrame: {
     flexDirection: "row",
     alignItems: "center",
   },
   compactNewTabButton: {
-    width: CONTROL_HEIGHTS.field,
-    height: CONTROL_HEIGHTS.field,
+    width: COMPACT_TAB_CONTROL_HEIGHT,
+    height: COMPACT_TAB_CONTROL_HEIGHT,
   },
   tabsContainer: {
     minWidth: 0,

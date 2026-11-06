@@ -1,12 +1,7 @@
-<<<<<<< /tmp/tmp.uSoz7bNxJE/ours
 import { PaseoLogo } from "@/components/icons/paseo-logo";
 import { PaseoPlusPlusSection } from "@/screens/settings/paseo-plus-plus-section";
 import { AndroidAppUpdateRow } from "@/app-updates/settings-row";
-import { useCallback, useMemo, useRef, useState } from "react";
-import { useAddHost } from "@/hosts/add-host";
-=======
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
->>>>>>> /tmp/tmp.uSoz7bNxJE/theirs
 import type { ComponentType, ReactNode } from "react";
 import {
   Alert,
@@ -723,22 +718,12 @@ function DesktopAppUpdateRow({ isPreview }: { isPreview: boolean }) {
             </Text>
           </View>
           <SegmentedControl
-            size="sm"
             value={settings.releaseChannel}
             onValueChange={handleReleaseChannelChange}
             options={releaseChannelOptions}
           />
         </View>
-<<<<<<< /tmp/tmp.uSoz7bNxJE/ours
       ) : null}
-=======
-        <SegmentedControl
-          value={settings.releaseChannel}
-          onValueChange={handleReleaseChannelChange}
-          options={releaseChannelOptions}
-        />
-      </View>
->>>>>>> /tmp/tmp.uSoz7bNxJE/theirs
       <View style={[settingsStyles.row, settingsStyles.rowBorder]}>
         <View style={settingsStyles.rowContent}>
           <Text style={settingsStyles.rowTitle}>{t("settings.about.updates.label")}</Text>
