@@ -181,6 +181,64 @@ function respondToScheduleRequest(
 
 const clients: DaemonClient[] = [];
 
+test("lists archived project workspace records with correlated errors and no restore request", async () => {
+  const mock = createMockTransport();
+  const client = new DaemonClient({
+    url: "ws://test",
+    clientId: "archive-list",
+    transportFactory: () => mock.transport,
+    reconnect: { enabled: false },
+  });
+  clients.push(client);
+  const connectPromise = client.connect();
+  mock.triggerOpen({ features: { ownedSubscriptions: true, projectArchivedWorkspaces: true } });
+  await connectPromise;
+
+  const pending = client.listArchivedProjectWorkspaces("project-one");
+  const request = parseSentFrame(mock.sent[0]);
+  expect(request).toMatchObject({
+    type: "workspace.recovery.list_archived.request",
+    projectId: "project-one",
+    includeBackground: false,
+  });
+  const entry = {
+    workspaceId: "zero-agent",
+    workspaceName: "Feature",
+    branch: "feature",
+    workspaceDirectory: "/repo/feature",
+    archivedAt: "2026-10-20T12:00:00Z",
+  };
+  mock.triggerMessage(
+    wrapSessionMessage({
+      type: "workspace.recovery.list_archived.response",
+      payload: {
+        requestId: request.requestId,
+        projectId: "project-one",
+        entries: [entry],
+        error: null,
+      },
+    }),
+  );
+  await expect(pending).resolves.toEqual([entry]);
+
+  const rejected = client.listArchivedProjectWorkspaces("deleted-project");
+  const rejectedAssertion = expect(rejected).rejects.toThrow("Project removed");
+  const second = parseSentFrame(mock.sent[1]);
+  mock.triggerMessage(
+    wrapSessionMessage({
+      type: "workspace.recovery.list_archived.response",
+      payload: {
+        requestId: second.requestId,
+        projectId: "deleted-project",
+        entries: [],
+        error: "Project removed",
+      },
+    }),
+  );
+  await rejectedAssertion;
+  expect(mock.sent).toHaveLength(2);
+});
+
 afterEach(async () => {
   await Promise.all(clients.map((client) => client.close()));
   clients.length = 0;
@@ -8035,6 +8093,48 @@ test.each([false, true])(
     await send;
   },
 );
+
+test("correlates a read-only daemon update availability response", async () => {
+  const mock = createMockTransport();
+  const client = new DaemonClient({
+    url: "ws://test",
+    clientId: "clsk_unit_test",
+    logger: noopLogger,
+    reconnect: { enabled: false },
+    transportFactory: () => mock.transport,
+  });
+  clients.push(client);
+  const connection = client.connect();
+  mock.triggerOpen();
+  await connection;
+  mock.sent.length = 0;
+  const response = client.checkDaemonUpdateAvailability();
+  const request = parseSentFrame(mock.sent[0]);
+  if (request.type !== "daemon.update.check_availability.request") {
+    throw new Error("Expected daemon availability request");
+  }
+  mock.triggerMessage(
+    wrapSessionMessage({
+      type: "daemon.update.check_availability.response",
+      payload: { requestId: "another-request", version: "9.0.0", reason: null },
+    }),
+  );
+  mock.triggerMessage(
+    wrapSessionMessage({
+      type: "daemon.update.check_availability.response",
+      payload: {
+        requestId: z.string().parse(request.requestId),
+        version: "0.11.2-preview.14",
+        reason: null,
+      },
+    }),
+  );
+  await expect(response).resolves.toEqual({
+    requestId: z.string().parse(request.requestId),
+    version: "0.11.2-preview.14",
+    reason: null,
+  });
+});
 
 async function originalClient(originalReads = true) {
   const mock = createMockTransport();
