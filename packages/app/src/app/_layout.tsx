@@ -1,4 +1,6 @@
 import { SettingsSyncBootstrap } from "@/settings-sync/bootstrap";
+import { SidebarSettingsSyncRegistration } from "@/stores/sidebar-settings-sync";
+import { AccentSettingsAdapter } from "@/appearance/accent-settings-adapter";
 import { AndroidUpdateCalloutSource } from "@/app-updates/callout-source";
 import { AddHostProvider, AddHostFlowHost } from "@/hosts/add-host";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -857,7 +859,9 @@ function NotificationOpenBridge() {
 function RuntimeProviders({ children }: { children: ReactNode }) {
   return (
     <HostRuntimeBootstrapProvider>
+      <AccentSettingsAdapter />
       <NotificationOpenBridge />
+      <SidebarSettingsSyncRegistration />
       <SettingsSyncBootstrap />
       <SidebarCalloutProvider>
         <ProvidersWrapper>{children}</ProvidersWrapper>

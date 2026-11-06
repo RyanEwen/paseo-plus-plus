@@ -1,4 +1,5 @@
 import { AccentSection } from "./paseo-plus-plus/accent-section";
+import { IconOnlyTabsSettingsRegistration } from "./paseo-plus-plus/icon-only-tabs-settings-row";
 import { DEVICE_LOCAL_FORK_SETTING_KEYS } from "@/settings-sync/scope";
 import { FEATURE_EXAMPLE_IMAGES } from "@/paseo-plus-plus/settings-examples";
 import { SettingsExample } from "@/components/settings/settings-example";
@@ -73,6 +74,7 @@ export function PaseoPlusPlusSection() {
 
   return (
     <View testID="paseo-plus-plus-settings">
+      <IconOnlyTabsSettingsRegistration />
       <SettingsSyncSection />
       <SettingsSection title={t("paseoPlusPlus.optional")} info={t("paseoPlusPlus.optionalHint")}>
         {settingsError !== null ? (
