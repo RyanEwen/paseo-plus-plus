@@ -52,11 +52,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/component
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
 import { WORKSPACE_SECONDARY_HEADER_HEIGHT, useIsCompactFormFactor } from "@/constants/layout";
-<<<<<<< /tmp/tmp.29LCtthnuF/ours
+<<<<<<< /tmp/tmp.H2cZ0Mad8u/ours
 import { CONTROL_HEIGHTS, buttonControlHeight } from "@/components/ui/control-geometry";
 =======
 import { CONTROL_HEIGHTS } from "@/components/ui/control-geometry";
->>>>>>> /tmp/tmp.29LCtthnuF/theirs
+>>>>>>> /tmp/tmp.H2cZ0Mad8u/theirs
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import { Shortcut } from "@/components/ui/shortcut";
 import { useWorkspaceTabScroll } from "@/screens/workspace/use-workspace-tab-scroll";
