@@ -87,7 +87,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { DesktopPermissionsSection } from "@/desktop/components/desktop-permissions-section";
 import { NotificationsSection } from "@/screens/settings/notifications-section";
-import { BrowserDataSection } from "@/desktop/browser/settings/browser-data-section";
+import { BrowserSettingsSection } from "@/desktop/browser/settings";
 import { IntegrationsSection } from "@/desktop/components/integrations-section";
 import { isElectronRuntime } from "@/desktop/host";
 import { useDesktopAppUpdater } from "@/desktop/updates/use-desktop-app-updater";
@@ -193,7 +193,7 @@ const SIDEBAR_SECTION_ITEMS: SidebarSectionItem[] = [
     labelKey: "settings.sections.browser",
     icon: Globe,
     desktopOnly: true,
-    Content: BrowserDataSection,
+    Content: BrowserSettingsSection,
   },
   {
     id: "editor",
@@ -472,7 +472,9 @@ function AboutSection({ appVersion, appVersionText, isDesktopApp }: AboutSection
           </View>
           <WhatsNewRow />
           <AndroidAppUpdateRow />
-          {isDesktopApp ? <DesktopAppUpdateRow /> : null}
+          {isDesktopApp ? (
+            <DesktopAppUpdateRow isPreview={appVersion?.includes("-preview.") === true} />
+          ) : null}
         </View>
       </SettingsSection>
       <ConnectedHostsSection clientVersion={appVersion} />
@@ -606,7 +608,7 @@ function getUpdateButtonLabel(
   return t("settings.about.updates.update");
 }
 
-function DesktopAppUpdateRow() {
+function DesktopAppUpdateRow({ isPreview }: { isPreview: boolean }) {
   const { t } = useTranslation();
   const { settings, updateSettings } = useSettings();
   const {
@@ -687,20 +689,22 @@ function DesktopAppUpdateRow() {
 
   return (
     <>
-      <View style={[settingsStyles.row, settingsStyles.rowBorder]}>
-        <View style={settingsStyles.rowContent}>
-          <Text style={settingsStyles.rowTitle}>{t("settings.about.releaseChannel.label")}</Text>
-          <Text style={settingsStyles.rowHint}>
-            {t("settings.about.releaseChannel.description")}
-          </Text>
+      {!isPreview ? (
+        <View style={[settingsStyles.row, settingsStyles.rowBorder]}>
+          <View style={settingsStyles.rowContent}>
+            <Text style={settingsStyles.rowTitle}>{t("settings.about.releaseChannel.label")}</Text>
+            <Text style={settingsStyles.rowHint}>
+              {t("settings.about.releaseChannel.description")}
+            </Text>
+          </View>
+          <SegmentedControl
+            size="sm"
+            value={settings.releaseChannel}
+            onValueChange={handleReleaseChannelChange}
+            options={releaseChannelOptions}
+          />
         </View>
-        <SegmentedControl
-          size="sm"
-          value={settings.releaseChannel}
-          onValueChange={handleReleaseChannelChange}
-          options={releaseChannelOptions}
-        />
-      </View>
+      ) : null}
       <View style={[settingsStyles.row, settingsStyles.rowBorder]}>
         <View style={settingsStyles.rowContent}>
           <Text style={settingsStyles.rowTitle}>{t("settings.about.updates.label")}</Text>
