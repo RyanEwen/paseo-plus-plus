@@ -1,4 +1,7 @@
 import { isAgentAwareAttentionEnabled } from "@getpaseo/protocol/agent-attention";
+import { WorkspaceNotificationReceipts } from "./notifications/workspace-receipts.js";
+import type { AttachmentStore } from "./attachments/store.js";
+import { AppSettingsStore } from "./app-settings/index.js";
 import {
   ChunkedTransport,
   ChunkedTransportProtocolError,
@@ -31,7 +34,12 @@ import type { AgentStorage } from "./agent/agent-storage.js";
 import type { DownloadTokenStore } from "./file-download/token-store.js";
 import type { TerminalManager } from "../terminal/terminal-manager.js";
 import type pino from "pino";
-import type { ProjectRegistry, WorkspaceRegistry } from "./workspace-registry.js";
+import {
+  resolveProjectDisplayName,
+  resolveWorkspaceDisplayName,
+  type ProjectRegistry,
+  type WorkspaceRegistry,
+} from "./workspace-registry.js";
 import type { ProjectUpdate } from "./workspace-reconciliation-service.js";
 import type { ScheduleService } from "./schedule/service.js";
 import type { CheckoutDiffManager, CheckoutDiffMetrics } from "./checkout-diff-manager.js";
@@ -94,6 +102,7 @@ import {
 import {
   buildAgentAttentionNotificationPayload,
   findLatestPermissionRequest,
+  withNotificationWorkspaceContext,
 } from "@getpaseo/protocol/agent-attention-notification";
 import { createGitHubService } from "../services/github-service.js";
 import type { ForgeService } from "../services/forge-service.js";
@@ -136,6 +145,7 @@ import {
 const WS_CLOSE_DAEMON_AUTH_FAILED = 4401;
 
 export interface ExternalSocketMetadata {
+  acknowledgedBinary?: boolean;
   transport: "relay" | "hub";
   externalSessionKey?: string;
   relayConnectionId?: string;
@@ -550,6 +560,8 @@ function requireWebSocketServices(params: {
  * WebSocket server that only accepts sockets + parses/forwards messages to the session layer.
  */
 export class VoiceAssistantWebSocketServer {
+  private readonly attachmentStore: AttachmentStore | undefined;
+  private readonly acknowledgedBinarySockets = new WeakSet<object>();
   private readonly logger: pino.Logger;
   private readonly wss: WebSocketServer;
   private readonly hostLinks = new Map<WebSocketLike, DaemonLinkEndpoint>();
@@ -569,6 +581,7 @@ export class VoiceAssistantWebSocketServer {
   private readonly creationService: CreationService;
   private readonly projectRegistry: ProjectRegistry;
   private readonly workspaceRegistry: WorkspaceRegistry;
+  private readonly notificationReceipts: WorkspaceNotificationReceipts;
   private readonly workspaceLabelService: WorkspaceLabelService | null;
   private readonly scheduleService: ScheduleService;
   private readonly checkoutDiffManager: CheckoutDiffManager;
@@ -586,6 +599,7 @@ export class VoiceAssistantWebSocketServer {
   private readonly credentialSource: DaemonAuthConfig | undefined;
   private readonly worktreesRoot: string | undefined;
   private readonly daemonConfigStore: DaemonConfigStore;
+  private readonly appSettingsStore: AppSettingsStore;
   private readonly pushNotifications: PushNotifications;
   private readonly pushNotificationSender: PushNotificationSender;
   private readonly mcpBaseUrl: string | null;
@@ -694,7 +708,9 @@ export class VoiceAssistantWebSocketServer {
     pluginRuntime?: SessionOptions["pluginRuntime"],
     orchestrationSkills?: SessionOptions["orchestrationSkills"],
     workspaceLabelService?: WorkspaceLabelService,
+    attachmentStore?: AttachmentStore,
   ) {
+    this.attachmentStore = attachmentStore;
     this.logger = logger.child({ module: "websocket-server" });
     this.workspaceSetupRuntime = workspaceSetupRuntime;
     this.advertiseDaemonStatusRpc = wsConfig.daemonStatusRpc !== false;
@@ -756,6 +772,24 @@ export class VoiceAssistantWebSocketServer {
     );
     this.projectRegistry = projectRegistry ?? createNoopProjectRegistry();
     this.workspaceRegistry = workspaceRegistry ?? createNoopWorkspaceRegistry();
+    this.notificationReceipts = new WorkspaceNotificationReceipts(
+      this.workspaceRegistry,
+      async (workspaceId) => {
+        await Promise.all(
+          this.listSessions().map(async (session) => {
+            try {
+              await session.emitWorkspaceUpdatesForExternalWorkspaceIds([workspaceId]);
+            } catch (error) {
+              // The receipt is already durable. A failed subscriber catches up from its next snapshot.
+              this.logger.warn(
+                { error, workspaceId },
+                "Could not publish notification receipts to a session",
+              );
+            }
+          }),
+        );
+      },
+    );
     this.workspaceLabelService = workspaceLabelService ?? null;
     const requiredServices = requireWebSocketServices({
       scheduleService,
@@ -787,6 +821,7 @@ export class VoiceAssistantWebSocketServer {
     this.passwordHash = auth?.password;
     this.worktreesRoot = daemonRuntimeConfig?.worktreesRoot;
     this.daemonConfigStore = daemonConfigStore;
+    this.appSettingsStore = new AppSettingsStore(paseoHome);
     this.mcpBaseUrl = mcpBaseUrl;
     this.assignOptionalServices({
       speech,
@@ -1324,7 +1359,7 @@ export class VoiceAssistantWebSocketServer {
 
   private sendHelloResponse(ws: WebSocketLike, session: Session, hello: WSHelloMessage): void {
     // The peer learns our support from this ordinary response before receiving chunks.
-    this.sendToClient(ws, this.createServerInfoMessage(session));
+    this.sendToClient(ws, this.createServerInfoMessage(session, ws));
     this.chunkedSocket(ws).enabled = hello.capabilities?.[CLIENT_CAPS.binaryChunkingV1] === true;
   }
 
@@ -1414,7 +1449,7 @@ export class VoiceAssistantWebSocketServer {
     if (!this.sessions.get(ws)?.session.delivery.permitsBinary(ws, frame)) {
       this.incrementRuntimeCounter("applicationBinaryRejected");
       this.logger.warn({ bytes: frame.byteLength }, "ws_application_binary_delivery_denied");
-      return;
+      throw new Error("Binary transfer delivery is unauthorized");
     }
     try {
       await this.sendSocketFrame(ws, frame, frame.byteLength, true);
@@ -1525,6 +1560,7 @@ export class VoiceAssistantWebSocketServer {
       return;
     }
 
+    if (request || metadata?.acknowledgedBinary === true) this.acknowledgedBinarySockets.add(ws);
     const requestMetadata = extractSocketRequestMetadata(request);
     const identity = createWebSocketConnectionIdentity(requestMetadata, metadata);
     this.socketIdentities.set(ws, identity);
@@ -1674,6 +1710,9 @@ export class VoiceAssistantWebSocketServer {
       },
       sourceId: options.sourceId,
       browserToolsBroker: this.browserToolsBroker,
+      attachmentStore: this.attachmentStore,
+      supportsAttachmentOriginals: (source) =>
+        this.acknowledgedBinarySockets.has(source) && this.sessions.has(source as WebSocketLike),
       clientId: options.clientId,
       appVersion: options.appVersion,
       clientCapabilities: options.clientCapabilities,
@@ -1693,6 +1732,20 @@ export class VoiceAssistantWebSocketServer {
         );
       },
       publishScriptStatusUpdate: (message) => this.publishScriptStatusUpdate(message),
+      publishStoredAgentAttentionCleared: async (record, workspaceId) => {
+        await Promise.all(
+          this.listSessions().map(async (session) => {
+            try {
+              await session.forwardStoredAgentAttentionCleared(record, workspaceId);
+            } catch (error) {
+              this.logger.warn(
+                { error, workspaceId },
+                "Could not publish stored attention clear to a session",
+              );
+            }
+          }),
+        );
+      },
       downloadTokenStore: this.downloadTokenStore,
       pushNotifications: this.pushNotifications,
       paseoHome: this.paseoHome,
@@ -1713,6 +1766,8 @@ export class VoiceAssistantWebSocketServer {
       workspaceRuntimeStore: this.workspaceRuntimeStore,
       workspaceAutoName: this.workspaceAutoName,
       daemonConfigStore: this.daemonConfigStore,
+      appSettingsStore: this.appSettingsStore,
+      notificationReceipts: this.notificationReceipts,
       pluginRuntime: this.pluginRuntime,
       orchestrationSkills: this.orchestrationSkills,
       mcpBaseUrl: this.mcpBaseUrl,
@@ -2031,7 +2086,10 @@ export class VoiceAssistantWebSocketServer {
     connection.session.setHostSource(sourceId);
   }
 
-  private buildServerInfoStatusPayload(session: Session): ServerInfoStatusPayload {
+  private buildServerInfoStatusPayload(
+    session: Session,
+    source: WebSocketLike,
+  ): ServerInfoStatusPayload {
     return {
       status: "server_info",
       protocolVersion: WS_PROTOCOL_VERSION,
@@ -2043,7 +2101,17 @@ export class VoiceAssistantWebSocketServer {
       // COMPAT(desktopManaged): added in v0.1.X, remove optional parsing after 2027-01-16.
       desktopManaged: this.daemonRuntimeConfig?.desktopManaged === true,
       ...(this.serverCapabilities ? { capabilities: this.serverCapabilities } : {}),
+      ...(this.attachmentStore
+        ? {
+            attachmentStorage: {
+              writable: this.attachmentStore.writable,
+              originalReads: this.acknowledgedBinarySockets.has(source),
+              writeError: this.attachmentStore.writeError,
+            },
+          }
+        : {}),
       features: {
+        ...(this.attachmentStore ? { durableAttachments: true } : {}),
         appSettingsSync: true,
         appSettingsAccentColor: true,
         appSettingsChatPreferences: true,
@@ -2242,12 +2310,12 @@ export class VoiceAssistantWebSocketServer {
     };
   }
 
-  private createServerInfoMessage(session: Session): WSOutboundMessage {
+  private createServerInfoMessage(session: Session, ws: WebSocketLike): WSOutboundMessage {
     return {
       type: "session",
       message: {
         type: "status",
-        payload: this.buildServerInfoStatusPayload(session),
+        payload: this.buildServerInfoStatusPayload(session, ws),
       },
     };
   }
@@ -2264,16 +2332,13 @@ export class VoiceAssistantWebSocketServer {
 
   private broadcastCapabilitiesUpdate(): void {
     for (const connection of new Set(this.sessions.values())) {
-      if (
-        ![...connection.sockets].some((socket) =>
-          connection.session.wantsSourceEvent(socket, "status.server_info"),
-        )
-      )
-        continue;
-      connection.session.publish({
-        type: "status",
-        payload: this.buildServerInfoStatusPayload(connection.session),
-      });
+      for (const socket of connection.sockets) {
+        if (!connection.session.wantsSourceEvent(socket, "status.server_info")) continue;
+        connection.session.publishToSource(socket, {
+          type: "status",
+          payload: this.buildServerInfoStatusPayload(connection.session, socket),
+        });
+      }
     }
   }
 
@@ -2923,6 +2988,14 @@ export class VoiceAssistantWebSocketServer {
     if (!agent?.workspaceId) {
       return;
     }
+    const observedAttention = agent.attention.requiresAttention
+      ? { agentId: agent.id, timestamp: agent.attention.attentionTimestamp.toISOString() }
+      : undefined;
+    // Reserve in callback order before message preparation can let a later event overtake this one.
+    const notificationSequence = await this.notificationReceipts.issue(
+      agent.workspaceId,
+      observedAttention,
+    );
     const clientEntries: Array<{
       ws: WebSocketLike;
       state: ClientPresenceState;
@@ -2947,7 +3020,9 @@ export class VoiceAssistantWebSocketServer {
     const allStates = notificationEntries.map((e) => e.state);
     const nowMs = Date.now();
     const assistantMessage = await this.agentManager.getLastAssistantMessage(params.agentId);
+    const context = await this.resolveNotificationWorkspaceContext(agent.workspaceId);
     const notification = buildAgentAttentionNotificationPayload({
+      ...context,
       reason: params.reason,
       serverId: this.serverId,
       workspaceId: agent.workspaceId,
@@ -2956,6 +3031,11 @@ export class VoiceAssistantWebSocketServer {
       attentionMessage: params.message,
       permissionRequest: findLatestPermissionRequest(agent.pendingPermissions),
     });
+
+    if (notificationSequence !== undefined) {
+      notification.data.notificationSequence = notificationSequence;
+      if (observedAttention) notification.data.attentionTimestamp = observedAttention.timestamp;
+    }
 
     const plan = computeNotificationPlan({
       allStates,
@@ -3013,6 +3093,19 @@ export class VoiceAssistantWebSocketServer {
     }
   }
 
+  /** Read identity from the registry relation, never from an agent's working directory. */
+  private async resolveNotificationWorkspaceContext(workspaceId: string | undefined) {
+    const workspace = workspaceId ? await this.workspaceRegistry.get(workspaceId) : null;
+    if (!workspace) {
+      return { workspaceName: null, projectName: null };
+    }
+    const project = await this.projectRegistry.get(workspace.projectId);
+    return {
+      workspaceName: resolveWorkspaceDisplayName(workspace),
+      projectName: project ? resolveProjectDisplayName(project) : null,
+    };
+  }
+
   private async broadcastTerminalAttention(params: {
     terminalId: string;
     cwd: string;
@@ -3051,6 +3144,9 @@ export class VoiceAssistantWebSocketServer {
     const allStates = notificationEntries.map((e) => e.state);
     const nowMs = Date.now();
     const workspaceId = params.workspaceId;
+    const notificationSequence = workspaceId
+      ? await this.notificationReceipts.issue(workspaceId)
+      : undefined;
 
     const plan = computeNotificationPlan({
       allStates,
@@ -3059,8 +3155,14 @@ export class VoiceAssistantWebSocketServer {
       nowMs,
     });
 
-    const title = terminalAttentionTitle(params.reason);
-    const body = params.terminalName;
+    const context = await this.resolveNotificationWorkspaceContext(workspaceId);
+    const { title, body } = withNotificationWorkspaceContext(
+      {
+        title: terminalAttentionTitle(params.reason),
+        body: params.terminalName,
+      },
+      context,
+    );
 
     if (plan.shouldPush) {
       void this.pushNotificationSender
@@ -3070,6 +3172,7 @@ export class VoiceAssistantWebSocketServer {
           data: {
             serverId: this.serverId,
             terminalId: params.terminalId,
+            ...(notificationSequence !== undefined ? { notificationSequence } : {}),
             cwd: params.cwd,
             ...(workspaceId ? { workspaceId } : {}),
           },
@@ -3091,6 +3194,7 @@ export class VoiceAssistantWebSocketServer {
         payload: {
           serverId: this.serverId,
           terminalId: params.terminalId,
+          ...(notificationSequence !== undefined ? { notificationSequence } : {}),
           cwd: params.cwd,
           ...(workspaceId ? { workspaceId } : {}),
           reason: params.reason,
