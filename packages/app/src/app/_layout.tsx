@@ -1,11 +1,11 @@
-<<<<<<< /tmp/tmp.RzgZCJ7ikO/ours
+<<<<<<< /tmp/tmp.jspxpI2uBV/ours
 import { SettingsSyncBootstrap } from "@/settings-sync/bootstrap";
 import { SidebarSettingsSyncRegistration } from "@/stores/sidebar-settings-sync";
 import { AccentSettingsAdapter } from "@/appearance/accent-settings-adapter";
 import { AndroidUpdateCalloutSource } from "@/app-updates/callout-source";
 import { AddHostProvider, AddHostFlowHost } from "@/hosts/add-host";
 =======
->>>>>>> /tmp/tmp.RzgZCJ7ikO/theirs
+>>>>>>> /tmp/tmp.jspxpI2uBV/theirs
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useActiveWorkspaceSelection } from "@/stores/navigation-active-workspace-store";
 import { useIsExplorerSidebarOpen } from "@/workspace-tabs/explorer-sidebar";

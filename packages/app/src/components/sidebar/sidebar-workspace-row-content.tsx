@@ -1,5 +1,8 @@
+import { WorkspaceProjectPinGutter } from "./project-pin-gutter";
+import { useSidebarViewStore } from "@/stores/sidebar-view-store";
 import { WorkspaceBrowserOpeningProvider } from "@/workspace/browser/context";
 import { useWorkspaceBrowserOpening } from "@/workspace/browser/use-opening";
+import { HoverRevealActions } from "./hover-reveal-actions";
 import { memo, useMemo, useCallback, useState, type ReactNode } from "react";
 import { Text, View, type ViewStyle } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
@@ -17,8 +20,11 @@ import {
   hasSidebarWorkspaceTrailing,
   type SidebarWorkspaceTrailing,
 } from "@/components/sidebar/workspace-trailing";
-import { useAppSettings } from "@/hooks/use-settings";
-import { densityIconBox } from "@/styles/density";
+import { density, densityIconBox } from "@/styles/density";
+import {
+  SIDEBAR_WORKSPACE_TITLE_LINE_HEIGHT as TITLE_LINE_HEIGHT,
+  useSidebarWorkspaceFamilyPresentation,
+} from "./workspace-tree-context";
 import type { Theme } from "@/styles/theme";
 import type { SidebarStateBucket } from "@/utils/sidebar-agent-state";
 import { getStatusDotColor } from "@/utils/status-dot-color";
@@ -31,7 +37,6 @@ import { shouldRenderSyncedStatusLoader } from "@/utils/status-loader";
 import { StatusRing } from "@/components/status-ring";
 import { resolveSidebarWorkspacePrimaryLabel } from "@/components/sidebar/sidebar-workspace-title";
 import { DensityIcon } from "@/components/ui/density-icon";
-import { TrailingActionScrim } from "@/components/ui/trailing-action-scrim";
 import { useWorkspaceLabelDefinitions } from "@/workspace-labels";
 
 const needsInputColorMapping = (theme: Theme) => ({
@@ -55,6 +60,7 @@ export function SidebarWorkspaceRowFrame({
     hoverHandlers: { onPointerEnter: () => void; onPointerLeave: () => void };
   }) => ReactNode;
 }) {
+  const family = useSidebarWorkspaceFamilyPresentation();
   const openInPaseo = useWorkspaceBrowserOpening(workspace.serverId, workspace.workspaceId);
   const [isHovered, setIsHovered] = useState(false);
   const [contextMenuOpen, setContextMenuOpen] = useState(false);
@@ -79,12 +85,21 @@ export function SidebarWorkspaceRowFrame({
         isDragging={isDragging}
         disabled={contextMenuOpen}
       >
-        {children({
-          isHovered: isHovered && !contextMenuOpen && !isDragging,
-          contextMenuOpen,
-          onContextMenuOpenChange: handleContextMenuOpenChange,
-          hoverHandlers,
-        })}
+        <View
+          {...hoverHandlers}
+          style={styles.workspaceSurface}
+          testID={`sidebar-workspace-surface-${workspace.workspaceKey}`}
+        >
+          {children({
+            isHovered: isHovered && !contextMenuOpen && !isDragging,
+            contextMenuOpen,
+            onContextMenuOpenChange: handleContextMenuOpenChange,
+            hoverHandlers,
+          })}
+          {family.disclosure ? (
+            <View style={styles.familyDisclosure}>{family.disclosure}</View>
+          ) : null}
+        </View>
       </WorkspaceHoverCard>
     </WorkspaceBrowserOpeningProvider>
   );
@@ -122,9 +137,12 @@ export const SidebarWorkspaceRowContent = memo(function SidebarWorkspaceRowConte
   reserveIdleStatusIndicatorSpace?: boolean;
   children?: ReactNode;
 }) {
-  const {
-    settings: { workspaceTitleSource },
-  } = useAppSettings();
+  const family = useSidebarWorkspaceFamilyPresentation();
+  const contentIndentStyle = useMemo(
+    () => ({ paddingLeft: family.contentIndent }),
+    [family.contentIndent],
+  );
+  const workspaceTitleSource = useSidebarViewStore((state) => state.workspaceTitleSource);
   const workspaceLabel = resolveSidebarWorkspacePrimaryLabel({ workspace, workspaceTitleSource });
   // The workspace carries label names; their colors live in its host's catalog, so the row is
   // where the two meet — the meta line is handed finished definitions.
@@ -139,32 +157,40 @@ export const SidebarWorkspaceRowContent = memo(function SidebarWorkspaceRowConte
   );
 
   return (
-    <View style={styles.workspaceRowContent}>
+    <View
+      style={[styles.workspaceRowContent, contentIndentStyle]}
+      testID={`sidebar-workspace-content-${workspace.workspaceKey}`}
+    >
       <View style={styles.workspaceRowMain}>
         {leadingProjectName ? (
           <ProjectStatusIndicator
             iconDataUri={leadingProjectIconDataUri}
             displayName={leadingProjectName}
             projectViewKey={workspace.projectViewKey}
-            statusBucket={workspace.statusBucket}
+            statusBucket={null}
             backdrop={backdrop}
             loading={isLoading}
             testID={`sidebar-row-project-icon-${workspace.workspaceKey}`}
           />
         ) : (
-          <WorkspaceStatusIndicator
-            bucket={workspace.statusBucket}
-            workspaceKind={workspace.workspaceKind}
+          <WorkspaceLeadingStatusSpace
+            workspace={workspace}
             loading={isLoading}
             reserveIdleSpace={reserveIdleStatusIndicatorSpace}
           />
         )}
+        <WorkspaceProjectPinGutter
+          workspace={workspace}
+          occupied={Boolean(leadingProjectName) || isLoading}
+          outside={!leadingProjectName && !reserveIdleStatusIndicatorSpace}
+        />
         <View style={styles.workspaceContentColumn}>
           <View style={styles.workspaceTitleRow}>
             <Text style={workspaceBranchTextStyle} numberOfLines={1}>
               {workspaceLabel}
             </Text>
             <View style={sidebarWorkspaceRowStyles.rowRight}>{children}</View>
+            {family.disclosure ? <View style={styles.familyDisclosureSpace} /> : null}
           </View>
           <WorkspaceMetaRow
             currentBranch={workspace.currentBranch}
@@ -174,6 +200,7 @@ export const SidebarWorkspaceRowContent = memo(function SidebarWorkspaceRowConte
             serviceSummary={serviceSummary}
             labels={labels}
           />
+          {family.collapsedSummary?.content}
         </View>
       </View>
       {showShortcutBadge && shortcutNumber !== null ? (
@@ -184,6 +211,28 @@ export const SidebarWorkspaceRowContent = memo(function SidebarWorkspaceRowConte
     </View>
   );
 });
+
+/** Keep title indentation stable; operation loaders stay here while activity moves right. */
+function WorkspaceLeadingStatusSpace({
+  workspace,
+  loading,
+  reserveIdleSpace,
+}: {
+  workspace: SidebarWorkspaceEntry;
+  loading: boolean;
+  reserveIdleSpace: boolean;
+}) {
+  if (loading) {
+    return (
+      <WorkspaceStatusIndicator
+        bucket={workspace.statusBucket}
+        workspaceKind={workspace.workspaceKind}
+        loading
+      />
+    );
+  }
+  return reserveIdleSpace ? <View style={styles.workspaceStatusDot} /> : null;
+}
 
 function WorkspaceStatusIndicator({
   bucket,
@@ -196,10 +245,7 @@ function WorkspaceStatusIndicator({
   loading?: boolean;
   reserveIdleSpace?: boolean;
 }) {
-  // Busy is the only status that moves, and it is the ring rather than a dot for the same
-  // reason it is a dot elsewhere: every status in the sidebar sits in this one slot, so busy
-  // has to fill it without displacing anything. A row starting up and a row working are both
-  // busy, so they share the ring and differ only in testID.
+  // Startup and archive loaders stay on the leading rail; working activity lives at the right.
   if (loading) {
     return (
       <View style={styles.workspaceStatusDot} testID="workspace-status-indicator-loading">
@@ -233,10 +279,7 @@ function WorkspaceStatusIndicator({
   }
 
   if (bucket === "done") {
-    // An idle row still gets a dot rather than an empty slot. Nested rows are marked as
-    // workspaces by indentation alone, and with nothing in the leading slot the rail has no
-    // edge to read against — a workspace carrying its own glyph starts looking like a project
-    // header. The dot is muted to half opacity so it holds the rail without reporting status.
+    // Keep a quiet idle mark on the trailing rail so activity changes preserve its geometry.
     return reserveIdleSpace ? (
       <View style={styles.workspaceStatusDot} testID="workspace-status-indicator-done">
         <View style={styles.idleStatusDot} />
@@ -289,6 +332,8 @@ export const sidebarWorkspaceRowStyles = StyleSheet.create((theme) => ({
   rowIndented: {
     paddingLeft: theme.spacing[2] + theme.spacing[2],
   },
+  // Parent disclosure glyphs align with a fixed first title line, including multi-line summaries.
+  familyParentRow: { justifyContent: "flex-start" },
   rowRight: {
     flexDirection: "row",
     alignItems: "flex-start",
@@ -314,8 +359,7 @@ export const sidebarWorkspaceRowStyles = StyleSheet.create((theme) => ({
     lineHeight: 14,
   },
   hidden: { opacity: 0 },
-  // Stays position:relative at zero width so the absolutely-positioned kebab keeps
-  // anchoring to the same right edge whether or not the slot holds anything.
+  // Metadata and status share this frame; revealed actions reserve their own animated width.
   trailingActionSlot: {
     position: "relative",
     minHeight: 20,
@@ -331,11 +375,6 @@ export const sidebarWorkspaceRowStyles = StyleSheet.create((theme) => ({
     alignItems: "flex-end",
     justifyContent: "flex-start",
   },
-  trailingActionOverlay: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-  },
 }));
 
 export function SidebarWorkspaceShortcutBadge({ number }: { number: number }) {
@@ -349,14 +388,8 @@ export function SidebarWorkspaceShortcutBadge({ number }: { number: number }) {
 export type SidebarWorkspaceTrailingPresentation = "visible" | "hidden" | "absent";
 
 /**
- * What the trailing slot shows for a row. Derived in one place because three row renderers
- * share it: the two project-mode rows and the status-mode row. The rule used to be copied
- * into each of them and immediately drifted — one call site kept hiding the diff after the
- * others stopped.
- *
- * The trailing content survives the kebab on hover and fades under the scrim instead of
- * blinking out. Touch has no hover, so its permanent kebab still hides the content outright
- * rather than scrimming an unhovered row whose background doesn't match the gradient.
+ * Shared metadata and menu policy for every workspace row renderer.
+ * Metadata stays beside the status and actions; touch keeps the menu visible alongside it. Shortcut hints temporarily conceal metadata without changing width.
  */
 export function resolveTrailingActionVisibility({
   workspace,
@@ -375,29 +408,20 @@ export function resolveTrailingActionVisibility({
 }): {
   trailingPresentation: SidebarWorkspaceTrailingPresentation;
   showKebab: boolean;
-  showScrim: boolean;
   renderSlot: boolean;
   reserveSlotWidth: boolean;
 } {
   const hasTrailing = hasSidebarWorkspaceTrailing({ workspace, trailing });
   const showKebab = Boolean(hasArchiveAction && (isHovered || isTouchPlatform)) && !showShortcut;
-  // Touch permanently replaces the stats with the menu. Only temporary shortcut hints
-  // conceal content while retaining its width, so desktop rows do not shift.
-  const hasContent = hasTrailing && !(hasArchiveAction && isTouchPlatform);
+  // Only temporary shortcut hints conceal metadata; persistent touch menus share the row.
+  const hasContent = hasTrailing;
   let trailingPresentation: SidebarWorkspaceTrailingPresentation = "absent";
   if (hasContent) trailingPresentation = showShortcut ? "hidden" : "visible";
   return {
     trailingPresentation,
     showKebab,
-    // The scrim paints the row's own hover background, so it can only be drawn on a hovered
-    // row — over an unhovered one the gradient fades to the wrong color. That is also why
-    // touch, which shows the kebab without ever hovering, never gets one.
-    showScrim: showKebab && isHovered,
-    renderSlot: hasArchiveAction || hasTrailing,
-    // The slot only holds width for something that permanently sits in it. Trailing content
-    // does; the kebab only does on touch, where there is no hover for it to appear on and so
-    // no scrim to let it overlay the title. Everywhere else the width goes back to the title
-    // and the kebab fades in over its tail.
+    renderSlot: true,
+    // Metadata reserves its own width; the status and actions lay out alongside it.
     reserveSlotWidth: hasContent || (hasArchiveAction && isTouchPlatform),
   };
 }
@@ -411,11 +435,12 @@ export function SidebarWorkspaceTrailingActionSlot({
 }) {
   return (
     <View
-      style={
+      style={[
         reserveWidth
           ? sidebarWorkspaceRowStyles.trailingActionSlotReserved
-          : sidebarWorkspaceRowStyles.trailingActionSlot
-      }
+          : sidebarWorkspaceRowStyles.trailingActionSlot,
+        styles.trailingContentRow,
+      ]}
     >
       {children}
     </View>
@@ -437,31 +462,58 @@ export function SidebarWorkspaceTrailingActionBase({
   );
 }
 
-export function SidebarWorkspaceTrailingActionOverlay({
+/** Keep every status at the trailing rail and slide it aside for hover or persistent menus. */
+export function SidebarWorkspaceTrailingStatusActions({
+  workspace,
   visible,
-  scrimBackdrop,
   children,
 }: {
+  workspace: SidebarWorkspaceEntry;
   visible: boolean;
-  /** Fade the row into the kebab when something (the diff stat) is still rendered behind it. */
-  scrimBackdrop?: SidebarSurfaceBackdrop;
   children: ReactNode;
 }) {
-  if (!visible || !children) return null;
   return (
-    <>
-      {scrimBackdrop ? (
-        <TrailingActionScrim backdrop={scrimBackdrop} testID="sidebar-workspace-trailing-scrim" />
-      ) : null}
-      <View style={sidebarWorkspaceRowStyles.trailingActionOverlay}>{children}</View>
-    </>
+    <View style={styles.workspaceStatusActionsFrame}>
+      <View style={styles.trailingContentRow}>
+        <WorkspaceStatusIndicator
+          bucket={workspace.statusBucket}
+          workspaceKind={workspace.workspaceKind}
+        />
+        <HoverRevealActions
+          visible={visible}
+          width={18}
+          height={20}
+          testID={`sidebar-workspace-hover-actions-${workspace.workspaceKey}`}
+        >
+          {children}
+        </HoverRevealActions>
+      </View>
+    </View>
   );
 }
 
 // The status dot centres on the title's first line, so both share its line height.
-const TITLE_LINE_HEIGHT = 20;
-
 const styles = StyleSheet.create((theme) => ({
+  // Hidden actions consume no width. HoverRevealActions expands the row only while
+  // its controls are visible, keeping idle titles beside their metadata and status.
+  workspaceStatusActionsFrame: {
+    position: "relative",
+    height: 20,
+    flexShrink: 0,
+  },
+  trailingContentRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: theme.spacing[2],
+  },
+  workspaceSurface: { position: "relative", minWidth: 0 },
+  familyDisclosure: {
+    position: "absolute",
+    top: 0,
+    right: theme.spacing[3],
+    height: density.rowHeight,
+  },
+  familyDisclosureSpace: { width: density.iconButton, height: TITLE_LINE_HEIGHT, flexShrink: 0 },
   workspaceRowContent: {
     position: "relative",
   },
