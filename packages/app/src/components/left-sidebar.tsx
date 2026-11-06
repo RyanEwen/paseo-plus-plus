@@ -1,4 +1,4 @@
-<<<<<<< /tmp/tmp.RrQW2Nn5xk/ours
+<<<<<<< /tmp/tmp.0S754PEZki/ours
 import {
   SidebarQuickFilterButton,
   SidebarQuickFilterInput,
@@ -13,7 +13,7 @@ import { SidebarProjectSelector } from "@/components/sidebar/sidebar-project-sel
 import { SidebarBulkCollapseControls } from "@/components/sidebar/bulk-collapse-controls";
 import { useAddHost } from "@/hosts/add-host";
 =======
->>>>>>> /tmp/tmp.RrQW2Nn5xk/theirs
+>>>>>>> /tmp/tmp.0S754PEZki/theirs
 import { router } from "expo-router";
 import {
   CircleGauge,
@@ -86,11 +86,11 @@ import { usePanelStore } from "@/stores/panel-store";
 import { useOwnsWindowChromeCorner, WindowChromeSafeArea } from "@/utils/desktop-window";
 import { useCloseAgentListGesture } from "@/mobile-panels/gestures";
 import { MobilePanelOverlay } from "@/mobile-panels/presentation";
-<<<<<<< /tmp/tmp.RrQW2Nn5xk/ours
+<<<<<<< /tmp/tmp.0S754PEZki/ours
 import { buildDefaultSettingsRoute } from "@/utils/host-routes";
 =======
 import { buildSettingsAddHostRoute, buildSettingsRoute } from "@/utils/host-routes";
->>>>>>> /tmp/tmp.RrQW2Nn5xk/theirs
+>>>>>>> /tmp/tmp.0S754PEZki/theirs
 import { openHostOverview } from "@/navigation/settings-navigation";
 import { UsageSidebarItem, UsageSidebarRoot, useUsageSummary, useOpenSidebarUsage } from "@/usage";
 import { SidebarAgentListSkeleton } from "./sidebar-agent-list-skeleton";
