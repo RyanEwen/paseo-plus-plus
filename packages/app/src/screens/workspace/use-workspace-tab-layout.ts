@@ -1,5 +1,7 @@
+import type { PaneHost } from "@/panels/panel-manifest";
 import { useMemo } from "react";
 import { useWindowDimensions } from "react-native";
+import { useSettings } from "@/hooks/use-settings";
 import {
   computeWorkspaceTabLayout,
   type WorkspaceTabLayoutMetrics,
@@ -11,6 +13,8 @@ interface UseWorkspaceTabLayoutInput {
   viewportWidthOverride?: number | null;
   metrics: WorkspaceTabLayoutMetrics;
   compact: boolean;
+  host?: PaneHost;
+  iconOnlyTabWidth?: number;
 }
 
 interface UseWorkspaceTabLayoutResult {
@@ -21,6 +25,9 @@ export function useWorkspaceTabLayout(
   input: UseWorkspaceTabLayoutInput,
 ): UseWorkspaceTabLayoutResult {
   const { width: viewportWidth } = useWindowDimensions();
+  const { settings } = useSettings();
+  const widerTabs = settings.paseoPlusPlus.widerWorkspaceTabs;
+  const iconOnly = input.host === "explorer" && settings.paseoPlusPlus.explorerIconOnlyTabs;
   const resolvedViewportWidth =
     typeof input.viewportWidthOverride === "number" && input.viewportWidthOverride > 0
       ? input.viewportWidthOverride
@@ -33,8 +40,19 @@ export function useWorkspaceTabLayout(
         tabLabelWidths: input.tabLabelWidths,
         metrics: input.metrics,
         compact: input.compact,
+        widerTabs,
+        iconOnly,
+        iconOnlyTabWidth: input.iconOnlyTabWidth,
       }),
-    [input.compact, input.metrics, input.tabLabelWidths, resolvedViewportWidth],
+    [
+      input.compact,
+      input.metrics,
+      input.tabLabelWidths,
+      resolvedViewportWidth,
+      widerTabs,
+      iconOnly,
+      input.iconOnlyTabWidth,
+    ],
   );
 
   return {

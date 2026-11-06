@@ -1,3 +1,12 @@
+import type { PaneHost } from "@/panels/panel-manifest";
+export const MIN_WORKSPACE_TAB_WIDTH = 96;
+
+/** Desktop main/sheet tabs retain the fork minimum; compact chips use the upstream touch layout. */
+export function workspaceTabMinimumWidth(host: PaneHost, compact: boolean): number {
+  if (compact || host === "explorer") return 64;
+  return MIN_WORKSPACE_TAB_WIDTH;
+}
+
 export type WorkspaceTabCloseButtonPolicy = "all" | "none";
 
 export interface WorkspaceTabLayoutMetrics {
@@ -23,6 +32,10 @@ export interface WorkspaceTabLayoutInput {
    * narrow X beside the label is easy to hit by accident and the tab's long-press menu closes it.
    */
   compact: boolean;
+  /** Raise only the title-width ceiling; short tabs stay content-driven. */
+  widerTabs?: boolean;
+  iconOnly?: boolean;
+  iconOnlyTabWidth?: number;
 }
 
 export interface WorkspaceTabLayoutItem {
@@ -81,8 +94,17 @@ export function computeWorkspaceTabLayout(
     input.metrics.tabContentGap +
     input.metrics.tabHorizontalPadding * 2 +
     input.metrics.closeButtonWidth;
+  const maximumWidth = input.metrics.maxTabWidth * (input.widerTabs ? 1.5 : 1);
+  if (input.iconOnly) {
+    const width = Math.max(input.metrics.tabIconWidth, input.iconOnlyTabWidth ?? 44);
+    return {
+      items: input.tabLabelWidths.map(() => ({ width, showLabel: false })),
+      closeButtonPolicy,
+      requiresHorizontalScrollFallback: availableTabsWidth < width * tabCount,
+    };
+  }
   const naturalWidths = input.tabLabelWidths.map((labelWidth) =>
-    clamp(tabChromeWidth + labelWidth, input.metrics.minTabWidth, input.metrics.maxTabWidth),
+    clamp(tabChromeWidth + labelWidth, input.metrics.minTabWidth, maximumWidth),
   );
   const naturalTotalWidth = naturalWidths.reduce((total, width) => total + width, 0);
   const minimumTotalWidth = input.metrics.minTabWidth * tabCount;
@@ -108,7 +130,7 @@ export function computeWorkspaceTabLayout(
   }
 
   const roundedWidths = resolvedWidths.map((width) =>
-    Math.round(clamp(width, input.metrics.minTabWidth, input.metrics.maxTabWidth)),
+    Math.round(clamp(width, input.metrics.minTabWidth, maximumWidth)),
   );
 
   return {
