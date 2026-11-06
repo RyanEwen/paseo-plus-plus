@@ -15,6 +15,13 @@ const patchedPackages = [
     nodeModulesPath: "node_modules/jest-worker",
     patchPrefix: "jest-worker+",
   },
+  // 57.0.23 has no own-notification dismissal hook. Remove when Expo supplies an
+  // explicit-dismiss event or a supported app-owned deleteIntent receiver extension.
+  {
+    nodeModulesPath: "packages/app/node_modules/expo-notifications",
+    patchPrefix: "expo-notifications+",
+    cwd: "packages/app",
+  },
   // Keep Chromium's native Web Store bindings from replacing the Electron shim
   // after the first extension loads. The native status API requires Chrome services.
   {
