@@ -5,8 +5,8 @@ import {
   createWorkspaceRuntimeStore,
   type WorkspaceRuntimeStore,
 } from "./workspace-runtime-store/index.js";
-import { createAgentMessageDeliveryStub } from "./test-utils/session-stubs.js";
 import {
+  createAgentMessageDeliveryStub,
   createMessageReceiptsStub,
   createTestCreationService,
 } from "./test-utils/session-stubs.js";
@@ -10359,6 +10359,7 @@ test("T59 sequential bounded receipt chunks preserve intervening newer attention
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
 // Diagnostic reproduction: PR status on workspace descriptors must survive a
 // session teardown (client reconnect after the 90s grace, or any routed-session
 // disconnect) when the daemon already observed it.
