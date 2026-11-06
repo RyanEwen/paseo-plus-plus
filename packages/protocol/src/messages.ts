@@ -1,10 +1,31 @@
 import {
+  NotificationAcknowledgementSchema,
+  WorkspaceNotificationReceiptsSchema,
+} from "./notification-receipts.js";
+import {
   DaemonNotificationPreferencesSchema,
   AgentAttentionObjectivesSchema,
   AgentAttentionPeerSchema,
   AgentAttentionRequestQuerySchema,
   AgentMessageAttentionSchema,
 } from "./agent-attention.js";
+import {
+  AttachmentReadCancelRequestSchema,
+  AttachmentReadCancelResponseSchema,
+  AttachmentListRequestSchema,
+  AttachmentGetRequestSchema,
+  AttachmentReadRequestSchema,
+  AttachmentListResponseSchema,
+  AttachmentGetResponseSchema,
+  AttachmentReadResponseSchema,
+} from "./attachments.js";
+import {
+  AppSettingsGetRequestSchema,
+  AppSettingsPatchRequestSchema,
+  AppSettingsGetResponseSchema,
+  AppSettingsPatchResponseSchema,
+  AppSettingsChangedSchema,
+} from "./app-settings.js";
 import { AgentMessageSchema } from "./agent-message.js";
 import {
   HostsListRequestSchema,
@@ -838,6 +859,8 @@ export const AgentStreamEventPayloadSchema = z.discriminatedUnion("type", [
         data: z.object({
           serverId: z.string(),
           workspaceId: z.string().optional(),
+          notificationSequence: z.number().int().positive().optional(),
+          attentionTimestamp: z.string().optional(),
           agentId: z.string(),
           reason: z.enum(["finished", "error", "permission"]),
         }),
@@ -1048,6 +1071,8 @@ export const WorkspacePinSetRequestSchema = z.object({
   type: z.literal("workspace.pin.set.request"),
   workspaceId: z.string(),
   pinned: z.boolean(),
+  // COMPAT(projectWorkspacePinning): added in v0.11.2, remove optional after 2027-02-11.
+  scope: z.enum(["global", "project"]).optional(),
   requestId: z.string(),
 });
 
@@ -1101,6 +1126,13 @@ export const WorkspaceRecoveryInspectRequestSchema = z.object({
   type: z.literal("workspace.recovery.inspect.request"),
   workspaceId: z.string(),
   requestId: z.string(),
+});
+
+export const WorkspaceRecoveryListArchivedRequestSchema = z.object({
+  type: z.literal("workspace.recovery.list_archived.request"),
+  requestId: z.string(),
+  projectId: z.string().min(1),
+  includeBackground: z.boolean().optional(),
 });
 
 export const WorkspaceRecoveryRestoreRequestSchema = z.object({
@@ -1387,6 +1419,7 @@ export const ProjectListRequestMessageSchema = z.object({
 export const FetchAgentHistoryRequestMessageSchema = z.object({
   type: z.literal("fetch_agent_history_request"),
   requestId: z.string(),
+  workspaceId: z.string().min(1).optional(),
   filter: AgentDirectoryFilterSchema.optional(),
   // A free-text filter over agent title, workspace name, branch, and project name.
   // Matching rows follow the requested sort and cursor pagination.
@@ -1946,6 +1979,11 @@ export const ShutdownServerRequestMessageSchema = z.object({
   keepTerminals: z.boolean().optional(),
 });
 
+export const DaemonUpdateAvailabilityRequestMessageSchema = z.object({
+  type: z.literal("daemon.update.check_availability.request"),
+  requestId: z.string(),
+});
+
 export const DaemonUpdateRequestMessageSchema = z.object({
   type: z.literal("daemon.update.request"),
   requestId: z.string(),
@@ -2227,6 +2265,24 @@ export const WorkspaceRecoveryInspectResponseSchema = z.object({
   }),
 });
 
+export const ArchivedWorkspaceSummarySchema = z.object({
+  workspaceId: z.string(),
+  workspaceName: z.string(),
+  workspaceDirectory: z.string(),
+  branch: z.string().nullable(),
+  archivedAt: z.string(),
+});
+
+export const WorkspaceRecoveryListArchivedResponseSchema = z.object({
+  type: z.literal("workspace.recovery.list_archived.response"),
+  payload: z.object({
+    requestId: z.string(),
+    projectId: z.string(),
+    entries: z.array(ArchivedWorkspaceSummarySchema),
+    error: z.string().nullable(),
+  }),
+});
+
 export const WorkspaceRecoveryRestoreResponseSchema = z.object({
   type: z.literal("workspace.recovery.restore.response"),
   payload: z.object({
@@ -2271,6 +2327,7 @@ const CheckoutErrorSchema = z.object({
 });
 
 const CheckoutDiffCompareSchema = z.object({
+  filePath: z.string().optional(),
   mode: z.enum(["uncommitted", "base", "all"]),
   baseRef: z.string().optional(),
   ignoreWhitespace: z.boolean().optional(),
@@ -2589,6 +2646,7 @@ export const DirectorySuggestionsRequestSchema = z.object({
 
 export const PaseoWorktreeListRequestSchema = z.object({
   type: z.literal("paseo_worktree_list_request"),
+  includeAll: z.boolean().optional(),
   cwd: z.string().optional(),
   repoRoot: z.string().optional(),
   requestId: z.string(),
@@ -2775,6 +2833,8 @@ export const WorkspaceCreateRequestSchema = z.object({
       // the supported client floor is >= v0.2.0.
       githubPrNumber: z.number().int().positive().optional(),
       worktreeSlug: z.string().optional(),
+      // Reject name conflicts instead of choosing a different branch or path.
+      exactNames: z.boolean().optional(),
     }),
   ]),
 });
@@ -2783,6 +2843,7 @@ export const WorkspaceClearAttentionRequestSchema = z.object({
   type: z.literal("workspace.clear_attention.request"),
   workspaceId: z.union([z.string(), z.array(z.string())]),
   requestId: z.string(),
+  notification: NotificationAcknowledgementSchema.optional(),
 });
 
 export const WorkspaceMarkUnreadRequestSchema = z.object({
@@ -3299,6 +3360,12 @@ export const SubscriptionReleaseResponseSchema = z.object({
 });
 
 export const SessionInboundMessageSchema = z.discriminatedUnion("type", [
+  AttachmentListRequestSchema,
+  AttachmentGetRequestSchema,
+  AttachmentReadRequestSchema,
+  AttachmentReadCancelRequestSchema,
+  AppSettingsGetRequestSchema,
+  AppSettingsPatchRequestSchema,
   HostsListRequestSchema,
   HostsAddRequestSchema,
   HostsUpdateRequestSchema,
@@ -3339,6 +3406,7 @@ export const SessionInboundMessageSchema = z.discriminatedUnion("type", [
   WorkspaceLabelDeleteRequestSchema,
   WorkspaceLabelDeleteInspectRequestSchema,
   WorkspaceRecoveryInspectRequestSchema,
+  WorkspaceRecoveryListArchivedRequestSchema,
   WorkspaceRecoveryRestoreRequestSchema,
   SetVoiceModeMessageSchema,
   SendAgentMessageRequestSchema,
@@ -3397,6 +3465,7 @@ export const SessionInboundMessageSchema = z.discriminatedUnion("type", [
   CancelAgentRequestMessageSchema,
   ShutdownServerRequestMessageSchema,
   RestartServerRequestMessageSchema,
+  DaemonUpdateAvailabilityRequestMessageSchema,
   DaemonUpdateRequestMessageSchema,
   FetchAgentTimelineRequestMessageSchema,
   AgentTimelineSearchRequestMessageSchema,
@@ -3689,6 +3758,13 @@ export const ServerInfoStatusPayloadSchema = z
     desktopManaged: z.boolean().optional(),
     capabilities: ServerCapabilitiesFromUnknownSchema.optional(),
     // COMPAT(providersSnapshot): added in v0.1.48, remove gating when all clients use snapshot
+    attachmentStorage: z
+      .object({
+        writable: z.boolean(),
+        originalReads: z.boolean(),
+        writeError: z.string().max(512).nullable(),
+      })
+      .optional(),
     features: z
       .object({
         durableAttachments: z.boolean().optional(),
@@ -4194,6 +4270,7 @@ export const WorkspaceGitHubRuntimePayloadSchema = z
 
 export const WorkspaceDescriptorPayloadSchema = z
   .object({
+    notificationReceipts: WorkspaceNotificationReceiptsSchema.optional(),
     id: z.string(),
     projectId: z.string(),
     projectDisplayName: z.string(),
@@ -4224,6 +4301,8 @@ export const WorkspaceDescriptorPayloadSchema = z
     title: z.string().nullable().optional(),
     // COMPAT(workspacePinning): added in v0.1.107, remove optional after 2027-01-12.
     pinnedAt: z.string().nullable().optional(),
+    // COMPAT(projectWorkspacePinning): added in v0.11.2, remove optional after 2027-02-11.
+    projectPinnedAt: z.string().nullable().optional(),
     // COMPAT(workspaceLabels): added in v0.5.0, remove optional after 2027-08-14.
     labels: z.array(z.string()).optional(),
     // Retained for wire parsing of older daemon descriptors.
@@ -5011,6 +5090,8 @@ export const AgentAttentionRequiredMessageSchema = z.object({
         data: z.object({
           serverId: z.string(),
           workspaceId: z.string().optional(),
+          notificationSequence: z.number().int().positive().optional(),
+          attentionTimestamp: z.string().optional(),
           agentId: z.string(),
           reason: z.enum(["finished", "error", "permission"]),
         }),
@@ -6729,6 +6810,7 @@ export const TerminalAttentionRequiredSchema = z.object({
   payload: z.object({
     subscriptionId: z.string().optional(),
     serverId: z.string().optional(),
+    notificationSequence: z.number().int().positive().optional(),
     terminalId: z.string(),
     cwd: z.string(),
     workspaceId: z.string().optional(),
@@ -6738,6 +6820,18 @@ export const TerminalAttentionRequiredSchema = z.object({
     shouldNotify: z.boolean(),
   }),
 });
+
+export const DaemonUpdateAvailabilityResponseSchema = z.object({
+  type: z.literal("daemon.update.check_availability.response"),
+  payload: z.object({
+    requestId: z.string(),
+    version: z.string().nullable(),
+    reason: z.string().nullable(),
+  }),
+});
+export type DaemonUpdateAvailabilityResponse = z.infer<
+  typeof DaemonUpdateAvailabilityResponseSchema
+>;
 
 export const DaemonUpdateResponseSchema = z.object({
   type: z.literal("daemon.update.response"),
@@ -7087,6 +7181,13 @@ export const AgentSkillsImportLegacySelectionResponseSchema = z.object({
 });
 
 export const SessionOutboundMessageSchema = z.discriminatedUnion("type", [
+  AttachmentListResponseSchema,
+  AttachmentGetResponseSchema,
+  AttachmentReadResponseSchema,
+  AttachmentReadCancelResponseSchema,
+  AppSettingsGetResponseSchema,
+  AppSettingsPatchResponseSchema,
+  AppSettingsChangedSchema,
   HostsListResponseSchema,
   HostsChangedSchema,
   HostsAddResponseSchema,
@@ -7226,6 +7327,7 @@ export const SessionOutboundMessageSchema = z.discriminatedUnion("type", [
   WorkspaceTitleSetResponseSchema,
   WorkspacePinSetResponseSchema,
   WorkspaceRecoveryInspectResponseSchema,
+  WorkspaceRecoveryListArchivedResponseSchema,
   WorkspaceRecoveryRestoreResponseSchema,
   WaitForFinishResponseMessageSchema,
   AgentPermissionRequestMessageSchema,
@@ -7327,6 +7429,7 @@ export const SessionOutboundMessageSchema = z.discriminatedUnion("type", [
   LoopLogsResponseSchema,
   LoopStopResponseSchema,
   DaemonUpdateProgressMessageSchema,
+  DaemonUpdateAvailabilityResponseSchema,
   DaemonUpdateResponseSchema,
 ]);
 
@@ -7434,6 +7537,7 @@ export type WorkspaceTitleSetResponsePayload = z.infer<
 export type WorkspacePinSetResponse = z.infer<typeof WorkspacePinSetResponseSchema>;
 export type WorkspacePinSetResponsePayload = z.infer<typeof WorkspacePinSetResponsePayloadSchema>;
 export type WorkspaceRecoveryState = z.infer<typeof WorkspaceRecoveryStateSchema>;
+export type ArchivedWorkspaceSummary = z.infer<typeof ArchivedWorkspaceSummarySchema>;
 export type WorkspaceRecoveryInspectResponse = z.infer<
   typeof WorkspaceRecoveryInspectResponseSchema
 >;

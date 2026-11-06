@@ -1,4 +1,9 @@
+import {
+  applyDeviceAppSettingsUpdate,
+  deviceAppSettingsUpdate,
+} from "@/settings-sync/device-settings";
 import { ACCENT_OPTIONS } from "@/styles/accent";
+import { SYNC_APP_SETTING_KEYS } from "@getpaseo/protocol/app-settings";
 import { DEFAULT_PASEO_PLUS_PLUS_PREFERENCES } from "@/paseo-plus-plus/preferences";
 import { describe, expect, it } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
@@ -27,6 +32,8 @@ import {
   SIDEBAR_ROW_ITEMS,
 } from "@/components/sidebar/display-preferences/row-items";
 import { DEFAULT_CONTENT_MAX_WIDTH, THEME_OPTIONS } from "@/styles/theme";
+
+import { toggleSidebarTrailingItem } from "@/components/sidebar/workspace-trailing/selection";
 
 const LEGACY_SETTINGS_KEY = "@paseo:settings";
 
@@ -72,6 +79,35 @@ describe("loadAppSettingsFromStorage", () => {
       expect(settings.theme).toBe("light");
     },
   );
+
+  it.each([undefined, 0, -1, 1.5, "25", Number.MAX_SAFE_INTEGER + 1])(
+    "defaults malformed sidebar initial count %s to 20",
+    async (value) => {
+      const deps = makeDeps({
+        storage: createInMemoryKeyValueStorage({
+          [APP_SETTINGS_KEY]: JSON.stringify({ sidebarInitialWorkspaceCount: value }),
+        }),
+      });
+      const settings = await loadAppSettingsFromStorage(deps);
+      expect(settings.sidebarInitialWorkspaceCount).toBe(20);
+    },
+  );
+
+  it.each([1, 37, Number.MAX_SAFE_INTEGER, null])(
+    "retains sidebar initial count %s across save and reload",
+    async (value) => {
+      const deps = makeDeps();
+      const queryClient = new QueryClient();
+      await saveAppSettings({
+        deps,
+        queryClient,
+        updates: { sidebarInitialWorkspaceCount: value },
+      });
+      const settings = await loadAppSettingsFromStorage(deps);
+      expect(settings.sidebarInitialWorkspaceCount).toBe(value);
+    },
+  );
+
   it.each(Object.keys(DEFAULT_PASEO_PLUS_PLUS_PREFERENCES))(
     "normalizes missing or malformed %s to its default while retaining explicit choices",
     async (feature) => {
@@ -154,7 +190,7 @@ describe("loadAppSettingsFromStorage", () => {
   it("persists independent fork choices without clearing existing preferences", async () => {
     const deps = makeDeps();
     const queryClient = new QueryClient();
-    await saveAppSettings({ queryClient, deps, updates: { language: "fr" } });
+    await saveAppSettings({ queryClient, deps, updates: { explorerDiffScope: "single" } });
     for (const previousAgents of [false, true]) {
       await saveAppSettings({
         queryClient,
@@ -167,9 +203,89 @@ describe("loadAppSettingsFromStorage", () => {
       expect(restored.paseoPlusPlus.previousAgents).toBe(previousAgents);
       expect(restored.paseoPlusPlus.stickyUserPrompts).toBe(false);
       expect(restored.paseoPlusPlus.projectPinning).toBe(true);
-      expect(restored.language).toBe("fr");
+      expect(restored.explorerDiffScope).toBe("single");
     }
   });
+
+  it.each(["diff", "timestamp", "both", "none"] as const)(
+    "preserves saved sidebar trailing mode %s",
+    async (mode) => {
+      const deps = makeDeps({
+        storage: createInMemoryKeyValueStorage({
+          [APP_SETTINGS_KEY]: JSON.stringify({ sidebarWorkspaceTrailing: mode }),
+        }),
+      });
+      expect((await loadAppSettingsFromStorage(deps)).sidebarWorkspaceTrailing).toBe(mode);
+    },
+  );
+
+  it("toggles sidebar stats independently and saves the combined choice", async () => {
+    const deps = makeDeps();
+    const queryClient = new QueryClient();
+    const initial = await loadAppSettingsFromStorage(deps);
+    expect(initial.sidebarWorkspaceTrailing).toBe("timestamp");
+    const both = toggleSidebarTrailingItem({
+      trailing: initial.sidebarWorkspaceTrailing,
+      choice: "diff",
+    });
+    await saveAppSettings({ queryClient, updates: { sidebarWorkspaceTrailing: both }, deps });
+    expect((await loadAppSettingsFromStorage(deps)).sidebarWorkspaceTrailing).toBe("both");
+    const diffOnly = toggleSidebarTrailingItem({ trailing: both, choice: "timestamp" });
+    expect(diffOnly).toBe("diff");
+    expect(toggleSidebarTrailingItem({ trailing: both, choice: "diff" })).toBe("timestamp");
+    const neither = toggleSidebarTrailingItem({ trailing: diffOnly, choice: "diff" });
+    expect(neither).toBe("none");
+    expect(toggleSidebarTrailingItem({ trailing: neither, choice: "timestamp" })).toBe("timestamp");
+  });
+
+  it.each(["base", "all"] as const)(
+    "defaults Explorer preferences and preserves persisted %s",
+    async (comparison) => {
+      const defaults = await loadAppSettingsFromStorage(makeDeps());
+      expect(defaults.autoOpenExplorerSidebar).toBe(false);
+      expect(defaults.paseoPlusPlus.explorerIconOnlyTabs).toBe(false);
+      expect(defaults.explorerDiffScope).toBe("all");
+      expect(defaults.workingDiffDefaultComparison).toBe("uncommitted");
+      expect(defaults.workingDiffAutoSwitch).toBe(false);
+
+      const deps = makeDeps();
+      const queryClient = new QueryClient();
+      await saveAppSettings({
+        queryClient,
+        updates: {
+          autoOpenExplorerSidebar: true,
+          paseoPlusPlus: { ...DEFAULT_CLIENT_SETTINGS.paseoPlusPlus, explorerIconOnlyTabs: true },
+          explorerDiffScope: "single",
+          workingDiffDefaultComparison: comparison,
+          workingDiffAutoSwitch: true,
+        },
+        deps,
+      });
+      const restored = await loadAppSettingsFromStorage(deps);
+      expect(restored.autoOpenExplorerSidebar).toBe(true);
+      expect(restored.paseoPlusPlus.explorerIconOnlyTabs).toBe(true);
+      expect(restored.explorerDiffScope).toBe("single");
+      expect(restored.workingDiffDefaultComparison).toBe(comparison);
+      expect(restored.workingDiffAutoSwitch).toBe(true);
+    },
+  );
+
+  it("uses Explorer defaults when stored values are invalid", async () => {
+    const deps = makeDeps({
+      storage: createInMemoryKeyValueStorage({
+        [APP_SETTINGS_KEY]: JSON.stringify({
+          autoOpenExplorerSidebar: "yes",
+          paseoPlusPlus: { explorerIconOnlyTabs: "yes" },
+          explorerDiffScope: "future",
+        }),
+      }),
+    });
+    const restored = await loadAppSettingsFromStorage(deps);
+    expect(restored.autoOpenExplorerSidebar).toBe(false);
+    expect(restored.paseoPlusPlus.explorerIconOnlyTabs).toBe(false);
+    expect(restored.explorerDiffScope).toBe("all");
+  });
+
   it("persists file panel associations, including panels absent from this host", async () => {
     const deps = makeDeps();
     const queryClient = new QueryClient();
@@ -614,7 +730,7 @@ describe("loadAppSettingsFromStorage", () => {
       ...DEFAULT_CLIENT_SETTINGS,
       theme: "dark",
       contentFontSize: DEFAULT_UI_BASE_FONT_SIZE,
-      chatDisplay: "full",
+      chatDisplay: "collapseToolCalls",
     });
     expect(JSON.parse(deps.storage.entries.get(APP_SETTINGS_KEY) ?? "null")).toEqual({
       manageBuiltInDaemon: false,
@@ -683,6 +799,43 @@ describe("loadAppSettingsFromStorage", () => {
 });
 
 describe("saveAppSettings", () => {
+  it("serializes cold concurrent fork changes and recovers after a failed write", async () => {
+    const deps = makeDeps();
+    const queryClient = new QueryClient();
+    const setItem = deps.storage.setItem;
+    let failOnce = true;
+    deps.storage.setItem = async (key, value) => {
+      if (failOnce) {
+        failOnce = false;
+        throw new Error("storage unavailable");
+      }
+      await setItem(key, value);
+    };
+    const results = await Promise.allSettled([
+      saveAppSettings({
+        queryClient,
+        deps,
+        updates: (current) => ({
+          paseoPlusPlus: { ...current.paseoPlusPlus, previousAgents: false },
+        }),
+      }),
+      saveAppSettings({
+        queryClient,
+        deps,
+        updates: (current) => ({
+          paseoPlusPlus: { ...current.paseoPlusPlus, stickyUserPrompts: false },
+        }),
+      }),
+      saveAppSettings({ queryClient, deps, updates: { language: "fr" } }),
+    ]);
+    expect(results.map((result) => result.status)).toEqual(["rejected", "fulfilled", "fulfilled"]);
+    const restored = await loadAppSettingsFromStorage(deps);
+    expect(restored.paseoPlusPlus.previousAgents).toBe(true);
+    expect(restored.paseoPlusPlus.stickyUserPrompts).toBe(false);
+    expect(restored.language).toBe("fr");
+    expect(queryClient.getQueryData(APP_SETTINGS_QUERY_KEY)).toEqual(restored);
+  });
+
   it("applies consecutive functional updates to the latest cached settings", async () => {
     const deps = makeDeps();
     const queryClient = new QueryClient();
@@ -753,7 +906,7 @@ describe("loadSettingsFromStorage", () => {
       ...DEFAULT_APP_SETTINGS,
       theme: "light",
       contentFontSize: DEFAULT_UI_BASE_FONT_SIZE,
-      chatDisplay: "full",
+      chatDisplay: "collapseToolCalls",
     });
   });
 
@@ -798,7 +951,7 @@ describe("loadSettingsFromStorage", () => {
       ...DEFAULT_APP_SETTINGS,
       theme: "light",
       contentFontSize: DEFAULT_UI_BASE_FONT_SIZE,
-      chatDisplay: "full",
+      chatDisplay: "collapseToolCalls",
       manageBuiltInDaemon: false,
       releaseChannel: "beta",
     });
@@ -820,7 +973,7 @@ describe("loadSettingsFromStorage", () => {
       ...DEFAULT_APP_SETTINGS,
       theme: "light",
       contentFontSize: DEFAULT_UI_BASE_FONT_SIZE,
-      chatDisplay: "full",
+      chatDisplay: "collapseToolCalls",
     });
   });
 });
@@ -951,7 +1104,20 @@ describe("appearance settings", () => {
     expect(result.contentFontSize).toBe(DEFAULT_UI_BASE_FONT_SIZE);
     expect(result.codeFontSize).toBe(DEFAULT_CODE_FONT_SIZE);
     expect(result.syntaxTheme).toBe("one");
-    expect(result.chatDisplay).toBe("full");
+    expect(result.chatDisplay).toBe("collapseToolCalls");
+  });
+
+  it.each([
+    { stored: { toolCallDetailLevel: "detailed" }, expected: "full" },
+    { stored: { toolCallDetailLevel: "overview" }, expected: "collapseToolCalls" },
+    { stored: { compactToolCalls: false }, expected: "full" },
+  ])("preserves the saved tool call display choice $stored", async ({ stored, expected }) => {
+    const deps = makeDeps({
+      storage: createInMemoryKeyValueStorage({
+        [APP_SETTINGS_KEY]: JSON.stringify(stored),
+      }),
+    });
+    expect((await loadAppSettingsFromStorage(deps)).chatDisplay).toBe(expected);
   });
 
   it("migrates the enabled compact tool call preference to collapsed tool calls", async () => {
@@ -968,7 +1134,7 @@ describe("appearance settings", () => {
     ["overview", "collapseToolCalls"],
     ["concise", "collapseToolCalls"],
     ["detailed", "full"],
-    ["unknown", "full"],
+    ["unknown", "collapseToolCalls"],
   ])("reads the %s tool call detail level as the %s chat display", async (legacy, display) => {
     const deps = makeDeps({
       storage: createInMemoryKeyValueStorage({
@@ -1285,6 +1451,21 @@ describe("content max width", () => {
   });
 });
 
+it("includes shared app preferences in the daemon sync scope and excludes device settings", () => {
+  const sharedKeys = Object.keys(DEFAULT_CLIENT_SETTINGS).filter(
+    (key) => key !== "filePanelAssociations",
+  );
+  // Optional legacy wire keys remain accepted after their client preference is replaced.
+  const legacyWireKeys = ["toolCallDetailLevel", "useLegacyTerminalRenderer"];
+  expect([...SYNC_APP_SETTING_KEYS].filter((key) => !legacyWireKeys.includes(key)).sort()).toEqual(
+    sharedKeys.sort(),
+  );
+  expect(SYNC_APP_SETTING_KEYS).toEqual(expect.arrayContaining(legacyWireKeys));
+  expect(SYNC_APP_SETTING_KEYS).not.toContain("filePanelAssociations");
+  expect(SYNC_APP_SETTING_KEYS).not.toContain("manageBuiltInDaemon");
+  expect(SYNC_APP_SETTING_KEYS).not.toContain("releaseChannel");
+});
+
 describe("font family CSS safety", () => {
   it.each(["'foo", '"foo', "Menlo, 'foo", "foo\\", "foo/*", "foo(", "foo["])(
     "rejects unfinished CSS syntax: %s",
@@ -1314,4 +1495,60 @@ describe("font family CSS safety", () => {
       expect(await loadAppSettingsFromStorage(deps)).toMatchObject({ [field]: "" });
     },
   );
+});
+
+it("merges a queued device toggle with the newest durable shared fork settings", async () => {
+  const backing = createInMemoryKeyValueStorage({
+    [APP_SETTINGS_KEY]: JSON.stringify(DEFAULT_CLIENT_SETTINGS),
+  });
+  let release!: () => void;
+  let notifyStarted!: () => void;
+  const heldWrite = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const started = new Promise<void>((resolve) => {
+    notifyStarted = resolve;
+  });
+  let firstWrite = true;
+  const deps: SettingsDeps = {
+    desktop: createFakeDesktopBridge(),
+    storage: {
+      getItem: (key) => backing.getItem(key),
+      removeItem: (key) => backing.removeItem(key),
+      async setItem(key, value) {
+        if (firstWrite) {
+          firstWrite = false;
+          notifyStarted();
+          await heldWrite;
+        }
+        await backing.setItem(key, value);
+      },
+    },
+  };
+  const queryClient = new QueryClient();
+  queryClient.setQueryData(APP_SETTINGS_QUERY_KEY, DEFAULT_CLIENT_SETTINGS);
+  const remote = saveAppSettings({
+    queryClient,
+    deps,
+    updates: (current) => ({
+      paseoPlusPlus: { ...current.paseoPlusPlus, stickyUserPrompts: false },
+    }),
+  });
+  await started;
+  const updates = deviceAppSettingsUpdate(DEFAULT_CLIENT_SETTINGS, {
+    ...DEFAULT_CLIENT_SETTINGS,
+    paseoPlusPlus: { ...DEFAULT_CLIENT_SETTINGS.paseoPlusPlus, widerWorkspaceTabs: false },
+  });
+  const local = saveAppSettings({
+    queryClient,
+    deps,
+    updates: (current) => applyDeviceAppSettingsUpdate(updates, current),
+  });
+  release();
+  await Promise.all([remote, local]);
+  expect((await loadAppSettingsFromStorage(deps)).paseoPlusPlus).toMatchObject({
+    stickyUserPrompts: false,
+    widerWorkspaceTabs: false,
+  });
+  queryClient.clear();
 });
