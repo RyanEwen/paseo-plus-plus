@@ -1,7 +1,12 @@
+<<<<<<< /tmp/tmp.uSoz7bNxJE/ours
 import { PaseoLogo } from "@/components/icons/paseo-logo";
 import { PaseoPlusPlusSection } from "@/screens/settings/paseo-plus-plus-section";
 import { AndroidAppUpdateRow } from "@/app-updates/settings-row";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { useAddHost } from "@/hosts/add-host";
+=======
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+>>>>>>> /tmp/tmp.uSoz7bNxJE/theirs
 import type { ComponentType, ReactNode } from "react";
 import {
   Alert,
@@ -90,7 +95,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { DesktopPermissionsSection } from "@/desktop/components/desktop-permissions-section";
 import { NotificationsSection } from "@/screens/settings/notifications-section";
-import { BrowserDataSection } from "@/desktop/browser/settings/browser-data-section";
+import { BrowserSettingsSection } from "@/desktop/browser/settings";
 import { IntegrationsSection } from "@/desktop/components/integrations-section";
 import { isElectronRuntime } from "@/desktop/host";
 import { useDesktopAppUpdater } from "@/desktop/updates/use-desktop-app-updater";
@@ -197,7 +202,7 @@ const SIDEBAR_SECTION_ITEMS: SidebarSectionItem[] = [
     labelKey: "settings.sections.browser",
     icon: Globe,
     desktopOnly: true,
-    Content: BrowserDataSection,
+    Content: BrowserSettingsSection,
   },
   {
     id: "editor",
@@ -718,12 +723,22 @@ function DesktopAppUpdateRow({ isPreview }: { isPreview: boolean }) {
             </Text>
           </View>
           <SegmentedControl
+            size="sm"
             value={settings.releaseChannel}
             onValueChange={handleReleaseChannelChange}
             options={releaseChannelOptions}
           />
         </View>
+<<<<<<< /tmp/tmp.uSoz7bNxJE/ours
       ) : null}
+=======
+        <SegmentedControl
+          value={settings.releaseChannel}
+          onValueChange={handleReleaseChannelChange}
+          options={releaseChannelOptions}
+        />
+      </View>
+>>>>>>> /tmp/tmp.uSoz7bNxJE/theirs
       <View style={[settingsStyles.row, settingsStyles.rowBorder]}>
         <View style={settingsStyles.rowContent}>
           <Text style={settingsStyles.rowTitle}>{t("settings.about.updates.label")}</Text>
