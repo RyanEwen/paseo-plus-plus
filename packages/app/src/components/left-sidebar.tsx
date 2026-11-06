@@ -3,6 +3,7 @@ import {
   SidebarQuickFilterInput,
 } from "@/components/sidebar/quick-filter";
 import { SidebarViewModeButton } from "@/components/sidebar/view-mode-button";
+import { SidebarBulkCollapseControls } from "@/components/sidebar/bulk-collapse-controls";
 import { useAddHost } from "@/hosts/add-host";
 import { router } from "expo-router";
 import {
@@ -801,9 +802,11 @@ function DesktopSidebar({
 }
 
 function WorkspacesSectionHeader() {
+  const isCompact = useIsCompactFormFactor();
   return (
     <View>
       <SidebarSectionHeader title="Workspaces">
+        {!isCompact ? <SidebarBulkCollapseControls /> : null}
         <SidebarViewModeButton />
         <SidebarQuickFilterButton />
         <Tooltip delayDuration={300}>
