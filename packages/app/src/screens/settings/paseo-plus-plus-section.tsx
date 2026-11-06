@@ -1,8 +1,10 @@
 import { AccentSection } from "./paseo-plus-plus/accent-section";
-import { DEVICE_LOCAL_FORK_SETTING_KEYS } from "@/paseo-plus-plus/device-local-settings";
+import { IconOnlyTabsSettingsRegistration } from "./paseo-plus-plus/icon-only-tabs-settings-row";
+import { DEVICE_LOCAL_FORK_SETTING_KEYS } from "@/settings-sync/scope";
 import { FEATURE_EXAMPLE_IMAGES } from "@/paseo-plus-plus/settings-examples";
 import { SettingsExample } from "@/components/settings/settings-example";
 import { SettingsSyncSection } from "./settings-sync-section";
+import { ExplorerSection } from "@/screens/settings/paseo-plus-plus/explorer-section";
 import { useQueryClient } from "@tanstack/react-query";
 import { APP_SETTINGS_QUERY_KEY } from "@/hooks/use-settings/storage";
 import { Alert } from "@/components/ui/alert";
@@ -72,6 +74,7 @@ export function PaseoPlusPlusSection() {
 
   return (
     <View testID="paseo-plus-plus-settings">
+      <IconOnlyTabsSettingsRegistration />
       <SettingsSyncSection />
       <SettingsSection title={t("paseoPlusPlus.optional")} info={t("paseoPlusPlus.optionalHint")}>
         {settingsError !== null ? (
@@ -104,6 +107,7 @@ export function PaseoPlusPlusSection() {
         </SettingsCard>
       </SettingsSection>
       <AccentSection />
+      <ExplorerSection />
       <SettingsSection title={t("paseoPlusPlus.preferences")}>
         <SettingsCard>
           <SettingsRow
