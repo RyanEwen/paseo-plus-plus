@@ -1,7 +1,8 @@
 import { PaseoLogo } from "@/components/icons/paseo-logo";
 import { PaseoPlusPlusSection } from "@/screens/settings/paseo-plus-plus-section";
-import { useAddHost } from "@/hosts/add-host";
+import { AndroidAppUpdateRow } from "@/app-updates/settings-row";
 import { useCallback, useMemo, useRef, useState } from "react";
+import { useAddHost } from "@/hosts/add-host";
 import type { ComponentType, ReactNode } from "react";
 import {
   Alert,
@@ -472,6 +473,7 @@ function AboutSection({ appVersion, appVersionText, isDesktopApp }: AboutSection
             <Text style={styles.aboutValue}>{appVersionText}</Text>
           </View>
           <WhatsNewRow />
+          <AndroidAppUpdateRow />
           {isDesktopApp ? <DesktopAppUpdateRow /> : null}
         </View>
       </SettingsSection>
