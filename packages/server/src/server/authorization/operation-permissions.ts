@@ -6,6 +6,10 @@ type OutboundOperation = SessionOutboundMessage["type"];
 export type PermissionRequirement = DaemonPermission | readonly DaemonPermission[] | null;
 
 const INBOUND_PERMISSION = {
+  "attachments.list.request": "workspace.read",
+  "attachments.get.request": "workspace.read",
+  "attachments.read.request": "workspace.read",
+  "attachments.read.cancel.request": "workspace.read",
   "app.settings.get.request": "daemon.read",
   "app.settings.patch.request": "daemon.manage",
   "hosts.list.request": "daemon.read",
@@ -80,6 +84,7 @@ const INBOUND_PERMISSION = {
   "daemon.config.reload.request": "daemon.manage",
   "daemon.get_pairing_offer.request": "access.manage",
   "daemon.get_status.request": "daemon.read",
+  "daemon.update.check_availability.request": "daemon.manage",
   "daemon.update.request": "daemon.manage",
   delete_agent_request: "workspace.write",
   "diagnostics.request": "daemon.read",
@@ -218,6 +223,7 @@ const INBOUND_PERMISSION = {
   "workspace.label.update.request": "workspace.manage",
   "workspace.pin.set.request": "workspace.manage",
   "workspace.recovery.inspect.request": ["workspace.read", "hub.execute"],
+  "workspace.recovery.list_archived.request": "workspace.read",
   "workspace.recovery.restore.request": ["workspace.manage", "hub.execute"],
   "workspace.script.list.request": "workspace.read",
   "workspace.script.start.request": "workspace.write",
@@ -230,6 +236,10 @@ const INBOUND_PERMISSION = {
 } as const satisfies Record<InboundOperation, PermissionRequirement>;
 
 const OUTBOUND_PERMISSION = {
+  "attachments.list.response": "workspace.read",
+  "attachments.get.response": "workspace.read",
+  "attachments.read.response": "workspace.read",
+  "attachments.read.cancel.response": "workspace.read",
   "app.settings.get.response": "daemon.read",
   "app.settings.patch.response": "daemon.manage",
   "app.settings.changed": "daemon.read",
@@ -319,6 +329,7 @@ const OUTBOUND_PERMISSION = {
   "daemon.get_pairing_offer.response": "access.manage",
   "daemon.get_status.response": "daemon.read",
   "daemon.update.progress": "daemon.manage",
+  "daemon.update.check_availability.response": "daemon.manage",
   "daemon.update.response": "daemon.manage",
   "diagnostics.response": "daemon.read",
   dictation_stream_ack: "workspace.write",
@@ -462,6 +473,7 @@ const OUTBOUND_PERMISSION = {
   "workspace.label.update.response": "workspace.manage",
   "workspace.pin.set.response": "workspace.manage",
   "workspace.recovery.inspect.response": ["workspace.read", "hub.execute"],
+  "workspace.recovery.list_archived.response": "workspace.read",
   "workspace.recovery.restore.response": ["workspace.manage", "hub.execute"],
   "workspace.script.list.response": "workspace.read",
   "workspace.script.start.response": "workspace.write",
