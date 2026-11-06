@@ -1,6 +1,8 @@
 import { useWorkspaceTabSplitMenu } from "./workspace-tab-split-menu";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import React, {
+  createContext,
+  useContext,
   Fragment,
   useCallback,
   useEffect,
@@ -8,10 +10,11 @@ import React, {
   useMemo,
   useRef,
   useState,
+  type ReactElement,
   type Dispatch,
   type SetStateAction,
 } from "react";
-import { Pressable, Text, View, type LayoutChangeEvent, type ScrollView } from "react-native";
+import { Pressable, Text, View, type LayoutChangeEvent, type LayoutRectangle } from "react-native";
 import { useFilePanelOpenWithMenu } from "@/file-panels";
 import {
   CopyX,
@@ -32,6 +35,7 @@ import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import Animated from "react-native-reanimated";
 import { useTranslation } from "react-i18next";
 import { SortableInlineList } from "@/components/sortable-inline-list";
+import type { SortableItemLayout } from "@/components/use-sortable-item-layout";
 import type {
   DraggableListDragHandleProps,
   DraggableRenderItemInfo,
@@ -48,11 +52,20 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem } from "@/component
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useShortcutKeys } from "@/hooks/use-shortcut-keys";
 import { WORKSPACE_SECONDARY_HEADER_HEIGHT, useIsCompactFormFactor } from "@/constants/layout";
+<<<<<<< /tmp/tmp.29LCtthnuF/ours
+import { CONTROL_HEIGHTS, buttonControlHeight } from "@/components/ui/control-geometry";
+=======
 import { CONTROL_HEIGHTS } from "@/components/ui/control-geometry";
+>>>>>>> /tmp/tmp.29LCtthnuF/theirs
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import { Shortcut } from "@/components/ui/shortcut";
+import { useWorkspaceTabScroll } from "@/screens/workspace/use-workspace-tab-scroll";
 import { useWorkspaceTabLayout } from "@/screens/workspace/use-workspace-tab-layout";
-import { retainWorkspaceTabMeasuredWidth } from "@/screens/workspace/workspace-tab-layout";
+import {
+  workspaceTabMinimumWidth,
+  retainWorkspaceTabMeasuredWidth,
+  type WorkspaceTabLayoutMetrics,
+} from "@/screens/workspace/workspace-tab-layout";
 import {
   WorkspaceTabPresentationResolver,
   WorkspaceTabIcon,
@@ -92,7 +105,89 @@ import {
   HorizontalScrollBoundaryShades,
   useHorizontalScrollBoundary,
 } from "@/components/ui/horizontal-scroll-boundary";
+import { MobileHorizontalScrollGesture } from "@/mobile-panels/horizontal-scroll-gesture";
+import { useSettingsSave } from "@/hooks/use-settings/use-settings-save";
 import { useSessionStore } from "@/stores/session-store";
+
+interface ExplorerTabDisplayControl {
+  enabled: boolean;
+  disabled: boolean;
+  pending: boolean;
+  failed: boolean;
+  toggle(): void;
+}
+const ExplorerTabDisplayContext = createContext<ExplorerTabDisplayControl | null>(null);
+
+function ExplorerIconOnlyMenuItem({ separator = false }: { separator?: boolean }) {
+  const control = useContext(ExplorerTabDisplayContext);
+  const { t } = useTranslation();
+  if (!control) return null;
+  return (
+    <>
+      {separator ? <ContextMenuSeparator /> : null}
+      <ContextMenuItem
+        selected={control.enabled}
+        showSelectedCheck
+        disabled={control.disabled}
+        status={control.pending ? "pending" : "idle"}
+        tooltip={control.failed ? t("paseoPlusPlus.saveFailed") : undefined}
+        closeOnSelect={false}
+        onSelect={control.toggle}
+        testID="explorer-icon-only-tabs-menu-item"
+      >
+        {t("explorerTabs.iconOnlyLabel")}
+      </ContextMenuItem>
+    </>
+  );
+}
+
+function useExplorerTabDisplay(host: PaneHost): ExplorerTabDisplayControl {
+  const { settings, save, pending, failed, isLoading, error } =
+    useSettingsSave<"explorerIconOnlyTabs">();
+  const iconOnly = host === "explorer" && settings.paseoPlusPlus.explorerIconOnlyTabs;
+  const toggleIconOnly = useCallback(() => {
+    void save("explorerIconOnlyTabs", (current) => ({
+      paseoPlusPlus: {
+        ...current.paseoPlusPlus,
+        explorerIconOnlyTabs: !current.paseoPlusPlus.explorerIconOnlyTabs,
+      },
+    }));
+  }, [save]);
+  return useMemo<ExplorerTabDisplayControl>(
+    () => ({
+      enabled: iconOnly,
+      disabled: isLoading || error !== null || pending !== null,
+      pending: pending !== null,
+      failed: failed !== null,
+      toggle: toggleIconOnly,
+    }),
+    [iconOnly, isLoading, error, pending, failed, toggleIconOnly],
+  );
+}
+
+function ExplorerTabStripContextMenu({
+  host,
+  control,
+  children,
+}: {
+  host: PaneHost;
+  control: ExplorerTabDisplayControl;
+  children: React.ReactNode;
+}) {
+  if (host !== "explorer") return children;
+  return (
+    <ExplorerTabDisplayContext.Provider value={control}>
+      <ContextMenu>
+        <ContextMenuTrigger contextOnly enabledOnMobile={false} style={styles.stripContextHost}>
+          {children}
+        </ContextMenuTrigger>
+        <ContextMenuContent width={DROPDOWN_WIDTH} testID="explorer-tab-strip-menu">
+          <ExplorerIconOnlyMenuItem />
+        </ContextMenuContent>
+      </ContextMenu>
+    </ExplorerTabDisplayContext.Provider>
+  );
+}
 
 const DROPDOWN_WIDTH = 220;
 const DEFAULT_INLINE_ADD_BUTTON_RESERVED_WIDTH = 36;
@@ -116,7 +211,6 @@ const TAB_ICON_WIDTH = 14;
 const TAB_CONTENT_GAP = 4;
 const TAB_DROP_INDICATOR_WIDTH = 4;
 const TAB_MODIFIED_DOT_SIZE = 8;
-const TAB_MIN_WIDTH = 64;
 const TAB_MAX_WIDTH = 160;
 const TAB_CLOSE_BUTTON_RESERVED_WIDTH = 0;
 const TAB_LABEL_LAYOUT_ALLOWANCE = 4;
@@ -230,6 +324,13 @@ interface WorkspaceNewTabButtonProps {
   placement: "inline" | "toolbar";
 }
 
+/** Match the tab track's control tier without overriding ordinary toolbar geometry. */
+function newTabButtonStyle(placement: "inline" | "toolbar", isCompact: boolean) {
+  if (isCompact) return styles.compactNewTabButton;
+  if (placement === "inline") return styles.inlineNewTabButton;
+  return undefined;
+}
+
 function WorkspaceNewTabButton({
   panePanelKinds,
   host,
@@ -241,6 +342,7 @@ function WorkspaceNewTabButton({
 }: WorkspaceNewTabButtonProps) {
   const { t } = useTranslation();
   const tooltipText = t("workspace.tabs.actions.newTab");
+  const isCompact = useIsCompactFormFactor();
   const menu = (
     <DropdownMenu>
       <ToolbarButton
@@ -248,7 +350,7 @@ function WorkspaceNewTabButton({
         label={tooltipText}
         shortcut={shortcutKeys}
         testID="workspace-new-tab-button"
-        style={placement === "inline" ? styles.inlineNewTabButton : undefined}
+        style={newTabButtonStyle(placement, isCompact)}
       >
         <ThemedPlus size={14} uniProps={extraMutedColorMapping} />
       </ToolbarButton>
@@ -559,7 +661,7 @@ interface ResolvedWorkspaceDesktopTabsRowProps extends Omit<WorkspaceDesktopTabs
   tabs: ResolvedWorkspaceDesktopTabRowItem[];
 }
 
-interface WorkspaceDesktopTabPresentationSlotProps {
+interface WorkspaceTabPresentationSlotProps {
   tab: WorkspaceTabDescriptor;
   serverId: string;
   workspaceId: string;
@@ -568,16 +670,16 @@ interface WorkspaceDesktopTabPresentationSlotProps {
 
 const EMPTY_RESOLVED_TAB_ROWS: ResolvedWorkspaceDesktopTabRowItem[] = [];
 
-function WorkspaceDesktopTabPresentationSlot({
+function WorkspaceTabPresentationSlot({
   tab,
   serverId,
   workspaceId,
   onResolve,
-}: WorkspaceDesktopTabPresentationSlotProps) {
+}: WorkspaceTabPresentationSlotProps) {
   return (
     <WorkspaceTabPresentationResolver tab={tab} serverId={serverId} workspaceId={workspaceId}>
       {(presentation) => (
-        <WorkspaceDesktopTabPresentationCommit
+        <WorkspaceTabPresentationCommit
           tabKey={tab.key}
           presentation={presentation}
           onResolve={onResolve}
@@ -587,7 +689,7 @@ function WorkspaceDesktopTabPresentationSlot({
   );
 }
 
-function WorkspaceDesktopTabPresentationCommit({
+function WorkspaceTabPresentationCommit({
   tabKey,
   presentation,
   onResolve,
@@ -688,7 +790,10 @@ function TabHandleContent({
   );
 
   return (
-    <View style={styles.tabHandle} dataSet={tabHandleDataSet}>
+    <View
+      style={showLabel ? styles.tabHandle : styles.iconOnlyTabHandle}
+      dataSet={tabHandleDataSet}
+    >
       <View style={styles.tabIcon}>
         <WorkspaceTabIcon presentation={presentation} active={isHighlighted} backdrop={backdrop} />
       </View>
@@ -734,6 +839,7 @@ function TabChipContextMenuContent({
       minWidth={splitMenu.pages.length > 0 ? 280 : undefined}
       scrollable={Boolean(splitMenu.pages.length || openWith.pages.length)}
     >
+      <ExplorerIconOnlyMenuItem />
       {splitMenu.trigger}
       {menuEntries.map((entry) => {
         if (entry.kind === "separator") return <ContextMenuSeparator key={entry.key} />;
@@ -813,7 +919,10 @@ function TabChip({
     isActiveFocused,
     isFilled,
   });
-  const showCloseControl = showCloseButton && (isHovered || isNative || isCompact || isClosingTab);
+  const showCloseControl = useMemo(
+    () => showCloseButton && (isHovered || isNative || isCompact || isClosingTab),
+    [showCloseButton, isHovered, isCompact, isClosingTab],
+  );
   const closeButtonDragBlockers = isWeb
     ? ({
         onPointerDown: (event: { stopPropagation?: () => void }) => {
@@ -828,6 +937,8 @@ function TabChip({
   const tabChipStyle = useCallback(
     () => [
       styles.tab,
+      isCompact && styles.compactTab,
+      !showLabel && styles.iconOnlyTab,
       isFilled && styles.tabFill(chipBackdrop),
       isWeb && isDragging && ({ cursor: "grabbing" } as object),
       {
@@ -836,7 +947,7 @@ function TabChip({
         maxWidth: resolvedTabWidth,
       },
     ],
-    [chipBackdrop, isDragging, isFilled, resolvedTabWidth],
+    [chipBackdrop, isDragging, isFilled, isCompact, resolvedTabWidth, showLabel],
   );
 
   const handleTabPointerEnter = useCallback(() => {
@@ -883,9 +994,10 @@ function TabChip({
   return (
     <View
       ref={middleClickRef}
-      style={styles.tabHoverFrame}
-      onPointerEnter={handleTabPointerEnter}
-      onPointerLeave={handleTabPointerLeave}
+      style={[styles.tabHoverFrame, isCompact && styles.compactTabFrame]}
+      {...(isWeb
+        ? { onPointerEnter: handleTabPointerEnter, onPointerLeave: handleTabPointerLeave }
+        : {})}
     >
       <ContextMenu key={tab.key}>
         <Tooltip delayDuration={400} enabledOnDesktop enabledOnMobile={false}>
@@ -896,8 +1008,9 @@ function TabChip({
               testID={`workspace-tab-${testIdentity}`}
               triggerRef={dragHandleProps?.setActivatorNodeRef as unknown as undefined}
               style={tabChipStyle}
+              onPressIn={isWeb && !isCompact ? handleNavigateTab : undefined}
               onPress={handleNavigateTab}
-              accessibilityRole="button"
+              accessibilityRole={isCompact ? "tab" : "button"}
               accessibilityLabel={accessibilityLabel}
               accessibilityState={tabAccessibilityState}
               aria-selected={isActive}
@@ -932,7 +1045,7 @@ function TabChip({
           </TooltipContent>
         </Tooltip>
 
-        {showCloseButton ? (
+        {showCloseButton && !isCompact ? (
           <View
             pointerEvents={showCloseControl ? "box-none" : "none"}
             style={[
@@ -1032,7 +1145,7 @@ export function WorkspaceDesktopTabsRow(props: WorkspaceDesktopTabsRowProps) {
     <>
       <ResolvedWorkspaceDesktopTabsRow {...props} tabs={resolvedTabs} />
       {props.tabs.map(({ tab }) => (
-        <WorkspaceDesktopTabPresentationSlot
+        <WorkspaceTabPresentationSlot
           key={`${tab.key}:${tab.kind}`}
           tab={tab}
           serverId={props.normalizedServerId}
@@ -1042,6 +1155,79 @@ export function WorkspaceDesktopTabsRow(props: WorkspaceDesktopTabsRowProps) {
       ))}
     </>
   );
+}
+
+interface CompactTabSlotsInput {
+  host: PaneHost;
+  compact: boolean;
+}
+
+/** Only compact web Explorer uses its existing sortable owner; main, sheet and native retain slots. */
+function compactTabSlots({ host, compact }: CompactTabSlotsInput): boolean {
+  return compact && !(isWeb && host === "explorer");
+}
+
+interface SortableWorkspaceTabLayoutInput {
+  host: PaneHost;
+  compact: boolean;
+  onTabFrame: (key: string, frame: LayoutRectangle) => void;
+}
+
+/** Bind Explorer's sortable root frames to workspace tab identity without changing other hosts. */
+function useSortableWorkspaceTabLayout({
+  host,
+  compact,
+  onTabFrame,
+}: SortableWorkspaceTabLayoutInput) {
+  return useMemo(() => {
+    if (!isWeb || host !== "explorer" || !compact) return undefined;
+    return ({ item, frame }: SortableItemLayout<ResolvedWorkspaceDesktopTabRowItem>) => {
+      onTabFrame(item.tab.key, frame);
+    };
+  }, [host, compact, onTabFrame]);
+}
+
+function CompactWorkspaceTabSlot({
+  item,
+  index,
+  renderTab,
+  onTabLayout,
+}: {
+  item: ResolvedWorkspaceDesktopTabRowItem;
+  index: number;
+  renderTab: (info: DraggableRenderItemInfo<ResolvedWorkspaceDesktopTabRowItem>) => ReactElement;
+  onTabLayout: (key: string, event: LayoutChangeEvent) => void;
+}) {
+  const onLayout = useCallback(
+    (event: LayoutChangeEvent) => onTabLayout(item.tab.key, event),
+    [item.tab.key, onTabLayout],
+  );
+  return (
+    <View onLayout={onLayout}>{renderTab({ item, index, isActive: false, drag: () => {} })}</View>
+  );
+}
+
+/** Selects the measured track for fill sizing and preserves other layouts' initial fallbacks. */
+function useMeasuredWorkspaceTabLayout(input: {
+  host: PaneHost;
+  iconOnlyTabWidth: number;
+  trackSnapshot: WorkspaceTabTrackSnapshot | null;
+  containerWidth: number;
+  scrollWidth: number;
+  metrics: WorkspaceTabLayoutMetrics;
+  compact: boolean;
+  fillAvailableWidth: boolean;
+}) {
+  const measuredWidth = input.fillAvailableWidth ? input.scrollWidth : input.containerWidth;
+  return useWorkspaceTabLayout({
+    host: input.host,
+    iconOnlyTabWidth: input.iconOnlyTabWidth,
+    tabLabelWidths: input.trackSnapshot?.labelWidths ?? [],
+    viewportWidthOverride: measuredWidth > 0 ? measuredWidth : null,
+    metrics: input.metrics,
+    compact: input.compact,
+    fillAvailableWidth: input.fillAvailableWidth,
+  });
 }
 
 function ResolvedWorkspaceDesktopTabsRow({
@@ -1082,10 +1268,25 @@ function ResolvedWorkspaceDesktopTabsRow({
   const { t } = useTranslation();
   const isCompact = useIsCompactFormFactor();
   const newTabKeys = useShortcutKeys("workspace-tab-new");
+  const fillAvailableWidth = isCompact && host === "main";
+  const usesCompactTabSlots = compactTabSlots({ host, compact: isCompact });
   const [tabsContainerWidth, setTabsContainerWidth] = useState<number>(0);
-  const tabsScrollRef = useRef<ScrollView>(null);
+  const [tabsScrollWidth, setTabsScrollWidth] = useState(0);
   const [exitFocusModeWidth, setExitFocusModeWidth] = useState<number>(0);
+  const explorerDisplay = useExplorerTabDisplay(host);
+  const iconOnly = explorerDisplay.enabled;
   const tabScrollBoundary = useHorizontalScrollBoundary();
+  const tabScroll = useWorkspaceTabScroll({
+    activeTabKey: tabs.find((item) => item.isActive)?.tab.key,
+    enabled: isCompact,
+    offset: tabScrollBoundary.offset,
+  });
+  const onSortableTabLayout = useSortableWorkspaceTabLayout({
+    host,
+    compact: isCompact,
+    onTabFrame: tabScroll.onTabFrame,
+  });
+
   const [labelMeasurements, setLabelMeasurements] = useState(
     () => new Map<string, WorkspaceTabLabelMeasurement>(),
   );
@@ -1099,27 +1300,43 @@ function ResolvedWorkspaceDesktopTabsRow({
     updateMeasuredWidth(setExitFocusModeWidth, event);
   }, []);
 
-  const layoutMetrics = useMemo(
-    () => ({
-      rowHorizontalInset: 0,
-      actionsReservedWidth: Math.max(
+  const layoutMetrics = useMemo(() => {
+    // The measured compact scroll viewport already excludes the toolbar and other actions.
+    let actionsReservedWidth = 0;
+    if (!fillAvailableWidth) {
+      const newTabWidth = isCompact
+        ? CONTROL_HEIGHTS.field
+        : DEFAULT_INLINE_ADD_BUTTON_RESERVED_WIDTH;
+      actionsReservedWidth = Math.max(
         0,
-        DEFAULT_INLINE_ADD_BUTTON_RESERVED_WIDTH +
+        newTabWidth +
           (focusModeEnabled ? exitFocusModeWidth : 0) +
           (showPaneSplitActions ? PANE_SPLIT_ACTIONS_RESERVED_WIDTH : 0) +
           (showPaneMaximizeAction ? PANE_MAXIMIZE_ACTION_RESERVED_WIDTH : 0),
-      ),
+      );
+    }
+
+    return {
+      rowHorizontalInset: 0,
+      actionsReservedWidth,
       rowPaddingHorizontal: TAB_ROW_PADDING_HORIZONTAL,
       tabGap: TAB_CHIP_GAP,
-      minTabWidth: TAB_MIN_WIDTH,
-      maxTabWidth: TAB_MAX_WIDTH,
+      minTabWidth: workspaceTabMinimumWidth(host, isCompact),
+      maxTabWidth: isCompact ? 240 : TAB_MAX_WIDTH,
       tabIconWidth: TAB_ICON_WIDTH,
       tabContentGap: TAB_CONTENT_GAP,
       tabHorizontalPadding: TAB_CHIP_HORIZONTAL_PADDING,
-      closeButtonWidth: TAB_CLOSE_BUTTON_RESERVED_WIDTH,
-    }),
-    [exitFocusModeWidth, focusModeEnabled, showPaneMaximizeAction, showPaneSplitActions],
-  );
+      closeButtonWidth: isCompact ? 0 : TAB_CLOSE_BUTTON_RESERVED_WIDTH,
+    };
+  }, [
+    exitFocusModeWidth,
+    fillAvailableWidth,
+    focusModeEnabled,
+    host,
+    isCompact,
+    showPaneMaximizeAction,
+    showPaneSplitActions,
+  ]);
 
   const panePanelKinds = useMemo(() => tabs.map(({ tab }) => tab.kind), [tabs]);
 
@@ -1241,19 +1458,27 @@ function ResolvedWorkspaceDesktopTabsRow({
     });
   }, [tabLabels, tabs, trackSnapshot]);
 
-  const { layout } = useWorkspaceTabLayout({
-    tabLabelWidths: trackSnapshot?.labelWidths ?? [],
-    viewportWidthOverride: tabsContainerWidth > 0 ? tabsContainerWidth : null,
+  const iconOnlyTabWidth = useMemo(
+    () => (isCompact ? CONTROL_HEIGHTS.field : buttonControlHeight.xs),
+    [isCompact],
+  );
+  const { layout } = useMeasuredWorkspaceTabLayout({
+    host,
+    iconOnlyTabWidth,
+    trackSnapshot,
+    containerWidth: tabsContainerWidth,
+    scrollWidth: tabsScrollWidth,
     metrics: layoutMetrics,
     compact: isCompact,
+    fillAvailableWidth,
   });
   // A scroll view keeps its offset when its content shrinks under the viewport, so a row that
   // stops scrolling would leave the tabs it had panned past out of view with no way back.
   useEffect(() => {
     if (!layout.requiresHorizontalScrollFallback) {
-      tabsScrollRef.current?.scrollTo({ x: 0, animated: false });
+      tabScroll.scrollRef.current?.scrollTo({ x: 0, animated: false });
     }
-  }, [layout.requiresHorizontalScrollFallback]);
+  }, [layout.requiresHorizontalScrollFallback, tabScroll.scrollRef]);
 
   const handleDragEnd = useCallback(
     (nextTabs: ResolvedWorkspaceDesktopTabRowItem[]) => {
@@ -1309,7 +1534,7 @@ function ResolvedWorkspaceDesktopTabsRow({
       isActive,
     }: DraggableRenderItemInfo<ResolvedWorkspaceDesktopTabRowItem>) => {
       const shouldShowCloseButton =
-        layout.closeButtonPolicy === "all" && item.presentation.showCloseButton;
+        !iconOnly && layout.closeButtonPolicy === "all" && item.presentation.showCloseButton;
       const layoutItem = layout.items[index] ?? null;
       const resolvedTabWidth = layoutItem?.width ?? 150;
       const showLabel = layoutItem?.showLabel ?? true;
@@ -1320,7 +1545,7 @@ function ResolvedWorkspaceDesktopTabsRow({
         index === displayedTabs.length - 1;
 
       return (
-        <ResolvedDesktopTabChip
+        <ResolvedWorkspaceTabChip
           key={`${item.tab.key}:${item.tab.kind}`}
           serverId={normalizedServerId}
           workspaceId={normalizedWorkspaceId}
@@ -1355,6 +1580,7 @@ function ResolvedWorkspaceDesktopTabsRow({
     [
       activeDragTabId,
       isFocused,
+      iconOnly,
       layout.closeButtonPolicy,
       layout.items,
       normalizedServerId,
@@ -1388,9 +1614,39 @@ function ResolvedWorkspaceDesktopTabsRow({
     [layout.requiresHorizontalScrollFallback],
   );
 
+  const { onLayout: boundaryOnLayout, onContentSizeChange: boundaryOnContentSizeChange } =
+    tabScrollBoundary;
+  const { onLayout: selectedTabOnLayout, onContentSizeChange: selectedTabOnContentSizeChange } =
+    tabScroll;
+  const onScrollLayout = useCallback(
+    (event: LayoutChangeEvent) => {
+      if (fillAvailableWidth) {
+        updateMeasuredWidth(setTabsScrollWidth, event);
+      }
+      boundaryOnLayout(event);
+      selectedTabOnLayout(event);
+    },
+    [boundaryOnLayout, selectedTabOnLayout, fillAvailableWidth],
+  );
+  const onScrollContentSizeChange = useCallback(
+    (width: number) => {
+      boundaryOnContentSizeChange(width);
+      selectedTabOnContentSizeChange(width);
+    },
+    [boundaryOnContentSizeChange, selectedTabOnContentSizeChange],
+  );
+  const scrolling = useMemo(
+    () => isCompact || layout.requiresHorizontalScrollFallback,
+    [isCompact, layout.requiresHorizontalScrollFallback],
+  );
+
   const row = (
     <View
-      style={[styles.tabsContainer, onSidebar && styles.tabsContainerSidebar]}
+      style={[
+        styles.tabsContainer,
+        isCompact && styles.compactTabsContainer,
+        onSidebar && styles.tabsContainerSidebar,
+      ]}
       testID="workspace-tabs-row"
       onLayout={handleTabsContainerLayout}
     >
@@ -1415,42 +1671,58 @@ function ResolvedWorkspaceDesktopTabsRow({
         onLayout={handleExitFocusModeLayout}
       />
       <View style={styles.tabsScrollContainer}>
-        <Animated.ScrollView
-          ref={tabsScrollRef}
-          horizontal
-          scrollEnabled={layout.requiresHorizontalScrollFallback}
-          testID="workspace-tabs-scroll"
-          style={tabsScrollStyle}
-          contentContainerStyle={styles.tabsContent}
-          showsHorizontalScrollIndicator={false}
-          onLayout={tabScrollBoundary.onLayout}
-          onContentSizeChange={tabScrollBoundary.onContentSizeChange}
-          onScroll={tabScrollBoundary.onScroll}
-          scrollEventThrottle={16}
-        >
-          <SortableInlineList
-            data={displayedTabs}
-            keyExtractor={tabKeyExtractor}
-            useDragHandle
-            disabled={!externalDndContext && displayedTabs.length < 2}
-            onDragEnd={handleDragEnd}
-            externalDndContext={externalDndContext}
-            activeId={activeDragTabId}
-            getItemData={getTabDragData}
-            renderItem={renderTab}
-          />
-          {!layout.requiresHorizontalScrollFallback ? (
-            <WorkspaceNewTabButton
-              panePanelKinds={panePanelKinds}
-              host={host}
-              launchPurpose={launchPurpose}
-              placement="inline"
-              serverId={normalizedServerId}
-              paneId={paneId}
-              shortcutKeys={newTabKeys}
-            />
-          ) : null}
-        </Animated.ScrollView>
+        <MobileHorizontalScrollGesture enabled={isCompact}>
+          <Animated.ScrollView
+            ref={tabScroll.scrollRef}
+            horizontal
+            keyboardShouldPersistTaps="handled"
+            scrollEnabled={scrolling}
+            testID="workspace-tabs-scroll"
+            style={tabsScrollStyle}
+            contentContainerStyle={styles.tabsContent}
+            showsHorizontalScrollIndicator={false}
+            onLayout={onScrollLayout}
+            onContentSizeChange={onScrollContentSizeChange}
+            onScroll={tabScrollBoundary.onScroll}
+            scrollEventThrottle={16}
+          >
+            {usesCompactTabSlots ? (
+              displayedTabs.map((item, index) => (
+                <CompactWorkspaceTabSlot
+                  key={tabKeyExtractor(item)}
+                  item={item}
+                  index={index}
+                  renderTab={renderTab}
+                  onTabLayout={tabScroll.onTabLayout}
+                />
+              ))
+            ) : (
+              <SortableInlineList
+                data={displayedTabs}
+                keyExtractor={tabKeyExtractor}
+                useDragHandle
+                disabled={!externalDndContext && displayedTabs.length < 2}
+                onDragEnd={handleDragEnd}
+                externalDndContext={externalDndContext}
+                activeId={activeDragTabId}
+                getItemData={getTabDragData}
+                onItemLayout={onSortableTabLayout}
+                renderItem={renderTab}
+              />
+            )}
+            {!isCompact && !layout.requiresHorizontalScrollFallback ? (
+              <WorkspaceNewTabButton
+                panePanelKinds={panePanelKinds}
+                host={host}
+                launchPurpose={launchPurpose}
+                placement="inline"
+                serverId={normalizedServerId}
+                paneId={paneId}
+                shortcutKeys={newTabKeys}
+              />
+            ) : null}
+          </Animated.ScrollView>
+        </MobileHorizontalScrollGesture>
         <HorizontalScrollBoundaryShades
           visible={layout.requiresHorizontalScrollFallback}
           backdrop={rail}
@@ -1463,7 +1735,7 @@ function ResolvedWorkspaceDesktopTabsRow({
         panePanelKinds={panePanelKinds}
         host={host}
         launchPurpose={launchPurpose}
-        showNewTabButton={layout.requiresHorizontalScrollFallback}
+        showNewTabButton={scrolling}
         showSplitActions={showPaneSplitActions}
         showMaximizeAction={showPaneMaximizeAction}
         paneMaximized={paneMaximized}
@@ -1477,9 +1749,15 @@ function ResolvedWorkspaceDesktopTabsRow({
     </View>
   );
 
-  return <RenderProfile id="WorkspaceDesktopTabsRow">{row}</RenderProfile>;
+  return (
+    <RenderProfile id="WorkspaceTabsRow">
+      <ExplorerTabStripContextMenu host={host} control={explorerDisplay}>
+        {row}
+      </ExplorerTabStripContextMenu>
+    </RenderProfile>
+  );
 }
-function ResolvedDesktopTabChip({
+function ResolvedWorkspaceTabChip({
   serverId,
   workspaceId,
   item,
@@ -1537,10 +1815,12 @@ function ResolvedDesktopTabChip({
   showDropIndicatorAfter: boolean;
 }) {
   const { t } = useTranslation();
+  const isCompact = useIsCompactFormFactor();
   const presentation = item.presentation;
   const resolvedTab = useMemo(
     () =>
       buildWorkspaceDesktopTabActions({
+        menuTestIDBase: isCompact ? `workspace-tab-menu-${item.tab.tabId}` : undefined,
         tab: item.tab,
         index,
         tabCount,
@@ -1558,6 +1838,7 @@ function ResolvedDesktopTabChip({
       }),
     [
       index,
+      isCompact,
       item.tab,
       onCloseOtherTabs,
       onCloseTab,
@@ -1620,6 +1901,23 @@ function ResolvedDesktopTabChip({
 }
 
 const styles = StyleSheet.create((theme) => ({
+  compactTabsContainer: {
+    height: CONTROL_HEIGHTS.field + 8,
+    borderBottomWidth: 0,
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.border,
+  },
+  compactTab: {
+    height: CONTROL_HEIGHTS.field,
+  },
+  compactTabFrame: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  compactNewTabButton: {
+    width: CONTROL_HEIGHTS.field,
+    height: CONTROL_HEIGHTS.field,
+  },
   tabsContainer: {
     minWidth: 0,
     height: WORKSPACE_SECONDARY_HEADER_HEIGHT,
@@ -1692,6 +1990,15 @@ const styles = StyleSheet.create((theme) => ({
     position: "relative",
     overflow: "visible",
     marginHorizontal: TAB_CHIP_GAP / 2,
+  },
+  stripContextHost: { flex: 1, minWidth: 0 },
+  iconOnlyTab: { paddingHorizontal: 0, justifyContent: "center" },
+  iconOnlyTabHandle: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    flex: 1,
+    minWidth: 0,
   },
   tabHandle: {
     flexDirection: "row",
