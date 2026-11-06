@@ -1,4 +1,5 @@
 import { SettingsSyncBootstrap } from "@/settings-sync/bootstrap";
+import { SidebarSettingsSyncRegistration } from "@/stores/sidebar-settings-sync";
 import { AddHostProvider, AddHostFlowHost } from "@/hosts/add-host";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useActiveWorkspaceSelection } from "@/stores/navigation-active-workspace-store";
@@ -856,6 +857,7 @@ function RuntimeProviders({ children }: { children: ReactNode }) {
   return (
     <HostRuntimeBootstrapProvider>
       <NotificationOpenBridge />
+      <SidebarSettingsSyncRegistration />
       {/* Feature settings domain adapters (useSettingsDomainAdapter) mount above this line, so
           React runs their registration effects before the settings sync bootstrap loads. */}
       <SettingsSyncBootstrap />
