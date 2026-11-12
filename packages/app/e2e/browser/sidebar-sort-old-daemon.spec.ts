@@ -6,8 +6,9 @@ import { startIsolatedHostDaemon } from "../support/helpers/isolated-host-daemon
 import { seedWorkspace } from "../support/helpers/seed-client";
 import { buildSeededHost } from "../support/helpers/daemon-registry";
 import {
+  closeSidebarDisplayPreferences,
   selectSidebarStatusGrouping,
-  sidebarWorkspaceSortMenuItem,
+  sidebarWorkspaceSortOption,
 } from "../support/helpers/sidebar";
 
 test("published old daemon keeps workspace navigation and gates sorting", async ({ page }) => {
@@ -27,7 +28,7 @@ test("published old daemon keeps workspace navigation and gates sorting", async 
       await openWorkspace(page, daemon.serverId, second.workspace!.id);
       await expectSortingRequiresHostUpdate(page);
       await selectSidebarStatusGrouping(page);
-      await expectStatusHasNoSorting(page);
+      await expectStatusHasNoTimeSorts(page);
     } finally {
       await project.cleanup();
     }
@@ -72,30 +73,28 @@ async function openDisplayPreferences(page: Page, grouping: "Project" | "Status"
   await trigger.click();
 }
 
+/**
+ * The seeded device-local Last prompt choice moved into the Project profile, but this host has no
+ * sort times: both time sorts stay visible and disabled, and the list uses Custom order.
+ */
 async function expectSortingRequiresHostUpdate(page: Page) {
   await openDisplayPreferences(page, "Project");
-  const sort = sidebarWorkspaceSortMenuItem(page);
-  await expect(sort).toHaveCount(1);
-  await sort.click();
-  await expect(
-    page.getByRole("menuitem", { name: "Update hosts to sort workspaces" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("menuitem", { name: "Update hosts to sort workspaces" }),
-  ).toBeDisabled();
-  await expect(page.getByRole("menuitem", { name: "Created", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("menuitem", { name: "Last prompt", exact: true })).toHaveCount(0);
-  await page.getByRole("menuitem", { name: "Manual", exact: true }).click();
-  await openDisplayPreferences(page, "Project");
-  await expect(sort).toHaveCount(1);
-  await expect(sort).toContainText("Manual");
-  await page.keyboard.press("Escape");
+  const sortWorkspaces = page.getByTestId("sidebar-display-workspace-sorting");
+  await expect(sortWorkspaces).toContainText("Custom order");
+  await sortWorkspaces.click();
+  await expect(page.getByText("Update hosts to sort workspaces")).toBeVisible();
+  await expect(sidebarWorkspaceSortOption(page, "created")).toBeDisabled();
+  await expect(sidebarWorkspaceSortOption(page, "lastPrompt")).toBeDisabled();
+  await expect(sidebarWorkspaceSortOption(page, "custom")).toBeEnabled();
+  await closeSidebarDisplayPreferences(page);
 }
 
-async function expectStatusHasNoSorting(page: Page) {
+/** Status view never offers time sorts, so it has no host-update hint either. */
+async function expectStatusHasNoTimeSorts(page: Page) {
   await openDisplayPreferences(page, "Status");
-  await expect(page.getByRole("menuitem", { name: "Update hosts to sort workspaces" })).toHaveCount(
-    0,
-  );
-  await expect(sidebarWorkspaceSortMenuItem(page)).toHaveCount(0);
+  await page.getByTestId("sidebar-display-workspace-sorting").click();
+  await expect(page.getByText("Update hosts to sort workspaces")).toHaveCount(0);
+  await expect(sidebarWorkspaceSortOption(page, "created")).toHaveCount(0);
+  await expect(sidebarWorkspaceSortOption(page, "lastPrompt")).toHaveCount(0);
+  await closeSidebarDisplayPreferences(page);
 }

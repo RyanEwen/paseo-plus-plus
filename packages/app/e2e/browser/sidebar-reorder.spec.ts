@@ -8,7 +8,8 @@ import {
   openSidebarDisplayPage,
   selectSidebarStatusGrouping,
   selectSidebarProjectGrouping,
-  sidebarWorkspaceSortMenuItem,
+  selectSidebarWorkspaceSort,
+  sidebarWorkspaceSortOption,
   closeSidebarDisplayPreferences,
   openWorkspaceContextMenu,
   seedSidebarModeProfiles,
@@ -116,10 +117,10 @@ test("projects, workspaces, and pinned chats reorder with an immediate mouse dra
     await expect
       .poll(() => rowTestIds(ordinaryRows))
       .toEqual([secondWorkspaceTestId, firstWorkspaceTestId]);
-    await selectWorkspaceSort(page, "Manual");
+    await selectSidebarWorkspaceSort(page, "custom");
     await quickDragFirstRowAfterSecond(ordinaryRows, pressWorkspaceRow);
     await quickDragFirstRowAfterSecond(ordinaryRows, pressWorkspaceRow);
-    await selectWorkspaceSort(page, "Created");
+    await selectSidebarWorkspaceSort(page, "created");
     await expect
       .poll(() => rowTestIds(ordinaryRows))
       .toEqual([secondWorkspaceTestId, firstWorkspaceTestId]);
@@ -460,20 +461,18 @@ test("status sorting puts the newest matching workspace first in project groupin
   }
 });
 
-async function selectWorkspaceSort(page: Page, name: "Manual" | "Created" | "Last prompt") {
-  await page.getByTestId("sidebar-display-preferences-menu").click();
-  await sidebarWorkspaceSortMenuItem(page).click();
-  await page.getByRole("menuitem", { name, exact: true }).click();
-}
-
 async function reconnectSidebar(page: Page): Promise<void> {
   await page.reload();
   await waitForSidebarHydration(page);
 }
 
-async function expectNoWorkspaceSortChoice(page: Page): Promise<void> {
-  await page.getByTestId("sidebar-display-preferences-menu").click();
-  await expect(sidebarWorkspaceSortMenuItem(page)).toHaveCount(0);
+/** Status view keeps "Sort workspaces" but has no time sorts, and upstream's Sort row is gone. */
+async function expectNoWorkspaceTimeSorts(page: Page): Promise<void> {
+  await openSidebarDisplayPage(page, "sidebar-display-workspace-sorting");
+  await expect(sidebarWorkspaceSortOption(page, "custom")).toBeVisible();
+  await expect(sidebarWorkspaceSortOption(page, "created")).toHaveCount(0);
+  await expect(sidebarWorkspaceSortOption(page, "lastPrompt")).toHaveCount(0);
+  await closeSidebarDisplayPreferences(page);
 }
 
 async function promptWorkspace(seed: Awaited<ReturnType<typeof seedWorkspace>>, agentId: string) {
@@ -516,7 +515,7 @@ test("Created stays stable, Last prompt follows human submissions and survives t
     await expect.poll(() => rowTestIds(rows)).toEqual([newId, oldId]);
     await promptWorkspace(seed, agent.id);
     await expect.poll(() => rowTestIds(rows)).toEqual([newId, oldId]);
-    await selectWorkspaceSort(page, "Last prompt");
+    await selectSidebarWorkspaceSort(page, "lastPrompt");
     await expect.poll(() => rowTestIds(rows)).toEqual([oldId, newId]);
     await promptWorkspace(seed, newerAgent.id);
     await expect.poll(() => rowTestIds(rows)).toEqual([newId, oldId]);
@@ -526,10 +525,10 @@ test("Created stays stable, Last prompt follows human submissions and survives t
     await expect.poll(() => rowTestIds(rows)).toEqual([oldId, newId]);
     await reconnectSidebar(page);
     await expect.poll(() => rowTestIds(rows)).toEqual([oldId, newId]);
-    await selectWorkspaceSort(page, "Created");
+    await selectSidebarWorkspaceSort(page, "created");
     await expect.poll(() => rowTestIds(rows)).toEqual([newId, oldId]);
     await selectSidebarStatusGrouping(page);
-    await expectNoWorkspaceSortChoice(page);
+    await expectNoWorkspaceTimeSorts(page);
   } finally {
     await seed.cleanup();
   }
@@ -625,12 +624,12 @@ async function expectRevealSurvivesSortingAndCollapse(
   await seed.client.waitForFinish(agent.id, 15_000);
   await seed.client.clearWorkspaceAttention(seed.workspaceId);
   await expectWorkspaceOrder(rows, ids);
-  await selectWorkspaceSort(page, "Last prompt");
+  await selectSidebarWorkspaceSort(page, "lastPrompt");
   await expectWorkspaceOrder(rows, [ids[11], ...ids.slice(0, 11)]);
   const revealedRow = await rows.nth(8).elementHandle();
   await revealWorkspaces(group, "Show less");
   await expectWorkspaceOrder(rows, [ids[11], ...ids.slice(0, 6)]);
-  await selectWorkspaceSort(page, "Created");
+  await selectSidebarWorkspaceSort(page, "created");
   await expectWorkspaceOrder(rows, ids.slice(0, 7));
   expect(await revealedRow!.evaluate((row) => row.isConnected)).toBe(false);
   await reconnectSidebar(page);
@@ -748,22 +747,22 @@ test("Manual restores pre-beta order and keeps drag order across sorting and rel
     await waitForSidebarHydration(page);
     await restorePreBetaOrder(page, projectEquivalenceViewKey(seed.projectKey), keys);
     await expect.poll(() => rowTestIds(rows)).toEqual(ids);
-    await selectWorkspaceSort(page, "Created");
+    await selectSidebarWorkspaceSort(page, "created");
     await expect.poll(() => rowTestIds(rows)).toEqual([ids[1], ids[0]]);
-    await selectWorkspaceSort(page, "Manual");
+    await selectSidebarWorkspaceSort(page, "custom");
     await expect.poll(() => rowTestIds(rows)).toEqual(ids);
-    await selectWorkspaceSort(page, "Created");
+    await selectSidebarWorkspaceSort(page, "created");
     await expect.poll(() => rowTestIds(rows)).toEqual([ids[1], ids[0]]);
-    await selectWorkspaceSort(page, "Last prompt");
-    await selectWorkspaceSort(page, "Manual");
+    await selectSidebarWorkspaceSort(page, "lastPrompt");
+    await selectSidebarWorkspaceSort(page, "custom");
     await expect.poll(() => rowTestIds(rows)).toEqual(ids);
     await quickDragFirstRowAfterSecond(rows, pressWorkspaceRow);
     await reconnectSidebar(page);
     await expect.poll(() => rowTestIds(rows)).toEqual([ids[1], ids[0]]);
     await quickDragFirstRowAfterSecond(rows, pressWorkspaceRow);
-    await selectWorkspaceSort(page, "Created");
+    await selectSidebarWorkspaceSort(page, "created");
     await reconnectSidebar(page);
-    await selectWorkspaceSort(page, "Manual");
+    await selectSidebarWorkspaceSort(page, "custom");
     await expect.poll(() => rowTestIds(rows)).toEqual(ids);
   } finally {
     await seed.cleanup();
@@ -790,7 +789,7 @@ test("collapsed groups lead with the open workspace instead of hiding it behind 
   try {
     await gotoAppShell(page);
     await waitForSidebarHydration(page);
-    await selectWorkspaceSort(page, "Created");
+    await selectSidebarWorkspaceSort(page, "created");
     const { rows, group } = compactProjectRows(page, seed);
     await expectWorkspaceOrder(rows, ids.slice(0, 7));
     await revealWorkspaces(group, "Show more");
@@ -836,7 +835,7 @@ test("a Manual drag in a collapsed group keeps the open workspace's saved place"
       projectKey,
       ids.map((id) => `${getServerId()}:${id}`),
     );
-    await selectWorkspaceSort(page, "Manual");
+    await selectSidebarWorkspaceSort(page, "custom");
     const rows = workspaceRows(page, ids);
     const toggle = page.getByTestId(`sidebar-project-show-more-${projectKey}`);
     await expectWorkspaceOrder(rows, ids.slice(0, 7));

@@ -1,4 +1,3 @@
-import type { WorkspaceSort } from "@/projects/workspace-structure";
 import { useSettingsEditingBlocked } from "@/hooks/use-settings/editing-blocker";
 import { workspaceLabelKey } from "@getpaseo/protocol/workspace-labels";
 import { useSettingsSyncState } from "@/settings-sync/bootstrap";
@@ -10,12 +9,16 @@ import {
   useSidebarViewStore,
   type SidebarGroupMode,
   type SidebarSortMode,
-  type SidebarWorkspaceSortMode,
   type SidebarEmptyProjectSortMode,
   type SidebarProjectVisibility,
   type SidebarLabelFilter,
 } from "@/stores/sidebar-view-store";
 import { type SidebarChecksDisplay } from "./checks-display";
+import {
+  workspaceSortChoice,
+  workspaceSortPatch,
+  type WorkspaceSortChoice,
+} from "@/stores/sidebar-mode-preferences";
 import { type SidebarRowItem, type SidebarRowItems } from "./row-items";
 
 import {
@@ -30,8 +33,9 @@ export interface SidebarDisplayPreferences {
   setInitialWorkspaceCount: (count: number | null) => void;
   workspaceUpdatedWithinDays: number | null;
   setWorkspaceUpdatedWithinDays: (days: number | null) => void;
-  workspaceSorting: SidebarWorkspaceSortMode;
-  setWorkspaceSorting: (mode: SidebarWorkspaceSortMode) => void;
+  /** "Sort workspaces": Custom order, Workspace name, Status, or (Project view) a time sort. */
+  workspaceSorting: WorkspaceSortChoice;
+  setWorkspaceSorting: (choice: WorkspaceSortChoice) => void;
   sorting: SidebarSortMode;
   setSorting: (mode: SidebarSortMode) => void;
   emptyWorkspaces: "show" | "group" | "hide";
@@ -48,8 +52,6 @@ export interface SidebarDisplayPreferences {
   showBackground: boolean;
   toggleBackground: () => void;
   grouping: SidebarGroupMode;
-  workspaceSort: WorkspaceSort;
-  setWorkspaceSort: (sort: WorkspaceSort) => void;
   setGrouping: (mode: SidebarGroupMode) => void;
   toggleGrouping: () => void;
   titleSource: WorkspaceTitleSource;
@@ -82,15 +84,13 @@ export interface SidebarDisplayPreferences {
  * this for a value and set it; where it lands is this module's problem.
  */
 export function useSidebarDisplayPreferences(): SidebarDisplayPreferences {
-  const workspaceSorting = useSidebarViewStore((state) => state.workspaceSortMode);
+  const workspaceSorting = useSidebarViewStore((state) => workspaceSortChoice(state));
   const sorting = useSidebarViewStore((state) => state.sortMode);
   const projectVisibility = useSidebarViewStore((state) => state.projectVisibility);
   const emptyProjectSorting = useSidebarViewStore((state) => state.emptyProjectSortMode);
   const oneProjectAtATime = useSidebarViewStore((state) => state.oneProjectAtATime);
   const groupEmptyProjects = useSidebarViewStore((state) => state.groupEmptyProjects);
   const showBackground = useSidebarViewStore((state) => state.showBackground);
-  const workspaceSort = useSidebarViewStore((state) => state.workspaceSort);
-  const setWorkspaceSort = useSidebarViewStore((state) => state.setWorkspaceSort);
   const grouping = useSidebarViewStore((state) => state.groupMode);
   const setGrouping = useSidebarViewStore((state) => state.setGroupMode);
   const toggleGrouping = useSidebarViewStore((state) => state.toggleGroupMode);
@@ -117,7 +117,7 @@ export function useSidebarDisplayPreferences(): SidebarDisplayPreferences {
     [commit, grouping],
   );
   const setWorkspaceSorting = useCallback(
-    (mode: SidebarWorkspaceSortMode) => update({ workspaceSortMode: mode }),
+    (choice: WorkspaceSortChoice) => update(workspaceSortPatch(choice)),
     [update],
   );
   const setSorting = useCallback((mode: SidebarSortMode) => update({ sortMode: mode }), [update]);
@@ -256,8 +256,6 @@ export function useSidebarDisplayPreferences(): SidebarDisplayPreferences {
       showBackground,
       toggleBackground,
       grouping,
-      workspaceSort,
-      setWorkspaceSort,
       setGrouping,
       toggleGrouping,
       titleSource: workspaceTitleSource,
@@ -303,8 +301,6 @@ export function useSidebarDisplayPreferences(): SidebarDisplayPreferences {
       showBackground,
       toggleBackground,
       grouping,
-      workspaceSort,
-      setWorkspaceSort,
       setGrouping,
       toggleGrouping,
       workspaceTitleSource,

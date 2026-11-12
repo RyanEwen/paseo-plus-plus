@@ -656,6 +656,88 @@ it("seeds a legacy view into its mode profile without the upstream workspace sor
     }),
   );
   expect(normalized.modeProfiles.status).not.toHaveProperty("workspaceSort");
+  // The device-local Created choice moves into the Project profile even from a Status envelope.
+  expect(normalized.modeProfiles.project.workspaceTimeSort).toBe("created");
+});
+
+describe("merged workspace sort", () => {
+  beforeEach(() => {
+    setSettingsHostSelected(false);
+    setSettingsEditingBlocked(false);
+  });
+
+  it("adopts the device-local time sort into a Custom Project profile once", () => {
+    const profiles = defaultSidebarModeProfiles();
+    const { workspaceTimeSort: _leaf, ...olderProject } = profiles.project;
+    const adopted = normalizeSidebarModeState({
+      groupMode: "project",
+      modeProfiles: { project: olderProject, status: profiles.status },
+      workspaceSort: "lastPrompt",
+    });
+    expect(adopted.modeProfiles.project).toMatchObject({
+      workspaceSortMode: "custom",
+      workspaceTimeSort: "lastPrompt",
+    });
+    expect(adopted.modeProfiles.status.workspaceTimeSort).toBeNull();
+    expect(adopted.workspaceSort).toBe("lastPrompt");
+
+    // The retired leaf is not written back, so a later Custom choice survives the next load.
+    const persisted = sidebarPersistedState({ ...adopted, modeProfilesInitialized: true });
+    expect(persisted).not.toHaveProperty("workspaceSort");
+    const customProfiles = {
+      ...adopted.modeProfiles,
+      project: { ...adopted.modeProfiles.project, workspaceTimeSort: null },
+    };
+    const reloaded = normalizeSidebarModeState({ ...persisted, modeProfiles: customProfiles });
+    expect(reloaded.modeProfiles.project.workspaceTimeSort).toBeNull();
+    expect(reloaded.workspaceSort).toBe("manual");
+  });
+
+  it("leaves a Project profile that already sorts by name or status alone", () => {
+    const profiles = defaultSidebarModeProfiles();
+    const adopted = normalizeSidebarModeState({
+      groupMode: "project",
+      modeProfiles: { ...profiles, project: { ...profiles.project, workspaceSortMode: "name" } },
+      workspaceSort: "created",
+    });
+    expect(adopted.modeProfiles.project.workspaceTimeSort).toBeNull();
+    expect(adopted.workspaceSort).toBe("manual");
+  });
+
+  it("keeps carrying the device-local sort until the profiles are seeded", () => {
+    const pending = normalizeSidebarModeState({ groupMode: "project", workspaceSort: "created" });
+    expect(pending.modeProfilesInitialized).toBe(false);
+    const persisted = sidebarPersistedState(pending);
+    expect(persisted).toMatchObject({ workspaceSort: "created" });
+    expect(normalizeSidebarModeState(persisted).modeProfiles.project.workspaceTimeSort).toBe(
+      "created",
+    );
+  });
+
+  it("derives the upstream sort from the Project profile and routes its setter there", () => {
+    useSidebarViewStore.setState({
+      ...normalizeSidebarModeState({
+        groupMode: "status",
+        modeProfiles: defaultSidebarModeProfiles(),
+      }),
+      modeProfilesInitialized: true,
+    });
+    useSidebarViewStore.getState().setWorkspaceSort("created");
+    const afterTime = useSidebarViewStore.getState();
+    expect(afterTime.modeProfiles.project.workspaceTimeSort).toBe("created");
+    expect(afterTime.modeProfiles.status.workspaceTimeSort).toBeNull();
+    expect(afterTime.workspaceSort).toBe("created");
+
+    useSidebarViewStore.getState().setModePreferences({ workspaceSortMode: "name" }, "project");
+    // A time sort only applies on top of Custom order.
+    expect(useSidebarViewStore.getState().workspaceSort).toBe("manual");
+
+    useSidebarViewStore.getState().setWorkspaceSort("manual");
+    expect(useSidebarViewStore.getState().modeProfiles.project).toMatchObject({
+      workspaceSortMode: "custom",
+      workspaceTimeSort: null,
+    });
+  });
 });
 
 it("hydrates a real version-11 envelope once and preserves the intermediate restart before app settings arrive", async () => {

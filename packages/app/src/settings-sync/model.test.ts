@@ -415,6 +415,35 @@ describe("sidebar mode command transactions", () => {
     expect(normalized.modeProfiles.status.oneProjectAtATime).toBe(false);
   });
 
+  it("keeps this device's time sort when an older host profile lacks that leaf", () => {
+    const device = defaultSidebarModeProfiles();
+    device.project = { ...device.project, workspaceTimeSort: "created" };
+    const { workspaceTimeSort: _leaf, ...olderProject } = defaultSidebarModeProfiles().project;
+    const olderHost = {
+      groupMode: "project",
+      modeProfiles: { project: olderProject, status: defaultSidebarModeProfiles().status },
+    };
+    const kept = normalizeRemoteSidebarModes(olderHost, DEFAULT_CLIENT_SETTINGS, device);
+    expect(kept.modeProfiles.project.workspaceTimeSort).toBe("created");
+    expect(kept.workspaceSort).toBe("created");
+
+    // A host that stores the leaf decides it, including clearing it.
+    const newerHost = {
+      ...olderHost,
+      modeProfiles: {
+        ...olderHost.modeProfiles,
+        project: { ...olderProject, workspaceTimeSort: null },
+      },
+    };
+    const cleared = normalizeRemoteSidebarModes(newerHost, DEFAULT_CLIENT_SETTINGS, device);
+    expect(cleared.modeProfiles.project.workspaceTimeSort).toBeNull();
+
+    // A host from before mode profiles carries only flat leaves.
+    const flatHost = { groupMode: "project", workspaceSortMode: "custom" };
+    const flat = normalizeRemoteSidebarModes(flatHost, DEFAULT_CLIENT_SETTINGS, device);
+    expect(flat.modeProfiles.project.workspaceTimeSort).toBe("created");
+  });
+
   it("keeps queued old-visible-mode preferences attached to their original mode", async () => {
     const { model, save, store } = sidebarHarness();
     await model.load();

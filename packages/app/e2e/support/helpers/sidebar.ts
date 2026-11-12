@@ -279,9 +279,24 @@ export async function openSidebarDisplayPage(page: Page, branchTestID: string): 
   await page.getByTestId(branchTestID).click();
 }
 
-/** Locate host-backed Sort, excluding the fork's separate project and workspace sort controls. */
-export function sidebarWorkspaceSortMenuItem(page: Page): Locator {
-  return page.getByRole("menuitem").filter({ has: page.getByText("Sort", { exact: true }) });
+/** One "Sort workspaces" option. Created and Last prompt exist in Project view only. */
+export type SidebarWorkspaceSortChoice = "name" | "status" | "custom" | "created" | "lastPrompt";
+
+/** Pick a "Sort workspaces" option from the Display menu; the menu closes on selection. */
+export async function selectSidebarWorkspaceSort(
+  page: Page,
+  choice: SidebarWorkspaceSortChoice,
+): Promise<void> {
+  await openSidebarDisplayPage(page, "sidebar-display-workspace-sorting");
+  await page.getByTestId(`sidebar-workspace-sorting-${choice}`).click();
+}
+
+/** Locate a "Sort workspaces" option on its open page. */
+export function sidebarWorkspaceSortOption(
+  page: Page,
+  choice: SidebarWorkspaceSortChoice,
+): Locator {
+  return page.getByTestId(`sidebar-workspace-sorting-${choice}`);
 }
 
 // The heading chooser owns local host/project filters even when the rich heading is off.
@@ -409,7 +424,8 @@ export async function revealSidebarProjectWorkspaces(
 
 /**
  * Seed the persisted sidebar view before the app loads: default mode profiles adjusted by
- * `configure`, Project grouping and the given upstream workspace sort.
+ * `configure`, Project grouping and the given workspace sort. A time sort is seeded on the
+ * Project profile, where the merged "Sort workspaces" choice stores it.
  */
 export async function seedSidebarModeProfiles(
   page: Page,
@@ -422,6 +438,7 @@ export async function seedSidebarModeProfiles(
   },
 ): Promise<void> {
   const modeProfiles = defaultSidebarModeProfiles();
+  modeProfiles.project.workspaceTimeSort = workspaceSort === "manual" ? null : workspaceSort;
   configure(modeProfiles);
   await page.addInitScript(
     ({ version, state }) => {
@@ -429,7 +446,7 @@ export async function seedSidebarModeProfiles(
     },
     {
       version: SIDEBAR_VIEW_STORE_VERSION,
-      state: { groupMode: "project", workspaceSort, modeProfiles },
+      state: { groupMode: "project", modeProfiles },
     },
   );
 }

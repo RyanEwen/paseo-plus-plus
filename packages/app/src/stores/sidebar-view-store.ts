@@ -1,4 +1,7 @@
 import {
+  adoptLegacyWorkspaceSort,
+  upstreamWorkspaceSort,
+  workspaceSortPatch,
   SIDEBAR_VIEW_STORE_VERSION,
   SidebarModePreferencesSchema,
   SidebarModeProfilesSchema,
@@ -245,6 +248,8 @@ export function projectSidebarMode(state: {
     ...state,
     ...state.modeProfiles[state.groupMode],
     ...state.localModeFilters[state.groupMode],
+    // Upstream's Project-view sort is derived, so it can never disagree with the profile.
+    workspaceSort: upstreamWorkspaceSort(state.modeProfiles.project),
   };
 }
 
@@ -252,7 +257,7 @@ export function normalizeSidebarModeState(persistedState: unknown) {
   const legacy = migrateSidebarViewState(persistedState);
   const parsed = SidebarViewPersistedStateSchema.safeParse(persistedState);
   const profiles = parsed.success ? parsed.data.modeProfiles : undefined;
-  const modeProfiles = profiles ?? defaultSidebarModeProfiles();
+  let modeProfiles = profiles ?? defaultSidebarModeProfiles();
   const localModeFilters =
     parsed.success && parsed.data.localModeFilters
       ? parsed.data.localModeFilters
@@ -268,9 +273,9 @@ export function normalizeSidebarModeState(persistedState: unknown) {
     if (!(parsed.success && parsed.data.localModeFilters))
       localModeFilters[groupMode] = { hostFilters, projectFilters };
   }
+  modeProfiles = adoptLegacyWorkspaceSort(modeProfiles, legacy.workspaceSort);
   return {
     ...projectSidebarMode({ groupMode: legacy.groupMode, modeProfiles, localModeFilters }),
-    workspaceSort: legacy.workspaceSort,
     modeProfilesInitialized: !!profiles,
   };
 }
@@ -278,15 +283,18 @@ export function normalizeSidebarModeState(persistedState: unknown) {
 export function sidebarPersistedState(
   state: Pick<
     SidebarViewStoreState,
-    "groupMode" | "modeProfiles" | "modeProfilesInitialized" | "localModeFilters" | "workspaceSort"
+    "groupMode" | "modeProfiles" | "modeProfilesInitialized" | "localModeFilters"
   >,
 ) {
+  // Once profiles exist the Project profile owns the workspace sort, so the retired device-local
+  // workspaceSort is no longer written and its one-time adoption cannot repeat. Before then the
+  // flat legacy envelope keeps carrying it until the profiles are seeded.
   return {
     groupMode: state.groupMode,
-    workspaceSort: state.workspaceSort,
     ...(state.modeProfilesInitialized
       ? { modeProfiles: state.modeProfiles }
       : {
+          workspaceSort: upstreamWorkspaceSort(state.modeProfiles.project),
           sortMode: state.modeProfiles[state.groupMode].sortMode,
           workspaceSortMode: state.modeProfiles[state.groupMode].workspaceSortMode,
           projectVisibility: state.modeProfiles[state.groupMode].projectVisibility,
@@ -477,7 +485,8 @@ export const useSidebarViewStore = create<SidebarViewStoreState>()(
         setModePreferences: setPreferences,
         updateLocalFilters: setLocalFilters,
         workspaceSort: "manual",
-        setWorkspaceSort: (workspaceSort) => set({ workspaceSort }),
+        setWorkspaceSort: (sort) =>
+          setPreferences(workspaceSortPatch(sort === "manual" ? "custom" : sort), "project"),
         showBackground: false,
         groupMode: "project",
         sortMode: "custom",

@@ -4,7 +4,8 @@ import {
 } from "./sidebar/project-expansion-anchor";
 import { useProjectExpansionScroll } from "./sidebar/use-project-expansion-scroll";
 import { SidebarPinnedList } from "@/components/sidebar/pinned-list";
-import { selectKnownSidebarProjectKeys } from "@/components/sidebar/sidebar-model";
+import { selectKnownSidebarProjectKeys, useSidebarModel } from "@/components/sidebar/sidebar-model";
+import { effectiveWorkspaceSort } from "@/stores/sidebar-mode-preferences";
 import { useSidebarQuickFilterStore } from "@/stores/sidebar-quick-filter-store";
 import type { DragReorderMove } from "@/components/drag-reorder/reorder-items";
 import { isDragGroupOrderValid } from "@/components/drag-reorder/reorder-items";
@@ -2360,7 +2361,11 @@ function ProjectModeList({
     (state) => state.togglePinnedCollapsed,
   );
 
-  const manualSort = useSidebarViewStore((state) => state.workspaceSort === "manual");
+  // Drag stays available while an unsupported host forces the time sort back to Custom order.
+  const { workspaceSortSupported } = useSidebarModel();
+  const manualSort = useSidebarViewStore(
+    (state) => effectiveWorkspaceSort(state.workspaceSort, workspaceSortSupported) === "manual",
+  );
   const getWorkspaceOrder = useSidebarOrderStore((state) => state.getWorkspaceOrder);
   const setWorkspaceOrder = useSidebarOrderStore((state) => state.setWorkspaceOrder);
   const getProjectOrder = useSidebarOrderStore((state) => state.getProjectOrder);
