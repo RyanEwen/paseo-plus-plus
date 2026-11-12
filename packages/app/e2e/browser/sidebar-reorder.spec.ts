@@ -390,8 +390,8 @@ test("project pins remain independently draggable while workspace sort owns ordi
     const pinnedIds = new Set(
       ids.slice(0, 2).map((id) => `sidebar-workspace-row-${getServerId()}:${id}`),
     );
-    for (const sort of ["Created", "Last prompt"] as const) {
-      await selectWorkspaceSort(page, sort);
+    for (const sort of ["created", "lastPrompt"] as const) {
+      await selectSidebarWorkspaceSort(page, sort);
       await quickDragFirstRowAfterSecond(pins, pressWorkspaceRow);
       await expectOrdinaryDragInert(ordinary);
       const ordinaryBefore = await rowTestIds(ordinary);
@@ -400,7 +400,7 @@ test("project pins remain independently draggable while workspace sort owns ordi
       expect(new Set(after.slice(0, 2))).toEqual(pinnedIds);
       expect(after.slice(2)).toEqual(ordinaryBefore);
     }
-    await selectWorkspaceSort(page, "Manual");
+    await selectSidebarWorkspaceSort(page, "custom");
     await quickDragFirstRowAfterSecond(ordinary, pressWorkspaceRow);
     expect(new Set((await rowTestIds(all)).slice(0, 2))).toEqual(pinnedIds);
   } finally {
