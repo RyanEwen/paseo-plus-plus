@@ -39,7 +39,9 @@ import {
   Tag,
   Type,
   ArrowDownAZ,
+  CalendarPlus,
   GripVertical,
+  MessageSquare,
 } from "lucide-react-native";
 import {
   MenuHint,
@@ -66,6 +68,12 @@ import { workspaceLabelKey, type WorkspaceLabelColor } from "@getpaseo/protocol/
 import type { WorkspaceTitleSource } from "@/hooks/use-settings";
 import { SIDEBAR_CHECKS_DISPLAYS, type SidebarChecksDisplay } from "./checks-display";
 import { useSidebarDisplayPreferences } from "./model";
+import {
+  appliedWorkspaceSortChoice,
+  isWorkspaceTimeSort,
+  workspaceSortChoices,
+  type WorkspaceSortChoice,
+} from "@/stores/sidebar-mode-preferences";
 import { SIDEBAR_ROW_ITEMS, type SidebarRowItem } from "./row-items";
 import { useWorkspaceLabelProjection } from "@/workspace-labels";
 import { WorkspaceLabelDot } from "@/workspace-labels/swatch";
@@ -121,16 +129,19 @@ const EMPTY_WORKSPACE_LABEL_KEYS = {
   group: "sidebar.display.emptyWorkspaces.group",
   hide: "sidebar.display.emptyWorkspaces.hide",
 };
-const WORKSPACE_SORTING_MODES = ["name", "status", "custom"] as const;
-const WORKSPACE_SORTING_ICONS = {
+const WORKSPACE_SORTING_ICONS: Record<WorkspaceSortChoice, OptionIcon> = {
   name: SORTING_ICONS.project,
   status: SORTING_ICONS.status,
   custom: SORTING_ICONS.custom,
+  created: withUnistyles(CalendarPlus),
+  lastPrompt: withUnistyles(MessageSquare),
 };
-const WORKSPACE_SORTING_LABEL_KEYS = {
+const WORKSPACE_SORTING_LABEL_KEYS: Record<WorkspaceSortChoice, string> = {
   name: "sidebar.display.sorting.workspaceName",
   status: "sidebar.display.sorting.status",
   custom: "sidebar.display.sorting.custom",
+  created: "sidebar.display.sort.created",
+  lastPrompt: "sidebar.display.sort.lastPrompt",
 };
 const SORTING_MODES: readonly SidebarSortMode[] = ["project", "status", "custom"];
 const EMPTY_PROJECT_SORTING_MODES: readonly SidebarEmptyProjectSortMode[] = ["project", "custom"];
@@ -275,13 +286,9 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
         id: "sortingWorkspaces",
         title: t("sidebar.display.sorting.workspaces"),
         content: (
-          <OptionList
-            values={WORKSPACE_SORTING_MODES}
-            icons={WORKSPACE_SORTING_ICONS}
-            labelKeys={WORKSPACE_SORTING_LABEL_KEYS}
-            selectedValue={preferences.workspaceSorting}
-            onSelect={preferences.setWorkspaceSorting}
-            testIDPrefix="sidebar-workspace-sorting"
+          <WorkspaceSortingPage
+            preferences={preferences}
+            timeSortSupported={workspaceSortSupported}
           />
         ),
       },
@@ -347,16 +354,6 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
         ),
       },
     ];
-
-    if (preferences.grouping === "project") {
-      definitions.push({
-        id: "sort",
-        title: t("sidebar.display.sort.label"),
-        content: (
-          <SortPage preferences={preferences} automaticSortSupported={workspaceSortSupported} />
-        ),
-      });
-    }
 
     if (showLabelFilter) {
       definitions.push({
@@ -429,18 +426,18 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
                 {t("sidebar.display.sorting.label")}
               </MenuSubTrigger>
             ) : null}
-            {preferences.grouping === "project" ? (
-              <MenuSubTrigger
-                id="sort"
-                value={t(`sidebar.display.sort.${preferences.workspaceSort}`)}
-              >
-                {t("sidebar.display.sort.label")}
-              </MenuSubTrigger>
-            ) : null}
             <MenuSubTrigger
               disabled={preferences.preferencesDisabled}
               id="sortingWorkspaces"
-              value={t(WORKSPACE_SORTING_LABEL_KEYS[preferences.workspaceSorting])}
+              value={t(
+                WORKSPACE_SORTING_LABEL_KEYS[
+                  appliedWorkspaceSortChoice(
+                    preferences.workspaceSorting,
+                    preferences.grouping,
+                    workspaceSortSupported,
+                  )
+                ],
+              )}
               testID="sidebar-display-workspace-sorting"
             >
               {t("sidebar.display.sorting.workspaces")}
@@ -508,38 +505,42 @@ export function SidebarDisplayPreferencesMenu(): ReactElement {
   );
 }
 
-function SortPage({
+/**
+ * "Sort workspaces": Workspace name, Status and Custom order in every view, plus Created and
+ * Last prompt in Project view. The time sorts need host sort times, so while any host lacks them
+ * they stay visible but disabled and the list falls back to Custom order.
+ */
+function WorkspaceSortingPage({
   preferences,
-  automaticSortSupported,
+  timeSortSupported,
 }: {
   preferences: Preferences;
-  automaticSortSupported: boolean;
+  timeSortSupported: boolean;
 }): ReactElement {
   const { t } = useTranslation();
-  const { setWorkspaceSort } = preferences;
-  const selectManual = useCallback(() => setWorkspaceSort("manual"), [setWorkspaceSort]);
-  const selectCreated = useCallback(() => setWorkspaceSort("created"), [setWorkspaceSort]);
-  const selectLastPrompt = useCallback(() => setWorkspaceSort("lastPrompt"), [setWorkspaceSort]);
+  const { available, timeSorts } = workspaceSortChoices(preferences.grouping);
+  const selected = appliedWorkspaceSortChoice(
+    preferences.workspaceSorting,
+    preferences.grouping,
+    timeSortSupported,
+  );
+  const timeSortsBlocked = timeSorts.length > 0 && !timeSortSupported;
+
   return (
     <>
-      <MenuItem selected={preferences.workspaceSort === "manual"} onSelect={selectManual}>
-        {t("sidebar.display.sort.manual")}
-      </MenuItem>
-      {automaticSortSupported ? (
-        <>
-          <MenuItem selected={preferences.workspaceSort === "created"} onSelect={selectCreated}>
-            {t("sidebar.display.sort.created")}
-          </MenuItem>
-          <MenuItem
-            selected={preferences.workspaceSort === "lastPrompt"}
-            onSelect={selectLastPrompt}
-          >
-            {t("sidebar.display.sort.lastPrompt")}
-          </MenuItem>
-        </>
-      ) : (
-        <MenuItem disabled>{t("sidebar.display.sort.updateHost")}</MenuItem>
-      )}
+      {timeSortsBlocked ? <MenuHint>{t("sidebar.display.sort.updateHost")}</MenuHint> : null}
+      {[...available, ...timeSorts].map((choice) => (
+        <OptionItem
+          key={choice}
+          value={choice}
+          icon={WORKSPACE_SORTING_ICONS[choice]}
+          label={t(WORKSPACE_SORTING_LABEL_KEYS[choice])}
+          selected={choice === selected}
+          disabled={timeSortsBlocked && isWorkspaceTimeSort(choice)}
+          onSelect={preferences.setWorkspaceSorting}
+          testID={`sidebar-workspace-sorting-${choice}`}
+        />
+      ))}
     </>
   );
 }
@@ -660,6 +661,7 @@ function OptionItem<Value extends string>({
   icon: Icon,
   label,
   selected,
+  disabled: optionDisabled = false,
   closeOnSelect = true,
   onSelect,
   testID,
@@ -668,11 +670,13 @@ function OptionItem<Value extends string>({
   icon: OptionIcon;
   label: string;
   selected: boolean;
+  /** Disable this option alone; edits blocked for the whole menu disable every option anyway. */
+  disabled?: boolean;
   closeOnSelect?: boolean;
   onSelect: (value: Value) => void;
   testID: string;
 }): ReactElement {
-  const disabled = useContext(PreferencesDisabledContext);
+  const disabled = useContext(PreferencesDisabledContext) || optionDisabled;
   const handleSelect = useCallback(() => onSelect(value), [onSelect, value]);
   const leading = useMemo(
     () => <Icon size={OPTION_ICON_SIZE} uniProps={mutedIconMapping} />,
