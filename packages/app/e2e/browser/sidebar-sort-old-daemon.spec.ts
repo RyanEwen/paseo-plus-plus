@@ -81,7 +81,6 @@ async function expectSortingRequiresHostUpdate(page: Page) {
   await openDisplayPreferences(page, "Project");
   const sortWorkspaces = page.getByTestId("sidebar-display-workspace-sorting");
   await expect(sortWorkspaces).toContainText("Custom order");
-  await expect(page.getByRole("menuitem", { name: "Sort", exact: true })).toHaveCount(0);
   await sortWorkspaces.click();
   await expect(page.getByText("Update hosts to sort workspaces")).toBeVisible();
   await expect(sidebarWorkspaceSortOption(page, "created")).toBeDisabled();

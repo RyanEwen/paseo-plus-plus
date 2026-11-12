@@ -437,6 +437,11 @@ describe("sidebar mode command transactions", () => {
     };
     const cleared = normalizeRemoteSidebarModes(newerHost, DEFAULT_CLIENT_SETTINGS, device);
     expect(cleared.modeProfiles.project.workspaceTimeSort).toBeNull();
+
+    // A host from before mode profiles carries only flat leaves.
+    const flatHost = { groupMode: "project", workspaceSortMode: "custom" };
+    const flat = normalizeRemoteSidebarModes(flatHost, DEFAULT_CLIENT_SETTINGS, device);
+    expect(flat.modeProfiles.project.workspaceTimeSort).toBe("created");
   });
 
   it("keeps queued old-visible-mode preferences attached to their original mode", async () => {

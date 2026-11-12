@@ -38,21 +38,23 @@ export function normalizeRemoteSidebarModes(
     ...state.modeProfiles[state.groupMode],
     ...legacySidebarPresentation(legacyApp),
   };
-  if (isSettingsObject(raw.modeProfiles)) {
-    for (const mode of ["project", "status"] as const) {
-      const remote = raw.modeProfiles[mode];
-      const parsed = SidebarModePreferencesSchema.safeParse(remote);
-      if (parsed.success) {
-        state.modeProfiles[mode] = keepDeviceTimeSort(parsed.data, remote, deviceProfiles?.[mode]);
-      }
-    }
+  const remoteProfiles: Record<string, unknown> = isSettingsObject(raw.modeProfiles)
+    ? raw.modeProfiles
+    : {};
+  for (const mode of ["project", "status"] as const) {
+    const remote = remoteProfiles[mode];
+    const parsed = SidebarModePreferencesSchema.safeParse(remote);
+    // A host without mode profiles keeps the seeded profile, so it also keeps this device's sort.
+    const profile = parsed.success ? parsed.data : state.modeProfiles[mode];
+    state.modeProfiles[mode] = keepDeviceTimeSort(profile, remote, deviceProfiles?.[mode]);
   }
   return projectSidebarMode(state);
 }
 
 /**
- * COMPAT(sidebarWorkspaceTimeSort): a host document written before the time sort leaf existed
- * has no such key. Keep this device's choice then, so adoption cannot erase a migrated sort.
+ * COMPAT(sidebarWorkspaceTimeSort): a host document written before the time sort leaf existed,
+ * or one without mode profiles at all, has no such key. Keep this device's choice then, so
+ * adoption cannot erase a migrated sort.
  */
 function keepDeviceTimeSort(
   profile: SidebarModePreferences,
