@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { isValidWorktreeName } from "@getpaseo/protocol/branch-slug";
 import type { CreateWorkspaceRequestOptions } from "@getpaseo/client/internal/daemon-client";
 import {
   adoptedCheckoutAgent,
@@ -319,4 +320,37 @@ describe("plugin branch suggestions", () => {
     expect(source).toMatchObject({ action: "checkout", refName: "main" });
     expect(source).not.toHaveProperty("branchName");
   });
+});
+
+describe("existing branch worktree names", () => {
+  it("names the worktree after each chosen branch until the user types a name", () => {
+    const form = openWorktreeForm("generated-name");
+    form.setMode("checkout");
+
+    form.applyRef(branch("refs/heads/feature/abc-1"));
+    expect(form.getState().worktreeName).toBe("feature-abc-1");
+    form.applyRef(branch("refs/remotes/origin/Release/2.0"));
+    expect(form.getState().worktreeName).toBe("release-2-0");
+
+    form.setWorktreeName("my-folder");
+    form.applyRef(branch("refs/heads/other"));
+    expect(form.getState().worktreeName).toBe("my-folder");
+    expect(worktreeFormSource(form.getState(), sourceInput)).toMatchObject({
+      action: "checkout",
+      refName: "other",
+      worktreeSlug: "my-folder",
+    });
+  });
+
+  it.each(["feature/ABC_1", "--Weird..Name--", `team/${"very-long-branch-name-".repeat(4)}`])(
+    "derives a valid folder name from %s",
+    (branchName) => {
+      const form = openWorktreeForm("generated-name");
+      form.setMode("checkout");
+
+      form.applyRef(branch(`refs/heads/${branchName}`));
+
+      expect(isValidWorktreeName(form.getState().worktreeName)).toBe(true);
+    },
+  );
 });
