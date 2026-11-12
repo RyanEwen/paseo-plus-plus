@@ -109,7 +109,11 @@ function filterSidebarAppExport(
 
 /** Project adopted host values; each mode keeps this device's own host/project filters. */
 function applySidebarValues(values: Record<string, unknown>, app: AppSettings): void {
-  const sidebar = normalizeRemoteSidebarModes(values.sidebar, app);
+  const sidebar = normalizeRemoteSidebarModes(
+    values.sidebar,
+    app,
+    useSidebarViewStore.getState().modeProfiles,
+  );
   useSidebarViewStore.setState({
     ...projectSidebarMode({
       ...sidebar,
