@@ -161,3 +161,55 @@ describe.each(["created", "lastPrompt"] as const)(
     });
   },
 );
+
+describe("project workspace drags while a host lacks sort times", () => {
+  let stop: () => void = () => {};
+  let timeSortSupported = false;
+  /** The guard as ProjectBlock wires it, reading the host flag at each check. */
+  function guardForHosts() {
+    const guard = createSidebarReorderGuard("workspace", () => timeSortSupported);
+    const stopView = useSidebarViewStore.subscribe(guard.invalidate);
+    stop = stopView;
+    return guard;
+  }
+  /** The context ProjectBlock renders for the same hosts. */
+  function renderedForHosts(): string {
+    const view = useSidebarViewStore.getState();
+    const text = useSidebarQuickFilterStore.getState().byMode[view.groupMode].text;
+    return sidebarReorderContext(view, "workspace", text, timeSortSupported);
+  }
+  beforeEach(() => {
+    timeSortSupported = false;
+    useSidebarQuickFilterStore.getState().close("project");
+    useSidebarViewStore.setState({
+      groupMode: "project",
+      workspaceSortMode: "custom",
+      workspaceSort: "created",
+    });
+  });
+  afterEach(() => {
+    stop();
+    useSidebarViewStore.setState({ workspaceSort: "manual" });
+  });
+
+  it("admits an ordinary drop the Custom-ordered list offers", () => {
+    const guard = guardForHosts();
+    guard.begin(renderedForHosts());
+    expect(guard.canCommit()).toBe(true);
+  });
+
+  it("lets the time sort own ordinary rows once every host sorts by time", () => {
+    timeSortSupported = true;
+    const guard = guardForHosts();
+    guard.begin(renderedForHosts());
+    expect(guard.canCommit()).toBe(false);
+    expect(guard.canCommit(true)).toBe(true);
+  });
+
+  it("rejects a drop when hosts gain sort times mid-gesture and the list re-sorts", () => {
+    const guard = guardForHosts();
+    guard.begin(renderedForHosts());
+    timeSortSupported = true;
+    expect(guard.canCommit()).toBe(false);
+  });
+});

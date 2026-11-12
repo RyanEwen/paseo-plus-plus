@@ -357,6 +357,19 @@ describe("Custom-only sidebar reorder domains", () => {
     expect(sidebarReorderSort({ ...view, groupMode: "status" }, "project")).toBe("project");
     expect(sidebarReorderSort({ ...view, workspaceSortMode: "name" }, "workspace")).toBe("name");
   });
+  it.each(["created", "lastPrompt"] as const)(
+    "lets a saved %s sort own Project workspace drops only once every host sorts by time",
+    (workspaceSort) => {
+      const timeSorted = { ...view, workspaceSort };
+      expect(sidebarReorderSort(timeSorted, "workspace")).toBe(workspaceSort);
+      expect(sidebarReorderSort(timeSorted, "workspace", true)).toBe(workspaceSort);
+      // An old host cannot apply the time sort, so the list shows Custom order and drops count.
+      expect(sidebarReorderSort(timeSorted, "workspace", false)).toBe("custom");
+      expect(sidebarReorderContext(timeSorted, "workspace", "", false)).toBe(
+        sidebarReorderContext(view, "workspace"),
+      );
+    },
+  );
   it.each(["project", "name", "status"])(
     "rejects ordinary drops for %s without changing sort",
     (sort) => {

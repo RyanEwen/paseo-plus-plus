@@ -1,5 +1,6 @@
 import type { SidebarViewStoreState } from "@/stores/sidebar-view-store";
 import type { DragReorderMove } from "@/components/drag-reorder/reorder-items";
+import { effectiveWorkspaceSort } from "@/stores/sidebar-mode-preferences";
 
 export function mergeWithRemainder(input: {
   currentOrder: string[];
@@ -117,12 +118,25 @@ type SidebarReorderView = Pick<
   | "groupEmptyProjects"
 >;
 
-export function sidebarReorderSort(view: SidebarReorderView, domain: SidebarReorderDomain): string {
+/**
+ * The sort that owns a reorder domain right now.
+ *
+ * @param timeSortSupported whether every directory host reports workspace sort times. A saved
+ *   time sort counts as Custom order until they all do, matching what the list renders. Callers
+ *   that never see Project workspace sorting can rely on the default.
+ */
+export function sidebarReorderSort(
+  view: SidebarReorderView,
+  domain: SidebarReorderDomain,
+  timeSortSupported = true,
+): string {
   if (domain === "workspace") {
-    // In Project grouping an automatic workspace sort (Created, Last prompt) owns ordinary rows,
-    // so it wins over Custom; none of its values equal "custom", which keeps ordinary drops off
-    // while manual pins still pass canCommitSidebarReorder.
-    if (view.groupMode === "project" && view.workspaceSort !== "manual") return view.workspaceSort;
+    // In Project grouping an applied time sort (Created, Last prompt) owns ordinary rows, so it
+    // wins over Custom; none of its values equal "custom", which keeps ordinary drops off while
+    // manual pins still pass canCommitSidebarReorder. A time sort an old host cannot apply is
+    // Custom order, so it does not block drops the list offers.
+    const workspaceSort = effectiveWorkspaceSort(view.workspaceSort, timeSortSupported);
+    if (view.groupMode === "project" && workspaceSort !== "manual") return workspaceSort;
     return view.workspaceSortMode;
   }
   return view.groupMode === "project" ? view.sortMode : view.emptyProjectSortMode;
@@ -133,11 +147,12 @@ export function sidebarReorderContext(
   view: SidebarReorderView,
   domain: SidebarReorderDomain,
   quickFilterText = "",
+  timeSortSupported = true,
 ): string {
   return JSON.stringify([
     view.groupMode,
     quickFilterText.trim().toLowerCase(),
-    sidebarReorderSort(view, domain),
+    sidebarReorderSort(view, domain, timeSortSupported),
     view.hostFilters,
     view.projectFilters,
     view.labelFilter,

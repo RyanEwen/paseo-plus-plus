@@ -1607,6 +1607,7 @@ function ProjectBlock({
   useNestable,
   dragGestureHostActive,
   manualSort,
+  workspaceSortSupported,
   onWorktreeCreated,
   drag,
   isDragging,
@@ -1637,6 +1638,8 @@ function ProjectBlock({
   useNestable: boolean;
   dragGestureHostActive?: boolean;
   manualSort: boolean;
+  /** Every directory host reports sort times; until then a saved time sort is Custom order. */
+  workspaceSortSupported: boolean;
   onWorktreeCreated?: (workspaceId: string) => void;
   drag: () => void;
   isDragging: boolean;
@@ -1735,7 +1738,7 @@ function ProjectBlock({
     ],
   );
 
-  const workspaceDrag = useSidebarReorderGuard("workspace");
+  const workspaceDrag = useSidebarReorderGuard("workspace", workspaceSortSupported);
   const canCommitWorkspaceDrag = workspaceDrag.canCommit;
   const projectPinning = useProjectPinningEnabled();
   // Project pins stay draggable among themselves under any workspace sort. Ordinary rows accept
@@ -1965,6 +1968,7 @@ function areProjectBlockPropsEqual(previous: ProjectBlockProps, next: ProjectBlo
     previous.useNestable === next.useNestable &&
     previous.dragGestureHostActive === next.dragGestureHostActive &&
     previous.manualSort === next.manualSort &&
+    previous.workspaceSortSupported === next.workspaceSortSupported &&
     previous.onWorktreeCreated === next.onWorktreeCreated &&
     previous.drag === next.drag &&
     previous.isDragging === next.isDragging &&
@@ -2566,6 +2570,7 @@ function ProjectModeList({
           onToggleCollapsed={onToggleProjectCollapsed}
           onWorkspacePress={onWorkspacePress}
           manualSort={manualSort}
+          workspaceSortSupported={workspaceSortSupported}
           parentGestureRef={parentGestureRef}
           onWorkspaceReorder={handleWorkspaceReorder}
           useNestable={platformIsNative}
@@ -2588,6 +2593,7 @@ function ProjectModeList({
       activeWorkspaceSelection,
       handleWorktreeCreated,
       manualSort,
+      workspaceSortSupported,
       parentGestureRef,
       dragGestureHostActive,
       handleWorkspaceReorder,
